@@ -31,8 +31,10 @@ import { TEXT_REPLIES, textTemplates } from "./texts.ts";
  * columns — visit texts, the answers patients give about them, and the name
  * the texts use — and stays a 0.3: Holiday Calendars names the clinic versions
  * it works with as `^0.2.0 || ^0.3.0`, and a 0.4 would be refused beside it.
+ * 0.3.5 changes no table: the patients' booking button reads the law's words
+ * on a visit with a fee, and the booking form says where the privacy notice is.
  */
-export const VERSION = "0.3.4";
+export const VERSION = "0.3.5";
 
 /**
  * The Adminium release that first reads everything below: booking, the

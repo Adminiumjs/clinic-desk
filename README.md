@@ -293,6 +293,30 @@ Adminium's add-ons.
   the desk is the desk it was. Clinic Desk 0.3.0 needs Inventory 1.0.8 or
   later for this.
 
+## Updating to 0.3.5
+
+0.3.5 changes no table and needs no newer Adminium (0.3.76 or later, as
+0.3.4). It changes two things on the patients' booking page:
+
+- **The booking button reads the law's words on a visit with a fee.** In
+  German law (§ 312j(3) BGB) a button that makes a booking the patient pays
+  for must say so, or no contract is made; paying at the desk on the day
+  counts too. So a visit type with a fee now books with "Book and pay"
+  ("Zahlungspflichtig buchen"), whether the patient pays now or at the desk.
+  A visit type with no fee keeps "Book this time". The button no longer shows
+  the amount: the fee stands just above it.
+- **A privacy line under "What is the visit for?"** The answer can be health
+  data, so the form now says it is used only to prepare the visit, and links
+  your privacy notice: the *Privacy notice link* in the desk's settings, or,
+  if you have none, the privacy notice set in Adminium (**Studio → Privacy & public pages**).
+  With neither, the line shows without a link. **After updating, set one of
+  the two**, and make sure the notice covers health data. Registering with
+  you links the same notice.
+
+There is no "no right of withdrawal" line: treatment contracts sit outside
+the withdrawal rules. This is product guidance, not legal advice; have your
+notice and wording checked for your practice.
+
 ## Updating to 0.3.4
 
 0.3.4 adds paying online and visit texts. **Update Adminium to 0.3.76 first,**
