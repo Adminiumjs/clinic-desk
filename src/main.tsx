@@ -85,6 +85,8 @@ async function bootPatients(): Promise<void> {
   }
   useUi.setState({ persona: "patient", view: "find", theme: systemTheme() });
   void loadCatalogue();
+  // The privacy notice this Adminium names for public pages: linked where the practice keeps no notice of its own.
+  void import("./screens/patient/privacyNotice.ts").then(({ loadPrivacyNotice }) => loadPrivacyNotice(config.baseUrl));
   // Whether "Pay now" shows; and a patient back from the pay page is taken to where they left.
   const { loadPayments, comeBackFromPaying } = await import("./screens/patient/paying.ts");
   void loadPayments();

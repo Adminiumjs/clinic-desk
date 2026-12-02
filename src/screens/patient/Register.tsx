@@ -22,6 +22,7 @@ import { resetRegistering, setBooking, setRegistering, useFlow } from "./flow.ts
 import { bookProblem, firstName, isEmail, personReady, type BookProblem } from "./logic.ts";
 import { Fill, Notice, PageHead, TextInput, sectionLabel, useCatalogue, useNarrow } from "./parts.tsx";
 import { bookWords } from "./Details.tsx";
+import { privacyHref, usePrivacyNotice } from "./privacyNotice.ts";
 import { useTodayDay } from "./useToday.ts";
 
 export default function Register() {
@@ -32,6 +33,7 @@ export default function Register() {
   const r = useFlow((s) => s.registering);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<BookProblem | null>(null);
+  const serverNotice = usePrivacyNotice((s) => s.serverUrl);
 
   useDemoSignal("register.fill", (p) => {
     setRegistering({ name: p["name"] ?? "", bornOn: p["bornOn"] ?? "", mobile: p["mobile"] ?? "", email: p["email"] ?? "", address: p["address"] ?? "", contact: p["contact"] ?? "", done: null });
@@ -39,6 +41,8 @@ export default function Register() {
 
   const settings = cat?.settings ?? null;
   if (cat === null || settings === null) return null;
+  // The practice's own notice, else the one this Adminium names for its public pages.
+  const privacy = privacyHref(settings.privacy_link, serverNotice);
   // The first-visit type by position; without one, the page leaves its length out.
   const firstType = cat.visitTypes.filter((x) => x.new_patients_only && x.active && x.bookable_online).sort((a, b) => a.position - b.position)[0] ?? null;
   // The box for visit texts shows only while the practice sends them and Adminium can send one.
@@ -112,10 +116,10 @@ export default function Register() {
               </Btn>
               {!ok && <p style={{ margin: "9px 0 0", fontSize: 11.5, fontWeight: 700, lineHeight: 1.5, color: "var(--fg-subtle)" }}>{emailOk ? t("details.hintPerson") : t("details.badEmail")}</p>}
               {problem !== null && <Notice style={{ marginBlockStart: 10 }}>{bookWords(t, problem, settings.phone)}</Notice>}
-              {settings.privacy_link !== null && settings.privacy_link !== "" && (
+              {privacy !== null && (
                 <p style={{ margin: "10px 0 0", fontSize: 11.5, fontWeight: 600, lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>
                   {t("register.consent")}{" "}
-                  <a href={settings.privacy_link} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 800, textDecoration: "underline", textUnderlineOffset: 2 }}>
+                  <a href={privacy} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 800, textDecoration: "underline", textUnderlineOffset: 2 }}>
                     {t("register.privacy")}
                   </a>
                 </p>
