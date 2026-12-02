@@ -33,6 +33,14 @@ export function firstAndInitial(name: string): string {
 
 export const firstName = (name: string): string => name.trim().split(/\s+/)[0] ?? "";
 
+/**
+ * The booking button's words. A visit with a fee obliges the patient to pay,
+ * whether online now or at the desk on the day, so its button reads the law's
+ * words ("Zahlungspflichtig buchen"); a visit with no fee is booked plainly.
+ * The amount is never part of the words: it stands in the rail above.
+ */
+export const bookButtonKey = (fee: number): "details.bookFee" | "details.book" => (fee > 0 ? "details.bookFee" : "details.book");
+
 // ── the booking window ──────────────────────────────────────────────────────
 
 /** Whether the whole practice works that day: it has open hours and no whole-practice closure. */
