@@ -9,7 +9,7 @@
  * out once the session has ended (it would go out with nobody's name).
  */
 import { useState } from "react";
-import { CalendarCheck, Check, ChevronLeft, ChevronRight, Lock, PhoneCall, Search } from "lucide-react";
+import { CalendarCheck, Check, ChevronLeft, ChevronRight, Lock, PhoneCall, Search, Shield } from "lucide-react";
 
 import { PortError, type BookedToPay } from "../../data/ports.ts";
 import { useI18n } from "../../i18n/index.tsx";
@@ -22,11 +22,12 @@ import { useDemoSignal } from "../../state/demoSignal.ts";
 import { go } from "../../state/ui.ts";
 import { findMessage } from "./VerifyFlow.tsx";
 import { resetBooking, setBooking, useFlow, type FindProblem } from "./flow.ts";
-import { bookProblem, firstAndInitial, firstName, isEmail, lookupProblem, personReady, type BookProblem } from "./logic.ts";
+import { bookButtonKey, bookProblem, firstAndInitial, firstName, isEmail, lookupProblem, personReady, type BookProblem } from "./logic.ts";
 import { nearestFor } from "./nearest.ts";
 import { bookAndPay, loadPayments, payAgain, payingOnline, usePaying, type BookingShown } from "./paying.ts";
 import { CheckingBox, FailedBox, PayChoices, TakingBox, type PayChoice } from "./payParts.tsx";
-import { ClinicianTile, GoneBox, Notice, TextInput, clinicianNamed, labelStyle, sectionLabel, useCatalogue, useNarrow } from "./parts.tsx";
+import { ClinicianTile, Fill, GoneBox, Notice, TextInput, clinicianNamed, labelStyle, sectionLabel, useCatalogue, useNarrow } from "./parts.tsx";
+import { privacyHref, usePrivacyNotice } from "./privacyNotice.ts";
 import { TextBox } from "./TextBox.tsx";
 import { useTodayDay } from "./useToday.ts";
 import { atInstant, clockLabel, rangeLabel } from "./when.ts";
@@ -64,6 +65,7 @@ export default function Details() {
   const [choice, setChoice] = useState<PayChoice>("now");
   const paying = usePaying();
   const moving = usePatients((s) => s.moving);
+  const serverNotice = usePrivacyNotice((s) => s.serverUrl);
 
   useDemoSignal("details.fill", (p) => {
     if (p["mode"] === "first") setBooking({ returning: false, foundName: null, name: p["name"] ?? "", bornOn: p["bornOn"] ?? "", mobile: p["mobile"] ?? "", email: p["email"] ?? "" });
@@ -83,11 +85,16 @@ export default function Details() {
 
   // The box for visit texts shows only while the practice sends them and Adminium can send one.
   const texts = settings.texts_on === true && cat.textsReady;
-  const fee = type?.fee ?? 0;
-  // Only someone already on file pays as they book (a first visit waits for the desk's check), and only a visit with a fee.
-  const payAhead = paying.online === true && settings.pay_ahead === true && returning && fee > 0 && moving === null;
   // Back from the pay page with the visit still waiting for its payment, or its time gone.
   const step = paying.step !== null && paying.step.for === "held" ? paying.step : null;
+  // The fee of the visit being booked: the one waiting for its payment when back from a payment that did not finish
+  // (its type may have left the catalogue meanwhile), else the chosen type's.
+  const fee = step?.kind === "failed" && paying.shown !== null ? paying.shown.booked.fee : (type?.fee ?? 0);
+  // A booking with a fee is a contract to pay, at the desk too: the law's words, never the amount (logic.ts).
+  const bookLabel = t(bookButtonKey(fee));
+  const privacy = privacyHref(settings.privacy_link, serverNotice);
+  // Only someone already on file pays as they book (a first visit waits for the desk's check), and only a visit with a fee.
+  const payAhead = paying.online === true && settings.pay_ahead === true && returning && fee > 0 && moving === null;
   const held = step !== null && (step.kind === "failed" || step.kind === "checking" || step.kind === "taking") ? step : null;
   const showChoices = (payAhead && step === null) || step?.kind === "failed";
   const payNow = showChoices && choice === "now";
@@ -318,7 +325,23 @@ export default function Details() {
                 </label>
                 <span aria-live="polite" style={mono(11, 600, b.reason.length > 220 ? "var(--warn)" : "var(--fg-subtle)")}>{`${num(b.reason.length)} / ${num(REASON_MAX)}`}</span>
               </span>
-              <textarea id="dt-reason" className="rh-fld" value={b.reason} maxLength={REASON_MAX} onChange={(e) => setBooking({ reason: e.target.value.slice(0, REASON_MAX) })} placeholder={t("details.reasonPh")} style={areaStyle} />
+              <textarea id="dt-reason" className="rh-fld" value={b.reason} maxLength={REASON_MAX} onChange={(e) => setBooking({ reason: e.target.value.slice(0, REASON_MAX) })} placeholder={t("details.reasonPh")} aria-describedby="dt-reason-privacy" style={areaStyle} />
+              {/* What the answer is for, and where the privacy notice is: the answer can be health data. */}
+              <p id="dt-reason-privacy" data-legal="privacy-line" style={{ margin: 0, display: "flex", alignItems: "flex-start", gap: 7, fontSize: 11.5, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
+                <Shield size={13} aria-hidden="true" style={{ flexShrink: 0, marginBlockStart: 2 }} />
+                <span>
+                  {privacy === null ? (
+                    t("details.privacyNoLink")
+                  ) : (
+                    <Fill text={t("details.privacy")} name="link">
+                      <a href={privacy} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 800, color: "var(--fg)", textDecoration: "underline", textUnderlineOffset: 2 }}>
+                        {t("details.privacyLink")}
+                        <span className="rh-sr-only"> {t("details.newTab")}</span>
+                      </a>
+                    </Fill>
+                  )}
+                </span>
+              </p>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
               <label htmlFor="dt-desk" style={labelStyle}>
@@ -356,9 +379,9 @@ export default function Details() {
           </dl>
           <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 10, marginBlockStart: 14 }}>
             <span style={{ fontSize: 13, fontWeight: 800 }}>{t("details.fee")}</span>
-            <span style={mono(16, 600, "var(--fg)")}>{type === null ? "—" : money(type.fee, settings.currency)}</span>
+            <span style={mono(16, 600, "var(--fg)")}>{type === null && step?.kind !== "failed" ? "—" : money(fee, settings.currency)}</span>
           </div>
-          {!showChoices && step?.kind !== "taking" && step?.kind !== "checking" && (
+          {!showChoices && fee > 0 && step?.kind !== "taking" && step?.kind !== "checking" && (
             <p style={{ margin: "6px 0 0", fontSize: 12, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)" }}>{t("details.payable")}</p>
           )}
           {step?.kind === "failed" && <FailedBox />}
@@ -370,12 +393,11 @@ export default function Details() {
           ) : b.gone === null ? (
             payNow ? (
               <Btn icon={Lock} busy={booking} disabled={!ready && held === null} onClick={() => void book()} style={{ width: "100%", marginBlockStart: 14, ...(ready || held !== null ? {} : { background: "var(--surface-3)", color: "var(--fg-subtle)", opacity: 1 }) }}>
-                {t("pay.now")}
-                <span style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontWeight: 700 }}>{money(fee, settings.currency)}</span>
+                {bookLabel}
               </Btn>
             ) : (
               <Btn icon={CalendarCheck} busy={booking} disabled={!ready && held === null} onClick={() => void book()} style={{ width: "100%", marginBlockStart: 14, ...(ready || held !== null ? {} : { background: "var(--surface-3)", color: "var(--fg-subtle)", opacity: 1 }) }}>
-                {t("details.book")}
+                {bookLabel}
               </Btn>
             )
           ) : (
