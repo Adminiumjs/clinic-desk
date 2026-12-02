@@ -306,12 +306,14 @@ Adminium's add-ons.
   A visit type with no fee keeps "Book this time". The button no longer shows
   the amount: the fee stands just above it.
 - **A privacy line under "What is the visit for?"** The answer can be health
-  data, so the form now says it is used only to prepare the visit, and links
-  your privacy notice: the *Privacy notice link* in the desk's settings, or,
-  if you have none, the privacy notice set in Adminium (**Studio → Privacy & public pages**).
-  With neither, the line shows without a link. **After updating, set one of
-  the two**, and make sure the notice covers health data. Registering with
-  you links the same notice.
+  data, so the form now says the practice team reads it to prepare the visit
+  and keeps it with the booking, and links your privacy notice: the *Privacy
+  notice link* in the desk's settings, or, if you have none, the privacy notice
+  set in Adminium (**Studio → Privacy & public pages**). With neither, the line
+  shows without a link. Only a full web address (`https://…`) is linked: a link
+  saved without its `https://` is passed over for Adminium's. **After updating,
+  set one of the two**, and make sure the notice covers health data. Registering
+  with you links the same notice.
 
 There is no "no right of withdrawal" line: treatment contracts sit outside
 the withdrawal rules. This is product guidance, not legal advice; have your

@@ -85,14 +85,16 @@ export default function Details() {
 
   // The box for visit texts shows only while the practice sends them and Adminium can send one.
   const texts = settings.texts_on === true && cat.textsReady;
-  const fee = type?.fee ?? 0;
+  // Back from the pay page with the visit still waiting for its payment, or its time gone.
+  const step = paying.step !== null && paying.step.for === "held" ? paying.step : null;
+  // The fee of the visit being booked: the one waiting for its payment when back from a payment that did not finish
+  // (its type may have left the catalogue meanwhile), else the chosen type's.
+  const fee = step?.kind === "failed" && paying.shown !== null ? paying.shown.booked.fee : (type?.fee ?? 0);
   // A booking with a fee is a contract to pay, at the desk too: the law's words, never the amount (logic.ts).
   const bookLabel = t(bookButtonKey(fee));
   const privacy = privacyHref(settings.privacy_link, serverNotice);
   // Only someone already on file pays as they book (a first visit waits for the desk's check), and only a visit with a fee.
   const payAhead = paying.online === true && settings.pay_ahead === true && returning && fee > 0 && moving === null;
-  // Back from the pay page with the visit still waiting for its payment, or its time gone.
-  const step = paying.step !== null && paying.step.for === "held" ? paying.step : null;
   const held = step !== null && (step.kind === "failed" || step.kind === "checking" || step.kind === "taking") ? step : null;
   const showChoices = (payAhead && step === null) || step?.kind === "failed";
   const payNow = showChoices && choice === "now";
@@ -334,6 +336,7 @@ export default function Details() {
                     <Fill text={t("details.privacy")} name="link">
                       <a href={privacy} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 800, color: "var(--fg)", textDecoration: "underline", textUnderlineOffset: 2 }}>
                         {t("details.privacyLink")}
+                        <span className="rh-sr-only"> {t("details.newTab")}</span>
                       </a>
                     </Fill>
                   )}
@@ -376,9 +379,9 @@ export default function Details() {
           </dl>
           <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 10, marginBlockStart: 14 }}>
             <span style={{ fontSize: 13, fontWeight: 800 }}>{t("details.fee")}</span>
-            <span style={mono(16, 600, "var(--fg)")}>{type === null ? "—" : money(type.fee, settings.currency)}</span>
+            <span style={mono(16, 600, "var(--fg)")}>{type === null && step?.kind !== "failed" ? "—" : money(fee, settings.currency)}</span>
           </div>
-          {!showChoices && step?.kind !== "taking" && step?.kind !== "checking" && (
+          {!showChoices && fee > 0 && step?.kind !== "taking" && step?.kind !== "checking" && (
             <p style={{ margin: "6px 0 0", fontSize: 12, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)" }}>{t("details.payable")}</p>
           )}
           {step?.kind === "failed" && <FailedBox />}
