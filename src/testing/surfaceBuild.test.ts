@@ -417,3 +417,20 @@ describe("what a hosted build must not carry", () => {
     expect(present(demo, demoDataMarkers())).not.toEqual([]);
   });
 });
+
+describe("the faces' licences ship beside them", () => {
+  // Manrope and JetBrains Mono are under the SIL Open Font License, which asks for its text to go with the fonts:
+  // each build carries `fonts/OFL-<Family>.txt` for every face it ships, word for word as its authors wrote it.
+  const FAMILY: Record<string, string> = { manrope: "OFL-Manrope.txt", "jetbrains-mono": "OFL-JetBrainsMono.txt" };
+  it("every build carries the licence of every face it ships, and no face without one", () => {
+    for (const out of outs) {
+      const fonts = readdirSync(join(out, "fonts"));
+      const faces = fonts.filter((f) => f.endsWith(".woff2"));
+      expect(faces.length, out).toBeGreaterThan(0);
+      const owed = [...new Set(faces.map((f) => Object.keys(FAMILY).find((k) => f.startsWith(`${k}-`)) ?? `no licence named for ${f}`))];
+      expect(owed.filter((k) => !(k in FAMILY))).toEqual([]);
+      expect(owed.map((k) => FAMILY[k]).filter((t) => !fonts.includes(t!))).toEqual([]);
+      for (const text of Object.values(FAMILY)) expect(readFileSync(join(out, "fonts", text), "utf8")).toContain("SIL Open Font License, Version 1.1");
+    }
+  });
+});
