@@ -56,8 +56,8 @@ export function HoursList({ hours }: { hours: OpeningHours[] }) {
         const { label, val } = line(r);
         return (
           <div key={i} style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-            <dt style={{ fontSize: 12.5, fontWeight: 700, color: "var(--fg-muted)" }}>{label}</dt>
-            <dd style={{ margin: 0, marginInlineStart: "auto", ...mono(12.5, 600, "var(--fg)"), whiteSpace: "normal", textAlign: "end" }}>{val}</dd>
+            <dt style={{ fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-bold)", color: "var(--fg-muted)" }}>{label}</dt>
+            <dd style={{ margin: 0, marginInlineStart: "auto", ...mono("calc(var(--text-xs) + 0.5px)", "var(--weight-semibold)", "var(--fg)"), whiteSpace: "normal", textAlign: "end" }}>{val}</dd>
           </div>
         );
       })}
@@ -66,8 +66,8 @@ export function HoursList({ hours }: { hours: OpeningHours[] }) {
 }
 
 const iconTile = (accent: boolean) =>
-  ({ width: 32, height: 32, flexShrink: 0, borderRadius: 10, background: accent ? "var(--accent-soft)" : "var(--surface-3)", color: accent ? "var(--accent)" : "var(--fg-muted)", display: "flex", alignItems: "center", justifyContent: "center" }) as const;
-const rowLabel = { fontSize: 11.5, fontWeight: 800, letterSpacing: ".02em", color: "var(--fg-subtle)" } as const;
+  ({ width: 32, height: 32, flexShrink: 0, borderRadius: "calc(var(--radius-control) - 2px)", background: accent ? "var(--accent-soft)" : "var(--surface-3)", color: accent ? "var(--accent)" : "var(--fg-muted)", display: "flex", alignItems: "center", justifyContent: "center" }) as const;
+const rowLabel = { fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: ".02em", color: "var(--fg-subtle)" } as const;
 
 export default function FindUs() {
   const { t } = useI18n();
@@ -89,7 +89,7 @@ export default function FindUs() {
             </span>
             <div>
               <div style={rowLabel}>{t("findUs.address")}</div>
-              <div style={{ marginBlockStart: 3, fontSize: 14, fontWeight: 700, letterSpacing: "-.02em", lineHeight: 1.5 }}>{settings.address}</div>
+              <div style={{ marginBlockStart: 3, fontSize: "var(--text-md)", fontWeight: "var(--weight-bold)", letterSpacing: "-.02em", lineHeight: 1.5 }}>{settings.address}</div>
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
@@ -98,7 +98,7 @@ export default function FindUs() {
             </span>
             <div>
               <div style={rowLabel}>{t("findUs.desk")}</div>
-              <a href={`tel:${settings.phone.replace(/[^\d+]/g, "")}`} style={{ display: "inline-block", marginBlockStart: 3, ...mono(14, 600, "var(--fg)") }}>
+              <a href={`tel:${settings.phone.replace(/[^\d+]/g, "")}`} style={{ display: "inline-block", marginBlockStart: 3, ...mono("var(--text-md)", "var(--weight-semibold)", "var(--fg)") }}>
                 {settings.phone}
               </a>
             </div>
@@ -121,8 +121,8 @@ export default function FindUs() {
                 <div style={rowLabel}>{t("findUs.closedDays")}</div>
                 <ul style={{ listStyle: "none", margin: "6px 0 0", padding: 0, display: "flex", flexDirection: "column", gap: 6 }}>
                   {shut.map((c) => (
-                    <li key={c.id} style={{ fontSize: 12.5, fontWeight: 600, lineHeight: 1.5, color: "var(--fg-muted)" }}>
-                      <span style={mono(12.5, 600, "var(--fg)")}>{c.from_date === c.to_date ? dayShort(c.from_date) : `${dayShort(c.from_date)} – ${dayShort(c.to_date)}`}</span>
+                    <li key={c.id} style={{ fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.5, color: "var(--fg-muted)" }}>
+                      <span style={mono("calc(var(--text-xs) + 0.5px)", "var(--weight-semibold)", "var(--fg)")}>{c.from_date === c.to_date ? dayShort(c.from_date) : `${dayShort(c.from_date)} – ${dayShort(c.to_date)}`}</span>
                       {` · ${c.label}`}
                       {c.note !== null && c.note !== "" ? ` — ${c.note}` : ""}
                     </li>
@@ -137,19 +137,19 @@ export default function FindUs() {
         </section>
         <section aria-label={t("findUs.getting")} style={{ ...cardStyle, padding: 14, display: "flex", flexDirection: "column", gap: 10 }}>
           {settings.entrance_photo !== null && settings.entrance_photo !== "" && (
-            <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", borderRadius: 12, overflow: "hidden", background: "var(--surface-3)" }}>
+            <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", borderRadius: "var(--radius-control)", overflow: "hidden", background: "var(--surface-3)" }}>
               <img src={settings.entrance_photo} alt={t("findUs.photo")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
             </div>
           )}
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-            <span style={{ ...mono(12, 600, "var(--fg-muted)"), whiteSpace: "normal", flex: 1, minWidth: 180, lineHeight: 1.5 }}>{settings.address}</span>
+            <span style={{ ...mono("var(--text-xs)", "var(--weight-semibold)", "var(--fg-muted)"), whiteSpace: "normal", flex: 1, minWidth: 180, lineHeight: 1.5 }}>{settings.address}</span>
             <a className="rh-btn" href={maps} target="_blank" rel="noopener noreferrer" style={{ ...btnGhostSm, height: 38, textDecoration: "none" }}>
               <ExternalLink size={14} aria-hidden="true" />
               {t("findUs.maps")}
             </a>
           </div>
           {settings.directions !== null && settings.directions !== "" && (
-            <p style={{ margin: 0, fontSize: 12.5, fontWeight: 600, lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{settings.directions}</p>
+            <p style={{ margin: 0, fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{settings.directions}</p>
           )}
         </section>
       </div>

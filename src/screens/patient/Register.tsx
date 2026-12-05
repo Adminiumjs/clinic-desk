@@ -114,19 +114,19 @@ export default function Register() {
               <Btn type="submit" icon={UserPlus} busy={busy} disabled={!ok} style={{ width: "100%", ...(ok ? {} : { background: "var(--surface-3)", color: "var(--fg-subtle)", opacity: 1 }) }}>
                 {t("register.send")}
               </Btn>
-              {!ok && <p style={{ margin: "9px 0 0", fontSize: 11.5, fontWeight: 700, lineHeight: 1.5, color: "var(--fg-subtle)" }}>{emailOk ? t("details.hintPerson") : t("details.badEmail")}</p>}
+              {!ok && <p style={{ margin: "9px 0 0", fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-bold)", lineHeight: 1.5, color: "var(--fg-subtle)" }}>{emailOk ? t("details.hintPerson") : t("details.badEmail")}</p>}
               {problem !== null && <Notice style={{ marginBlockStart: 10 }}>{bookWords(t, problem, settings.phone)}</Notice>}
               {privacy !== null && (
-                <p style={{ margin: "10px 0 0", fontSize: 11.5, fontWeight: 600, lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>
+                <p style={{ margin: "10px 0 0", fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>
                   {t("register.consent")}{" "}
-                  <a href={privacy} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 800, textDecoration: "underline", textUnderlineOffset: 2 }}>
+                  <a href={privacy} target="_blank" rel="noopener noreferrer" style={{ fontWeight: "var(--weight-heavy)", textDecoration: "underline", textUnderlineOffset: 2 }}>
                     {t("register.privacy")}
                   </a>
                 </p>
               )}
             </div>
           </form>
-          <aside aria-labelledby="rg-next" style={{ position: narrow ? "static" : "sticky", insetBlockStart: 88, padding: 18, borderRadius: 16, border: "1px solid var(--border-strong)", background: "var(--surface)", boxShadow: "var(--shadow)" }}>
+          <aside aria-labelledby="rg-next" style={{ position: narrow ? "static" : "sticky", insetBlockStart: 88, padding: 18, borderRadius: "var(--radius-card)", border: "1px solid var(--border-strong)", background: "var(--surface)", boxShadow: "var(--shadow)" }}>
             <h2 id="rg-next" style={{ ...sectionLabel, margin: 0, lineHeight: "normal" }}>
               {t("register.next")}
             </h2>
@@ -135,12 +135,12 @@ export default function Register() {
                 const Icon = s.icon;
                 return (
                   <li key={s.id} style={{ display: "flex", gap: 11 }}>
-                    <span aria-hidden="true" style={{ width: 30, height: 30, flexShrink: 0, borderRadius: 10, background: "var(--surface-3)", color: "var(--fg-muted)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <span aria-hidden="true" style={{ width: 30, height: 30, flexShrink: 0, borderRadius: "calc(var(--radius-control) - 2px)", background: "var(--surface-3)", color: "var(--fg-muted)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <Icon size={15} />
                     </span>
                     <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
-                      <span style={{ fontSize: 13, fontWeight: 800, letterSpacing: "-.02em" }}>{s.label}</span>
-                      <span style={{ fontSize: 12, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>{s.body}</span>
+                      <span style={{ fontSize: "var(--text-sm)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.02em" }}>{s.label}</span>
+                      <span style={{ fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>{s.body}</span>
                     </span>
                   </li>
                 );
@@ -150,14 +150,14 @@ export default function Register() {
         </div>
       ) : (
         <section aria-labelledby="rg-done" style={{ ...cardStyle, padding: 24, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 13, maxWidth: 560 }}>
-          <span aria-hidden="true" style={{ width: 52, height: 52, borderRadius: 17, background: "var(--pos-soft)", color: "var(--pos)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <span aria-hidden="true" style={{ width: 52, height: 52, borderRadius: "calc(var(--radius-card) + 1px)", background: "var(--pos-soft)", color: "var(--pos)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Check size={26} />
           </span>
-          <h2 id="rg-done" style={{ margin: 0, fontSize: 20, fontWeight: 800, letterSpacing: "-.03em", lineHeight: "normal" }}>
+          <h2 id="rg-done" style={{ margin: 0, fontSize: "var(--text-xl)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.03em", lineHeight: "normal" }}>
             {firstName(r.name) === "" ? t("register.thanksAnon") : t("register.thanks", { name: firstName(r.name) })}
           </h2>
-          <span style={{ ...monoPill("var(--accent-soft)", "var(--accent)"), fontSize: 14, padding: "7px 14px" }}>{r.done}</span>
-          <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600, lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>
+          <span style={{ ...monoPill("var(--accent-soft)", "var(--accent)"), fontSize: "var(--text-md)", padding: "7px 14px" }}>{r.done}</span>
+          <p style={{ margin: 0, fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>
             {firstType === null ? t("register.doneBodyPlain") : <Fill text={t("register.doneBody")} name="n">{num(firstType.minutes)}</Fill>}
           </p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>

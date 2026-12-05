@@ -29,8 +29,8 @@ export const useDark = (): boolean => useUi((s) => s.theme === "dark");
 
 // ── style helpers (the design's own) ────────────────────────────────────────
 
-export const mono = (size = 12.5, weight = 600, color = "var(--fg)"): CSSProperties => ({
-  fontFamily: MONO,
+export const mono = (size: number | string = "calc(var(--text-xs) + 0.5px)", weight: number | string = "var(--weight-semibold)", color = "var(--fg)"): CSSProperties => ({
+  fontFamily: "var(--rh-mono)",
   fontSize: size,
   fontWeight: weight,
   color,
@@ -41,15 +41,15 @@ export const pill = (bg: string, fg: string): CSSProperties => ({
   display: "inline-flex",
   alignItems: "center",
   gap: 6,
-  fontSize: 11,
-  fontWeight: 800,
+  fontSize: "var(--text-2xs)",
+  fontWeight: "var(--weight-heavy)",
   padding: "4px 9px",
-  borderRadius: 999,
+  borderRadius: "var(--radius-pill)",
   background: bg,
   color: fg,
   whiteSpace: "nowrap",
 });
-export const monoPill = (bg: string, fg: string): CSSProperties => ({ ...pill(bg, fg), fontFamily: MONO, fontSize: 11.5, fontWeight: 600 });
+export const monoPill = (bg: string, fg: string): CSSProperties => ({ ...pill(bg, fg), fontFamily: "var(--rh-mono)", fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-semibold)" });
 export const dotStyle = (hex: string, dark: boolean, size = 8): CSSProperties => ({ width: size, height: size, borderRadius: "50%", flexShrink: 0, background: tint(hex, dark) });
 export const tileStyle = (hex: string, dark: boolean, size = 32): CSSProperties => ({
   width: size,
@@ -63,7 +63,7 @@ export const tileStyle = (hex: string, dark: boolean, size = 32): CSSProperties 
   alignItems: "center",
   justifyContent: "center",
   fontSize: Math.max(10, Math.round(size * 0.36)),
-  fontWeight: 800,
+  fontWeight: "var(--weight-heavy)",
   letterSpacing: "-.02em",
 });
 export const navStyle = (on: boolean): CSSProperties => ({
@@ -73,11 +73,11 @@ export const navStyle = (on: boolean): CSSProperties => ({
   width: "100%",
   height: 37,
   paddingInline: 11,
-  borderRadius: 10,
+  borderRadius: "calc(var(--radius-control) - 2px)",
   border: "none",
   cursor: "pointer",
-  fontSize: 13,
-  fontWeight: 700,
+  fontSize: "var(--text-sm)",
+  fontWeight: "var(--weight-bold)",
   letterSpacing: "-.01em",
   textAlign: "start",
   background: on ? "var(--accent-soft)" : "transparent",
@@ -90,11 +90,11 @@ export const segStyle = (on: boolean): CSSProperties => ({
   gap: 6,
   height: 28,
   paddingInline: 11,
-  borderRadius: 8,
+  borderRadius: "calc(var(--radius-control) - 4px)",
   border: "none",
   cursor: "pointer",
-  fontSize: 12,
-  fontWeight: 700,
+  fontSize: "var(--text-xs)",
+  fontWeight: "var(--weight-bold)",
   whiteSpace: "nowrap",
   background: on ? "var(--accent)" : "transparent",
   color: on ? "var(--accent-fg)" : "var(--fg-subtle)",
@@ -107,44 +107,44 @@ export const segWide = (on: boolean): CSSProperties => ({
   gap: 6,
   height: 34,
   paddingInline: 12,
-  borderRadius: 9,
+  borderRadius: "calc(var(--radius-control) - 3px)",
   border: "none",
   cursor: "pointer",
-  fontSize: 12.5,
-  fontWeight: 700,
+  fontSize: "calc(var(--text-xs) + 0.5px)",
+  fontWeight: "var(--weight-bold)",
   textAlign: "center",
   background: on ? "var(--accent)" : "transparent",
   color: on ? "var(--accent-fg)" : "var(--fg-subtle)",
 });
 /** The track a segmented control sits in. */
-export const segTrack: CSSProperties = { display: "flex", gap: 3, padding: 3, borderRadius: 11, border: "1px solid var(--border)", background: "var(--surface-2)" };
+export const segTrack: CSSProperties = { display: "flex", gap: 3, padding: 3, borderRadius: "calc(var(--radius-control) - 1px)", border: "1px solid var(--border)", background: "var(--surface-2)" };
 export const chipStyle = (on: boolean): CSSProperties => ({
   display: "inline-flex",
   alignItems: "center",
   gap: 7,
   height: 33,
   paddingInline: 13,
-  borderRadius: 10,
+  borderRadius: "calc(var(--radius-control) - 2px)",
   cursor: "pointer",
-  fontSize: 12.5,
-  fontWeight: 700,
+  fontSize: "calc(var(--text-xs) + 0.5px)",
+  fontWeight: "var(--weight-bold)",
   whiteSpace: "nowrap",
   border: `1px solid ${on ? "transparent" : "var(--border-strong)"}`,
   background: on ? "var(--accent)" : "var(--surface)",
   color: on ? "var(--accent-fg)" : "var(--fg-muted)",
 });
-export const cardStyle: CSSProperties = { padding: 18, borderRadius: 16, border: "1px solid var(--border)", background: "var(--surface)", boxShadow: "var(--shadow)" };
+export const cardStyle: CSSProperties = { padding: 18, borderRadius: "var(--radius-card)", border: "1px solid var(--border)", background: "var(--surface)", boxShadow: "var(--shadow)" };
 export const fieldStyle = (isMono = false): CSSProperties => ({
   width: "100%",
   height: 40,
   paddingInline: 12,
-  borderRadius: 11,
+  borderRadius: "calc(var(--radius-control) - 1px)",
   border: "1px solid var(--border-strong)",
   background: "var(--surface-2)",
   color: "var(--fg)",
-  fontSize: 13,
-  fontWeight: isMono ? 600 : 700,
-  ...(isMono ? { fontFamily: MONO } : {}),
+  fontSize: "var(--text-sm)",
+  fontWeight: isMono ? "var(--weight-semibold)" : "var(--weight-bold)",
+  ...(isMono ? { fontFamily: "var(--rh-mono)" } : {}),
 });
 export const btnPrimary: CSSProperties = {
   display: "inline-flex",
@@ -153,12 +153,12 @@ export const btnPrimary: CSSProperties = {
   gap: 8,
   height: 44,
   paddingInline: 18,
-  borderRadius: 12,
+  borderRadius: "var(--radius-control)",
   border: "none",
   background: "var(--accent)",
   color: "var(--accent-fg)",
-  fontSize: 13.5,
-  fontWeight: 800,
+  fontSize: "calc(var(--text-sm) + 0.5px)",
+  fontWeight: "var(--weight-heavy)",
   letterSpacing: "-.01em",
   cursor: "pointer",
   whiteSpace: "nowrap",
@@ -169,14 +169,14 @@ export const btnGhostSm: CSSProperties = {
   gap: 7,
   height: 36,
   paddingInline: 14,
-  borderRadius: 10,
-  fontSize: 12.5,
+  borderRadius: "calc(var(--radius-control) - 2px)",
+  fontSize: "calc(var(--text-xs) + 0.5px)",
 };
 export const iconBtnStyle: CSSProperties = {
   width: 32,
   height: 32,
   flexShrink: 0,
-  borderRadius: 9,
+  borderRadius: "calc(var(--radius-control) - 3px)",
   border: "1px solid var(--border-strong)",
   background: "var(--surface)",
   color: "var(--fg-muted)",
@@ -189,21 +189,21 @@ export const stepBadge = (on: boolean): CSSProperties => ({
   width: 24,
   height: 24,
   flexShrink: 0,
-  borderRadius: 8,
+  borderRadius: "calc(var(--radius-control) - 4px)",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  fontFamily: MONO,
-  fontSize: 11.5,
-  fontWeight: 700,
+  fontFamily: "var(--rh-mono)",
+  fontSize: "calc(var(--text-2xs) + 0.5px)",
+  fontWeight: "var(--weight-bold)",
   background: on ? "var(--accent)" : "var(--surface-3)",
   color: on ? "var(--accent-fg)" : "var(--fg-subtle)",
 });
 /** A section's small upper-case label ("1 · Who"). */
-export const kicker: CSSProperties = { fontSize: 11, fontWeight: 800, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--fg-subtle)" };
+export const kicker: CSSProperties = { fontSize: "var(--text-2xs)", fontWeight: "var(--weight-heavy)", letterSpacing: ".08em", textTransform: "uppercase", color: "var(--fg-subtle)" };
 /** A screen's title and the line under it. */
-export const screenTitle: CSSProperties = { margin: 0, fontSize: 26, fontWeight: 800, letterSpacing: "-.035em", lineHeight: "normal", textWrap: "pretty" };
-export const screenSub: CSSProperties = { margin: "6px 0 0", fontSize: 14, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" };
+export const screenTitle: CSSProperties = { margin: 0, fontSize: "calc(var(--text-2xl) + 2px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.035em", lineHeight: "normal", textWrap: "pretty" };
+export const screenSub: CSSProperties = { margin: "6px 0 0", fontSize: "var(--text-md)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" };
 
 // ── a visit's status ────────────────────────────────────────────────────────
 
@@ -413,7 +413,7 @@ export function Switch({ on, onChange, label, disabled, describedBy }: { on: boo
         width: 52,
         height: 30,
         flexShrink: 0,
-        borderRadius: 999,
+        borderRadius: "var(--radius-pill)",
         border: "none",
         cursor: disabled ? "not-allowed" : "pointer",
         transition: "background .16s ease",
@@ -442,16 +442,16 @@ export function Switch({ on, onChange, label, disabled, describedBy }: { on: boo
 export function Field({ label, hint, error, children, htmlFor }: { label: ReactNode; hint?: ReactNode; error?: ReactNode; children: ReactNode; htmlFor?: string }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-      <label htmlFor={htmlFor} style={{ fontSize: 12.5, fontWeight: 700, color: "var(--fg-muted)" }}>
+      <label htmlFor={htmlFor} style={{ fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-bold)", color: "var(--fg-muted)" }}>
         {label}
       </label>
       {children}
       {error !== undefined && error !== null && error !== false ? (
-        <div role="alert" style={{ fontSize: 12, fontWeight: 700, color: "var(--danger)" }}>
+        <div role="alert" style={{ fontSize: "var(--text-xs)", fontWeight: "var(--weight-bold)", color: "var(--danger)" }}>
           {error}
         </div>
       ) : hint !== undefined ? (
-        <div style={{ fontSize: 12, fontWeight: 600, color: "var(--fg-subtle)", lineHeight: 1.5 }}>{hint}</div>
+        <div style={{ fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", color: "var(--fg-subtle)", lineHeight: 1.5 }}>{hint}</div>
       ) : null}
     </div>
   );
@@ -596,10 +596,10 @@ export function Sheet({
           maxHeight: "100%",
           overflowY: "auto",
           padding: 20,
-          borderRadius: 18,
+          borderRadius: "calc(var(--radius-card) + 2px)",
           border: "1px solid var(--border)",
           background: "var(--surface)",
-          boxShadow: "0 40px 90px -30px rgba(10,10,25,.6)",
+          boxShadow: "var(--shadow-lg)",
           animation: "rh-sheet .2s cubic-bezier(.2,.7,.3,1)",
           display: "flex",
           flexDirection: "column",
@@ -609,15 +609,15 @@ export function Sheet({
       >
         <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
           {lead ?? (
-            <span aria-hidden="true" style={{ width: 38, height: 38, flexShrink: 0, borderRadius: 11, background: toneBg, color: toneFg, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span aria-hidden="true" style={{ width: 38, height: 38, flexShrink: 0, borderRadius: "calc(var(--radius-control) - 1px)", background: toneBg, color: toneFg, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <Icon size={18} />
             </span>
           )}
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h2 id={id} style={{ margin: 0, fontSize: titleSize, fontWeight: 800, letterSpacing: "-.026em", lineHeight: "normal", textWrap: "pretty" }}>
+            <h2 id={id} style={{ margin: 0, fontSize: titleSize, fontWeight: "var(--weight-heavy)", letterSpacing: "-.026em", lineHeight: "normal", textWrap: "pretty" }}>
               {title}
             </h2>
-            {sub !== undefined && <div style={{ marginBlockStart: 4, fontSize: 12.5, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty", ...subStyle }}>{sub}</div>}
+            {sub !== undefined && <div style={{ marginBlockStart: 4, fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty", ...subStyle }}>{sub}</div>}
           </div>
           <button type="button" data-close className="rh-gi" onClick={onClose} aria-label={t("common.close")} style={iconBtnStyle}>
             <X size={15} aria-hidden="true" />
@@ -676,18 +676,18 @@ export function Dialog({
         aria-describedby={body === undefined ? undefined : bodyId}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        style={{ width: `min(${String(width)}px, 100%)`, boxSizing: "border-box", padding: 22, borderRadius: 18, border: "1px solid var(--border)", background: "var(--surface)", boxShadow: "0 40px 90px -30px rgba(10,10,25,.6)", animation: "rh-pop .18s cubic-bezier(.2,.7,.3,1)", outline: "none" }}
+        style={{ width: `min(${String(width)}px, 100%)`, boxSizing: "border-box", padding: 22, borderRadius: "calc(var(--radius-card) + 2px)", border: "1px solid var(--border)", background: "var(--surface)", boxShadow: "var(--shadow-lg)", animation: "rh-pop .18s cubic-bezier(.2,.7,.3,1)", outline: "none" }}
       >
         <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-          <span aria-hidden="true" style={{ width: 38, height: 38, flexShrink: 0, borderRadius: 11, background: bg, color: fg, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <span aria-hidden="true" style={{ width: 38, height: 38, flexShrink: 0, borderRadius: "calc(var(--radius-control) - 1px)", background: bg, color: fg, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Icon size={18} />
           </span>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h2 id={titleId} style={{ margin: 0, fontSize: 16.5, fontWeight: 800, letterSpacing: "-.024em", lineHeight: "normal", textWrap: "pretty" }}>
+            <h2 id={titleId} style={{ margin: 0, fontSize: "calc(var(--text-lg) - 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.024em", lineHeight: "normal", textWrap: "pretty" }}>
               {title}
             </h2>
             {body !== undefined && (
-              <p id={bodyId} style={{ margin: `${closeButton ? 4 : 6}px 0 0`, fontSize: closeButton ? 12.5 : 13, fontWeight: 600, lineHeight: closeButton ? 1.55 : 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>
+              <p id={bodyId} style={{ margin: `${closeButton ? 4 : 6}px 0 0`, fontSize: closeButton ? "calc(var(--text-xs) + 0.5px)" : "var(--text-sm)", fontWeight: "var(--weight-semibold)", lineHeight: closeButton ? 1.55 : 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>
                 {body}
               </p>
             )}
@@ -736,7 +736,7 @@ export function Modal({
   useModal(root, onClose);
   const card: CSSProperties = bare
     ? { width: `min(${String(width)}px, 100%)`, display: "flex", flexDirection: "column", gap: 12 }
-    : { width: `min(${String(width)}px, 100%)`, padding, borderRadius: 18, border: "1px solid var(--border)", background: "var(--surface)", boxShadow: "0 40px 90px -30px rgba(10,10,25,.6)", display: "flex", flexDirection: "column", gap };
+    : { width: `min(${String(width)}px, 100%)`, padding, borderRadius: "calc(var(--radius-card) + 2px)", border: "1px solid var(--border)", background: "var(--surface)", boxShadow: "var(--shadow-lg)", display: "flex", flexDirection: "column", gap };
   return (
     <div
       onClick={onClose}
@@ -784,14 +784,14 @@ export function ModalHead({
   const tile = small ? 34 : 38;
   return (
     <div style={{ display: "flex", alignItems: "flex-start", gap: small ? 11 : 12 }}>
-      <span aria-hidden="true" style={{ width: tile, height: tile, flexShrink: 0, borderRadius: small ? 10 : 11, background: bg, color: fg, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <span aria-hidden="true" style={{ width: tile, height: tile, flexShrink: 0, borderRadius: small ? "calc(var(--radius-control) - 2px)" : "calc(var(--radius-control) - 1px)", background: bg, color: fg, display: "flex", alignItems: "center", justifyContent: "center" }}>
         <Icon size={small ? 16 : 18} />
       </span>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <h2 id={titleId} style={{ margin: 0, fontSize: small ? 15.5 : 16.5, fontWeight: 800, letterSpacing: small ? "-.024em" : "-.026em", lineHeight: "normal", textWrap: "pretty" }}>
+        <h2 id={titleId} style={{ margin: 0, fontSize: small ? "calc(var(--text-base) + 0.5px)" : "calc(var(--text-lg) - 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: small ? "-.024em" : "-.026em", lineHeight: "normal", textWrap: "pretty" }}>
           {title}
         </h2>
-        {sub !== undefined && <div style={{ marginBlockStart: 4, fontSize: 12.5, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty", ...subStyle }}>{sub}</div>}
+        {sub !== undefined && <div style={{ marginBlockStart: 4, fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty", ...subStyle }}>{sub}</div>}
       </div>
       <button type="button" data-close className="rh-gi" onClick={onClose} aria-label={t("common.close")} style={iconBtnStyle}>
         <X size={15} aria-hidden="true" />
@@ -823,7 +823,7 @@ export function Toasts({ icons }: { icons: (name: string) => LucideIcon }) {
         return (
           <div
             key={toast.id}
-            style={{ display: "inline-flex", alignItems: "center", gap: 9, padding: "11px 16px", borderRadius: 999, background: bg, color: fg, fontSize: 13, fontWeight: 700, boxShadow: "0 18px 36px -18px rgba(10,10,25,.5)", animation: "rh-pop .2s cubic-bezier(.2,.7,.3,1)", pointerEvents: "auto", maxWidth: "min(92vw,520px)", textWrap: "pretty" }}
+            style={{ display: "inline-flex", alignItems: "center", gap: 9, padding: "11px 16px", borderRadius: "var(--radius-pill)", background: bg, color: fg, fontSize: "var(--text-sm)", fontWeight: "var(--weight-bold)", boxShadow: "var(--rh-shadow-toast)", animation: "rh-pop .2s cubic-bezier(.2,.7,.3,1)", pointerEvents: "auto", maxWidth: "min(92vw,520px)", textWrap: "pretty" }}
           >
             <Icon size={16} aria-hidden="true" />
             {toast.text}
@@ -838,11 +838,11 @@ export function Toasts({ icons }: { icons: (name: string) => LucideIcon }) {
 export function Empty({ icon: Icon, title, body }: { icon: LucideIcon; title: ReactNode; body?: ReactNode }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, padding: "28px 16px", textAlign: "center" }}>
-      <span aria-hidden="true" style={{ width: 40, height: 40, borderRadius: 12, background: "var(--surface-3)", color: "var(--fg-subtle)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <span aria-hidden="true" style={{ width: 40, height: 40, borderRadius: "var(--radius-control)", background: "var(--surface-3)", color: "var(--fg-subtle)", display: "flex", alignItems: "center", justifyContent: "center" }}>
         <Icon size={18} />
       </span>
-      <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: "-.02em" }}>{title}</div>
-      {body !== undefined && <div style={{ fontSize: 12.5, fontWeight: 600, color: "var(--fg-muted)", lineHeight: 1.55, maxWidth: 360 }}>{body}</div>}
+      <div style={{ fontSize: "var(--text-md)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.02em" }}>{title}</div>
+      {body !== undefined && <div style={{ fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-semibold)", color: "var(--fg-muted)", lineHeight: 1.55, maxWidth: 360 }}>{body}</div>}
     </div>
   );
 }

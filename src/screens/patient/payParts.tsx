@@ -56,7 +56,7 @@ export function PayChoices({ choice, onChoice }: { choice: PayChoice; onChoice: 
               alignItems: "flex-start",
               gap: 11,
               padding: "11px 12px",
-              borderRadius: 12,
+              borderRadius: "var(--radius-control)",
               border: `1px solid ${on ? "var(--accent)" : "var(--border-strong)"}`,
               background: on ? "var(--accent-soft)" : "var(--surface)",
               color: "var(--fg)",
@@ -77,8 +77,8 @@ export function PayChoices({ choice, onChoice }: { choice: PayChoice; onChoice: 
               }}
             />
             <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
-              <span style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "-.018em" }}>{option.title}</span>
-              <span style={{ fontSize: 12, fontWeight: 600, lineHeight: 1.5, color: "var(--fg-muted)", textWrap: "pretty" }}>{option.sub}</span>
+              <span style={{ fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.018em" }}>{option.title}</span>
+              <span style={{ fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.5, color: "var(--fg-muted)", textWrap: "pretty" }}>{option.sub}</span>
             </span>
           </button>
         );
@@ -92,11 +92,11 @@ export function TakingBox({ compact = false }: { compact?: boolean }) {
   const { t } = useI18n();
   return (
     <div role="status" style={{ display: "flex", flexDirection: "column", gap: 9, marginBlockStart: compact ? 0 : 14 }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, minHeight: compact ? 0 : 44, padding: compact ? "10px 12px" : "8px 12px", borderRadius: compact ? 11 : 12, background: "var(--accent-soft)", color: "var(--fg)", fontSize: compact ? 12.5 : 13, fontWeight: 800, textAlign: "center" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, minHeight: compact ? 0 : 44, padding: compact ? "10px 12px" : "8px 12px", borderRadius: compact ? "calc(var(--radius-control) - 1px)" : "var(--radius-control)", background: "var(--accent-soft)", color: "var(--fg)", fontSize: compact ? "calc(var(--text-xs) + 0.5px)" : "var(--text-sm)", fontWeight: "var(--weight-heavy)", textAlign: "center" }}>
         <Loader2 size={16} aria-hidden="true" style={spin} />
         <span>{t("pay.taking")}</span>
       </div>
-      {!compact && <span style={{ fontSize: 12, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)" }}>{t("pay.nowSub")}</span>}
+      {!compact && <span style={{ fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)" }}>{t("pay.nowSub")}</span>}
     </div>
   );
 }
@@ -105,7 +105,7 @@ export function TakingBox({ compact = false }: { compact?: boolean }) {
 export function CheckingBox({ compact = false }: { compact?: boolean }) {
   const { t } = useI18n();
   return (
-    <div role="status" style={{ display: "flex", alignItems: "center", gap: 10, marginBlockStart: compact ? 0 : 14, padding: "10px 12px", borderRadius: 11, background: "var(--surface-2)", border: "1px solid var(--border)", fontSize: 12.5, fontWeight: 800, color: "var(--fg)" }}>
+    <div role="status" style={{ display: "flex", alignItems: "center", gap: 10, marginBlockStart: compact ? 0 : 14, padding: "10px 12px", borderRadius: "calc(var(--radius-control) - 1px)", background: "var(--surface-2)", border: "1px solid var(--border)", fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-heavy)", color: "var(--fg)" }}>
       <Loader2 size={15} aria-hidden="true" style={spin} />
       <span>{t("pay.checking")}</span>
     </div>
@@ -116,12 +116,12 @@ export function CheckingBox({ compact = false }: { compact?: boolean }) {
 export function FailedBox({ compact = false }: { compact?: boolean }) {
   const { t } = useI18n();
   return (
-    <div role="status" style={{ marginBlockStart: compact ? 0 : 14, display: "flex", flexDirection: "column", gap: 5, padding: compact ? "10px 12px" : "12px 13px", borderRadius: compact ? 11 : 12, background: "var(--warn-soft)" }}>
-      <span style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 12.5, fontWeight: 800, lineHeight: 1.5, color: "var(--fg)", textWrap: "pretty" }}>
+    <div role="status" style={{ marginBlockStart: compact ? 0 : 14, display: "flex", flexDirection: "column", gap: 5, padding: compact ? "10px 12px" : "12px 13px", borderRadius: compact ? "calc(var(--radius-control) - 1px)" : "var(--radius-control)", background: "var(--warn-soft)" }}>
+      <span style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-heavy)", lineHeight: 1.5, color: "var(--fg)", textWrap: "pretty" }}>
         <CircleAlert size={15} aria-hidden="true" style={{ flexShrink: 0, marginBlockStart: 1, color: "var(--warn)" }} />
         {t("pay.failTitle")}
       </span>
-      {!compact && <span style={{ fontSize: 12, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", paddingInlineStart: 23, textWrap: "pretty" }}>{t("pay.failBody")}</span>}
+      {!compact && <span style={{ fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", paddingInlineStart: 23, textWrap: "pretty" }}>{t("pay.failBody")}</span>}
     </div>
   );
 }
@@ -137,7 +137,7 @@ export function TestBand() {
   const online = usePaying((s) => s.online === true);
   if (DEMO && online) {
     return (
-      <div role="note" style={{ display: "flex", alignItems: "center", gap: 9, marginBlockEnd: 16, padding: "9px 14px", borderRadius: 12, background: "var(--surface-2)", border: "1px dashed var(--border-strong)", color: "var(--fg-muted)", fontSize: 12.5, fontWeight: 700, lineHeight: 1.5 }}>
+      <div role="note" style={{ display: "flex", alignItems: "center", gap: 9, marginBlockEnd: 16, padding: "9px 14px", borderRadius: "var(--radius-control)", background: "var(--surface-2)", border: "1px dashed var(--border-strong)", color: "var(--fg-muted)", fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-bold)", lineHeight: 1.5 }}>
         <FlaskConical size={15} aria-hidden="true" style={{ flexShrink: 0 }} />
         <span>{t("pay.demoLine")}</span>
       </div>
@@ -145,7 +145,7 @@ export function TestBand() {
   }
   if (!test) return null;
   return (
-    <div role="status" style={{ display: "flex", alignItems: "flex-start", gap: 9, marginBlockEnd: 16, padding: "10px 14px", borderRadius: 12, background: "var(--warn-soft)", color: "var(--fg)", fontSize: 12.5, fontWeight: 700, lineHeight: 1.5, textWrap: "pretty" }}>
+    <div role="status" style={{ display: "flex", alignItems: "flex-start", gap: 9, marginBlockEnd: 16, padding: "10px 14px", borderRadius: "var(--radius-control)", background: "var(--warn-soft)", color: "var(--fg)", fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-bold)", lineHeight: 1.5, textWrap: "pretty" }}>
       <FlaskConical size={15} aria-hidden="true" style={{ flexShrink: 0, marginBlockStart: 1, color: "var(--warn)" }} />
       <span>{t("pay.testBand")}</span>
     </div>

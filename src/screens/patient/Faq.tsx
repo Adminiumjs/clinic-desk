@@ -46,14 +46,14 @@ export default function Faq() {
                   }
                   style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", padding: "16px 0", border: "none", background: "transparent", cursor: "pointer", textAlign: "start" }}
                 >
-                  <span style={{ flex: 1, minWidth: 0, fontSize: 14.5, fontWeight: 800, letterSpacing: "-.022em", color: "var(--fg)", textWrap: "pretty" }}>{fillPractice(f.question, settings)}</span>
-                  <span aria-hidden="true" style={{ width: 28, height: 28, flexShrink: 0, borderRadius: 9, display: "flex", alignItems: "center", justifyContent: "center", background: on ? "var(--accent-soft)" : "var(--surface-3)", color: on ? "var(--accent)" : "var(--fg-muted)" }}>
+                  <span style={{ flex: 1, minWidth: 0, fontSize: "calc(var(--text-md) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.022em", color: "var(--fg)", textWrap: "pretty" }}>{fillPractice(f.question, settings)}</span>
+                  <span aria-hidden="true" style={{ width: 28, height: 28, flexShrink: 0, borderRadius: "calc(var(--radius-control) - 3px)", display: "flex", alignItems: "center", justifyContent: "center", background: on ? "var(--accent-soft)" : "var(--surface-3)", color: on ? "var(--accent)" : "var(--fg-muted)" }}>
                     {on ? <Minus size={15} /> : <Plus size={15} />}
                   </span>
                 </button>
               </h2>
               {on && (
-                <p id={panel} style={{ margin: 0, padding: "0 0 18px", maxWidth: "56ch", fontSize: 13.5, fontWeight: 500, lineHeight: 1.65, color: "var(--fg-muted)", textWrap: "pretty" }}>
+                <p id={panel} style={{ margin: 0, padding: "0 0 18px", maxWidth: "56ch", fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-medium)", lineHeight: 1.65, color: "var(--fg-muted)", textWrap: "pretty" }}>
                   {fillPractice(f.answer, settings)}
                 </p>
               )}

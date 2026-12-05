@@ -70,8 +70,8 @@ function Found() {
       <div style={{ display: "flex", alignItems: "center", gap: 13 }}>
         <ClinicianTile name={found.name} color={cat.visitTypes[0]?.color ?? "#3b6fbd"} size={44} />
         <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
-          <span style={{ fontSize: 16, fontWeight: 800, letterSpacing: "-.026em" }}>{found.name}</span>
-          <span style={mono(12, 600, "var(--fg-subtle)")}>{`${found.bornOn} · ${t("visits.age", { n: num(ageOn(found.bornOn, today)) })}`}</span>
+          <span style={{ fontSize: "calc(var(--text-base) + 1px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.026em" }}>{found.name}</span>
+          <span style={mono("var(--text-xs)", "var(--weight-semibold)", "var(--fg-subtle)")}>{`${found.bornOn} · ${t("visits.age", { n: num(ageOn(found.bornOn, today)) })}`}</span>
         </span>
         <button type="button" className="rh-gi" onClick={() => void signOutHere()} style={{ ...quietBtn, marginInlineStart: "auto" }}>
           {t("visits.signOut")}
@@ -79,13 +79,13 @@ function Found() {
       </div>
       {failed ? (
         <div role="alert" style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--fg-muted)" }}>{t("pShell.offline")}</span>
+          <span style={{ fontSize: "var(--text-sm)", fontWeight: "var(--weight-semibold)", color: "var(--fg-muted)" }}>{t("pShell.offline")}</span>
           <Btn kind="ghostSm" icon={RotateCw} onClick={() => setAgain((n) => n + 1)}>
             {t("common.tryAgain")}
           </Btn>
         </div>
       ) : details === null ? (
-        <div className="rh-skel" style={{ height: 320, borderRadius: 16 }} />
+        <div className="rh-skel" style={{ height: 320, borderRadius: "var(--radius-card)" }} />
       ) : (
         <Form details={details} phone={cat.settings?.phone ?? ""} textsOn={cat.settings?.texts_on === true && cat.textsReady} />
       )}
@@ -243,7 +243,7 @@ function Form({ details, phone, textsOn }: { details: OwnDetails; phone: string;
           isMono
           describedBy="pr-mobile-help"
           after={
-            <span id="pr-mobile-help" style={{ fontSize: 11.5, fontWeight: 600, lineHeight: 1.5, color: "var(--fg-subtle)" }}>
+            <span id="pr-mobile-help" style={{ fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.5, color: "var(--fg-subtle)" }}>
               {t("prefs.mobileHelp")}
             </span>
           }
@@ -263,11 +263,11 @@ function Form({ details, phone, textsOn }: { details: OwnDetails; phone: string;
           after={
             <>
               {badEmail && (
-                <span id="pr-email-err" role="alert" style={{ fontSize: 11.5, fontWeight: 700, color: "var(--danger)" }}>
+                <span id="pr-email-err" role="alert" style={{ fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-bold)", color: "var(--danger)" }}>
                   {t("details.badEmail")}
                 </span>
               )}
-              <span id="pr-email-help" style={{ fontSize: 11.5, fontWeight: 600, lineHeight: 1.5, color: "var(--fg-subtle)" }}>
+              <span id="pr-email-help" style={{ fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.5, color: "var(--fg-subtle)" }}>
                 {t("prefs.emailHelp")}
               </span>
             </>
@@ -276,34 +276,34 @@ function Form({ details, phone, textsOn }: { details: OwnDetails; phone: string;
       </div>
       <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
         <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
-          <span id="pr-remind" style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "-.022em" }}>
+          <span id="pr-remind" style={{ fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.022em" }}>
             {t("prefs.remind")}
           </span>
-          <span style={{ fontSize: 12, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>{t("prefs.remindBody")}</span>
+          <span style={{ fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>{t("prefs.remindBody")}</span>
         </span>
         <Switch on={remind} onChange={setRemind} label={t("prefs.remind")} />
       </div>
       {textState === "no-phone" && textsOn && (
-        <p style={{ margin: 0, fontSize: 12, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>{t("texts.prefs.noPhone", { phone: ltr(phone) })}</p>
+        <p style={{ margin: 0, fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>{t("texts.prefs.noPhone", { phone: ltr(phone) })}</p>
       )}
       {showTexts && (
         <div data-part="prefs-texts" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
             <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
-              <span id="pr-texts" style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "-.022em" }}>
+              <span id="pr-texts" style={{ fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.022em" }}>
                 {t("texts.prefs.remind")}
               </span>
-              <span id="pr-texts-body" style={{ fontSize: 12, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
+              <span id="pr-texts-body" style={{ fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
                 {t("texts.prefs.remindBody", { mobile: ltr(details.mobile) })}
               </span>
               {stopped !== null ? (
-                <span role="status" data-part="prefs-texts-stopped" style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.55, color: "var(--warn)", textWrap: "pretty" }}>
+                <span role="status" data-part="prefs-texts-stopped" style={{ fontSize: "var(--text-xs)", fontWeight: "var(--weight-bold)", lineHeight: 1.55, color: "var(--warn)", textWrap: "pretty" }}>
                   {stopped.liftBy === "start" ? t("texts.prefs.stoppedStart") : stopped.liftBy === "business" ? t("texts.prefs.stoppedBusiness", { phone: ltr(phone) }) : t("texts.prefs.stoppedNever")}
                 </span>
               ) : (
                 textState === "no" &&
                 !byText && (
-                  <span role="status" style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.55, color: "var(--fg-subtle)", textWrap: "pretty" }}>
+                  <span role="status" style={{ fontSize: "var(--text-xs)", fontWeight: "var(--weight-bold)", lineHeight: 1.55, color: "var(--fg-subtle)", textWrap: "pretty" }}>
                     {t("texts.prefs.stopped")}
                   </span>
                 )
@@ -421,18 +421,18 @@ function NewAddress({
 
   const message = problem === null ? null : problem.kind === "wrong" ? t("prefs.newWrong", { email: panel.to }) : codeMessage(t, problem.kind, phone, problem.tries);
   return (
-    <div role="region" aria-labelledby="prn-h" style={{ display: "flex", flexDirection: "column", gap: 12, padding: 15, borderRadius: 14, border: "1px solid var(--accent)", background: "var(--accent-soft)" }}>
-      <h2 id="prn-h" style={{ margin: 0, display: "flex", alignItems: "center", gap: 8, fontSize: 13.5, fontWeight: 800, letterSpacing: "-.02em", color: "var(--accent)", lineHeight: "normal" }}>
+    <div role="region" aria-labelledby="prn-h" style={{ display: "flex", flexDirection: "column", gap: 12, padding: 15, borderRadius: "calc(var(--radius-control) + 2px)", border: "1px solid var(--accent)", background: "var(--accent-soft)" }}>
+      <h2 id="prn-h" style={{ margin: 0, display: "flex", alignItems: "center", gap: 8, fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.02em", color: "var(--accent)", lineHeight: "normal" }}>
         <Mail size={15} aria-hidden="true" />
         {t("prefs.newSent")}
       </h2>
-      <p style={{ margin: 0, fontSize: 12.5, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
+      <p style={{ margin: 0, fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
         {old === null || old === "" ? t("prefs.newToNoOld", { email: panel.to }) : t("prefs.newTo", { email: panel.to, old })}
       </p>
       <CodeBoxes prefix="prn" digits={digits} onDigits={(d) => { setDigits(d); setProblem(null); }} onEnter={() => void confirm()} invalid={problem !== null} errorId="prn-code-err" />
       {message !== null && (
         // Over the panel's accent wash a translucent red loses contrast in the dark theme: lay it on the surface.
-        <Notice tone="danger" id="prn-code-err" style={{ padding: "11px 12px", borderRadius: 11, background: "linear-gradient(var(--danger-soft), var(--danger-soft)), var(--surface)" }}>
+        <Notice tone="danger" id="prn-code-err" style={{ padding: "11px 12px", borderRadius: "calc(var(--radius-control) - 1px)", background: "linear-gradient(var(--danger-soft), var(--danger-soft)), var(--surface)" }}>
           {message}
         </Notice>
       )}
@@ -443,7 +443,7 @@ function NewAddress({
         <Btn kind="ghost" busy={busy === "resend"} disabled={left > 0} onClick={() => void resend()} style={{ height: 40, ...(left > 0 ? { background: "var(--surface-2)", color: "var(--fg-subtle)", opacity: 1 } : {}) }}>
           {left > 0 ? t("code.resendIn", { time: countdownLabel(left) }) : t("code.resend")}
         </Btn>
-        <button type="button" className="rh-gi" onClick={onCancel} style={{ height: 40, paddingInline: 12, borderRadius: 10, border: "none", background: "transparent", color: "var(--fg-muted)", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>
+        <button type="button" className="rh-gi" onClick={onCancel} style={{ height: 40, paddingInline: 12, borderRadius: "calc(var(--radius-control) - 2px)", border: "none", background: "transparent", color: "var(--fg-muted)", fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-bold)", cursor: "pointer" }}>
           {t("prefs.keepOld")}
         </button>
       </div>

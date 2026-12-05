@@ -38,32 +38,32 @@ export default function Prices() {
             const Icon = typeIcon(x.icon);
             return (
               <li key={x.id} style={{ display: "flex", alignItems: "center", gap: 13, padding: "15px 0", borderBlockEnd: "1px solid var(--border)" }}>
-                <span aria-hidden="true" style={{ width: 34, height: 34, flexShrink: 0, borderRadius: 11, display: "flex", alignItems: "center", justifyContent: "center", background: soft(x.color, dark), color: tint(x.color, dark) }}>
+                <span aria-hidden="true" style={{ width: 34, height: 34, flexShrink: 0, borderRadius: "calc(var(--radius-control) - 1px)", display: "flex", alignItems: "center", justifyContent: "center", background: soft(x.color, dark), color: tint(x.color, dark) }}>
                   <Icon size={16} />
                 </span>
                 <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
-                  <span style={{ fontSize: 14, fontWeight: 800, letterSpacing: "-.022em", textWrap: "pretty" }}>{x.name}</span>
-                  <span style={mono(11.5, 600, "var(--fg-subtle)")}>{t("find.minShort", { n: num(x.minutes) })}</span>
+                  <span style={{ fontSize: "var(--text-md)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.022em", textWrap: "pretty" }}>{x.name}</span>
+                  <span style={mono("calc(var(--text-2xs) + 0.5px)", "var(--weight-semibold)", "var(--fg-subtle)")}>{t("find.minShort", { n: num(x.minutes) })}</span>
                 </span>
-                <span style={mono(17, 600, "var(--fg)")}>{money(x.fee, settings.currency)}</span>
+                <span style={mono("var(--text-lg)", "var(--weight-semibold)", "var(--fg)")}>{money(x.fee, settings.currency)}</span>
               </li>
             );
           })}
         </ul>
-        <p style={{ margin: 0, padding: "15px 0", fontSize: 12.5, fontWeight: 600, lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{payAhead ? t("pay.priceWindow", { hours: num(settings.cancel_hours) }) : t("prices.window", { hours: num(settings.cancel_hours) })}</p>
+        <p style={{ margin: 0, padding: "15px 0", fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{payAhead ? t("pay.priceWindow", { hours: num(settings.cancel_hours) }) : t("prices.window", { hours: num(settings.cancel_hours) })}</p>
       </section>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: 12 }}>
         {ways.map((w) => {
           const Icon = w.icon;
           return (
-            <section key={w.id} aria-labelledby={`pay-${w.id}`} style={{ ...cardStyle, padding: 16, borderRadius: 15 }}>
-              <span aria-hidden="true" style={{ width: 32, height: 32, borderRadius: 10, background: "var(--surface-3)", color: "var(--fg-muted)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <section key={w.id} aria-labelledby={`pay-${w.id}`} style={{ ...cardStyle, padding: 16, borderRadius: "calc(var(--radius-card) - 1px)" }}>
+              <span aria-hidden="true" style={{ width: 32, height: 32, borderRadius: "calc(var(--radius-control) - 2px)", background: "var(--surface-3)", color: "var(--fg-muted)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <Icon size={16} />
               </span>
-              <h2 id={`pay-${w.id}`} style={{ margin: "11px 0 0", fontSize: 13.5, fontWeight: 800, letterSpacing: "-.022em", lineHeight: "normal" }}>
+              <h2 id={`pay-${w.id}`} style={{ margin: "11px 0 0", fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.022em", lineHeight: "normal" }}>
                 {w.label}
               </h2>
-              <p style={{ margin: "5px 0 0", fontSize: 12.5, fontWeight: 500, lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{w.body}</p>
+              <p style={{ margin: "5px 0 0", fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-medium)", lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{w.body}</p>
             </section>
           );
         })}

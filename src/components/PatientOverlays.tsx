@@ -100,18 +100,18 @@ function PatientCancel({ visitId }: { visitId: number }) {
       body={late ? t("pCancel.lateBody", { hours }) : t("pCancel.body")}
       onClose={closeSheet}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 11, marginBlockStart: 15, padding: 13, borderRadius: 13, background: "var(--surface-2)", border: "1px solid var(--border)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 11, marginBlockStart: 15, padding: 13, borderRadius: "calc(var(--radius-control) + 1px)", background: "var(--surface-2)", border: "1px solid var(--border)" }}>
         <ClinicianTile name={who?.name ?? null} color={who?.color ?? null} size={36} />
         <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
-          <span style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "-.02em" }}>{who === null ? (found?.name ?? "") : t("pCancel.who", { name: found?.name ?? "", clinician: who.short })}</span>
-          <span style={{ ...mono(12, 600, "var(--fg-muted)"), whiteSpace: "normal" }}>{`${dayShort(dayOf(visit.starts_at))} · ${timeRange(visit.starts_at, visit.minutes)} · ${visit.ref}`}</span>
+          <span style={{ fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.02em" }}>{who === null ? (found?.name ?? "") : t("pCancel.who", { name: found?.name ?? "", clinician: who.short })}</span>
+          <span style={{ ...mono("var(--text-xs)", "var(--weight-semibold)", "var(--fg-muted)"), whiteSpace: "normal" }}>{`${dayShort(dayOf(visit.starts_at))} · ${timeRange(visit.starts_at, visit.minutes)} · ${visit.ref}`}</span>
         </span>
       </div>
       {paidAhead > 0 && (
         // What happens to what they paid ahead: back by itself when cancelled in time (and the clinic refunds so), else the clinic refunds it.
-        <p style={{ margin: "12px 0 0", fontSize: 13, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
+        <p style={{ margin: "12px 0 0", fontSize: "var(--text-sm)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
           <Fill text={settings.auto_refund === true && !late ? t("pay.cancelBack") : t("pay.cancelOwed")} name="amount">
-            <span style={mono(13, 600, "var(--fg)")}>{money(paidAhead, settings.currency)}</span>
+            <span style={mono("var(--text-sm)", "var(--weight-semibold)", "var(--fg)")}>{money(paidAhead, settings.currency)}</span>
           </Fill>
         </p>
       )}

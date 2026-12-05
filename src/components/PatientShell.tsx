@@ -21,6 +21,12 @@ import { Btn } from "./ui.tsx";
 import { PageSkeleton, useNarrow } from "../screens/patient/parts.tsx";
 import { TestBand } from "../screens/patient/payParts.tsx";
 
+/**
+ * The rules screens: booking a visit and paying for it, its confirmation, a patient's own visits (paying, cancelling).
+ * Their figures are in the practice's own mono whatever the look, and no skin draws inside their main.
+ */
+export const RULES_VIEWS: ReadonlySet<PatientView> = new Set<PatientView>(["details", "confirm", "visits"]);
+
 const NAV: { view: PatientView; key: MessageKey }[] = [
   { view: "find", key: "nav.book" },
   { view: "team", key: "nav.team" },
@@ -42,14 +48,14 @@ export const brandTile: CSSProperties = {
   width: 29,
   height: 29,
   flexShrink: 0,
-  borderRadius: 9,
+  borderRadius: "calc(var(--radius-control) - 3px)",
   background: "var(--accent)",
   color: "var(--accent-fg)",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  fontSize: 11.5,
-  fontWeight: 800,
+  fontSize: "calc(var(--text-2xs) + 0.5px)",
+  fontWeight: "var(--weight-heavy)",
   letterSpacing: "-.02em",
 };
 
@@ -59,7 +65,7 @@ export function BrandMark({ mark, name }: { mark: string; name: string }) {
       <span aria-hidden="true" style={brandTile}>
         {mark.slice(0, 3)}
       </span>
-      <span style={{ fontSize: 15.5, fontWeight: 800, letterSpacing: "-.035em", color: "var(--fg)", whiteSpace: "nowrap" }}>{name}</span>
+      <span style={{ fontSize: "calc(var(--text-base) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.035em", color: "var(--fg)", whiteSpace: "nowrap" }}>{name}</span>
     </>
   );
 }
@@ -86,7 +92,7 @@ export default function PatientShell({ children }: { children: ReactNode }) {
             className="rh-nav"
             onClick={() => go("find")}
             aria-label={name === "" ? t("nav.book") : `${name} · ${t("nav.book")}`}
-            style={{ display: "flex", alignItems: "center", gap: 9, border: "none", background: "transparent", cursor: "pointer", padding: "4px 6px", borderRadius: 10, marginInlineStart: -6, flexShrink: 0 }}
+            style={{ display: "flex", alignItems: "center", gap: 9, border: "none", background: "transparent", cursor: "pointer", padding: "4px 6px", borderRadius: "calc(var(--radius-control) - 2px)", marginInlineStart: -6, flexShrink: 0 }}
           >
             <BrandMark mark={settings?.mark ?? ""} name={name} />
           </button>
@@ -111,13 +117,13 @@ export default function PatientShell({ children }: { children: ReactNode }) {
                   style={{
                     height: 33,
                     paddingInline: 12,
-                    borderRadius: 10,
+                    borderRadius: "calc(var(--radius-control) - 2px)",
                     border: "none",
                     cursor: "pointer",
                     whiteSpace: "nowrap",
                     flexShrink: 0,
-                    fontSize: 13,
-                    fontWeight: on ? 800 : 700,
+                    fontSize: "var(--text-sm)",
+                    fontWeight: on ? "var(--weight-heavy)" : "var(--weight-bold)",
                     background: on ? "var(--accent-soft)" : "transparent",
                     color: on ? "var(--accent)" : "var(--fg-muted)",
                   }}
@@ -134,7 +140,7 @@ export default function PatientShell({ children }: { children: ReactNode }) {
               onClick={() => useUi.setState({ theme: dark ? "light" : "dark" })}
               aria-label={dark ? t("pShell.light") : t("pShell.dark")}
               title={dark ? t("pShell.light") : t("pShell.dark")}
-              style={{ width: 33, height: 33, flexShrink: 0, borderRadius: 10, border: "1px solid var(--border-strong)", background: "var(--surface)", color: "var(--fg-muted)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+              style={{ width: 33, height: 33, flexShrink: 0, borderRadius: "calc(var(--radius-control) - 2px)", border: "1px solid var(--border-strong)", background: "var(--surface)", color: "var(--fg-muted)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
             >
               {dark ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
             </button>
@@ -142,10 +148,10 @@ export default function PatientShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main id="main" tabIndex={-1} style={{ flex: 1, width: "100%", maxWidth: 980, marginInline: "auto", padding: "clamp(20px,3.4vw,34px) clamp(16px,3vw,26px) 120px", outline: "none" }}>
+      <main id="main" tabIndex={-1} className={RULES_VIEWS.has(view as PatientView) ? "rh-rules" : undefined} style={{ flex: 1, width: "100%", maxWidth: 980, marginInline: "auto", padding: "clamp(20px,3.4vw,34px) clamp(16px,3vw,26px) 120px", outline: "none" }}>
         {failed ? (
           <div role="alert" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
-            <p style={{ margin: 0, fontSize: 14.5, fontWeight: 600, lineHeight: 1.6, color: "var(--fg-muted)" }}>{t("pShell.loadError")}</p>
+            <p style={{ margin: 0, fontSize: "calc(var(--text-md) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)" }}>{t("pShell.loadError")}</p>
             <Btn kind="ghostSm" icon={RotateCw} onClick={() => void loadCatalogue()}>
               {t("common.tryAgain")}
             </Btn>
@@ -162,7 +168,7 @@ export default function PatientShell({ children }: { children: ReactNode }) {
 
       <footer style={{ borderBlockStart: "1px solid var(--border)", background: "var(--surface)" }}>
         <div style={{ width: "100%", maxWidth: 980, marginInline: "auto", padding: "20px clamp(16px,3vw,26px) 26px", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", justifyContent: "space-between" }}>
-          <span style={{ fontSize: 12.5, fontWeight: 600, color: "var(--fg-subtle)" }}>
+          <span style={{ fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-semibold)", color: "var(--fg-subtle)" }}>
             © {today().slice(0, 4)} {name}
           </span>
           <nav aria-label={t("pShell.more")} style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
@@ -173,7 +179,7 @@ export default function PatientShell({ children }: { children: ReactNode }) {
                 className="rh-nav"
                 onClick={() => go(f.view)}
                 aria-current={view === f.view ? "page" : undefined}
-                style={{ border: "none", background: "transparent", color: "var(--accent)", fontSize: 12.5, fontWeight: 800, cursor: "pointer", padding: "2px 0" }}
+                style={{ border: "none", background: "transparent", color: "var(--accent)", fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-heavy)", cursor: "pointer", padding: "2px 0" }}
               >
                 {t(f.key)}
               </button>

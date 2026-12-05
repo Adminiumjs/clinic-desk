@@ -16,7 +16,7 @@ import type { Catalogue, DayState, SlotTime } from "../../data/ports.ts";
 import type { Day, Hhmm, Id, VisitType } from "../../data/types.ts";
 import { venueDay, venueTime } from "../../data/venueTime.ts";
 import { useI18n } from "../../i18n/index.tsx";
-import { Btn, MONO, cardStyle, monoPill, mono, stepBadge } from "../../components/ui.tsx";
+import { Btn, cardStyle, monoPill, mono, stepBadge } from "../../components/ui.tsx";
 import { practiceZone } from "../../lib/clock.ts";
 import { dayLong, dayShort, num, weekdayShort } from "../../lib/format.ts";
 import { useNow } from "../../lib/useNow.ts";
@@ -109,7 +109,7 @@ export function DayStep({
         <span aria-hidden="true" style={stepBadge(true)}>
           {num(3)}
         </span>
-        <h2 id="find-q3" style={{ margin: 0, fontSize: 15, fontWeight: 800, letterSpacing: "-.022em", lineHeight: "normal" }}>
+        <h2 id="find-q3" style={{ margin: 0, fontSize: "var(--text-base)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.022em", lineHeight: "normal" }}>
           {t("find.q3")}
         </h2>
         <span style={{ marginInlineStart: "auto", ...monoPill("var(--surface-3)", "var(--fg-muted)") }}>
@@ -120,7 +120,7 @@ export function DayStep({
 
       {failed ? (
         <div role="alert" style={{ marginBlockStart: 16, display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--fg-muted)" }}>{t("pShell.offline")}</span>
+          <span style={{ fontSize: "var(--text-sm)", fontWeight: "var(--weight-semibold)", color: "var(--fg-muted)" }}>{t("pShell.offline")}</span>
           <Btn
             kind="ghostSm"
             icon={RotateCw}
@@ -148,7 +148,7 @@ export function DayStep({
               : days.map((d) => <DayButton key={d.date} d={d} on={d.date === day} onPick={() => onDay(d.date)} />)}
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap", marginBlockStart: 16, paddingBlockEnd: 12, borderBlockEnd: "1px solid var(--border)" }}>
-            <span style={{ fontSize: 14.5, fontWeight: 800, letterSpacing: "-.022em" }}>
+            <span style={{ fontSize: "calc(var(--text-md) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.022em" }}>
               {dayLong(day)}
               {day === today ? ` · ${t("find.today")}` : ""}
             </span>
@@ -156,12 +156,12 @@ export function DayStep({
               <span style={monoPill(openN > 0 ? "var(--pos-soft)" : "var(--warn-soft)", openN > 0 ? "var(--pos)" : "var(--warn)")}>{openN > 0 ? t("find.open", { n: num(openN) }) : t("find.nothingOpen")}</span>
             )}
             <span style={{ marginInlineStart: "auto", display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 11.5, fontWeight: 700, color: "var(--fg-subtle)" }}>
-                <span aria-hidden="true" style={{ width: 11, height: 11, borderRadius: 4, border: "1px solid var(--border-strong)", background: "var(--surface-3)" }} />
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-bold)", color: "var(--fg-subtle)" }}>
+                <span aria-hidden="true" style={{ width: 11, height: 11, borderRadius: "calc(var(--radius-control) - 8px)", border: "1px solid var(--border-strong)", background: "var(--surface-3)" }} />
                 {t("find.taken")}
               </span>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 11.5, fontWeight: 700, color: "var(--fg-subtle)" }}>
-                <span aria-hidden="true" style={{ width: 11, height: 11, borderRadius: 4, border: "1px dashed var(--border-strong)", background: "transparent" }} />
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-bold)", color: "var(--fg-subtle)" }}>
+                <span aria-hidden="true" style={{ width: 11, height: 11, borderRadius: "calc(var(--radius-control) - 8px)", border: "1px dashed var(--border-strong)", background: "transparent" }} />
                 {t("find.passed")}
               </span>
             </span>
@@ -170,7 +170,7 @@ export function DayStep({
           {groups === null ? (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(84px,1fr))", gap: 7, marginBlockStart: 16 }}>
               {Array.from({ length: 8 }, (_, i) => (
-                <div key={i} className="rh-skel" style={{ height: 40, borderRadius: 11 }} />
+                <div key={i} className="rh-skel" style={{ height: 40, borderRadius: "calc(var(--radius-control) - 1px)" }} />
               ))}
             </div>
           ) : openN > 0 ? (
@@ -180,10 +180,10 @@ export function DayStep({
                 .map((g) => (
                   <div key={g} role="group" aria-labelledby={`find-${g}`}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      <span id={`find-${g}`} style={{ fontSize: 11, fontWeight: 800, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--fg-subtle)" }}>
+                      <span id={`find-${g}`} style={{ fontSize: "var(--text-2xs)", fontWeight: "var(--weight-heavy)", letterSpacing: ".08em", textTransform: "uppercase", color: "var(--fg-subtle)" }}>
                         {t(g === "morning" ? "find.morning" : "find.afternoon")}
                       </span>
-                      <span style={mono(11, 600, "var(--fg-subtle)")}>{t("find.open", { n: num(groups[g].filter((s) => s.free).length) })}</span>
+                      <span style={mono("var(--text-2xs)", "var(--weight-semibold)", "var(--fg-subtle)")}>{t("find.open", { n: num(groups[g].filter((s) => s.free).length) })}</span>
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(84px,1fr))", gap: 7, marginBlockStart: 10 }}>
                       {groups[g].map((s) => (
@@ -221,19 +221,19 @@ function DayButton({ d, on, onPick }: { d: DayState; on: boolean; onPick: () => 
         gap: 3,
         minWidth: 62,
         padding: "9px 8px",
-        borderRadius: 12,
+        borderRadius: "var(--radius-control)",
         cursor: shut ? "default" : "pointer",
         border: `1px solid ${on ? "transparent" : "var(--border)"}`,
         background: on ? "var(--accent)" : shut ? "var(--surface-2)" : "var(--surface)",
       }}
     >
-      <span aria-hidden="true" style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase", color: on ? "var(--accent-fg)" : "var(--fg-subtle)", opacity: shut ? 0.55 : 1 }}>
+      <span aria-hidden="true" style={{ fontSize: "calc(var(--text-2xs) - 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: ".06em", textTransform: "uppercase", color: on ? "var(--accent-fg)" : "var(--fg-subtle)", opacity: shut ? 0.55 : 1 }}>
         {weekdayShort(d.date)}
       </span>
-      <span aria-hidden="true" style={{ fontFamily: MONO, fontSize: 17, fontWeight: 600, color: on ? "var(--accent-fg)" : shut ? "var(--fg-subtle)" : "var(--fg)", opacity: shut ? 0.55 : 1 }}>
+      <span aria-hidden="true" style={{ fontFamily: "var(--rh-mono)", fontSize: "var(--text-lg)", fontWeight: "var(--weight-semibold)", color: on ? "var(--accent-fg)" : shut ? "var(--fg-subtle)" : "var(--fg)", opacity: shut ? 0.55 : 1 }}>
         {dayNumber(d.date)}
       </span>
-      <span aria-hidden="true" style={{ fontFamily: MONO, fontSize: 10, fontWeight: 500, color: on ? "var(--accent-fg)" : d.open === 0 && !shut ? "var(--warn)" : "var(--fg-subtle)", opacity: shut ? 0.5 : on ? 0.85 : 1, whiteSpace: "nowrap" }}>
+      <span aria-hidden="true" style={{ fontFamily: "var(--rh-mono)", fontSize: "calc(var(--text-2xs) - 1px)", fontWeight: "var(--weight-medium)", color: on ? "var(--accent-fg)" : d.open === 0 && !shut ? "var(--warn)" : "var(--fg-subtle)", opacity: shut ? 0.5 : on ? 0.85 : 1, whiteSpace: "nowrap" }}>
         {tag}
       </span>
     </button>
@@ -259,16 +259,16 @@ function SlotButton({ s, day, minutes, on, onPick }: { s: SlotView; day: Day; mi
       title={state}
       style={{
         height: 40,
-        borderRadius: 11,
+        borderRadius: "calc(var(--radius-control) - 1px)",
         cursor: s.free ? "pointer" : "not-allowed",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         border: `1px ${dashed ? "dashed" : "solid"} ${on ? "transparent" : "var(--border-strong)"}`,
         background: bg,
-        fontFamily: MONO,
-        fontSize: 13,
-        fontWeight: 600,
+        fontFamily: "var(--rh-mono)",
+        fontSize: "var(--text-sm)",
+        fontWeight: "var(--weight-semibold)",
         color: fg,
         ...(s.free || on ? {} : { opacity: 0.6 }),
         ...(taken && !on ? { textDecoration: "line-through", textDecorationThickness: 1 } : {}),
@@ -335,13 +335,13 @@ function EmptyDay({
   const text = [body, then].filter((x) => x !== "").join(" ");
 
   return (
-    <div style={{ marginBlockStart: 18, padding: 22, borderRadius: 14, border: "1px dashed var(--border-strong)", background: "var(--surface-2)", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 10 }}>
-      <span aria-hidden="true" style={{ width: 38, height: 38, borderRadius: 12, background: "var(--surface-3)", color: "var(--fg-subtle)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+    <div style={{ marginBlockStart: 18, padding: 22, borderRadius: "calc(var(--radius-control) + 2px)", border: "1px dashed var(--border-strong)", background: "var(--surface-2)", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 10 }}>
+      <span aria-hidden="true" style={{ width: 38, height: 38, borderRadius: "var(--radius-control)", background: "var(--surface-3)", color: "var(--fg-subtle)", display: "flex", alignItems: "center", justifyContent: "center" }}>
         <CalendarX size={18} />
       </span>
       <div>
-        <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: "-.022em" }}>{title}</div>
-        <p style={{ margin: "6px 0 0", maxWidth: "46ch", fontSize: 13.5, fontWeight: 600, lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{text}</p>
+        <div style={{ fontSize: "var(--text-base)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.022em" }}>{title}</div>
+        <p style={{ margin: "6px 0 0", maxWidth: "46ch", fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{text}</p>
       </div>
       {next !== null && (
         <Btn icon={CalendarCheck} onClick={() => onDay(next.date)} style={{ height: 40 }}>
