@@ -79,6 +79,9 @@
         }
       },
       "instances": true,
+      "skin": {
+        "contract": "1.0"
+      },
       "routes": {
         "find": "/",
         "visits": "/my-visits",

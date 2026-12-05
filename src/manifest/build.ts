@@ -60,6 +60,13 @@ export const VERSION = "0.3.5";
  */
 export const MIN_ADMINIUM = "0.3.91";
 
+/**
+ * The skin contract the patient side speaks (`public/skin-contract.json`,
+ * served beside its `index.html`): a practice's own skin package written for
+ * it draws the announcement, the header and the footer (tier B).
+ */
+export const SKIN_CONTRACT = "1.0";
+
 const ENV = {
   VITE_ADMINIUM_API_BASE_URL: { required: false, example: "https://admin.example.com" },
   VITE_ADMINIUM_PUBLISHABLE_KEY: { required: false, example: "adm_pub_..." },
@@ -118,6 +125,7 @@ export function buildManifest(): Record<string, unknown> {
         entry: "index.html",
         env: ENV,
         instances: true,
+        skin: { contract: SKIN_CONTRACT },
         routes: {
           find: "/",
           visits: "/my-visits",
