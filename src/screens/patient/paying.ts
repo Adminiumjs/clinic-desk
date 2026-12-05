@@ -26,6 +26,7 @@ import { go } from "../../state/ui.ts";
 import { setBooking, setLookup } from "./flow.ts";
 import { sessionEnded } from "./logic.ts";
 import { nearestFor } from "./nearest.ts";
+import { mountKey } from "../../lib/mountKey.ts";
 
 /** Where a payment the page started stands, as the page shows it. */
 export type PayStep =
@@ -73,7 +74,7 @@ export async function loadPayments(): Promise<void> {
 
 // ── what is carried across the pay page ─────────────────────────────────────
 
-const AWAY_KEY = "clinic.paying";
+const AWAY_KEY = mountKey("clinic.paying");
 /** A trip longer than this is not one to pick up from: the visit is read again from scratch. */
 const AWAY_FOR_MS = 2 * 60 * 60_000;
 
