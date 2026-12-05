@@ -13,6 +13,8 @@
     "build:surface:customer": "VITE_ADMINIUM_SURFACE_SIDE=customer tsc -b && VITE_ADMINIUM_SURFACE_SIDE=customer vite build --base=/apps/clinic/customer/ --outDir dist-surface/clinic/customer",
     "build:surface": "npm run build:surface:staff && npm run build:surface:customer",
     "preview": "vite preview",
+    "visual": "playwright test -c e2e/visual/playwright.config.ts",
+    "visual:update": "playwright test -c e2e/visual/playwright.config.ts --update-snapshots",
     "test": "vitest run",
     "manifest": "vite-node scripts/write-manifest.ts",
     "sample": "vite-node db/write-sample.ts",
@@ -34,10 +36,13 @@
     "zustand": "^5.0.2"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.62.1",
     "@types/node": "^26.1.2",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "1.62.1",
     "typescript": "^5.7.2",
     "vite": "^7.0.0",
     "vitest": "^2.1.9",

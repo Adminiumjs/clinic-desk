@@ -11,3 +11,9 @@ dist-surface
 .env
 .env.*
 !.env.example
+
+# The visual run: only the Linux baselines are kept (made in the Playwright image).
+/test-results
+/playwright-report
+e2e/visual/__screenshots__/darwin/
+e2e/visual/__screenshots__/win32/

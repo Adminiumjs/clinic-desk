@@ -381,6 +381,16 @@ async function bootDemo(): Promise<void> {
 
   const { startDemoBridge } = await import("./demoBridge.ts");
   startDemoBridge({ db, clock, relabel });
+  // The demo's own handles, for a run with no card around it (`e2e/visual/`): the card's moves, the stores, the words.
+  {
+    const [{ demoHandles }, { t }, { usePatients }, { useFlow }] = await Promise.all([
+      import("./demoBridge.ts"),
+      import("./i18n/ambient.ts"),
+      import("./state/patients.ts"),
+      import("./screens/patient/flow.ts"),
+    ]);
+    (window as unknown as { __clinic: unknown }).__clinic = { card: demoHandles({ db, clock, relabel }), t, ui: useUi, patients: usePatients, flow: useFlow, db };
+  }
   const { default: App } = await import("./app/App.tsx");
   render(App);
 }

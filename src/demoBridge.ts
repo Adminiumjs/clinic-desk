@@ -164,6 +164,23 @@ function shortcuts(bridge: Bridge): Record<DemoShortcutId, () => void> {
   };
 }
 
+/**
+ * The card's `go` and shortcuts as plain calls, for a run that drives the demo
+ * without a card around it (the visual run, `e2e/visual/`): the same code the
+ * card's messages run, put on the window by the demo boot only.
+ */
+export function demoHandles(bridge: Bridge): { go: (screen: string) => void; play: (id: string) => void } {
+  const all = shortcuts(bridge) as Record<string, (() => void) | undefined>;
+  return {
+    go: goToScreen,
+    play: (id) => {
+      const run = all[id];
+      if (run === undefined) throw new Error(`no shortcut ${id}`);
+      run();
+    },
+  };
+}
+
 function stateMessage(): DemoMessage {
   const ui = useUi.getState();
   return {
