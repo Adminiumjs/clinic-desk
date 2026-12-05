@@ -7,6 +7,7 @@
  * everyone else the screen shows them as they are, with a line saying who can
  * change them. A control shows its new value once the server has saved it.
  */
+import { legalNeedLines } from "@adminiumjs/legal-kit";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { Check, Clock } from "lucide-react";
 
@@ -184,6 +185,7 @@ export default function Settings() {
           )}
         </div>
         <TextsPart settings={settings} manager={manager} saving={saving} save={save} />
+        <LegalNeedsPart />
         {payOn && settings.pay_ahead && (
           <Part id="st-hold" title={t("settings.hold")} body={t("settings.holdBody")}>
             <div role="group" aria-labelledby="st-hold" style={{ display: "flex", gap: 7, flexWrap: "wrap", marginBlockStart: 11 }}>
@@ -242,6 +244,41 @@ function Toggle({ label, body, on, busy, disabled, onChange }: { label: string; 
  * then a plain one, with the same plain sender name in Adminium. Without a
  * name, no text goes, so the switch cannot be turned on with none.
  */
+/**
+ * What this install still needs of its legal texts, in Adminium Studio's own words (legal-kit's `legalNeedLines`):
+ * a line per needed text with none published, the business when nothing names it, and where to write them. Nothing
+ * here stops a booking; nothing drawn while it needs nothing or Adminium tells this person nothing.
+ */
+function LegalNeedsPart() {
+  const { locale } = useI18n();
+  const [needs, setNeeds] = useState<Parameters<typeof legalNeedLines>[0]>(null);
+  useEffect(() => {
+    let live = true;
+    void deskReads()
+      .legalNeeds?.()
+      .then((answer) => live && setNeeds(answer))
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, []);
+  const lines = legalNeedLines(needs, locale);
+  if (lines === null) return null;
+  return (
+    <div data-part="settings-legal" role="note" aria-labelledby="st-legal" style={{ display: "flex", flexDirection: "column", gap: 6, paddingBlockStart: 18, borderBlockStart: "1px solid var(--border)" }}>
+      <h2 id="st-legal" style={{ margin: 0, fontSize: 14, fontWeight: 800 }}>
+        {lines.title}
+      </h2>
+      <ul style={{ margin: 0, paddingInlineStart: 18, fontSize: 13, lineHeight: 1.6, color: "var(--fg-muted)" }}>
+        {lines.lines.map((line) => (
+          <li key={line.key}>{line.text}</li>
+        ))}
+      </ul>
+      <p style={{ margin: 0, fontSize: 12.5, fontWeight: 700, color: "var(--fg-muted)" }}>{lines.where}</p>
+    </div>
+  );
+}
+
 function TextsPart({ settings, manager, saving, save }: { settings: Row; manager: boolean; saving: string | null; save: (id: string, patch: Patch) => Promise<void> }) {
   const { t } = useI18n();
   const nameId = useId();

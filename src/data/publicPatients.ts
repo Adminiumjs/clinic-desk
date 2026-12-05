@@ -15,6 +15,7 @@
  */
 import { PublicApiError, fromTenantLocal, type PublicClient, type PublicConfig } from "@adminiumjs/public-client";
 
+import { readLegal, versionColumns, versionToSend } from "./legal.ts";
 import { normalise, normaliseAll } from "./rows.ts";
 import {
   PortError,
@@ -100,7 +101,11 @@ export function refsOf(config: PublicConfig, tables: Record<string, string>): Re
 /** A refusal in the page's terms: the server's code and what it named. */
 function portError(error: unknown): PortError {
   if (error instanceof PortError) return error;
-  if (error instanceof PublicApiError) return new PortError(error.code, error.message, (error.params ?? {}) as Record<string, unknown>);
+  if (error instanceof PublicApiError) {
+    // A newer version of the legal texts was published since the page read them: the number to show and send.
+    const moved = error.legalVersionMoved;
+    return new PortError(error.code, error.message, { ...((error.params ?? {}) as Record<string, unknown>), ...(moved === null ? {} : { latest: moved.latest }) });
+  }
   return new PortError("PUBLIC_NETWORK_UNAVAILABLE", error instanceof Error ? error.message : String(error));
 }
 const guard = async <T>(run: () => Promise<T>): Promise<T> => {
@@ -128,6 +133,8 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
   const config = await guard(() => client.config());
   const refs = refsOf(config, tables);
   const zone = config.timezone;
+  // Where this install's booking doors take the version of the legal texts shown (none on an install on 0.3.5).
+  const versions = versionColumns(config);
   /** The catalogue is read once a visit to the page. */
   let catalogue: Promise<Catalogue> | null = null;
 
@@ -149,6 +156,8 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
 
   return {
     timeZone: () => zone,
+
+    legal: () => readLegal(client),
 
     catalogue() {
       catalogue ??= guard(async () => {
@@ -174,6 +183,7 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
         const textsReady = settings[0]?.texts_on === true ? await client.texts.ready().catch(() => false) : false;
         return {
           textsReady,
+          legal: await readLegal(client),
           settings: settings[0] ?? null,
           hours,
           clinicians: served(clinicians, { active: true, bookable_online: true }),
@@ -266,6 +276,7 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
           reason: visit.reason,
           desk_note: visit.desk_note,
           language: visit.language,
+          ...versionToSend(versions, refs.book, visit.legalVersion),
         };
         if (visit.newPatient !== undefined) {
           values["new_name"] = visit.newPatient.name;
@@ -339,6 +350,7 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
             reason: visit.reason,
             desk_note: visit.desk_note,
             language: visit.language,
+            ...versionToSend(versions, refs.payBook, visit.legalVersion),
           }),
         );
         // The link to pay it, for the visit this page has just made and can read; none while the practice cannot take it.

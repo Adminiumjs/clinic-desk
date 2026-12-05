@@ -23,7 +23,7 @@ import { ensureDays } from "./state/desk.ts";
 import { resync } from "./state/live.ts";
 import { loadCatalogue, usePatients } from "./state/patients.ts";
 import { sendDemoSignal } from "./state/demoSignal.ts";
-import { go, openPanel, overlayOpen, setPersona, toast, useUi } from "./state/ui.ts";
+import { go, openPanel, overlayOpen, setPersona, toast, useUi, openLegal } from "./state/ui.ts";
 import { instantOf } from "./data/publicPatients.ts";
 
 interface Bridge {
@@ -50,6 +50,10 @@ export function goToScreen(id: string): void {
   const screen = DEMO_SCREENS.find((s) => s.id === id);
   if (screen === undefined) return;
   if (useUi.getState().persona !== screen.persona) setPersona(screen.persona);
+  if (screen.view === "legal") {
+    openLegal(useUi.getState().legalPage ?? "legal-notice");
+    return;
+  }
   go(screen.view as View);
 }
 

@@ -99,18 +99,24 @@ async function bootPatients(): Promise<void> {
   const { loadPayments, comeBackFromPaying } = await import("./screens/patient/paying.ts");
   void loadPayments();
 
-  const [{ attachUrlSync }, { connectToHost }, { SURFACE_NAV, APP_KEY }, { go }] = await Promise.all([
+  const [{ attachUrlSync }, { connectToHost }, { SURFACE_NAV, APP_KEY }, { go, openLegal }] = await Promise.all([
     import("./urlSync.ts"),
     import("./embed.ts"),
     import("./surface-nav.ts"),
     import("./state/ui.ts"),
   ]);
   let bridge: { navigated: (path: string) => void } | null = null;
-  const sync = attachUrlSync({
-    nav: SURFACE_NAV,
+  // The practice's legal pages live at `legal/<page>`: one screen, a page each, kept in the address as the router's own.
+  const { LEGAL_PAGES, legalPath } = await import("./screens/patient/legal.ts");
+  const LEGAL_NAV = LEGAL_PAGES.map((page) => ({ id: `legal-${page}`, path: legalPath(page), view: `legal:${page}`, side: "customer" as const }));
+  const sync = attachUrlSync<string>({
+    nav: [...SURFACE_NAV, ...LEGAL_NAV],
     side: "customer",
-    go: (view) => go(view),
-    current: () => useUi.getState().view,
+    go: (view) => (view.startsWith("legal:") ? openLegal(view.slice("legal:".length) as (typeof LEGAL_PAGES)[number]) : go(view as import("./data/types.ts").View)),
+    current: () => {
+      const s = useUi.getState();
+      return s.view === "legal" && s.legalPage !== null ? `legal:${s.legalPage}` : s.view;
+    },
     onPath: (path) => bridge?.navigated(path),
   });
   bridge = await connectToHost(APP_KEY, "customer", sync.path(), {
@@ -372,6 +378,9 @@ async function bootDemo(): Promise<void> {
   if (persona === "patient" || persona === "clinic") useUi.setState({ persona, view: persona === "patient" ? "find" : "daysheet" });
   const view = asked.get("view");
   if (view !== null && view !== "") useUi.setState({ view: view as never });
+  // One of the practice's legal pages: `?view=legal&page=privacy`.
+  const legalPage = asked.get("page");
+  if (view === "legal") useUi.setState({ legalPage: legalPage === "terms" || legalPage === "privacy" ? legalPage : "legal-notice" });
   const theme = asked.get("theme");
   if (theme === "light" || theme === "dark") useUi.setState({ theme });
   const lang = asked.get("lang");

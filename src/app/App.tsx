@@ -56,6 +56,7 @@ import Prefs from "../screens/patient/Prefs.tsx";
 import Register from "../screens/patient/Register.tsx";
 import Faq from "../screens/patient/Faq.tsx";
 import PatientNotFound from "../screens/patient/NotFound.tsx";
+import LegalPage from "../screens/patient/LegalPage.tsx";
 import BookingClosed from "../screens/patient/BookingClosed.tsx";
 
 const DESK_SCREENS = {
@@ -88,6 +89,7 @@ const PATIENT_SCREENS = {
   register: Register,
   faq: Faq,
   notfound: PatientNotFound,
+  legal: LegalPage,
 } satisfies Record<CustomerView, ComponentType>;
 
 /**

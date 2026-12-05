@@ -20,6 +20,7 @@ import {
 } from "../data/ports.ts";
 import type { Appointment, Id, Patient, TableRef, WaitingEntry } from "../data/types.ts";
 import { addDays, venueDay, venueMidnight } from "../data/venueTime.ts";
+import { DEMO_LEGAL } from "./legal.ts";
 import { DemoRefusal, type DemoDb, type Writer } from "./db.ts";
 import { demoFormYes, demoStaffAnswer, demoStanding, recordDemoText } from "./texts.ts";
 import { days, slots } from "./booking.ts";
@@ -283,10 +284,13 @@ export function demoPatientsPort(db: DemoDb): PatientsPort {
   return {
     timeZone: () => db.zone,
 
+    legal: async () => plain(DEMO_LEGAL),
+
     async catalogue(): Promise<Catalogue> {
       const today = venueDay(db.now(), db.zone);
       return plain({
         textsReady: r.settings[0]?.texts_on === true,
+        legal: DEMO_LEGAL,
         settings: r.settings[0] ?? null,
         hours: r.opening_hours,
         clinicians: r.clinicians.filter((c) => c.active && c.bookable_online).sort((a, b) => a.position - b.position),

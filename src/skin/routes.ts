@@ -7,7 +7,7 @@
  */
 import { SURFACE_NAV } from "../surface-nav.ts";
 import type { PatientView } from "../data/types.ts";
-import { go } from "../state/ui.ts";
+import { go, openLegal } from "../state/ui.ts";
 
 const CUSTOMER = SURFACE_NAV.filter((e) => e.side === "customer");
 
@@ -20,7 +20,7 @@ export type RouteId = (typeof CUSTOMER)[number]["id"] | LegalRoute;
 
 const isRoute = (to: string): to is RouteId => (ROUTES as readonly string[]).includes(to);
 
-/** The view a route opens, or null (a legal page: none until the legal wiring). */
+/** The view a route opens, or null (a legal page: the `legal` screen, opened by `routeOf`). */
 export function viewOf(to: string): PatientView | null {
   const entry = CUSTOMER.find((e) => e.id === to);
   return entry === undefined ? null : (entry.view as PatientView);
@@ -29,6 +29,7 @@ export function viewOf(to: string): PatientView | null {
 /** What following a route does, or null when it follows nowhere. */
 export function routeOf(to: string): (() => void) | null {
   if (!isRoute(to)) return null;
+  if ((LEGAL_ROUTES as readonly string[]).includes(to)) return () => openLegal(to as LegalRoute);
   const view = viewOf(to);
   return view === null ? null : () => go(view);
 }

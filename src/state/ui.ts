@@ -83,6 +83,9 @@ export interface UiState {
   patientId: Id | null;
   /** The session ended: nothing more saves until the person signs in again. */
   signedOut: boolean;
+  /** The legal page open on the patients' `legal` screen (`legal/<page>`), and the screen it was opened from. */
+  legalPage: "legal-notice" | "terms" | "privacy" | null;
+  legalFrom: PatientView | null;
 }
 
 export const useUi = create<UiState>(() => ({
@@ -99,10 +102,19 @@ export const useUi = create<UiState>(() => ({
   weekOf: null,
   patientId: null,
   signedOut: false,
+  legalPage: null,
+  legalFrom: null,
 }));
 
-const PATIENT_VIEWS: readonly PatientView[] = ["find", "details", "confirm", "visits", "team", "findus", "prices", "sooner", "prefs", "register", "faq", "notfound"];
+const PATIENT_VIEWS: readonly PatientView[] = ["find", "details", "confirm", "visits", "team", "findus", "prices", "sooner", "prefs", "register", "faq", "notfound", "legal"];
 export const isPatientView = (view: View): view is PatientView => (PATIENT_VIEWS as readonly string[]).includes(view);
+
+/** Open one of the practice's legal pages; "Back" returns to the screen it was opened from, as it was. */
+export function openLegal(page: "legal-notice" | "terms" | "privacy"): void {
+  const from = useUi.getState().view;
+  useUi.setState({ legalPage: page, legalFrom: from === "legal" ? useUi.getState().legalFrom : isPatientView(from) ? from : null });
+  go("legal");
+}
 
 /** Go to a screen: whatever sheet, panel or menu was open closes. */
 export function go(view: View): void {

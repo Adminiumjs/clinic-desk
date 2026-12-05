@@ -28,7 +28,9 @@ import { bookAndPay, loadPayments, payAgain, payingOnline, usePaying, type Booki
 import { CheckingBox, FailedBox, PayChoices, TakingBox, type PayChoice } from "./payParts.tsx";
 import { ClinicianTile, Fill, GoneBox, Notice, TextInput, clinicianNamed, labelStyle, sectionLabel, useCatalogue, useNarrow } from "./parts.tsx";
 import "@adminiumjs/skin-kit/contract.css";
-import { BookButton } from "./law.tsx";
+import { BookButton, bookWords as bookWordsOf } from "./law.tsx";
+import { bandLinks, written } from "./legal.ts";
+import { ContractSteps, LegalLink } from "./LegalPage.tsx";
 import { privacyHref, usePrivacyNotice } from "./privacyNotice.ts";
 import { TextBox } from "./TextBox.tsx";
 import { useTodayDay } from "./useToday.ts";
@@ -95,6 +97,8 @@ export default function Details() {
   // A booking with a fee is a contract to pay, at the desk too: the law's words, never the amount (logic.ts).
   const bookLabel = t(bookButtonKey(fee));
   const privacy = privacyHref(settings.privacy_link, serverNotice);
+  // The practice's own privacy notice, kept by Adminium for this install, comes first: its page here (W5).
+  const privacyOwn = cat !== null && written(cat.legal, "privacy");
   // Only someone already on file pays as they book (a first visit waits for the desk's check), and only a visit with a fee.
   const payAhead = paying.online === true && settings.pay_ahead === true && returning && fee > 0 && moving === null;
   const held = step !== null && (step.kind === "failed" || step.kind === "checking" || step.kind === "taking") ? step : null;
@@ -177,6 +181,8 @@ export default function Details() {
         reason: b.reason.trim() === "" ? null : b.reason.trim(),
         desk_note: b.deskNote.trim() === "" ? null : b.deskNote.trim(),
         language: locale(),
+        // The version of the practice's legal texts this page showed: sent only where the install takes it.
+        legalVersion: cat?.legal.version ?? null,
         // The box for texts rides the booking itself: an unticked box sends nothing, and nothing waits on it.
         ...(returning ? {} : { newPatient: { name: b.name.trim(), born_on: b.bornOn.trim(), mobile: b.mobile.trim(), email: b.email.trim() === "" ? null : b.email.trim(), textsOk: texts && b.textsOk && !chinaMainland(b.mobile) } }),
       };
@@ -221,6 +227,11 @@ export default function Details() {
         setBooking({ foundName: null, lkProblem: "sessionEnded" });
       } else {
         if (kind === "switchedOff") void loadCatalogue();
+        // Newer legal texts: read them again, so the links below and the next press carry the new version.
+        if (kind === "legalMoved") {
+          const fresh = await patientsPort().legal();
+          usePatients.setState((s) => (s.catalogue === null ? {} : { catalogue: { ...s.catalogue, legal: fresh } }));
+        }
         setProblem(kind);
       }
     } finally {
@@ -332,14 +343,18 @@ export default function Details() {
               <p id="dt-reason-privacy" data-legal="privacy-line" style={{ margin: 0, display: "flex", alignItems: "flex-start", gap: 7, fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
                 <Shield size={13} aria-hidden="true" style={{ flexShrink: 0, marginBlockStart: 2 }} />
                 <span>
-                  {privacy === null ? (
+                  {privacy === null && !privacyOwn ? (
                     t("details.privacyNoLink")
                   ) : (
                     <Fill text={t("details.privacy")} name="link">
-                      <a href={privacy} target="_blank" rel="noopener noreferrer" style={{ fontWeight: "var(--weight-heavy)", color: "var(--fg)", textDecoration: "underline", textUnderlineOffset: 2 }}>
-                        {t("details.privacyLink")}
-                        <span className="rh-sr-only"> {t("details.newTab")}</span>
-                      </a>
+                      {privacyOwn ? (
+                        <LegalLink page="privacy" label={t("details.privacyLink")} className="" style={{ fontWeight: "var(--weight-heavy)", color: "var(--fg)", textDecoration: "underline", textUnderlineOffset: 2 }} />
+                      ) : (
+                        <a href={privacy ?? undefined} target="_blank" rel="noopener noreferrer" style={{ fontWeight: "var(--weight-heavy)", color: "var(--fg)", textDecoration: "underline", textUnderlineOffset: 2 }}>
+                          {t("details.privacyLink")}
+                          <span className="rh-sr-only"> {t("details.newTab")}</span>
+                        </a>
+                      )}
                     </Fill>
                   )}
                 </span>
@@ -379,6 +394,12 @@ export default function Details() {
               </div>
             ))}
           </dl>
+          {/* How the contract is made, above the fee, before the press that makes a duty to pay (§ 312i, owner 12-04). */}
+          {fee > 0 && b.gone === null && (
+            <div style={{ marginBlockStart: 14 }}>
+              <ContractSteps open={false} />
+            </div>
+          )}
           <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 10, marginBlockStart: 14 }}>
             <span style={{ fontSize: "var(--text-sm)", fontWeight: "var(--weight-heavy)" }}>{t("details.fee")}</span>
             <span style={mono("calc(var(--text-base) + 1px)", "var(--weight-semibold)", "var(--fg)")}>{type === null && step?.kind !== "failed" ? "—" : money(fee, settings.currency)}</span>
@@ -386,6 +407,13 @@ export default function Details() {
           {!showChoices && fee > 0 && step?.kind !== "taking" && step?.kind !== "checking" && (
             <p style={{ margin: "6px 0 0", fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)" }}>{t("details.payable")}</p>
           )}
+          {/* What the fee means for an insured patient, in text before the visit (§ 630c(3) BGB). */}
+          {fee > 0 && (
+            <p data-legal="cost-line" style={{ margin: "6px 0 0", fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
+              {t("details.costLine")}
+            </p>
+          )}
+          {fee > 0 && b.gone === null && <ReadBefore />}
           {step?.kind === "failed" && <FailedBox />}
           {showChoices && b.gone === null && <PayChoices choice={choice} onChoice={setChoice} />}
           {step?.kind === "taking" ? (
@@ -413,7 +441,13 @@ export default function Details() {
               }}
             />
           )}
-          {problem !== null && <Notice style={{ marginBlockStart: 12 }}>{bookWords(t, problem, settings.phone)}</Notice>}
+          {problem === "legalMoved" ? (
+            <Notice id="dt-moved" style={{ marginBlockStart: 12 }}>
+              <span role="alert">{t("details.moved", { press: fee > 0 ? bookWordsOf(locale()) : bookLabel })}</span>
+            </Notice>
+          ) : problem !== null ? (
+            <Notice style={{ marginBlockStart: 12 }}>{bookWords(t, problem, settings.phone)}</Notice>
+          ) : null}
           {!ready && held === null && b.gone === null && <p id="dt-book-hint" style={{ margin: "9px 0 0", fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-bold)", lineHeight: 1.5, color: "var(--fg-subtle)", textWrap: "pretty" }}>{hint}</p>}
         </aside>
       </div>
@@ -444,4 +478,20 @@ export function bookWords(t: ReturnType<typeof useI18n>["t"], problem: BookProbl
     default:
       return t("pShell.offline");
   }
+}
+
+/** "Before you book, read: Terms · Privacy": the practice's pages written, before the press that makes a duty to pay. */
+function ReadBefore() {
+  const { t } = useI18n();
+  const cat = useCatalogue();
+  const links = bandLinks(cat?.settings ?? null, cat?.legal).filter((l) => l.to !== "legal-notice");
+  if (links.length === 0) return null;
+  return (
+    <p data-legal="read-before" style={{ margin: "8px 0 0", display: "flex", flexWrap: "wrap", gap: "2px 8px", fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)" }}>
+      <span>{t("details.readBefore")}</span>
+      {links.map((l) => (
+        <LegalLink key={l.to} page={l.to} label={l.label} />
+      ))}
+    </p>
+  );
 }

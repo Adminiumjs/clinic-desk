@@ -281,7 +281,7 @@ export function codeProblem(code: string): CodeProblem {
 export const sessionEnded = (code: string): boolean => code === "PUBLIC_CLAIM_LEVEL" || code === "PUBLIC_CLAIM_REQUIRED";
 
 /** What a booking or a move says when the server refuses it. */
-export type BookProblem = "gone" | "tooLate" | "limit" | "switchedOff" | "sessionEnded" | "proof" | "invalid" | "offline";
+export type BookProblem = "gone" | "tooLate" | "limit" | "switchedOff" | "sessionEnded" | "proof" | "invalid" | "offline" | "legalMoved";
 export function bookProblem(code: string, params: Record<string, unknown> = {}): BookProblem {
   switch (code) {
     case "PUBLIC_SLOT_FULL":
@@ -298,6 +298,9 @@ export function bookProblem(code: string, params: Record<string, unknown> = {}):
       return "sessionEnded";
     case "PUBLIC_PROOF_REQUIRED":
       return "proof";
+    // A newer version of the practice's legal texts was published since the page read them: read them, press again.
+    case "LEGAL_VERSION_MOVED":
+      return "legalMoved";
     case "PUBLIC_WRITE_REFUSED": {
       const reason = String(params["reason"] ?? "");
       return reason === "out-of-range" || reason === "closed" || reason === "out-of-hours" ? "gone" : "invalid";

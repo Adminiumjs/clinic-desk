@@ -23,6 +23,8 @@ import { bookProblem, firstName, isEmail, personReady, type BookProblem } from "
 import { Fill, Notice, PageHead, TextInput, sectionLabel, useCatalogue, useNarrow } from "./parts.tsx";
 import { bookWords } from "./Details.tsx";
 import { privacyHref, usePrivacyNotice } from "./privacyNotice.ts";
+import { written } from "./legal.ts";
+import { LegalLink } from "./LegalPage.tsx";
 import { useTodayDay } from "./useToday.ts";
 
 export default function Register() {
@@ -43,6 +45,8 @@ export default function Register() {
   if (cat === null || settings === null) return null;
   // The practice's own notice, else the one this Adminium names for its public pages.
   const privacy = privacyHref(settings.privacy_link, serverNotice);
+  // The practice's own privacy notice, kept by Adminium for this install, comes first: its page here.
+  const privacyOwn = written(cat.legal, "privacy");
   // The first-visit type by position; without one, the page leaves its length out.
   const firstType = cat.visitTypes.filter((x) => x.new_patients_only && x.active && x.bookable_online).sort((a, b) => a.position - b.position)[0] ?? null;
   // The box for visit texts shows only while the practice sends them and Adminium can send one.
@@ -116,12 +120,16 @@ export default function Register() {
               </Btn>
               {!ok && <p style={{ margin: "9px 0 0", fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-bold)", lineHeight: 1.5, color: "var(--fg-subtle)" }}>{emailOk ? t("details.hintPerson") : t("details.badEmail")}</p>}
               {problem !== null && <Notice style={{ marginBlockStart: 10 }}>{bookWords(t, problem, settings.phone)}</Notice>}
-              {privacy !== null && (
+              {(privacy !== null || privacyOwn) && (
                 <p style={{ margin: "10px 0 0", fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>
                   {t("register.consent")}{" "}
-                  <a href={privacy} target="_blank" rel="noopener noreferrer" style={{ fontWeight: "var(--weight-heavy)", textDecoration: "underline", textUnderlineOffset: 2 }}>
-                    {t("register.privacy")}
-                  </a>
+                  {privacyOwn ? (
+                    <LegalLink page="privacy" label={t("register.privacy")} className="" style={{ fontWeight: "var(--weight-heavy)", color: "inherit", textDecoration: "underline", textUnderlineOffset: 2 }} />
+                  ) : (
+                    <a href={privacy ?? undefined} target="_blank" rel="noopener noreferrer" style={{ fontWeight: "var(--weight-heavy)", textDecoration: "underline", textUnderlineOffset: 2 }}>
+                      {t("register.privacy")}
+                    </a>
+                  )}
                 </p>
               )}
             </div>

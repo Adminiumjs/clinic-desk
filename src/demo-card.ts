@@ -84,6 +84,8 @@ export const DEMO_SCREENS: DemoCardScreen[] = [
   ]),
   patient("register", "user-plus", [{ id: "fill-new-patient", icon: "wand-sparkles", labelKey: "demo.do.fillNewPatient" }]),
   patient("faq", "circle-help"),
+  // The practice's legal pages (its sample texts, version 1): the legal notice first, the band links the others.
+  patient("legal", "scale"),
   { ...patient("notfound", "file-x"), id: "patient-404" },
 
   desk("daysheet", "calendar-days", [

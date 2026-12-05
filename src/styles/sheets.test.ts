@@ -35,6 +35,8 @@ const FILES = [
   "src/screens/patient/Details.tsx",
   "src/screens/patient/Faq.tsx",
   "src/screens/patient/Find.tsx",
+  "src/screens/patient/LegalBand.tsx",
+  "src/screens/patient/LegalPage.tsx",
   "src/screens/patient/FindDay.tsx",
   "src/screens/patient/FindUs.tsx",
   "src/screens/patient/MyVisits.tsx",

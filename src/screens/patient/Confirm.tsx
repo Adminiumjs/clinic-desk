@@ -149,6 +149,12 @@ export default function Confirm() {
         <span style={{ ...monoPill("var(--accent-soft)", "var(--accent)"), fontSize: "var(--text-md)", padding: "7px 14px" }} aria-label={t("confirm.refLabel", { ref: booked.ref })}>
           {booked.ref}
         </span>
+        {/* A booking with a fee is a contract to pay: its receipt, without delay (§ 312i(1) no. 3 BGB). */}
+        {type !== undefined && type.fee > 0 && (
+          <p data-legal="receipt" style={{ margin: 0, fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
+            {t("confirm.receipt")}
+          </p>
+        )}
       </div>
       <section style={{ ...cardStyle, padding: "6px 18px" }}>
         <div>
