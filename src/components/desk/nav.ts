@@ -11,7 +11,7 @@
  */
 import { outboxWaiting } from "../../lib/outbox.ts";
 import type { LucideIcon } from "lucide-react";
-import { Armchair, BellRing, CalendarDays, CalendarRange, Clock, Inbox, ListOrdered, MoonStar, Send, Settings2, Users, Wallet } from "lucide-react";
+import { Armchair, BellRing, CalendarDays, CalendarRange, Clock, Inbox, ListOrdered, MoonStar, Palette, Send, Settings2, Users, Wallet } from "lucide-react";
 
 import type { Appointment, Day, DeskRole, DeskView, TableRef } from "../../data/types.ts";
 import type { MessageKey } from "../../i18n/index.tsx";
@@ -42,6 +42,7 @@ export const NAV: readonly NavItem[] = [
   { view: "outbox", labelKey: "nav.outbox", icon: Send, needs: ["messages", "read"] },
   { view: "endofday", labelKey: "nav.endofday", icon: MoonStar, needs: ["day_closes", "read"] },
   { view: "settings", labelKey: "nav.settings", icon: Settings2, needs: ["settings", "update"] },
+  { view: "look", labelKey: "nav.look", icon: Palette, needs: ["settings", "update"] },
 ];
 
 /** The screens a clinician works from. */

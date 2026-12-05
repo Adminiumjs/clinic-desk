@@ -128,12 +128,12 @@ function seedRandom(): void {
 }
 
 /** A fresh practice in a look, opened on a patient screen as the address asks. */
-async function open(page: Page, l: Look, view: string, legalPage?: string, look?: string): Promise<void> {
+async function open(page: Page, l: Look, view: string, legalPage?: string, look?: string, persona = "patient"): Promise<void> {
   await page.setViewportSize({ width: l.width, height: HEIGHT[l.width] });
   await page.emulateMedia({ colorScheme: l.theme, reducedMotion: "reduce" });
   await page.clock.setFixedTime(DEMO_START);
   await page.addInitScript(seedRandom);
-  const q = new URLSearchParams({ persona: "patient", view, lang: l.lang, theme: l.theme, ...(legalPage === undefined ? {} : { page: legalPage }), ...(look === undefined ? {} : { look }) });
+  const q = new URLSearchParams({ persona, view, lang: l.lang, theme: l.theme, ...(legalPage === undefined ? {} : { page: legalPage }), ...(look === undefined ? {} : { look }) });
   await page.goto(`./?${q.toString()}`);
   await page.waitForFunction(() => (window as unknown as { __clinic?: unknown }).__clinic !== undefined);
   await expect(page.locator("main#main")).toBeVisible();
@@ -231,6 +231,8 @@ interface State {
   page?: string;
   /** One of the practice's built-in looks (`?look=`), worn instead of its own. */
   look?: string;
+  /** The desk instead of the patients' pages (the Look screen and its preview). */
+  persona?: "clinic";
   /** What a patient (or the card) does once it is open. */
   drive?: (page: Page) => Promise<void>;
   /** The selector or heading key that proves the state was reached. */
@@ -372,6 +374,19 @@ const STATES: State[] = [
   { id: "legal-terms", view: "legal", page: "terms", proof: '[data-legal="contract-steps"]', more: [PHONE_DE] },
   // The built-in looks (A3, tokens only), each on a reduced table: finding a time, the booking form with its fee and
   // the kit's press, the confirmation, a legal page; light and dark, a phone, Arabic.
+  // A4-lite: the desk's Look screen (a manager's), and its Preview shown in place in the demo, marked "not live".
+  { id: "desk-look", persona: "clinic", view: "look", proof: { h1: "look.title" }, more: [DARK] },
+  {
+    id: "look-preview",
+    persona: "clinic",
+    view: "look",
+    drive: async (page) => {
+      await page.getByRole("group", { name: await say(page, "look.look") }).getByRole("button", { name: await say(page, "look.clear") }).click();
+      await press(page, "look.preview");
+    },
+    proof: "[data-preview-band]",
+    more: [PHONE],
+  },
   ...(["editorial", "clear"] as const).flatMap((look): State[] => [
     { id: `${look}-find`, look, view: "find", proof: { h1: "find.title" }, more: [DARK, PHONE_AR] },
     { id: `${look}-details-found`, look, view: "find", drive: found, proof: { h1: "details.title" }, looks: [PHONE, PHONE_DARK] },
@@ -444,7 +459,7 @@ for (const state of STATES) {
           if (url.protocol !== "data:" && url.protocol !== "blob:" && url.host !== new URL(info.project.use.baseURL!).host) outside.push(r.url());
         });
 
-        await open(page, l, state.view, state.page, state.look);
+        await open(page, l, state.view, state.page, state.look, state.persona);
         if (state.drive !== undefined) await state.drive(page);
         await expect(await proofOf(page, state.proof), `never reached ${JSON.stringify(state.proof)}`).toBeVisible({ timeout: 15_000 });
         await expect(page.locator(TOAST)).toHaveCount(0, { timeout: 10_000 });

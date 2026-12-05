@@ -18,6 +18,7 @@ import { useUi } from "../state/ui.ts";
 import { Btn } from "./ui.tsx";
 import { PageSkeleton } from "../screens/patient/parts.tsx";
 import { LegalBand } from "../screens/patient/LegalBand.tsx";
+import { PreviewBand } from "../screens/patient/PreviewBand.tsx";
 import { useAnnouncement, useBrand, useFooter } from "../skin/build.ts";
 import { Slot } from "../skin/slot.tsx";
 import { PracticeSkin, SKIN } from "../skin/kit.tsx";
@@ -48,7 +49,8 @@ export default function PatientShell({ children }: { children: ReactNode }) {
   return (
     <PracticeSkin view={view} language={locale}>
       <div className="rh-practice" style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "var(--bg)" }}>
-        {announcement === null ? null : <Slot id="announcement" props={announcement} />}
+        <PreviewBand />
+      {announcement === null ? null : <Slot id="announcement" props={announcement} />}
         <Slot id="header" props={{ brand }} />
 
         <main id="main" tabIndex={-1} {...(rules ? { "data-kit-rules-main": "" } : {})} className={RULES_VIEWS.has(view as PatientView) ? "rh-rules" : undefined} style={{ flex: 1, width: "100%", maxWidth: 980, marginInline: "auto", padding: "clamp(20px,3.4vw,34px) clamp(16px,3vw,26px) 120px", outline: "none" }}>

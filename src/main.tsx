@@ -92,6 +92,12 @@ async function bootPatients(): Promise<void> {
   }
   useUi.setState({ persona: "patient", view: "find", theme: systemTheme() });
   void loadCatalogue();
+  // A manager's unsaved look, when the desk's Look screen opened this tab as its preview: from the page's own origin
+  // and the Adminium's it talks to (the served config), never from the address. Nothing at all for any other tab.
+  if (window.opener !== null) {
+    const { startLookPreview } = await import("./app/lookPreview.ts");
+    startLookPreview([window.location.origin, new URL(config.baseUrl, window.location.origin).origin]);
+  }
   // The privacy notice this Adminium names for public pages: linked where the practice keeps no notice of its own.
   void import("./screens/patient/privacyNotice.ts")
     .then(({ loadPrivacyNotice }) => loadPrivacyNotice(config.baseUrl))

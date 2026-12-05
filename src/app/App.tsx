@@ -59,6 +59,7 @@ import Register from "../screens/patient/Register.tsx";
 import Faq from "../screens/patient/Faq.tsx";
 import PatientNotFound from "../screens/patient/NotFound.tsx";
 import LegalPage from "../screens/patient/LegalPage.tsx";
+import Look from "../screens/Look.tsx";
 import BookingClosed from "../screens/patient/BookingClosed.tsx";
 
 const DESK_SCREENS = {
@@ -74,6 +75,7 @@ const DESK_SCREENS = {
   outbox: Outbox,
   endofday: Endofday,
   settings: Settings,
+  look: Look,
   kiosk: Kiosk,
   notfound: NotFound,
 } satisfies Record<StaffView, ComponentType>;

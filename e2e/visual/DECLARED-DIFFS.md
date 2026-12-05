@@ -74,3 +74,12 @@ headings now read `--font-heading` (`.rh-patient :where(h1, h2, h3)`): the pract
 its 61 shots moved (zero moved at the compare). Added (16): `editorial-*` and `clear-*` (find 1280 light and dark, 390
 Arabic; the booking form found, 390 light and dark; the confirmation 1280 light and dark; the legal notice 390
 Arabic). Axe green on all.
+
+## A4-lite §9: the desk's Look screen and its preview
+
+A manager's Look screen on the desk (`src/screens/Look.tsx`, nav row `look`, offered only to who may write the settings,
+`requires: table:@settings:update`): the logo, the tagline, the accent pair with the colour each is drawn as after
+the kit's hold (and a line when it was moved), the look (the practice's own, Editorial, Clear), Save and Preview. In
+the website's demo, Preview shows the patients' pages in place under "Preview: not live" (Make it live, Close
+preview); hosted, it opens them in a new tab through the kit's handshake. No existing shot moved. Added (4):
+`desk-look` (1280 light and dark), `look-preview` (Clear chosen, 1280 and 390). Axe green.

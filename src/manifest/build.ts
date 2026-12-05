@@ -133,6 +133,7 @@ export function buildManifest(): Record<string, unknown> {
           outbox: "/outbox",
           endofday: "/endofday",
           settings: "/settings",
+          look: "/look",
         },
       },
       {

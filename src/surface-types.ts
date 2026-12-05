@@ -40,4 +40,10 @@ export interface SurfaceNavEntry<View extends string = string> {
    * separate sidebar item; the app decides what it means.
    */
   persona?: string;
+  /**
+   * The app's own right a reader must hold to be offered this row in Adminium's sidebar, as a manifest role grants it
+   * (`table:@settings:update`): Adminium 0.3.89 offers it only to them; an older one ignores it. The screen still
+   * opens by its address, and says itself who it is for.
+   */
+  requires?: string;
 }

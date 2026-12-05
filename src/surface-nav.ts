@@ -37,6 +37,8 @@ export const SURFACE_NAV = [
   { id: "outbox", path: "outbox", view: "outbox", side: "staff", icon: "send", labelKey: "nav.outbox" },
   { id: "endofday", path: "end-of-day", view: "endofday", side: "staff", icon: "moon-star", labelKey: "nav.endofday" },
   { id: "settings", path: "settings", view: "settings", side: "staff", icon: "settings-2", labelKey: "nav.settings" },
+  // The practice's look on the patients' pages: offered only to who may write the settings (a manager).
+  { id: "look", path: "look", view: "look", side: "staff", icon: "palette", labelKey: "nav.look", requires: "table:@settings:update" },
   /*
    * The patients' first page takes the EMPTY path: a practice's own domain
    * serves this side at `/`, and booking is what someone arriving there came

@@ -61,7 +61,8 @@
         "hours": "/hours",
         "outbox": "/outbox",
         "endofday": "/endofday",
-        "settings": "/settings"
+        "settings": "/settings",
+        "look": "/look"
       }
     },
     {

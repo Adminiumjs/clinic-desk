@@ -472,6 +472,7 @@ export type DeskView =
   | "outbox"
   | "endofday"
   | "settings"
+  | "look"
   | "kiosk"
   | "notfound";
 export type View = PatientView | DeskView;

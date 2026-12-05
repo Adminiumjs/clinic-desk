@@ -158,3 +158,10 @@
 
 /* A look's heading face (`--font-heading`) on the patient side's headings; the practice's own is its text face. */
 .rh-patient :where(h1, h2, h3) { font-family: var(--font-heading); }
+
+/* "Preview: not live" (A4-lite): the band over the patients' pages while they show a manager's unsaved look. */
+.rh-preview { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 8px 16px; background: var(--fg); color: var(--bg); font-size: var(--text-sm); font-weight: var(--weight-bold); }
+.rh-preview-do { display: inline-flex; gap: 8px; }
+.rh-preview-btn { min-block-size: 30px; padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--bg); background: transparent; color: var(--bg); font: inherit; cursor: pointer; }
+.rh-preview-btn:focus-visible { outline: 2px solid var(--bg); outline-offset: 2px; }
+.rh-preview-btn:disabled { opacity: 0.6; cursor: default; }
