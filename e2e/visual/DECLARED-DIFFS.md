@@ -48,3 +48,7 @@ The header draws the logo in the letters' place and the tagline under the name w
 by the kit's `holdOwnerTheme` and written as `--rh-accent`/`--rh-accent-fg` while the patients' pages are drawn
 (`--accent-soft` is now `color-mix()` of the accent at 10% / 20%, the same colours). The demo sets none: no move
 (zero tolerance: the same 62 of 67 as §4, the same five glyph pixels).
+
+## A1 §6: Linux
+
+All 67 remade in the Playwright image on the PC (`--update-snapshots=all`), then compared without update: 67 passed.
