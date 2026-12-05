@@ -47,6 +47,7 @@
  * Arabic 390 Find a time instead.
  */
 import AxeBuilder from "@axe-core/playwright";
+import { contractLabelProblem } from "@adminiumjs/skin-kit";
 import { expect, test, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -414,6 +415,14 @@ for (const state of STATES) {
         const whole = state.id === "find" && l.width === 1280;
         const mask = state.mask === undefined ? [] : (await state.mask(page)).map((words) => page.getByRole("button", { name: new RegExp(`^${escape(words)}`) }));
         await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: whole, mask });
+
+        // Every contract button on the screen is the kit's locked one: its class and mark, outside every slot, never the amount.
+        const contracts = await page.locator("[data-kit-contract]").evaluateAll((els) => els.map((e) => ({ kit: e.classList.contains("kit-contract"), inSlot: e.closest("[data-slot], [data-kit-slot]") !== null, words: (e.textContent ?? "").trim() })));
+        for (const c of contracts) {
+          expect(c.kit, `${c.words}: the kit's class`).toBe(true);
+          expect(c.inSlot, `${c.words}: inside a slot`).toBe(false);
+          expect(contractLabelProblem(c.words), c.words).toBeNull();
+        }
 
         const result = await new AxeBuilder({ page })
           .withTags(TAGS)

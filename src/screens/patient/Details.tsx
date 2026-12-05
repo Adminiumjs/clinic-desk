@@ -9,7 +9,7 @@
  * out once the session has ended (it would go out with nobody's name).
  */
 import { useState } from "react";
-import { CalendarCheck, Check, ChevronLeft, ChevronRight, Lock, PhoneCall, Search, Shield } from "lucide-react";
+import { CalendarCheck, Check, ChevronLeft, ChevronRight, PhoneCall, Search, Shield } from "lucide-react";
 
 import { PortError, type BookedToPay } from "../../data/ports.ts";
 import { useI18n } from "../../i18n/index.tsx";
@@ -27,6 +27,8 @@ import { nearestFor } from "./nearest.ts";
 import { bookAndPay, loadPayments, payAgain, payingOnline, usePaying, type BookingShown } from "./paying.ts";
 import { CheckingBox, FailedBox, PayChoices, TakingBox, type PayChoice } from "./payParts.tsx";
 import { ClinicianTile, Fill, GoneBox, Notice, TextInput, clinicianNamed, labelStyle, sectionLabel, useCatalogue, useNarrow } from "./parts.tsx";
+import "@adminiumjs/skin-kit/contract.css";
+import { BookButton } from "./law.tsx";
 import { privacyHref, usePrivacyNotice } from "./privacyNotice.ts";
 import { TextBox } from "./TextBox.tsx";
 import { useTodayDay } from "./useToday.ts";
@@ -391,10 +393,8 @@ export default function Details() {
           ) : step?.kind === "checking" ? (
             <CheckingBox />
           ) : b.gone === null ? (
-            payNow ? (
-              <Btn icon={Lock} busy={booking} disabled={!ready && held === null} onClick={() => void book()} style={{ width: "100%", marginBlockStart: 14, ...(ready || held !== null ? {} : { background: "var(--surface-3)", color: "var(--fg-subtle)", opacity: 1 }) }}>
-                {bookLabel}
-              </Btn>
+            fee > 0 ? (
+              <BookButton payNow={payNow} ready={ready || held !== null} busy={booking} onClick={() => void book()} reasonId={!ready && held === null ? "dt-book-hint" : undefined} />
             ) : (
               <Btn icon={CalendarCheck} busy={booking} disabled={!ready && held === null} onClick={() => void book()} style={{ width: "100%", marginBlockStart: 14, ...(ready || held !== null ? {} : { background: "var(--surface-3)", color: "var(--fg-subtle)", opacity: 1 }) }}>
                 {bookLabel}
@@ -414,7 +414,7 @@ export default function Details() {
             />
           )}
           {problem !== null && <Notice style={{ marginBlockStart: 12 }}>{bookWords(t, problem, settings.phone)}</Notice>}
-          {!ready && held === null && b.gone === null && <p style={{ margin: "9px 0 0", fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-bold)", lineHeight: 1.5, color: "var(--fg-subtle)", textWrap: "pretty" }}>{hint}</p>}
+          {!ready && held === null && b.gone === null && <p id="dt-book-hint" style={{ margin: "9px 0 0", fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-bold)", lineHeight: 1.5, color: "var(--fg-subtle)", textWrap: "pretty" }}>{hint}</p>}
         </aside>
       </div>
     </div>
