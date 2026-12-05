@@ -55,11 +55,17 @@ function systemTheme(): "light" | "dark" {
  */
 async function bootPatients(): Promise<void> {
   const { resolveSurfaceConfig } = await import("./publicConfig.ts");
+  const [{ surfaceClosed }, { GATE, gateFromSurface }] = await Promise.all([import("./publicConfig.ts"), import("./app/gate.ts")]);
   const config = await resolveSurfaceConfig();
   if (config === null) {
-    showStartupFailure({ key: "startup.noBookingKey" }, "NO_BACKEND");
+    // A surface Adminium closed with nothing to serve (its key taken back) says so; anything else is a missing key.
+    if (surfaceClosed()) showStartupFailure({ key: "startup.surfaceClosed" }, "SURFACE_CLOSED");
+    else showStartupFailure({ key: "startup.noBookingKey" }, "NO_BACKEND");
     return;
   }
+  // Behind the gate the served surface asks for (closed while the owner has it switched off), moved by every refusal
+  // the public client hears for the surface's own reason.
+  gateFromSurface(config.surface);
   const { createPublicClient } = await import("@adminiumjs/public-client");
   // Every write this page makes (a claim, a booking, a registration) asks for the
   // human check: solve it first rather than be refused once and try again.
@@ -68,6 +74,7 @@ async function bootPatients(): Promise<void> {
     baseUrl: config.baseUrl,
     publishableKey: config.publishableKey,
     humanCheck: true,
+    onSurfaceRefused: GATE.refused,
     ...(config.rehearsal === undefined ? {} : { csrfToken: config.rehearsal.csrfToken }),
   });
   if (client === null) {
@@ -332,6 +339,9 @@ async function bootDemo(): Promise<void> {
   demoTexts(db);
   // The reminders already due on the pinned morning have gone, as they would have on a real install.
   scanReminders(db);
+  // The patients' pages behind a surface's gate, asked for by the address (`?gate=closed`), as Adminium would put them.
+  const askedGate = new URLSearchParams(window.location.search).get("gate");
+  if (askedGate === "closed" || askedGate === "sign-in" || askedGate === "not-member") (await import("./app/gate.ts")).GATE.set(askedGate);
   // One of the practice's built-in looks, asked for by the address (`?look=clear`): as if the practice had picked it.
   const askedLook = new URLSearchParams(window.location.search).get("look");
   if ((askedLook === "editorial" || askedLook === "clear") && db.rows.settings[0] !== undefined) db.rows.settings[0].look = askedLook;

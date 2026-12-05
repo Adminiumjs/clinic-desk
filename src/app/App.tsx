@@ -60,6 +60,9 @@ import Faq from "../screens/patient/Faq.tsx";
 import PatientNotFound from "../screens/patient/NotFound.tsx";
 import LegalPage from "../screens/patient/LegalPage.tsx";
 import Look from "../screens/Look.tsx";
+import Gated from "../screens/patient/Gated.tsx";
+import type { PatientView } from "../data/types.ts";
+import { shownView, useGate } from "./gate.ts";
 import BookingClosed from "../screens/patient/BookingClosed.tsx";
 
 const DESK_SCREENS = {
@@ -94,6 +97,7 @@ const PATIENT_SCREENS = {
   faq: Faq,
   notfound: PatientNotFound,
   legal: LegalPage,
+  gated: Gated,
 } satisfies Record<CustomerView, ComponentType>;
 
 /**
@@ -147,7 +151,8 @@ function PatientSide() {
   }, [look]);
   // The owner's accent, held to AA over the look worn, while the patients' pages are drawn.
   useEffect(() => applyBrand({ accent, accent_dark: accentDark }, look), [accent, accentDark, look]);
-  const closed = usePatients((s) => s.catalogue?.settings?.online_booking_on === false);
+  const gate = useGate();
+  const closed = usePatients((s) => s.catalogue?.settings?.online_booking_on === false) && gate === null;
   // Online booking switched off at the desk: the whole side is one page saying so.
   // `.rh-patient` draws no box: it scopes the patient side's own tokens (every control's edge at 3:1).
   if (closed)
@@ -156,7 +161,8 @@ function PatientSide() {
         <BookingClosed />
       </div>
     );
-  const Screen = (PATIENT_SCREENS as Partial<Record<string, ComponentType>>)[view] ?? PatientNotFound;
+  // Behind the surface's gate (closed, or for invited patients only), the gated screen; the legal pages stay open.
+  const Screen = (PATIENT_SCREENS as Partial<Record<string, ComponentType>>)[shownView(view as PatientView, gate)] ?? PatientNotFound;
   return (
     <div className="rh-patient">
       <PatientShell>

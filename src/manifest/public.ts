@@ -56,6 +56,8 @@ export const PUBLIC_ACCESS = [
   {
     table: "settings",
     methods: ["GET"],
+    // Read on every customer surface, a closed one too: the gated page names the practice and its phone (0.3.83+).
+    everySurface: true,
     select: [
       "practice_name",
       "mark",

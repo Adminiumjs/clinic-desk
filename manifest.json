@@ -9489,6 +9489,7 @@
       "methods": [
         "GET"
       ],
+      "everySurface": true,
       "select": [
         "practice_name",
         "mark",

@@ -28,6 +28,8 @@
  * normalized here, in the one synced place, so no splice re-derives it.
  */
 
+import { isClosedAnswer, surfaceOf, type ServedSurface } from "@adminiumjs/public-client/gate";
+
 import { setAppName } from "./i18n/ambient.ts";
 import { HOSTED, SURFACE_SIDE } from "./surface.ts";
 // The mount-path math lives with the staff resolver because that is the one
@@ -57,6 +59,11 @@ export interface SurfaceConfig {
    */
   rehearsal?: { csrfToken: string };
   /**
+   * The customer surface the page was served for (`surface`, Adminium 0.3.83+): its audience and whether it is open.
+   * Absent for one surface open to all (a baked build, an older server).
+   */
+  surface?: ServedSurface;
+  /**
    * The install's own skin package, as Adminium hands it (the kit's loader
    * checks it): absent for a baked build, an install with none and an older
    * server.
@@ -77,6 +84,10 @@ export interface ResolveSurfaceConfigOptions {
   origin?: string;
   fetchImpl?: typeof fetch;
 }
+
+let closed = false;
+/** Whether the last config read was Adminium's answer for a closed surface (`503 SURFACE_CLOSED`): no key, nothing served. */
+export const surfaceClosed = (): boolean => closed;
 
 export async function resolveSurfaceConfig(
   opts: ResolveSurfaceConfigOptions = {},
@@ -112,6 +123,8 @@ export async function resolveSurfaceConfig(
     // `no-store` end to end: the server marks the reply uncacheable and the
     // request must not resurrect one — a rotated key must land on reload.
     const res = await doFetch(`${base}surface-config.json`, { cache: "no-store" });
+    // A surface Adminium closed with nothing to serve (its key taken back): said, not a failure.
+    closed = !res.ok && (await isClosedAnswer(res));
     if (!res.ok) return null;
     const doc: unknown = await res.json();
     if (doc === null || typeof doc !== "object") return null;
@@ -129,6 +142,7 @@ export async function resolveSurfaceConfig(
     const publicKeys = tablesOf((doc as { publicKeys?: unknown }).publicKeys);
     const rehearsal = (doc as { rehearsal?: { csrfToken?: unknown } | null }).rehearsal;
     const skin = (doc as { skin?: unknown }).skin;
+    const surface = surfaceOf((doc as { surface?: unknown }).surface);
     const rehearsalToken = typeof rehearsal?.csrfToken === "string" && rehearsal.csrfToken !== "" ? rehearsal.csrfToken : null;
     return {
       baseUrl,
@@ -137,6 +151,7 @@ export async function resolveSurfaceConfig(
       ...(publicKeys === null ? {} : { publicKeys }),
       ...(rehearsalToken === null ? {} : { rehearsal: { csrfToken: rehearsalToken } }),
       ...(skin === undefined || skin === null ? {} : { skin }),
+      ...(surface === null ? {} : { surface }),
     };
   } catch {
     // Network failure, or the SPA fallback answered with HTML (an instance

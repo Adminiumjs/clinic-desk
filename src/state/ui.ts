@@ -106,7 +106,7 @@ export const useUi = create<UiState>(() => ({
   legalFrom: null,
 }));
 
-const PATIENT_VIEWS: readonly PatientView[] = ["find", "details", "confirm", "visits", "team", "findus", "prices", "sooner", "prefs", "register", "faq", "notfound", "legal"];
+const PATIENT_VIEWS: readonly PatientView[] = ["find", "details", "confirm", "visits", "team", "findus", "prices", "sooner", "prefs", "register", "faq", "notfound", "legal", "gated"];
 export const isPatientView = (view: View): view is PatientView => (PATIENT_VIEWS as readonly string[]).includes(view);
 
 /** Open one of the practice's legal pages; "Back" returns to the screen it was opened from, as it was. */

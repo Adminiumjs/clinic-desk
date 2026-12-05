@@ -83,3 +83,9 @@ the kit's hold (and a line when it was moved), the look (the practice's own, Edi
 the website's demo, Preview shows the patients' pages in place under "Preview: not live" (Make it live, Close
 preview); hosted, it opens them in a new tab through the kit's handshake. No existing shot moved. Added (4):
 `desk-look` (1280 light and dark), `look-preview` (Clear chosen, 1280 and 390). Axe green.
+
+## F4 §10: the surface's gate
+
+The patients' pages behind their customer surface's gate (`src/app/gate.ts`, the engine's `@adminiumjs/public-client/gate`):
+closed, or for invited patients only, draw the gated screen; the legal pages stay open. No existing shot moved.
+Added (3): `gated-closed` (1280, 390 Arabic), `gated-invited` (390). Axe green.
