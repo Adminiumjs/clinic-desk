@@ -74,7 +74,7 @@ describe("the patient side's skin contract", () => {
   it("is a contract the kit reads", () => {
     expect(contractProblems(contract)).toEqual([]);
     const parsed = parseContract(contract);
-    expect([parsed.app, parsed.contract, parsed.kit, parsed.container]).toEqual(["clinic", "1.0", "1.1", "practice"]);
+    expect([parsed.app, parsed.contract, parsed.kit, parsed.container]).toEqual(["clinic", "1.1", "1.1", "practice"]);
   });
 
   it("names what the page's own code draws (the kit's conformance check)", () => {
@@ -113,7 +113,7 @@ describe("the patient side's skin contract", () => {
 
   it("lists route ids the page follows, and none is a booking's own step", () => {
     expect(contract.routes).toEqual([...ROUTES]);
-    for (const route of contract.routes) if (!["legal-notice", "privacy", "terms"].includes(route)) expect(routeOf(route), route).not.toBeNull();
+    for (const route of contract.routes) expect(routeOf(route), route).not.toBeNull();
     for (const step of ["details", "confirm"]) expect(contract.routes).not.toContain(step);
   });
 
@@ -142,8 +142,10 @@ describe("the patient side's skin contract", () => {
     for (const l of (v.footer["links"] as { to: string }[])) expect(contract.routes).toContain(l.to);
   });
 
-  it("keeps the main content guarded, and the contract button, the privacy line and the legal band out of every slot", () => {
-    expect(contract.guards).toEqual(["main#main"]);
+  it("keeps the main content and the legal band guarded, and the contract button, the privacy line and the legal parts out of every slot", () => {
+    // 1.1: the band after the footer (`data-kit-band`), drawn by the practice whatever a skin does.
+    expect(contract.guards).toEqual(["[data-kit-band]", "main#main"]);
+    expect(contract.screens.rules).toContain("legal");
     for (const id of ["legal", "booking", "details", "pay", "privacy"]) {
       expect(Object.keys(contract.slots)).not.toContain(id);
       expect(Object.keys(contract.hosts)).not.toContain(id);
@@ -213,7 +215,7 @@ describe("the patient side's skin contract", () => {
     expect(SKIN_CONTRACT).toBe(contract.contract);
     expect(manifest.frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: contract.contract });
     expect(manifest.frontends.find((f) => f.side === "staff")?.skin).toBeUndefined();
-    expect((read("manifest.json") as typeof manifest).frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: "1.0" });
+    expect((read("manifest.json") as typeof manifest).frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: "1.1" });
   });
 });
 
