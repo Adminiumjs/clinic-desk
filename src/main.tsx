@@ -83,6 +83,12 @@ async function bootPatients(): Promise<void> {
     showStartupFailure({ text: messageOf(error) }, codeOf(error));
     return;
   }
+  // The install's own skin, when it has one: loaded within the kit's budget or not at all, before the first paint.
+  // An open tab asks the config again when it is shown: a skin taken away drops at once.
+  if (config.skin !== undefined) {
+    const { bootSkin } = await import("./skin/kit.tsx");
+    await bootSkin(config.skin, async () => (await resolveSurfaceConfig())?.skin ?? null);
+  }
   useUi.setState({ persona: "patient", view: "find", theme: systemTheme() });
   void loadCatalogue();
   // The privacy notice this Adminium names for public pages: linked where the practice keeps no notice of its own.

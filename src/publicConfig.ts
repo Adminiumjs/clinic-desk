@@ -56,6 +56,12 @@ export interface SurfaceConfig {
    * writes carry (their own sign-in is beside them). Absent for everyone else.
    */
   rehearsal?: { csrfToken: string };
+  /**
+   * The install's own skin package, as Adminium hands it (the kit's loader
+   * checks it): absent for a baked build, an install with none and an older
+   * server.
+   */
+  skin?: unknown;
 }
 
 /** Test seams only — production call sites pass nothing. */
@@ -122,6 +128,7 @@ export async function resolveSurfaceConfig(
     const tables = tablesOf((doc as { tables?: unknown }).tables);
     const publicKeys = tablesOf((doc as { publicKeys?: unknown }).publicKeys);
     const rehearsal = (doc as { rehearsal?: { csrfToken?: unknown } | null }).rehearsal;
+    const skin = (doc as { skin?: unknown }).skin;
     const rehearsalToken = typeof rehearsal?.csrfToken === "string" && rehearsal.csrfToken !== "" ? rehearsal.csrfToken : null;
     return {
       baseUrl,
@@ -129,6 +136,7 @@ export async function resolveSurfaceConfig(
       ...(tables === null ? {} : { tables }),
       ...(publicKeys === null ? {} : { publicKeys }),
       ...(rehearsalToken === null ? {} : { rehearsal: { csrfToken: rehearsalToken } }),
+      ...(skin === undefined || skin === null ? {} : { skin }),
     };
   } catch {
     // Network failure, or the SPA fallback answered with HTML (an instance

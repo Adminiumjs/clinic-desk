@@ -128,3 +128,5 @@
 
 /* A skin slot's wrapper (`skin/slot.tsx`): it draws no box. */
 .rh-slot-in { display: contents; }
+/* The box a skin's `@container practice` asks: the patients' frame (header, main, footer, legal band). */
+.rh-practice { container: practice / inline-size; }

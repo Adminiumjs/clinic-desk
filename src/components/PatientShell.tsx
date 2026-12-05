@@ -20,6 +20,8 @@ import { PageSkeleton } from "../screens/patient/parts.tsx";
 import { LegalBand } from "../screens/patient/LegalBand.tsx";
 import { useAnnouncement, useBrand, useFooter } from "../skin/build.ts";
 import { Slot } from "../skin/slot.tsx";
+import { PracticeSkin, SKIN } from "../skin/kit.tsx";
+import { screenName } from "../skin/props.ts";
 import { TestBand } from "../screens/patient/payParts.tsx";
 
 /**
@@ -32,7 +34,7 @@ export const RULES_VIEWS: ReadonlySet<PatientView> = new Set<PatientView>(["deta
 export { BrandMark, brandTile } from "../skin/rowan.tsx";
 
 export default function PatientShell({ children }: { children: ReactNode }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const view = useUi((s) => s.view);
   const loaded = usePatients((s) => s.catalogue !== null);
   const failed = usePatients((s) => s.catalogueError !== null && s.catalogue === null);
@@ -40,31 +42,36 @@ export default function PatientShell({ children }: { children: ReactNode }) {
   const footer = useFooter();
   const announcement = useAnnouncement();
 
+  // Every patients' screen is a rules screen (tier B): a skin draws the frame, never inside the main.
+  const rules = SKIN.isRulesScreen(screenName(view));
+
   return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "var(--bg)" }}>
-      {announcement === null ? null : <Slot id="announcement" props={announcement} />}
-      <Slot id="header" props={{ brand }} />
+    <PracticeSkin view={view} language={locale}>
+      <div className="rh-practice" style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "var(--bg)" }}>
+        {announcement === null ? null : <Slot id="announcement" props={announcement} />}
+        <Slot id="header" props={{ brand }} />
 
-      <main id="main" tabIndex={-1} className={RULES_VIEWS.has(view as PatientView) ? "rh-rules" : undefined} style={{ flex: 1, width: "100%", maxWidth: 980, marginInline: "auto", padding: "clamp(20px,3.4vw,34px) clamp(16px,3vw,26px) 120px", outline: "none" }}>
-        {failed ? (
-          <div role="alert" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
-            <p style={{ margin: 0, fontSize: "calc(var(--text-md) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)" }}>{t("pShell.loadError")}</p>
-            <Btn kind="ghostSm" icon={RotateCw} onClick={() => void loadCatalogue()}>
-              {t("common.tryAgain")}
-            </Btn>
-          </div>
-        ) : loaded ? (
-          <>
-            <TestBand />
-            {children}
-          </>
-        ) : (
-          <PageSkeleton />
-        )}
-      </main>
+        <main id="main" tabIndex={-1} {...(rules ? { "data-kit-rules-main": "" } : {})} className={RULES_VIEWS.has(view as PatientView) ? "rh-rules" : undefined} style={{ flex: 1, width: "100%", maxWidth: 980, marginInline: "auto", padding: "clamp(20px,3.4vw,34px) clamp(16px,3vw,26px) 120px", outline: "none" }}>
+          {failed ? (
+            <div role="alert" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
+              <p style={{ margin: 0, fontSize: "calc(var(--text-md) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)" }}>{t("pShell.loadError")}</p>
+              <Btn kind="ghostSm" icon={RotateCw} onClick={() => void loadCatalogue()}>
+                {t("common.tryAgain")}
+              </Btn>
+            </div>
+          ) : loaded ? (
+            <>
+              <TestBand />
+              {children}
+            </>
+          ) : (
+            <PageSkeleton />
+          )}
+        </main>
 
-      <Slot id="footer" props={footer} />
-      <LegalBand />
-    </div>
+        <Slot id="footer" props={footer} />
+        <LegalBand />
+      </div>
+    </PracticeSkin>
   );
 }
