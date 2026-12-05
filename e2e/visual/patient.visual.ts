@@ -416,6 +416,10 @@ for (const state of STATES) {
         const mask = state.mask === undefined ? [] : (await state.mask(page)).map((words) => page.getByRole("button", { name: new RegExp(`^${escape(words)}`) }));
         await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: whole, mask });
 
+        // A rules screen carries no slot in its main: only the frame (announcement, header, footer) is a look's (tier B: every screen).
+        expect(await page.locator("main [data-slot]").count(), "a slot inside a screen's main").toBe(0);
+        expect(await page.locator("[data-legal] [data-slot], [data-slot] [data-legal]").count(), "a legal part inside a slot").toBe(0);
+
         // Every contract button on the screen is the kit's locked one: its class and mark, outside every slot, never the amount.
         const contracts = await page.locator("[data-kit-contract]").evaluateAll((els) => els.map((e) => ({ kit: e.classList.contains("kit-contract"), inSlot: e.closest("[data-slot], [data-kit-slot]") !== null, words: (e.textContent ?? "").trim() })));
         for (const c of contracts) {

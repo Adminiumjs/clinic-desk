@@ -16,6 +16,7 @@ import type { Translated } from "../untranslated.ts";
 const EN = {
   "pShell.nav": "Main",
   "pShell.more": "More pages",
+  "pShell.announcement": "Announcement",
   "pShell.dark": "Switch to dark",
   "pShell.light": "Switch to light",
   "pShell.reminders": "Reminders",
@@ -293,6 +294,7 @@ export const patient: { "en-US": Messages } & Record<Exclude<LocaleTag, "en-US">
   "de-DE": {
     "pShell.nav": "Hauptmenü",
     "pShell.more": "Weitere Seiten",
+    "pShell.announcement": "Hinweis",
     "pShell.dark": "Zur dunklen Ansicht wechseln",
     "pShell.light": "Zur hellen Ansicht wechseln",
     "pShell.reminders": "Erinnerungen",
@@ -563,6 +565,7 @@ export const patient: { "en-US": Messages } & Record<Exclude<LocaleTag, "en-US">
   "fr-FR": {
     "pShell.nav": "Menu principal",
     "pShell.more": "Autres pages",
+    "pShell.announcement": "Annonce",
     "pShell.dark": "Passer en mode sombre",
     "pShell.light": "Passer en mode clair",
     "pShell.reminders": "Rappels",
@@ -833,6 +836,7 @@ export const patient: { "en-US": Messages } & Record<Exclude<LocaleTag, "en-US">
   "da-DK": {
     "pShell.nav": "Hovedmenu",
     "pShell.more": "Flere sider",
+    "pShell.announcement": "Meddelelse",
     "pShell.dark": "Skift til mørkt",
     "pShell.light": "Skift til lyst",
     "pShell.reminders": "Påmindelser",
@@ -1103,6 +1107,7 @@ export const patient: { "en-US": Messages } & Record<Exclude<LocaleTag, "en-US">
   "cs-CZ": {
     "pShell.nav": "Hlavní navigace",
     "pShell.more": "Další stránky",
+    "pShell.announcement": "Oznámení",
     "pShell.dark": "Přepnout na tmavý režim",
     "pShell.light": "Přepnout na světlý režim",
     "pShell.reminders": "Připomínky",
@@ -1373,6 +1378,7 @@ export const patient: { "en-US": Messages } & Record<Exclude<LocaleTag, "en-US">
   "ar-EG": {
     "pShell.nav": "القائمة الرئيسية",
     "pShell.more": "صفحات أخرى",
+    "pShell.announcement": "إعلان",
     "pShell.dark": "التبديل إلى الوضع الداكن",
     "pShell.light": "التبديل إلى الوضع الفاتح",
     "pShell.reminders": "التذكيرات",
@@ -1643,6 +1649,7 @@ export const patient: { "en-US": Messages } & Record<Exclude<LocaleTag, "en-US">
   "zh-CN": {
     "pShell.nav": "主导航",
     "pShell.more": "更多页面",
+    "pShell.announcement": "公告",
     "pShell.dark": "切换到深色",
     "pShell.light": "切换到浅色",
     "pShell.reminders": "提醒",
@@ -1913,6 +1920,7 @@ export const patient: { "en-US": Messages } & Record<Exclude<LocaleTag, "en-US">
   "zh-TW": {
     "pShell.nav": "主選單",
     "pShell.more": "更多頁面",
+    "pShell.announcement": "公告",
     "pShell.dark": "切換為深色",
     "pShell.light": "切換為淺色",
     "pShell.reminders": "提醒",

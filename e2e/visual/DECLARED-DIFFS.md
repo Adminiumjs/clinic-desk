@@ -32,3 +32,11 @@ Find a time, the time chips (the nearest times, a clinician's next three), the p
 (their words identify them), cards, the pay choice's outer card, the rail, dashed empty states, dialogs. Scoped to the
 patient side (`.rh-patient`, drawing no box): the desk's shared fields, chips and icon buttons keep their old edge.
 Every state moves (the theme button is on every page); 29 past the 0.2% tolerance at A1's compare. Axe stays green.
+
+## A1 §4: the frame cut into slots
+
+The announcement (none drawn yet), the header and the footer are the kit's slots (`src/skin/`), drawn by the
+practice's own look (`rowan.tsx`) from typed props; the header's nav and theme switch are hosts. The legal band sits
+after the footer, outside every slot (nothing drawn until LW). Zero-tolerance compare against the O1 commit's own
+full Mac set: **62 of 67 identical**; five Arabic 390 shots differ in one 7×10 px run of one glyph in the footer's
+"earlier-time list" link (40 px, the same in all five; under the 0.2% tolerance). No box moved.

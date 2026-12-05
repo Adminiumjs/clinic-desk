@@ -125,3 +125,6 @@
 .kit-contract.rh-book { width: 100%; margin-block-start: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding-inline: 18px; border: none; font-size: calc(var(--text-sm) + 0.5px); font-weight: var(--weight-heavy); white-space: nowrap; cursor: pointer; }
 .kit-contract.rh-book.is-off { --app-contract-bg: var(--surface-3); --app-contract-fg: var(--fg-subtle); cursor: not-allowed; }
 .kit-contract.rh-book .kit-contract-icon { display: contents; }
+
+/* A skin slot's wrapper (`skin/slot.tsx`): it draws no box. */
+.rh-slot-in { display: contents; }
