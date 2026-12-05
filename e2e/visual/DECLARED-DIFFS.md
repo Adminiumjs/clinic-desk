@@ -40,3 +40,11 @@ practice's own look (`rowan.tsx`) from typed props; the header's nav and theme s
 after the footer, outside every slot (nothing drawn until LW). Zero-tolerance compare against the O1 commit's own
 full Mac set: **62 of 67 identical**; five Arabic 390 shots differ in one 7×10 px run of one glyph in the footer's
 "earlier-time list" link (40 px, the same in all five; under the 0.2% tolerance). No box moved.
+
+## A1 §5: the practice's brand (logo, tagline, accent held to AA)
+
+Settings gain `logo`, `tagline`, `accent`, `accent_dark` (manifest, public read, settings page, labels in 8 locales).
+The header draws the logo in the letters' place and the tagline under the name when given; the owner's accent is held
+by the kit's `holdOwnerTheme` and written as `--rh-accent`/`--rh-accent-fg` while the patients' pages are drawn
+(`--accent-soft` is now `color-mix()` of the accent at 10% / 20%, the same colours). The demo sets none: no move
+(zero tolerance: the same 62 of 67 as §4, the same five glyph pixels).

@@ -324,6 +324,7 @@ const SPECS: PageSpec[] = [
         wide("directions"),
         f("entrance_photo", { control: "image" }),
       ],
+      [f("logo", { control: "image" }), f("tagline"), f("accent"), f("accent_dark")],
       [
         f("slot_minutes", { control: "segmented" }),
         f("booking_days", { control: "stepper" }),

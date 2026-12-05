@@ -29,9 +29,12 @@
   --danger-soft: #fdecec;
   --info: #1c59e0;
   --info-soft: #e7edfd;
-  --accent: #0369a1;
-  --accent-fg: #ffffff;
-  --accent-soft: rgba(3, 105, 161, 0.1);
+  /* The accent is the practice's, or the owner's held one (`app/brand.ts` writes --rh-accent and --rh-accent-fg). */
+  --rh-accent: #0369a1;
+  --rh-accent-fg: #ffffff;
+  --accent: var(--rh-accent);
+  --accent-fg: var(--rh-accent-fg);
+  --accent-soft: color-mix(in srgb, var(--rh-accent) 10%, transparent);
   --scrim: rgba(10, 10, 15, 0.55);
   --font-sans: var(--font-text);
   --font-mono: var(--app-font-mono);
@@ -106,9 +109,9 @@
     --danger-soft: rgba(255, 107, 107, 0.14);
     --info: #6ea8ff;
     --info-soft: rgba(110, 168, 255, 0.14);
-    --accent: #5fb2e8;
-    --accent-fg: #0f0f14;
-    --accent-soft: rgba(95, 178, 232, 0.2);
+    --rh-accent: #5fb2e8;
+    --rh-accent-fg: #0f0f14;
+    --accent-soft: color-mix(in srgb, var(--rh-accent) 20%, transparent);
     --border-control: #8b8b96;
     --accent-2: #f4f4f6;
     --accent-2-fg: #0f0f14;
@@ -136,9 +139,9 @@
   --danger-soft: rgba(255, 107, 107, 0.14);
   --info: #6ea8ff;
   --info-soft: rgba(110, 168, 255, 0.14);
-  --accent: #5fb2e8;
-  --accent-fg: #0f0f14;
-  --accent-soft: rgba(95, 178, 232, 0.2);
+  --rh-accent: #5fb2e8;
+  --rh-accent-fg: #0f0f14;
+  --accent-soft: color-mix(in srgb, var(--rh-accent) 20%, transparent);
   --border-control: #8b8b96;
   --accent-2: #f4f4f6;
   --accent-2-fg: #0f0f14;

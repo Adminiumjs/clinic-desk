@@ -45,6 +45,10 @@ export interface Settings {
   pay_note: string | null;
   insurer_note: string | null;
   privacy_link: string | null;
+  logo: string | null;
+  tagline: string | null;
+  accent: string | null;
+  accent_dark: string | null;
   currency: string;
   language: string;
   slot_minutes: number;

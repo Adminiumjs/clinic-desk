@@ -16,6 +16,7 @@ import { setAmbient } from "../i18n/ambient.ts";
 import { SURFACE_SIDE } from "../surface.ts";
 import type { CustomerView, StaffView } from "../surface-nav.ts";
 import { useUi } from "../state/ui.ts";
+import { applyBrand } from "./brand.ts";
 import { usePatients } from "../state/patients.ts";
 import { useDesk } from "../state/desk.ts";
 
@@ -125,6 +126,10 @@ function Desk() {
 
 function PatientSide() {
   const view = useUi((s) => s.view);
+  const accent = usePatients((s) => s.catalogue?.settings?.accent ?? null);
+  const accentDark = usePatients((s) => s.catalogue?.settings?.accent_dark ?? null);
+  // The owner's accent, held to AA, while the patients' pages are drawn.
+  useEffect(() => applyBrand({ accent, accent_dark: accentDark }), [accent, accentDark]);
   const closed = usePatients((s) => s.catalogue?.settings?.online_booking_on === false);
   // Online booking switched off at the desk: the whole side is one page saying so.
   // `.rh-patient` draws no box: it scopes the patient side's own tokens (every control's edge at 3:1).

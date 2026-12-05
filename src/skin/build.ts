@@ -21,7 +21,8 @@ export const FOOTER_LINKS: { to: RouteId; key: MessageKey }[] = [
 
 export function useBrand(): Brand {
   const settings = usePatients((s) => s.catalogue?.settings ?? null);
-  return { name: settings?.practice_name ?? "", mark: settings?.mark ?? "", logo: null, tagline: null };
+  const logo = settings?.logo ?? null;
+  return { name: settings?.practice_name ?? "", mark: settings?.mark ?? "", logo: logo === null || logo === "" ? null : { url: logo, alt: "" }, tagline: settings?.tagline || null };
 }
 
 export function useFooter(): SlotInput<"footer"> {

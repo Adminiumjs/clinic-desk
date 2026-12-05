@@ -115,7 +115,9 @@ const PAYING_COLUMNS: Record<string, string[]> = {
   appointments: ["paid_online", "receipt_email", "refunded"],
   payments: ["currency", "kept", "payment_ref", "provider", "refunded"],
 };
-const NEW_COLUMNS = merged(BEFORE_PAYING ? PAYING_COLUMNS : {}, TEXT_COLUMNS);
+/** The practice's brand on the patients' pages (plan 84): a logo, a tagline, an accent per theme. */
+const BRAND_COLUMNS: Record<string, string[]> = { settings: ["accent", "accent_dark", "logo", "tagline"] };
+const NEW_COLUMNS = merged(BEFORE_PAYING ? PAYING_COLUMNS : {}, TEXT_COLUMNS, BRAND_COLUMNS);
 /** The enums this build widens, and only these: each keeps every value it had. */
 const WIDER_ENUMS: Record<string, string[]> = BEFORE_PAYING ? { appointments: ["status"], payments: ["method"], messages: ["kind"] } : { messages: ["kind"] };
 

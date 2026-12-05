@@ -233,6 +233,12 @@ export const TABLES: Table[] = [
       text("pay_note", 300, "How to pay", opt),
       text("insurer_note", 300, "Paying through an insurer", opt),
       text("privacy_link", 500, "Privacy notice link", { ...opt, rules: { validation: { format: "url" } } }),
+      // The practice's brand on the patients' pages: a logo in the letters' place, a line under its name, its accent
+      // (held to AA on every ground by the page: a colour that would not read is moved until it does).
+      text("logo", 500, "Logo", { ...opt, semantic: "image" }),
+      text("tagline", 60, "Tagline", opt),
+      text("accent", 7, "Accent colour", opt),
+      text("accent_dark", 7, "Accent colour, dark theme", opt),
       text("currency", 3, "Currency", { default: "USD" }),
       text("language", 16, "Language", { default: "en-US" }),
       picked("slot_minutes", "Booking grid (minutes)", [5, 10, 15, 20, 30], 15),
