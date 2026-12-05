@@ -155,3 +155,6 @@
 .rh-legal-fold summary { cursor: pointer; font-weight: var(--weight-heavy); min-block-size: 24px; }
 .rh-legal-fold[open] { display: flex; flex-direction: column; gap: 8px; }
 .rh-legal-fold p { margin: 0; }
+
+/* A look's heading face (`--font-heading`) on the patient side's headings; the practice's own is its text face. */
+.rh-patient :where(h1, h2, h3) { font-family: var(--font-heading); }

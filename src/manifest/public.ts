@@ -73,6 +73,8 @@ export const PUBLIC_ACCESS = [
       "tagline",
       "accent",
       "accent_dark",
+      // The look the patients' pages wear: an install that serves none (0.3.5) reads as the practice's own.
+      "look",
       // Whether the EU's consumer parts show (Adminium works it out from the owner's switch): the terms' link. An
       // install that serves none reads as on.
       "eu_on",

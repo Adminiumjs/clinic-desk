@@ -25,9 +25,10 @@ export function asKit(theme: "light" | "dark"): Record<string, string> {
   return out;
 }
 
+for (const look of [null, "editorial", "clear"] as const)
 for (const theme of ["light", "dark"] as const) {
-  describe(`the practice's tokens, ${theme}`, () => {
-    const tokens = tokensFor(theme);
+  describe(`${look === null ? "the practice's own tokens" : `the ${look} look's tokens`}, ${theme}`, () => {
+    const tokens = tokensFor(theme, look);
     const color = (name: string) => resolve(`var(${name})`, tokens);
     const on = (fg: string, ground: Rgba) => ratio(flatten(color(fg), ground), ground);
     const ground = (name: string) => flatten(color(name), flatten(color("--bg"), WHITE));

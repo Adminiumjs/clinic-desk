@@ -49,6 +49,8 @@ export interface Settings {
   tagline: string | null;
   accent: string | null;
   accent_dark: string | null;
+  /** The look the patients' pages wear (tokens only); null or `rowan`: the practice's own. */
+  look: "rowan" | "editorial" | "clear" | null;
   /** Whether the practice treats consumers from the EU (the owner's yes or no; unsaid by default). */
   sells_eu: boolean | null;
   /** Adminium's answer from it: 1 while the EU's consumer parts show, empty while they do not. */

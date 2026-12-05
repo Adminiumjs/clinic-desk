@@ -62,6 +62,10 @@ export const WORDS: Record<string, Translation> = {
   "Logo": { "de-DE": "Logo", "fr-FR": "Logo", "da-DK": "Logo", "cs-CZ": "Logo", "ar-EG": "الشعار", "zh-CN": "标志", "zh-TW": "標誌" },
   "Tagline": { "de-DE": "Slogan", "fr-FR": "Accroche", "da-DK": "Slogan", "cs-CZ": "Slogan", "ar-EG": "العبارة التعريفية", "zh-CN": "标语", "zh-TW": "標語" },
   "Accent colour": { "de-DE": "Akzentfarbe", "fr-FR": "Couleur d’accent", "da-DK": "Accentfarve", "cs-CZ": "Barva zvýraznění", "ar-EG": "لون التمييز", "zh-CN": "强调色", "zh-TW": "強調色" },
+  "Look": { "de-DE": "Erscheinungsbild", "fr-FR": "Apparence", "da-DK": "Udseende", "cs-CZ": "Vzhled", "ar-EG": "المظهر", "zh-CN": "外观", "zh-TW": "外觀" },
+  "The practice’s own": { "de-DE": "Das eigene der Praxis", "fr-FR": "Celle du cabinet", "da-DK": "Klinikkens eget", "cs-CZ": "Vlastní vzhled ordinace", "ar-EG": "الخاص بالعيادة", "zh-CN": "诊所自有", "zh-TW": "診所自有" },
+  "Editorial": { "de-DE": "Editorial", "fr-FR": "Éditorial", "da-DK": "Redaktionel", "cs-CZ": "Redakční", "ar-EG": "تحريري", "zh-CN": "杂志风", "zh-TW": "雜誌風" },
+  "Clear": { "de-DE": "Klar", "fr-FR": "Clair", "da-DK": "Klar", "cs-CZ": "Jasný", "ar-EG": "واضح", "zh-CN": "清晰", "zh-TW": "清晰" },
   // Adminium's legal texts store (0.3.86): the version a booking was placed under, and when it was accepted.
   "Legal texts version": { "de-DE": "Version der Rechtstexte", "fr-FR": "Version des textes juridiques", "da-DK": "Version af de juridiske tekster", "cs-CZ": "Verze právních textů", "ar-EG": "إصدار النصوص القانونية", "zh-CN": "法律文本版本", "zh-TW": "法律文本版本" },
   "Terms accepted": { "de-DE": "AGB angenommen", "fr-FR": "Conditions acceptées", "da-DK": "Betingelser accepteret", "cs-CZ": "Podmínky přijaty", "ar-EG": "تم قبول الشروط", "zh-CN": "已接受条款", "zh-TW": "已接受條款" },

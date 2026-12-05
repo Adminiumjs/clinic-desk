@@ -12,6 +12,8 @@
  */
 import { holdOwnerTheme, type HeldTheme, type HoldLook } from "@adminiumjs/skin-kit";
 
+import { isLook, LOOKS } from "./looks.ts";
+
 /** The practice's own colours, light and dark, as `tokens.css` sets them (`tokens.test.ts` holds the two together). */
 export const CLINIC_LOOK: HoldLook = {
   tokens: {
@@ -59,26 +61,29 @@ export interface OwnerBrand {
 }
 
 /** The owner's accent as held, with the words drawn on it, per theme; null when the owner typed none that holds. */
-export function heldAccent(owner: OwnerBrand | null): { light: { accent: string; fg: string }; dark: { accent: string; fg: string } } | null {
-  const held: HeldTheme = holdOwnerTheme(CLINIC_LOOK, { accent: owner?.accent ?? null, accentDark: owner?.accent_dark ?? null });
+export function heldAccent(owner: OwnerBrand | null, look: string | null = null): { light: { accent: string; fg: string }; dark: { accent: string; fg: string } } | null {
+  // Held to the grounds of the look worn: the practice's own, or one of its built-in looks.
+  const ground = isLook(look) ? LOOKS[look] : CLINIC_LOOK;
+  const held: HeldTheme = holdOwnerTheme(ground, { accent: owner?.accent ?? null, accentDark: owner?.accent_dark ?? null });
   if (held.accentPair === null) return null;
-  const fg = (theme: "light" | "dark") => held.tokens[theme]["--accent-fg"] ?? CLINIC_LOOK.tokens[theme]["--accent-fg"]!;
+  const fg = (theme: "light" | "dark") => held.tokens[theme]["--accent-fg"] ?? ground.tokens[theme]["--accent-fg"]!;
   return { light: { accent: held.accentPair.light, fg: fg("light") }, dark: { accent: held.accentPair.dark, fg: fg("dark") } };
 }
 
 /** The sheet that writes the held accent over the practice's own, on the patient side; null when there is none. */
-export function brandCss(owner: OwnerBrand | null): string | null {
-  const pair = heldAccent(owner);
+export function brandCss(owner: OwnerBrand | null, look: string | null = null): string | null {
+  const pair = heldAccent(owner, look);
   if (pair === null) return null;
   const one = (p: { accent: string; fg: string }) => `--rh-accent: ${p.accent}; --rh-accent-fg: ${p.fg};`;
   // On the root (every token reads the accent there), while the patient side is drawn: the demo's desk takes it out.
-  return [`:root:root { ${one(pair.light)} }`, `:root:root[data-theme="dark"] { ${one(pair.dark)} }`].join("\n");
+  // One step over a look's own dark block (`:root[data-look][data-theme="dark"]`), so the owner's accent wins there too.
+  return [`:root:root:root:root { ${one(pair.light)} }`, `:root:root:root:root[data-theme="dark"] { ${one(pair.dark)} }`].join("\n");
 }
 
 /** Write the brand's sheet into the page; the returned function takes it out again. */
-export function applyBrand(owner: OwnerBrand | null): () => void {
+export function applyBrand(owner: OwnerBrand | null, look: string | null = null): () => void {
   if (typeof document === "undefined") return () => {};
-  const css = brandCss(owner);
+  const css = brandCss(owner, look);
   if (css === null) return () => {};
   const style = document.createElement("style");
   style.dataset["brand"] = "clinic";

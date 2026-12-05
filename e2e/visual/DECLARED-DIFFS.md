@@ -64,3 +64,13 @@ Booking with a fee (`details`, `details-found`, `details-desk`, `details-first`,
 read: Terms · Privacy" above the press. `confirm` with a fee: the § 312i receipt line under the reference. Added
 (7): `legal-notice` (1280 light and dark, 390 Arabic), `legal-privacy` (1280, 390), `legal-terms` (1280, 390 German).
 Axe: nothing new (one heading-order hit in the first run, the text's `##` drawn as `h3`, fixed before the baselines).
+
+## A3 §8: the two built-in looks (tokens only)
+
+A practice picks a look on its settings (`look`: its own, Editorial, Clear; `styles/looks.css`), worn on
+`html[data-look]` while the patients' pages are drawn (never with a skin package, never on the desk). Only token values
+change: colours, shadows, corners, faces, and Clear's text scale (about 3 px up) and calmer weights. The patient side's
+headings now read `--font-heading` (`.rh-patient :where(h1, h2, h3)`): the practice's own is its text face, so none of
+its 61 shots moved (zero moved at the compare). Added (16): `editorial-*` and `clear-*` (find 1280 light and dark, 390
+Arabic; the booking form found, 390 light and dark; the confirmation 1280 light and dark; the legal notice 390
+Arabic). Axe green on all.

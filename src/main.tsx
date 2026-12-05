@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/rh.css";
+import "./styles/looks.css";
 
 import { I18nProvider, initialLocale, setHostLocale } from "./i18n/index.tsx";
 import { appName, setTenantCurrency, setTimezoneClaim } from "./i18n/ambient.ts";
@@ -325,6 +326,9 @@ async function bootDemo(): Promise<void> {
   demoTexts(db);
   // The reminders already due on the pinned morning have gone, as they would have on a real install.
   scanReminders(db);
+  // One of the practice's built-in looks, asked for by the address (`?look=clear`): as if the practice had picked it.
+  const askedLook = new URLSearchParams(window.location.search).get("look");
+  if ((askedLook === "editorial" || askedLook === "clear") && db.rows.settings[0] !== undefined) db.rows.settings[0].look = askedLook;
 
   const [{ setDeskReads, loadDesk, useDesk }, { setSink }, { setPatientsPort, loadCatalogue }] = await Promise.all([
     import("./state/desk.ts"),

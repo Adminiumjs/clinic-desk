@@ -241,6 +241,8 @@ export const TABLES: Table[] = [
       text("tagline", 60, "Tagline", opt),
       text("accent", 7, "Accent colour", opt),
       text("accent_dark", 7, "Accent colour, dark theme", opt),
+      // The look the patients' pages wear (tokens only): the practice's own (empty), Editorial or Clear.
+      choice("look", "Look", { rowan: "The practice’s own", editorial: "Editorial", clear: "Clear" }, opt),
       // Whether the practice treats consumers from the EU (the owner's yes or no, left unsaid by default), and `eu_on`,
       // worked out by Adminium on every write of the row: 1 while the EU's consumer parts show, empty while they do
       // not. The practice keeps no country, so an unsaid switch shows them (the legal kit's rule: a practice that has

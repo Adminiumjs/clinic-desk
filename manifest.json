@@ -521,6 +521,62 @@
             "nullable": true
           },
           {
+            "ref": "look",
+            "type": "enum",
+            "enum": [
+              "rowan",
+              "editorial",
+              "clear"
+            ],
+            "label": {
+              "en-US": "Look",
+              "de-DE": "Erscheinungsbild",
+              "fr-FR": "Apparence",
+              "da-DK": "Udseende",
+              "cs-CZ": "Vzhled",
+              "ar-EG": "المظهر",
+              "zh-CN": "外观",
+              "zh-TW": "外觀"
+            },
+            "nullable": true,
+            "rules": {
+              "enumLabels": {
+                "labels": {
+                  "rowan": {
+                    "en-US": "The practice’s own",
+                    "de-DE": "Das eigene der Praxis",
+                    "fr-FR": "Celle du cabinet",
+                    "da-DK": "Klinikkens eget",
+                    "cs-CZ": "Vlastní vzhled ordinace",
+                    "ar-EG": "الخاص بالعيادة",
+                    "zh-CN": "诊所自有",
+                    "zh-TW": "診所自有"
+                  },
+                  "editorial": {
+                    "en-US": "Editorial",
+                    "de-DE": "Editorial",
+                    "fr-FR": "Éditorial",
+                    "da-DK": "Redaktionel",
+                    "cs-CZ": "Redakční",
+                    "ar-EG": "تحريري",
+                    "zh-CN": "杂志风",
+                    "zh-TW": "雜誌風"
+                  },
+                  "clear": {
+                    "en-US": "Clear",
+                    "de-DE": "Klar",
+                    "fr-FR": "Clair",
+                    "da-DK": "Klar",
+                    "cs-CZ": "Jasný",
+                    "ar-EG": "واضح",
+                    "zh-CN": "清晰",
+                    "zh-TW": "清晰"
+                  }
+                }
+              }
+            }
+          },
+          {
             "ref": "sells_eu",
             "type": "bool",
             "nullable": true,
@@ -8681,6 +8737,10 @@
                 },
                 {
                   "column": "accent_dark"
+                },
+                {
+                  "column": "look",
+                  "control": "segmented"
                 }
               ]
             },
@@ -9445,6 +9505,7 @@
         "tagline",
         "accent",
         "accent_dark",
+        "look",
         "eu_on",
         "currency",
         "language",

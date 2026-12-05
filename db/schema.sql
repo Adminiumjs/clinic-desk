@@ -43,6 +43,7 @@ CREATE TABLE clinic_settings (
   tagline VARCHAR(60),
   accent VARCHAR(7),
   accent_dark VARCHAR(7),
+  look TEXT CHECK (look IN ('rowan', 'editorial', 'clear')),
   sells_eu BOOLEAN,
   eu_on INTEGER,
   currency VARCHAR(3) NOT NULL DEFAULT 'USD',
