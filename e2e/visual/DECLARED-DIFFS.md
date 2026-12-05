@@ -52,3 +52,15 @@ by the kit's `holdOwnerTheme` and written as `--rh-accent`/`--rh-accent-fg` whil
 ## A1 §6: Linux
 
 All 67 remade in the Playwright image on the PC (`--update-snapshots=all`), then compared without update: 67 passed.
+
+## LW §7: the practice's legal texts (band, pages, the booking's legal lines)
+
+The demo practice publishes sample texts (version 1, `src/demo/legal.ts`), so every patients' screen draws the legal
+band after the footer (Legal notice · Terms and conditions · Privacy; the terms because the sample practice has not
+said it sells outside the EU, so `eu_on` is 1, now worked out by the sample loader as Adminium does). Moved: every
+shot whose viewport reaches the footer (37 of A0's 67; the phone shots that end above the footer are unchanged).
+Booking with a fee (`details`, `details-found`, `details-desk`, `details-first`, `details-not-found`,
+`details-gone`): "How your contract is made" folded above the fee, the § 630c cost line under it, "Before you book,
+read: Terms · Privacy" above the press. `confirm` with a fee: the § 312i receipt line under the reference. Added
+(7): `legal-notice` (1280 light and dark, 390 Arabic), `legal-privacy` (1280, 390), `legal-terms` (1280, 390 German).
+Axe: nothing new (one heading-order hit in the first run, the text's `##` drawn as `h3`, fixed before the baselines).

@@ -50,7 +50,10 @@ import AxeBuilder from "@axe-core/playwright";
 import { contractLabelProblem } from "@adminiumjs/skin-kit";
 import { expect, test, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+
+import { build } from "esbuild";
 
 type Theme = "light" | "dark";
 type Lang = "en-US" | "ar-EG" | "de-DE";
@@ -76,6 +79,25 @@ const PHONE_DE = look("light", 390, "de-DE");
 const DEMO_START = Date.parse("2026-07-28T08:20:00Z");
 
 /** The page's handles, as `src/main.tsx` puts them on the window (the demo build only). */
+/**
+ * The kit's own checks of a drawn page (`@adminiumjs/skin-kit/testing`'s `contractButtonProblems` and
+ * `rulesScreenProblems`), bundled for the browser and run on the page itself: this host declares tier 1 (no DOM
+ * library among its dependencies), so the screens' real DOM in Chromium is where they run. A contract button inside a
+ * slot or carrying a skin class is refused, as are a slot inside a rules screen's main.
+ */
+const KIT_CHECKS = (async () => {
+  const dist = dirname(createRequire(import.meta.url).resolve("@adminiumjs/skin-kit"));
+  const out = await build({
+    stdin: { contents: `export { contractButtonProblems, rulesScreenProblems } from ${JSON.stringify(join(dist, "conformance.js"))};`, resolveDir: dist, loader: "js" },
+    bundle: true,
+    write: false,
+    format: "iife",
+    globalName: "__kitChecks",
+    platform: "browser",
+  });
+  return out.outputFiles[0]!.text;
+})();
+
 interface Clinic {
   card: { go(screen: string): void; play(id: string): void };
   t(key: string, vars?: Record<string, string | number>): string;
@@ -106,12 +128,12 @@ function seedRandom(): void {
 }
 
 /** A fresh practice in a look, opened on a patient screen as the address asks. */
-async function open(page: Page, l: Look, view: string): Promise<void> {
+async function open(page: Page, l: Look, view: string, legalPage?: string): Promise<void> {
   await page.setViewportSize({ width: l.width, height: HEIGHT[l.width] });
   await page.emulateMedia({ colorScheme: l.theme, reducedMotion: "reduce" });
   await page.clock.setFixedTime(DEMO_START);
   await page.addInitScript(seedRandom);
-  const q = new URLSearchParams({ persona: "patient", view, lang: l.lang, theme: l.theme });
+  const q = new URLSearchParams({ persona: "patient", view, lang: l.lang, theme: l.theme, ...(legalPage === undefined ? {} : { page: legalPage }) });
   await page.goto(`./?${q.toString()}`);
   await page.waitForFunction(() => (window as unknown as { __clinic?: unknown }).__clinic !== undefined);
   await expect(page.locator("main#main")).toBeVisible();
@@ -205,6 +227,8 @@ interface State {
   id: string;
   /** The patient screen the address opens. */
   view: string;
+  /** The legal page the `legal` screen opens. */
+  page?: string;
   /** What a patient (or the card) does once it is open. */
   drive?: (page: Page) => Promise<void>;
   /** The selector or heading key that proves the state was reached. */
@@ -339,6 +363,11 @@ const STATES: State[] = [
     proof: { h1: "faq.title" },
   },
   { id: "not-found", view: "notfound", proof: { h1: "pNotFound.title" }, more: [PHONE_AR] },
+  // The practice's legal pages (LW): the legal notice with its profession, the privacy notice with its block on health
+  // data, the terms with how the contract is made; the band after the footer links all three, the open one current.
+  { id: "legal-notice", view: "legal", page: "legal-notice", proof: '[data-legal="profession"]', more: [DARK, PHONE_AR] },
+  { id: "legal-privacy", view: "legal", page: "privacy", proof: '[data-legal="health-basis"]', more: [PHONE] },
+  { id: "legal-terms", view: "legal", page: "terms", proof: '[data-legal="contract-steps"]', more: [PHONE_DE] },
 ];
 
 // ── axe ─────────────────────────────────────────────────────────────────────
@@ -405,7 +434,7 @@ for (const state of STATES) {
           if (url.protocol !== "data:" && url.protocol !== "blob:" && url.host !== new URL(info.project.use.baseURL!).host) outside.push(r.url());
         });
 
-        await open(page, l, state.view);
+        await open(page, l, state.view, state.page);
         if (state.drive !== undefined) await state.drive(page);
         await expect(await proofOf(page, state.proof), `never reached ${JSON.stringify(state.proof)}`).toBeVisible({ timeout: 15_000 });
         await expect(page.locator(TOAST)).toHaveCount(0, { timeout: 10_000 });
@@ -419,6 +448,15 @@ for (const state of STATES) {
         // A rules screen carries no slot in its main: only the frame (announcement, header, footer) is a look's (tier B: every screen).
         expect(await page.locator("main [data-slot]").count(), "a slot inside a screen's main").toBe(0);
         expect(await page.locator("[data-legal] [data-slot], [data-slot] [data-legal]").count(), "a legal part inside a slot").toBe(0);
+
+        // The kit's own checks, on the drawn page: every contract button outside every slot with the kit's class and mark
+        // and no skin class, never the amount; no slot inside a rules screen's main.
+        await page.addScriptTag({ content: await KIT_CHECKS });
+        const kitProblems = await page.evaluate(() => {
+          const k = (window as unknown as { __kitChecks: { contractButtonProblems(r: ParentNode): string[]; rulesScreenProblems(r: ParentNode): string[] } }).__kitChecks;
+          return { contract: k.contractButtonProblems(document), rules: k.rulesScreenProblems(document) };
+        });
+        expect(kitProblems).toEqual({ contract: [], rules: [] });
 
         // Every contract button on the screen is the kit's locked one: its class and mark, outside every slot, never the amount.
         const contracts = await page.locator("[data-kit-contract]").evaluateAll((els) => els.map((e) => ({ kit: e.classList.contains("kit-contract"), inSlot: e.closest("[data-slot], [data-kit-slot]") !== null, words: (e.textContent ?? "").trim() })));
@@ -454,3 +492,26 @@ for (const state of STATES) {
     }
   });
 }
+
+// The kit's checks refuse what the lock does not cover: a contract button moved inside a slot, or one carrying a
+// skin's class. Proved on the booking form's own "Book and pay", changed in place after it is drawn (no shot).
+test("the kit's checks refuse a contract button inside a slot or carrying a skin class", async ({ page }) => {
+  await open(page, BASE, "find");
+  await details(page);
+  await page.addScriptTag({ content: await KIT_CHECKS });
+  const problems = await page.evaluate(() => {
+    const k = (window as unknown as { __kitChecks: { contractButtonProblems(r: ParentNode): string[] } }).__kitChecks;
+    const press = document.querySelector("[data-kit-contract]")!;
+    const before = k.contractButtonProblems(document);
+    press.classList.add("sk-btn");
+    const skinClass = k.contractButtonProblems(document);
+    press.classList.remove("sk-btn");
+    const slot = document.querySelector("[data-slot]")!;
+    slot.appendChild(press);
+    const inSlot = k.contractButtonProblems(document);
+    return { before, skinClass: skinClass.length, inSlot: inSlot.length };
+  });
+  expect(problems.before).toEqual([]);
+  expect(problems.skinClass).toBeGreaterThan(0);
+  expect(problems.inSlot).toBeGreaterThan(0);
+});

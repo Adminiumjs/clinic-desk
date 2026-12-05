@@ -68,7 +68,8 @@ export function LegalBlocks({ blocks }: { blocks: readonly Block[] }) {
       {blocks.map((block, i) => {
         switch (block.kind) {
           case "heading": {
-            const H = `h${String(Math.min(4, 1 + Math.max(1, block.level)))}` as "h2" | "h3" | "h4";
+            // "#" and "##" are the text's own parts, one under the page's title (h2); "###" a part of a part (h3).
+            const H = `h${String(Math.min(4, 1 + Math.max(1, block.level - 1)))}` as "h2" | "h3" | "h4";
             return <H key={i}>{block.text}</H>;
           }
           case "para":

@@ -36,6 +36,7 @@
  * this one to the same answers, and sample-drift.test.ts holds the column
  * list below to manifest.json.
  */
+import { euOn } from "@adminiumjs/legal-kit";
 import type { SampleBundle } from "./sample.ts";
 
 export type ResolvedRow = Record<string, unknown>;
@@ -288,6 +289,9 @@ export function resolveSample(bundle: SampleBundle, options: ResolveOptions): Re
 
 /** The totals a visit keeps, from every row that feeds them — last, as the loader does. */
 function settle(out: ResolvedSample): void {
+  // The settings' `eu_on`, worked out as Adminium does on every write of the row (legal-kit's rule, the practice
+  // keeping no country): 1 while the EU's consumer parts show, empty while they do not.
+  for (const row of out["settings"] ?? []) row["eu_on"] = euOn(row["sells_eu"] as boolean | null | undefined, null) ? 1 : null;
   // A payment's `kept`: what was taken, less what went back.
   for (const payment of out["payments"] ?? []) payment["kept"] = round2(Number(payment["amount"]) - Number(payment["refunded"] ?? 0));
   const sums = (table: string, column: string, only: (row: ResolvedRow) => boolean) => {
