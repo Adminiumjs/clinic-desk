@@ -142,7 +142,7 @@ export function Notice({ tone = "warn", id, children, style }: { tone?: "warn" |
 }
 
 /** The practice's phone number, in the design's mono. */
-export function Phone({ value, size = 12.5 }: { value: string; size?: number }) {
+export function Phone({ value, size = "calc(var(--text-xs) + 0.5px)" }: { value: string; size?: string }) {
   return <span style={mono(size, "var(--weight-semibold)", "var(--fg)")}>{value}</span>;
 }
 
@@ -257,7 +257,7 @@ export const timeChip: CSSProperties = {
   height: 38,
   paddingInline: 13,
   borderRadius: "calc(var(--radius-control) - 2px)",
-  border: "1px solid var(--border-strong)",
+  border: "1px solid var(--border-control)",
   background: "var(--surface)",
   cursor: "pointer",
   fontFamily: "var(--rh-mono)",

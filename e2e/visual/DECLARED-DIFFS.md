@@ -21,3 +21,14 @@ this one. The mono face has to be a token (a look may change it on a free screen
 plain "Book this time". Same size, place, colours and icon; the kit sets `letter-spacing: normal` on its words (the
 practice's button had `-.01em`), so the words are a few pixels wider. Moved (zero tolerance, the button's box only):
 `details`, `details-not-found`, `details-found` (all six looks), `details-desk` (three), `details-first` (two).
+
+## A1 §3: every control's own edge at 3:1 (comp map O1, ruled A)
+
+`--border-control` is `#84848f` light / `#8b8b96` dark (was `--border-strong` `#e2e2e8` / white 13%, 1.1–1.5:1; now
+3.28–3.70:1 light, 4.57–5.87:1 dark). Moved onto it: the header's theme button; every field (the lookups, the booking
+form's details, the visit's reason and the desk note, registering, the earlier-time list, reminders), the code step's
+six boxes, the unpressed chips and segments, the visit-type and clinician cards when not chosen, the days and times of
+Find a time, the time chips (the nearest times, a clinician's next three), the pay choice's ring. Kept: text buttons
+(their words identify them), cards, the pay choice's outer card, the rail, dashed empty states, dialogs. Scoped to the
+patient side (`.rh-patient`, drawing no box): the desk's shared fields, chips and icon buttons keep their old edge.
+Every state moves (the theme button is on every page); 29 past the 0.2% tolerance at A1's compare. Axe stays green.

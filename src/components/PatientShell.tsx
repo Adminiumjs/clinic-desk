@@ -140,7 +140,7 @@ export default function PatientShell({ children }: { children: ReactNode }) {
               onClick={() => useUi.setState({ theme: dark ? "light" : "dark" })}
               aria-label={dark ? t("pShell.light") : t("pShell.dark")}
               title={dark ? t("pShell.light") : t("pShell.dark")}
-              style={{ width: 33, height: 33, flexShrink: 0, borderRadius: "calc(var(--radius-control) - 2px)", border: "1px solid var(--border-strong)", background: "var(--surface)", color: "var(--fg-muted)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+              style={{ width: 33, height: 33, flexShrink: 0, borderRadius: "calc(var(--radius-control) - 2px)", border: "1px solid var(--border-control)", background: "var(--surface)", color: "var(--fg-muted)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
             >
               {dark ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
             </button>

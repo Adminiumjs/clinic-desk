@@ -139,7 +139,7 @@ export function CodeBoxes({
             height: 52,
             padding: 0,
             borderRadius: "var(--radius-control)",
-            border: `1px solid ${invalid ? "var(--danger)" : "var(--border-strong)"}`,
+            border: `1px solid ${invalid ? "var(--danger)" : "var(--border-control)"}`,
             background: "var(--surface-2)",
             textAlign: "center",
             fontFamily: "var(--rh-mono)",

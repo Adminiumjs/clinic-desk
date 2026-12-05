@@ -41,7 +41,7 @@ const areaStyle = {
   minHeight: 84,
   padding: "11px 12px",
   borderRadius: "var(--radius-control)",
-  border: "1px solid var(--border-strong)",
+  border: "1px solid var(--border-control)",
   background: "var(--surface-2)",
   color: "var(--fg)",
   fontSize: "var(--text-sm)",

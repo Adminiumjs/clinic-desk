@@ -248,7 +248,7 @@ function UpcomingCard({ v, nowMs, today }: { v: OwnVisit; nowMs: number; today: 
           ) : (
             <span style={{ maxWidth: "34ch", fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
               <Fill text={t("visits.ringToMove", { hours: num(settings.cancel_hours) })} name="phone">
-                <Phone value={settings.phone} size={12} />
+                <Phone value={settings.phone} size="var(--text-xs)" />
               </Fill>
             </span>
           )}

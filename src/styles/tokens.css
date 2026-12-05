@@ -36,7 +36,9 @@
   --font-sans: var(--font-text);
   --font-mono: var(--app-font-mono);
   /* ── plan 84: the shared token names, with the practice's own values (A1, 1:1 with the literals they replace) ── */
-  --border-control: var(--border-strong);
+  --border-control: #84848f;
+  /* A shared control's edge (a field, a chip, an icon button): the desk keeps its own, the patient side reads --border-control. */
+  --rh-control-edge: var(--border-strong);
   --accent-2: #191920;
   --accent-2-fg: #ffffff;
   --focus-ring: var(--accent);
@@ -107,9 +109,10 @@
     --accent: #5fb2e8;
     --accent-fg: #0f0f14;
     --accent-soft: rgba(95, 178, 232, 0.2);
+    --border-control: #8b8b96;
     --accent-2: #f4f4f6;
     --accent-2-fg: #0f0f14;
-    --shadow-color: rgba(0, 0, 0, 0.7);
+    --shadow-color: rgba(0, 0, 0, 0.6);
   }
 }
 
@@ -136,12 +139,21 @@
   --accent: #5fb2e8;
   --accent-fg: #0f0f14;
   --accent-soft: rgba(95, 178, 232, 0.2);
+  --border-control: #8b8b96;
   --accent-2: #f4f4f6;
   --accent-2-fg: #0f0f14;
-  --shadow-color: rgba(0, 0, 0, 0.7);
+  --shadow-color: rgba(0, 0, 0, 0.6);
+}
+
+/* The patient side (`App.tsx`'s `.rh-patient`, drawing no box): every control's own edge at 3:1 (comp map O1). */
+.rh-patient {
+  --rh-control-edge: var(--border-control);
 }
 
 /* A rules screen's figures are in the practice's own mono, whatever the look. */
 .rh-rules {
   --rh-mono: var(--app-font-mono);
+}
+.rh-patient {
+  display: contents;
 }

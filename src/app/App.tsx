@@ -127,15 +127,21 @@ function PatientSide() {
   const view = useUi((s) => s.view);
   const closed = usePatients((s) => s.catalogue?.settings?.online_booking_on === false);
   // Online booking switched off at the desk: the whole side is one page saying so.
-  if (closed) return <BookingClosed />;
+  // `.rh-patient` draws no box: it scopes the patient side's own tokens (every control's edge at 3:1).
+  if (closed)
+    return (
+      <div className="rh-patient">
+        <BookingClosed />
+      </div>
+    );
   const Screen = (PATIENT_SCREENS as Partial<Record<string, ComponentType>>)[view] ?? PatientNotFound;
   return (
-    <>
+    <div className="rh-patient">
       <PatientShell>
         <Screen />
       </PatientShell>
       <PatientOverlays />
-    </>
+    </div>
   );
 }
 

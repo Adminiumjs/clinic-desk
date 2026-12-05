@@ -223,7 +223,7 @@ function DayButton({ d, on, onPick }: { d: DayState; on: boolean; onPick: () => 
         padding: "9px 8px",
         borderRadius: "var(--radius-control)",
         cursor: shut ? "default" : "pointer",
-        border: `1px solid ${on ? "transparent" : "var(--border)"}`,
+        border: `1px solid ${on ? "transparent" : "var(--border-control)"}`,
         background: on ? "var(--accent)" : shut ? "var(--surface-2)" : "var(--surface)",
       }}
     >
@@ -264,7 +264,7 @@ function SlotButton({ s, day, minutes, on, onPick }: { s: SlotView; day: Day; mi
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        border: `1px ${dashed ? "dashed" : "solid"} ${on ? "transparent" : "var(--border-strong)"}`,
+        border: `1px ${dashed ? "dashed" : "solid"} ${on ? "transparent" : "var(--border-control)"}`,
         background: bg,
         fontFamily: "var(--rh-mono)",
         fontSize: "var(--text-sm)",

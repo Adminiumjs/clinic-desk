@@ -129,7 +129,7 @@ export const chipStyle = (on: boolean): CSSProperties => ({
   fontSize: "calc(var(--text-xs) + 0.5px)",
   fontWeight: "var(--weight-bold)",
   whiteSpace: "nowrap",
-  border: `1px solid ${on ? "transparent" : "var(--border-strong)"}`,
+  border: `1px solid ${on ? "transparent" : "var(--rh-control-edge)"}`,
   background: on ? "var(--accent)" : "var(--surface)",
   color: on ? "var(--accent-fg)" : "var(--fg-muted)",
 });
@@ -139,7 +139,7 @@ export const fieldStyle = (isMono = false): CSSProperties => ({
   height: 40,
   paddingInline: 12,
   borderRadius: "calc(var(--radius-control) - 1px)",
-  border: "1px solid var(--border-strong)",
+  border: "1px solid var(--rh-control-edge)",
   background: "var(--surface-2)",
   color: "var(--fg)",
   fontSize: "var(--text-sm)",
@@ -177,7 +177,7 @@ export const iconBtnStyle: CSSProperties = {
   height: 32,
   flexShrink: 0,
   borderRadius: "calc(var(--radius-control) - 3px)",
-  border: "1px solid var(--border-strong)",
+  border: "1px solid var(--rh-control-edge)",
   background: "var(--surface)",
   color: "var(--fg-muted)",
   display: "flex",
@@ -556,7 +556,7 @@ export function Sheet({
   width = 460,
   tone = "accent",
   lead,
-  titleSize = 16.5,
+  titleSize = "calc(var(--text-lg) - 0.5px)",
   subStyle,
 }: {
   icon: LucideIcon;
@@ -568,7 +568,7 @@ export function Sheet({
   tone?: Tone;
   /** Drawn in place of the icon tile (a person's initials). */
   lead?: ReactNode;
-  titleSize?: number;
+  titleSize?: number | string;
   /** The line under the title, restyled (a reference in mono). */
   subStyle?: CSSProperties;
 }) {

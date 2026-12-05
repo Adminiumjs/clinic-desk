@@ -72,7 +72,7 @@ export function PayChoices({ choice, onChoice }: { choice: PayChoice; onChoice: 
                 flexShrink: 0,
                 marginBlockStart: 2,
                 borderRadius: "50%",
-                border: `2px solid ${on ? "var(--accent)" : "var(--border-strong)"}`,
+                border: `2px solid ${on ? "var(--accent)" : "var(--border-control)"}`,
                 boxShadow: on ? "inset 0 0 0 3px var(--surface), inset 0 0 0 8px var(--accent)" : "none",
               }}
             />
