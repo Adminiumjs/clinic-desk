@@ -46,7 +46,7 @@ on:
   workflow_dispatch:
 
 env:
-  ADMINIUM_REF: v0.3.76
+  ADMINIUM_REF: v0.3.91
   ADD_ONS_REF: v1.0.37
   # What the update starts from: the released app, and the Adminium it was released for.
   FROM_VERSION: 0.3.1
@@ -90,6 +90,12 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # The pin is the floor: a pull request that raises one and not the other fails here.
+      - name: The Adminium pin is the manifest's floor
+        run: |
+          floor=$(node -p "require('./manifest.json').compatibility.minAdminiumVersion")
+          test "v$floor" = "$ADMINIUM_REF" || { echo "manifest.json floors on $floor, the contract pins $ADMINIUM_REF" >&2; exit 1; }
 
       - name: Check out Adminium
         uses: actions/checkout@v4

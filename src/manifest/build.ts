@@ -52,9 +52,13 @@ export const VERSION = "0.3.5";
  * stands, read by the patient (0.3.61); and a booking door open only while the
  * practice takes payments online (0.3.62); and texts — text templates, an
  * outbox kind sent as a text to the patient's mobile, a public box for a yes
- * to texts, a person known by their number, and replies switched off (0.3.76).
+ * to texts, a person known by their number, and replies switched off (0.3.76);
+ * and a look of the practice's own: the skin a frontend names, its slots and
+ * hosts (0.3.82), the legal texts an install keeps and a booking placed under
+ * them (0.3.86, 0.3.89), and the customer side's gate and its served surface
+ * (0.3.91).
  */
-export const MIN_ADMINIUM = "0.3.76";
+export const MIN_ADMINIUM = "0.3.91";
 
 const ENV = {
   VITE_ADMINIUM_API_BASE_URL: { required: false, example: "https://admin.example.com" },

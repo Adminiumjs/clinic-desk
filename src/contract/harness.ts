@@ -290,6 +290,8 @@ export async function boot(engine: Engine, port: number, now: number, database: 
     // developer's server is told to run it by name. Without it, Invoices' receipt
     // is never made for the app. Ignored in production.
     ADMINIUM_ADD_ON_DEV_TRUST: "inventory,invoices,holiday-calendars",
+    // Adminium 0.3.67 refuses DEV_TRUST unless the server runs as test or development.
+    NODE_ENV: process.env.NODE_ENV ?? "test",
     E2E_ENGINE: engine,
     E2E_PORT: String(port),
     E2E_SMTP_PORT: String(port + 1),

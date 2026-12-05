@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@adminiumjs/legal-kit": "^0.3.91",
-    "@adminiumjs/public-client": "^0.3.76",
+    "@adminiumjs/public-client": "^0.3.91",
     "@adminiumjs/skin-kit": "^0.3.91",
     "lucide-react": "^0.462.0",
     "react": "^19.0.0",
