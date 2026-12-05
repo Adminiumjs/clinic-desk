@@ -25,6 +25,7 @@ export const EMAIL_TRANSLATIONS: Record<Exclude<Tag, "en-US">, EmailWords> = {
       manage: "Meine Termine ansehen",
       cancel: "Bis {{practice.cancel_hours}} Stunden vorher können Sie ohne Gebühr umbuchen oder absagen.",
       fee: "Die Gebühr von {{appointment.fee}} zahlen Sie an der Anmeldung.",
+      legalVersion: "Für diese Buchung gelten die Rechtstexte in Version {{appointment.legal.version}}.",
       footer: FOOT,
     },
     reminder: {
@@ -116,6 +117,7 @@ export const EMAIL_TRANSLATIONS: Record<Exclude<Tag, "en-US">, EmailWords> = {
       manage: "Voir mes rendez-vous",
       cancel: "Modification ou annulation sans frais jusqu’à {{practice.cancel_hours}} heures avant.",
       fee: "Le montant de {{appointment.fee}} est à régler à l’accueil.",
+      legalVersion: "Les textes juridiques applicables à cette réservation sont ceux de la version {{appointment.legal.version}}.",
       footer: FOOT,
     },
     reminder: {
@@ -207,6 +209,7 @@ export const EMAIL_TRANSLATIONS: Record<Exclude<Tag, "en-US">, EmailWords> = {
       manage: "Se mine aftaler",
       cancel: "Du kan ændre eller aflyse uden gebyr indtil {{practice.cancel_hours}} timer før.",
       fee: "{{appointment.fee}} betales i receptionen.",
+      legalVersion: "De juridiske tekster, der gælder for denne booking, er version {{appointment.legal.version}}.",
       footer: FOOT,
     },
     reminder: {
@@ -298,6 +301,7 @@ export const EMAIL_TRANSLATIONS: Record<Exclude<Tag, "en-US">, EmailWords> = {
       manage: "Zobrazit moje termíny",
       cancel: "Termín můžete bez poplatku změnit nebo zrušit nejpozději {{practice.cancel_hours}} hodin předem.",
       fee: "Částku {{appointment.fee}} uhradíte na recepci.",
+      legalVersion: "Pro tuto rezervaci platí právní texty ve verzi {{appointment.legal.version}}.",
       footer: FOOT,
     },
     reminder: {
@@ -389,6 +393,7 @@ export const EMAIL_TRANSLATIONS: Record<Exclude<Tag, "en-US">, EmailWords> = {
       manage: "عرض مواعيدي",
       cancel: "يمكنكم التعديل أو الإلغاء دون أي رسوم حتى {{practice.cancel_hours}} ساعة قبل الموعد.",
       fee: "يُدفع مبلغ {{appointment.fee}} في الاستقبال.",
+      legalVersion: "النصوص القانونية التي تسري على هذا الحجز هي الإصدار {{appointment.legal.version}}.",
       footer: FOOT,
     },
     reminder: {
@@ -480,6 +485,7 @@ export const EMAIL_TRANSLATIONS: Record<Exclude<Tag, "en-US">, EmailWords> = {
       manage: "查看我的预约",
       cancel: "就诊前{{practice.cancel_hours}}小时以前更改或取消，不收取任何费用。",
       fee: "费用{{appointment.fee}}请在前台支付。",
+      legalVersion: "本次预约适用的法律文本为第 {{appointment.legal.version}} 版。",
       footer: FOOT,
     },
     reminder: {
@@ -571,6 +577,7 @@ export const EMAIL_TRANSLATIONS: Record<Exclude<Tag, "en-US">, EmailWords> = {
       manage: "查看我的預約",
       cancel: "看診前{{practice.cancel_hours}}小時以前更改或取消，不收取任何費用。",
       fee: "費用{{appointment.fee}}請於櫃台支付。",
+      legalVersion: "本次預約適用的法律文本為第 {{appointment.legal.version}} 版。",
       footer: FOOT,
     },
     reminder: {

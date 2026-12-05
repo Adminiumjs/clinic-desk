@@ -23,6 +23,7 @@
  * No "Add to calendar" button: mail cannot build the calendar file, and the
  * confirmation page has one. One palette: the renderer draws one.
  */
+import { LEGAL_EMAIL_WORDS } from "@adminiumjs/legal-kit";
 import type { Tag } from "./labels.ts";
 import { EMAIL_TRANSLATIONS } from "./email-words.ts";
 
@@ -41,6 +42,8 @@ export interface ConfirmationWords {
   manage: string;
   cancel: string;
   fee: string;
+  /** The version of the practice's legal texts the booking was placed under (Adminium 0.3.86+): sent only with one. */
+  legalVersion: string;
   footer: string;
 }
 export interface ReminderWords {
@@ -150,6 +153,7 @@ export const EMAIL_EN: EmailWords = {
     manage: "See my visits",
     cancel: "No charge to change or cancel until {{practice.cancel_hours}} hours before.",
     fee: "{{appointment.fee}} is payable at the desk.",
+    legalVersion: "The legal texts that apply to this booking are version {{appointment.legal.version}}.",
     footer: FOOT,
   },
   paidAhead: {
@@ -239,7 +243,27 @@ interface Content {
   footer: string;
 }
 
-function confirmation(w: ConfirmationWords, fee: string = w.fee): Content {
+/**
+ * What a booking's confirmation carries below it, for a booking placed under a version of the practice's legal texts
+ * (each block sent only with one: a visit booked before the practice kept its texts with Adminium gets none): the
+ * kit's line that this mail confirms the contract and is worth keeping (a treatment contract carries no right of
+ * withdrawal), the terms of that version (left out while there are none), and which version it was. Every copy of
+ * the template must carry them (`mustCarry`): an edited copy that drops one gets the app's own back.
+ */
+const LEGAL_BLOCKS = ["keep-it", "terms-title", "terms", "legal-version"];
+function legalBlocks(w: ConfirmationWords, tag: Tag): Block[] {
+  const kit = LEGAL_EMAIL_WORDS[tag as keyof typeof LEGAL_EMAIL_WORDS];
+  const version = { var: "appointment.legal.version" };
+  const terms = { var: "appointment.legal.terms" };
+  return [
+    { block: "email.text", id: "keep-it", data: { paras: [kit.keepItNoWithdrawal] }, showWhen: version },
+    { block: "email.heading", id: "terms-title", data: { text: kit.termsTitle, level: 2 }, showWhen: terms },
+    { block: "email.text", id: "terms", data: { paras: ["{{appointment.legal.terms}}"] }, showWhen: terms },
+    { block: "email.text", id: "legal-version", data: { paras: [w.legalVersion] }, showWhen: version },
+  ];
+}
+
+function confirmation(w: ConfirmationWords, tag: Tag, fee: string = w.fee): Content {
   return {
     subject: w.subject,
     preheader: w.preheader,
@@ -252,14 +276,15 @@ function confirmation(w: ConfirmationWords, fee: string = w.fee): Content {
       { block: "email.quote", id: "reason", data: { text: "{{appointment.reason}}" } },
       button("manage", w.manage, "{{manage_url}}"),
       para("notes", w.cancel, fee),
+      ...legalBlocks(w, tag),
     ],
     footer: w.footer,
   };
 }
 
 /** The same confirmation, for a visit the patient paid for as they booked: the fee is said as paid. */
-function paidAhead(w: EmailWords): Content {
-  return confirmation(w.confirmation, w.paidAhead.paid);
+function paidAhead(w: EmailWords, tag: Tag): Content {
+  return confirmation(w.confirmation, tag, w.paidAhead.paid);
 }
 
 /**
@@ -350,8 +375,8 @@ function receipt(w: ReceiptWords): Content {
 }
 
 /** Each email's layout, by the words it reads: most read their own; the paid confirmation reads the confirmation's too. */
-const LAYOUTS: Record<keyof EmailWords, (w: EmailWords) => Content> = {
-  confirmation: (w) => confirmation(w.confirmation),
+const LAYOUTS: Record<keyof EmailWords, (w: EmailWords, tag: Tag) => Content> = {
+  confirmation: (w, tag) => confirmation(w.confirmation, tag),
   reminder: (w) => reminder(w.reminder),
   missed: (w) => missed(w.missed),
   recall: (w) => recall(w.recall),
@@ -372,8 +397,8 @@ const KEYS: Record<keyof EmailWords, string> = {
   receipt: "clinic-receipt",
 };
 const VARS: Record<keyof EmailWords, string[]> = {
-  confirmation: ["recipient.first_name", "appointment.ref", "appointment.starts_at", "appointment.time_range", "appointment.minutes", "appointment.reason", "appointment.fee", "clinician.name", "clinician.short_name", "clinician.role_label", "visit_type.name", "practice.address", "practice.cancel_hours", "manage_url"],
-  paidAhead: ["recipient.first_name", "appointment.ref", "appointment.starts_at", "appointment.time_range", "appointment.minutes", "appointment.reason", "appointment.paid", "clinician.name", "clinician.short_name", "clinician.role_label", "visit_type.name", "practice.address", "practice.cancel_hours", "manage_url"],
+  confirmation: ["appointment.legal.version", "appointment.legal.terms", "recipient.first_name", "appointment.ref", "appointment.starts_at", "appointment.time_range", "appointment.minutes", "appointment.reason", "appointment.fee", "clinician.name", "clinician.short_name", "clinician.role_label", "visit_type.name", "practice.address", "practice.cancel_hours", "manage_url"],
+  paidAhead: ["appointment.legal.version", "appointment.legal.terms", "recipient.first_name", "appointment.ref", "appointment.starts_at", "appointment.time_range", "appointment.minutes", "appointment.reason", "appointment.paid", "clinician.name", "clinician.short_name", "clinician.role_label", "visit_type.name", "practice.address", "practice.cancel_hours", "manage_url"],
   balance: ["appointment.ref", "appointment.balance", "appointment.starts_at", "clinician.name", "visit_type.name", "pay_url"],
   reminder: ["appointment.ref", "appointment.starts_at", "clinician.name", "clinician.short_name", "clinician.role_label", "practice.address", "practice.phone", "manage_url"],
   missed: ["appointment.starts_at", "clinician.short_name", "practice.phone", "booking_url"],
@@ -400,6 +425,7 @@ export function emailTemplates(): unknown[] {
     name: Object.fromEntries(Object.entries(words).map(([tag, w]) => [tag, w[kind].name])),
     vars: VARS[kind],
     ...(ATTACH[kind] === undefined ? {} : { attach: ATTACH[kind] }),
-    locales: Object.fromEntries(Object.entries(words).map(([tag, w]) => [tag, LAYOUTS[kind](w)])),
+    ...(kind === "confirmation" || kind === "paidAhead" ? { mustCarry: LEGAL_BLOCKS } : {}),
+    locales: Object.fromEntries(Object.entries(words).map(([tag, w]) => [tag, LAYOUTS[kind](w, tag as Tag)])),
   }));
 }
