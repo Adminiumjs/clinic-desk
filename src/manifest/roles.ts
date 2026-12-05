@@ -166,6 +166,8 @@ export const ROLES = [
       HOLIDAY_SETTINGS,
       // Gives back what patients paid online for the practice's own visits (the install review shows it, and may untick it).
       "payments:@:refund",
+      // The practice's own legal texts and business in Adminium's Studio (this install's, never another's).
+      "legal:@:edit",
     ],
     tables: STOCK_RECORDING,
   },

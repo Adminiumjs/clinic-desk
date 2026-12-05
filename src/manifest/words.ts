@@ -62,6 +62,10 @@ export const WORDS: Record<string, Translation> = {
   "Logo": { "de-DE": "Logo", "fr-FR": "Logo", "da-DK": "Logo", "cs-CZ": "Logo", "ar-EG": "الشعار", "zh-CN": "标志", "zh-TW": "標誌" },
   "Tagline": { "de-DE": "Slogan", "fr-FR": "Accroche", "da-DK": "Slogan", "cs-CZ": "Slogan", "ar-EG": "العبارة التعريفية", "zh-CN": "标语", "zh-TW": "標語" },
   "Accent colour": { "de-DE": "Akzentfarbe", "fr-FR": "Couleur d’accent", "da-DK": "Accentfarve", "cs-CZ": "Barva zvýraznění", "ar-EG": "لون التمييز", "zh-CN": "强调色", "zh-TW": "強調色" },
+  // Adminium's legal texts store (0.3.86): the version a booking was placed under, and when it was accepted.
+  "Legal texts version": { "de-DE": "Version der Rechtstexte", "fr-FR": "Version des textes juridiques", "da-DK": "Version af de juridiske tekster", "cs-CZ": "Verze právních textů", "ar-EG": "إصدار النصوص القانونية", "zh-CN": "法律文本版本", "zh-TW": "法律文本版本" },
+  "Terms accepted": { "de-DE": "AGB angenommen", "fr-FR": "Conditions acceptées", "da-DK": "Betingelser accepteret", "cs-CZ": "Podmínky přijaty", "ar-EG": "تم قبول الشروط", "zh-CN": "已接受条款", "zh-TW": "已接受條款" },
+  "Legal texts version assumed": { "de-DE": "Version der Rechtstexte angenommen", "fr-FR": "Version des textes juridiques supposée", "da-DK": "Version af de juridiske tekster antaget", "cs-CZ": "Verze právních textů předpokládána", "ar-EG": "إصدار النصوص القانونية مفترض", "zh-CN": "法律文本版本为推定", "zh-TW": "法律文本版本為推定" },
   "Accent colour, dark theme": { "de-DE": "Akzentfarbe, dunkles Design", "fr-FR": "Couleur d’accent, thème sombre", "da-DK": "Accentfarve, mørkt tema", "cs-CZ": "Barva zvýraznění, tmavý motiv", "ar-EG": "لون التمييز، المظهر الداكن", "zh-CN": "强调色（深色主题）", "zh-TW": "強調色（深色主題）" },
   "Privacy notice link": { "de-DE": "Link zur Datenschutzerklärung", "fr-FR": "Lien vers la politique de confidentialité", "da-DK": "Link til privatlivspolitik", "cs-CZ": "Odkaz na zásady ochrany osobních údajů", "ar-EG": "رابط إشعار الخصوصية", "zh-CN": "隐私声明链接", "zh-TW": "隱私權聲明連結" },
   "Currency": { "de-DE": "Währung", "fr-FR": "Devise", "da-DK": "Valuta", "cs-CZ": "Měna", "ar-EG": "العملة", "zh-CN": "货币", "zh-TW": "貨幣" },

@@ -36,6 +36,8 @@ export const COLUMN_KINDS: Readonly<Record<TableRef, Readonly<Record<string, Kin
     auto_refund: "bool",
     supplies_place_id: "int",
     texts_on: "bool",
+    sells_eu: "bool",
+    eu_on: "int",
   },
   opening_hours: { id: "int", open: "bool" },
   clinicians: { id: "int", bookable_online: "bool", active: "bool", position: "int" },
@@ -49,6 +51,7 @@ export const COLUMN_KINDS: Readonly<Record<TableRef, Readonly<Record<string, Kin
   appointments: {
     id: "int",
     texts_ok: "bool",
+    legal_assumed: "bool",
     patient_id: "int",
     new_born_on: "day",
     clinician_id: "int",

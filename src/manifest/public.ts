@@ -31,6 +31,12 @@ import { TEXT_BOX_VERSION, boxWording } from "./texts.ts";
 
 const setting = (column: string) => ({ table: "settings", column });
 
+/**
+ * A booking's column for the version of the legal texts its patient was shown (`tables.ts`): sent with the booking only
+ * where the install's config names it for that door, so an install still on 0.3.5 takes none.
+ */
+const LEGAL_VERSION = "legal_version";
+
 /** The words beside the box, as Adminium's text consent log keeps them with each answer. */
 const textWording = () => ({ version: TEXT_BOX_VERSION, text: boxWording() });
 
@@ -67,6 +73,9 @@ export const PUBLIC_ACCESS = [
       "tagline",
       "accent",
       "accent_dark",
+      // Whether the EU's consumer parts show (Adminium works it out from the owner's switch): the terms' link. An
+      // install that serves none reads as on.
+      "eu_on",
       "currency",
       "language",
       "slot_minutes",
@@ -162,6 +171,7 @@ export const PUBLIC_ACCESS = [
       "new_email",
       "language",
       "texts_ok",
+      LEGAL_VERSION,
     ],
     // A first visit's box for texts: the yes is kept for the mobile typed beside it, on the visit until the desk accepts it.
     textConsent: { column: "texts_ok", phone: "new_mobile", class: "service", wording: textWording() },
@@ -280,7 +290,7 @@ export const PUBLIC_ACCESS = [
     table: "appointments",
     methods: ["POST"],
     select: ["id", "ref", "starts_at", "minutes", "clinician_id", "status", "fee"],
-    writable: ["visit_type_id", "clinician_id", "starts_at", "reason", "desk_note", "language"],
+    writable: ["visit_type_id", "clinician_id", "starts_at", "reason", "desk_note", "language", LEGAL_VERSION],
     defaults: { status: "paying", channel: "online" },
     claimedBy: { table: "patients", column: "patient_id" },
     sensitive: false,

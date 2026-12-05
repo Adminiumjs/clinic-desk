@@ -117,7 +117,9 @@ const PAYING_COLUMNS: Record<string, string[]> = {
 };
 /** The practice's brand on the patients' pages (plan 84): a logo, a tagline, an accent per theme. */
 const BRAND_COLUMNS: Record<string, string[]> = { settings: ["accent", "accent_dark", "logo", "tagline"] };
-const NEW_COLUMNS = merged(BEFORE_PAYING ? PAYING_COLUMNS : {}, TEXT_COLUMNS, BRAND_COLUMNS);
+/** 0.3.6's legal texts: the EU switch and what it works out, and the version a booking was placed under. */
+const LEGAL_COLUMNS: Record<string, string[]> = { settings: ["eu_on", "sells_eu"], appointments: ["legal_assumed", "legal_version", "terms_accepted_at"] };
+const NEW_COLUMNS = merged(BEFORE_PAYING ? PAYING_COLUMNS : {}, TEXT_COLUMNS, BRAND_COLUMNS, LEGAL_COLUMNS);
 /** The enums this build widens, and only these: each keeps every value it had. */
 const WIDER_ENUMS: Record<string, string[]> = BEFORE_PAYING ? { appointments: ["status"], payments: ["method"], messages: ["kind"] } : { messages: ["kind"] };
 

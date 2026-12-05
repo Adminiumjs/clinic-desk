@@ -65,7 +65,23 @@ export const MIN_ADMINIUM = "0.3.91";
  * served beside its `index.html`): a practice's own skin package written for
  * it draws the announcement, the header and the footer (tier B).
  */
-export const SKIN_CONTRACT = "1.0";
+export const SKIN_CONTRACT = "1.1";
+
+/**
+ * The legal texts the patients' pages show, kept by Adminium per install (0.3.86+), written in Studio › Legal texts:
+ * a legal notice and a privacy notice, needed wherever the practice is, and the practice's terms, needed only while
+ * the pages show the EU's consumer parts (`eu_on`, worked out from "Treats consumers from the EU"; owner 2026-12-04).
+ * Treatment contracts carry no right of withdrawal (section 312(2) no. 7 BGB): no withdrawal text. The business is the
+ * practice's own settings while the owner has named none in Studio, never another install's; its profession (title,
+ * chamber, where granted, its rules) is written in Studio and drawn on the legal notice. 0.3.5 kept no legal text of
+ * its own (only a link to a privacy notice elsewhere, `privacy_link`), so there is nothing to import.
+ */
+export const LEGAL = {
+  kinds: ["legal_notice", "privacy", "terms"],
+  whenEu: ["terms"],
+  eu: { table: "settings", column: "eu_on" },
+  identity: { table: "settings", name: "practice_name", address: ["address"], email: "email", phone: "phone" },
+};
 
 const ENV = {
   VITE_ADMINIUM_API_BASE_URL: { required: false, example: "https://admin.example.com" },
@@ -152,6 +168,9 @@ export function buildManifest(): Record<string, unknown> {
     textReplies: TEXT_REPLIES,
     payments: PAYMENTS,
     documents: DOCUMENTS,
+    // The practice's legal texts, kept by Adminium per install: shown on the patients' band and pages, and the version
+    // a patient was shown kept on their booking (`tables.ts`).
+    legal: LEGAL,
     sampleData: { file: "seeds/clinic.sample.json", addOns: { inventory: { file: "seeds/clinic.inventory.sample.json" } } },
   };
 }
