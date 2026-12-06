@@ -50,6 +50,8 @@ env:
   ADD_ONS_REF: v1.0.37
   # What the update starts from: the released app, and the Adminium it was released for.
   FROM_VERSION: 0.3.1
+  # The last release: one of two practices on one server stays on it (multi-install.test.ts).
+  LAST_VERSION: 0.3.5
   FROM_REF: v0.3.20
 
 jobs:
@@ -137,6 +139,10 @@ jobs:
       - name: Fetch the released package
         run: curl -fsSL "https://downloads.adminium.dev/apps/clinic/clinic-${FROM_VERSION}.tgz" -o "$RUNNER_TEMP/clinic-${FROM_VERSION}.tgz"
 
+      # The last release as it shipped: the two-install proof keeps one practice on it.
+      - name: Fetch the last release
+        run: curl -fsSL "https://downloads.adminium.dev/apps/clinic/clinic-${LAST_VERSION}.tgz" -o "$RUNNER_TEMP/clinic-${LAST_VERSION}.tgz"
+
       # The Holiday calendars a practice had with the released version: the add-on's own published package.
       - name: Fetch the add-on the practice had before the update
         run: |
@@ -158,6 +164,12 @@ jobs:
       - name: Types
         run: npx tsc -b
 
+      # The skins and two-install proofs open the built patients' side in Chromium.
+      - name: Build the surfaces, and a browser
+        run: |
+          npm run build:surface
+          npx playwright install --with-deps chromium
+
       - name: The suite, with the contract on three engines
         env:
           ADMINIUM_REPO: ${{ runner.temp }}/adminium-product
@@ -166,6 +178,7 @@ jobs:
           CONTRACT_FROM_ADMINIUM: ${{ runner.temp }}/adminium-from
           CONTRACT_FROM_TARBALL: ${{ runner.temp }}/clinic-${{ env.FROM_VERSION }}.tgz
           CONTRACT_FROM_ADD_ONS: ${{ runner.temp }}/add-ons-from
+          CONTRACT_LAST_TARBALL: ${{ runner.temp }}/clinic-${{ env.LAST_VERSION }}.tgz
           TEST_POSTGRES_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
           TEST_MYSQL_URL: mysql://root@127.0.0.1:3306
         run: npx vitest run

@@ -79,6 +79,8 @@ interface SinkMessage {
 const why = missing();
 if (why !== null && process.env["ADMINIUM_REQUIRE_CONTRACT"] === "1") throw new Error(`the contract must run here, and cannot: ${why}`);
 const PORT_BASE = Number(process.env["CONTRACT_PORT_BASE"] ?? 4941);
+/** A run's own databases beside another lane's on one machine (`_p25c`). */
+const SUFFIX = process.env["CONTRACT_DB_SUFFIX"] ?? "";
 const ADMIN = { email: process.env["E2E_ADMIN_EMAIL"] ?? "e2e@adminium.local", password: process.env["E2E_ADMIN_PASSWORD"] ?? "adminium-e2e-password" };
 const LETTERHEAD = { business_name: "Rowan Health", business_lines: ["14 Rowan Street", "Leeds LS2 7AB"] };
 /** A patient's address that is not reserved for examples, so the sender really sends to it. */
@@ -247,7 +249,7 @@ describe.skipIf(why !== null)(`the contract with a built Adminium${why === null 
         const sample = resolveSample(bundleJson as never, { now: DEMO_START, zone: DEMO_ZONE, locale: "en-US" });
 
         beforeAll(async () => {
-          at = await start(engine, PORT_BASE, `cd_contract_${engine}`);
+          at = await start(engine, PORT_BASE, `cd_contract_${engine}${SUFFIX}`);
         }, 240_000);
         afterAll(async () => {
           await at?.server.stop();
@@ -897,7 +899,7 @@ describe.skipIf(why !== null)(`the contract with a built Adminium${why === null 
         let at: Install;
 
         beforeAll(async () => {
-          at = await start(engine, PORT_BASE + 4, `cd_contract_up_${engine}`);
+          at = await start(engine, PORT_BASE + 4, `cd_contract_up_${engine}${SUFFIX}`);
         }, 240_000);
         afterAll(async () => {
           await at?.server.stop();
@@ -949,10 +951,11 @@ describe.skipIf(why !== null)(`the contract with a built Adminium${why === null 
           expect([widening.status, widening.code, widening.details["reason"]]).toEqual([422, "VALIDATION_FAILED", "PUBLIC_WIDER"]);
           const wider = widening.details["publicWider"] as { ref: string; columns: string[]; methods: string[]; rows: boolean }[];
           // And the practice's settings: whether a patient may pay as they book, whether a cancel in time goes back by
-          // itself, and whether the practice sends visit texts (the box shows only then).
+          // itself, and whether the practice sends visit texts (the box shows only then); and its look on the patients'
+          // pages (its logo, line and accent pair, the built-in look it picked) and whether the EU's parts show.
           expect(wider.map((entry) => [entry.ref, [...entry.methods].sort(), [...entry.columns].sort(), entry.rows]).sort((a, b) => String(a[0]).localeCompare(String(b[0])))).toEqual([
             ["clinic_appointments_verified", [], ["paid", "refunded"], false],
-            [expect.stringMatching(/^clinic_settings/), [], ["auto_refund", "pay_ahead", "texts_on"], false],
+            [expect.stringMatching(/^clinic_settings/), [], ["accent", "accent_dark", "auto_refund", "eu_on", "logo", "look", "pay_ahead", "tagline", "texts_on"], false],
           ]);
           expect((await rows(at, "payments")).length).toBe(before.length);
           const updated = await at.staff.post<{ from: string; to: string; app: { addOns?: { installed: { key: string }[] } } }>("/api/v1/apps/clinic/update", { ...choice, roleTables: true, roleGrants: true, publicWider: true });

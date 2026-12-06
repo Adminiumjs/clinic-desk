@@ -212,7 +212,7 @@ export function packedFloor(): { floor: string; asked: string; rehearsed: boolea
  * sample, and a page for each side: a stand-in, or with `surfaces` the sides
  * `npm run build:surface` built (for a person to open in a browser).
  */
-export function appBundle(ref?: string, options: { surfaces?: boolean } = {}): Bundle {
+export function appBundle(ref?: string, options: { surfaces?: boolean; version?: string } = {}): Bundle {
   const at = (path: string): Buffer => (ref === undefined ? readFileSync(join(REPO, path)) : execFileSync("git", ["show", `${ref}:${path}`], { cwd: REPO, maxBuffer: 64 << 20 }));
   let text = at("manifest.json");
   const manifest = JSON.parse(text.toString("utf8")) as {
@@ -223,6 +223,11 @@ export function appBundle(ref?: string, options: { surfaces?: boolean } = {}): B
   };
   if (ref === undefined && packedFloor().rehearsed) {
     text = Buffer.from(`${JSON.stringify({ ...manifest, compatibility: { ...manifest.compatibility, minAdminiumVersion: packedFloor().floor } }, null, 2)}\n`);
+  }
+  // Packed as a later number (a rehearsal of the next release), for a proof that needs this build newer than the last.
+  if (options.version !== undefined && options.version !== manifest.version) {
+    manifest.version = options.version;
+    text = Buffer.from(`${JSON.stringify({ ...(JSON.parse(text.toString("utf8")) as object), version: options.version }, null, 2)}\n`);
   }
   const files: Record<string, Buffer> = {
     "package.json": Buffer.from(JSON.stringify({ name: `@adminiumjs/app-${manifest.key}`, version: manifest.version })),
@@ -247,6 +252,26 @@ export function appBundle(ref?: string, options: { surfaces?: boolean } = {}): B
       add(root);
     }
   }
+  return bundle(files, manifest.key, manifest.version);
+}
+
+/**
+ * A skin package from a folder of this repo (`skins/<name>`), as an owner
+ * uploads it; `change` edits its files first (a hostile copy, another name).
+ */
+export function skinBundle(dir: string, change: (files: Record<string, Buffer>) => void = () => undefined): Bundle {
+  const files: Record<string, Buffer> = {};
+  const root = join(REPO, dir);
+  const add = (at: string) => {
+    for (const name of readdirSync(at)) {
+      const path = join(at, name);
+      if (statSync(path).isDirectory()) add(path);
+      else files[relative(root, path).split("\\").join("/")] = readFileSync(path);
+    }
+  };
+  add(root);
+  change(files);
+  const manifest = JSON.parse((files["manifest.json"] ?? Buffer.from("{}")).toString("utf8")) as { key: string; version: string };
   return bundle(files, manifest.key, manifest.version);
 }
 
@@ -498,14 +523,17 @@ export function releasedMissing(): string | null {
   return null;
 }
 
-export function releasedBundle(): Bundle & { key: string; version: string; files: Record<string, Buffer>; manifest: Record<string, unknown> } {
-  const buffer = readFileSync(FROM_TARBALL);
+/** The published package of the last release (`CONTRACT_LAST_TARBALL`): the two-install proof keeps one practice on it. */
+export const LAST_TARBALL = process.env["CONTRACT_LAST_TARBALL"] ?? "";
+
+export function releasedBundle(path: string = FROM_TARBALL): Bundle & { key: string; version: string; files: Record<string, Buffer>; manifest: Record<string, unknown> } {
+  const buffer = readFileSync(path);
   const integrity = `sha512-${createHash("sha512").update(buffer).digest("base64")}`;
   const files = untar(buffer);
   const pkg = JSON.parse(files["package.json"]!.toString("utf8")) as { version: string };
   const recorded = recordedRelease(pkg.version);
   if (recorded === null) throw new Error(`RELEASES.json records no ${pkg.version}`);
-  if (recorded.integrity !== integrity) throw new Error(`${FROM_TARBALL} is not the published ${pkg.version}: ${integrity} ≠ ${recorded.integrity}`);
+  if (recorded.integrity !== integrity) throw new Error(`${path} is not the published ${pkg.version}: ${integrity} ≠ ${recorded.integrity}`);
   const manifest = JSON.parse(files["manifest.json"]!.toString("utf8")) as Record<string, unknown> & { key: string; version: string };
   return { buffer, integrity, key: manifest.key, version: manifest.version, files, manifest };
 }
