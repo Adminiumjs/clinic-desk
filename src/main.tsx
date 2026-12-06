@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/rh.css";
+import "./styles/looks.css";
 
 import { I18nProvider, initialLocale, setHostLocale } from "./i18n/index.tsx";
 import { appName, setTenantCurrency, setTimezoneClaim } from "./i18n/ambient.ts";
@@ -54,11 +55,17 @@ function systemTheme(): "light" | "dark" {
  */
 async function bootPatients(): Promise<void> {
   const { resolveSurfaceConfig } = await import("./publicConfig.ts");
+  const [{ surfaceClosed }, { GATE, gateFromSurface }] = await Promise.all([import("./publicConfig.ts"), import("./app/gate.ts")]);
   const config = await resolveSurfaceConfig();
   if (config === null) {
-    showStartupFailure({ key: "startup.noBookingKey" }, "NO_BACKEND");
+    // A surface Adminium closed with nothing to serve (its key taken back) says so; anything else is a missing key.
+    if (surfaceClosed()) showStartupFailure({ key: "startup.surfaceClosed" }, "SURFACE_CLOSED");
+    else showStartupFailure({ key: "startup.noBookingKey" }, "NO_BACKEND");
     return;
   }
+  // Behind the gate the served surface asks for (closed while the owner has it switched off), moved by every refusal
+  // the public client hears for the surface's own reason.
+  gateFromSurface(config.surface);
   const { createPublicClient } = await import("@adminiumjs/public-client");
   // Every write this page makes (a claim, a booking, a registration) asks for the
   // human check: solve it first rather than be refused once and try again.
@@ -67,6 +74,7 @@ async function bootPatients(): Promise<void> {
     baseUrl: config.baseUrl,
     publishableKey: config.publishableKey,
     humanCheck: true,
+    onSurfaceRefused: GATE.refused,
     ...(config.rehearsal === undefined ? {} : { csrfToken: config.rehearsal.csrfToken }),
   });
   if (client === null) {
@@ -83,8 +91,20 @@ async function bootPatients(): Promise<void> {
     showStartupFailure({ text: messageOf(error) }, codeOf(error));
     return;
   }
+  // The install's own skin, when it has one: loaded within the kit's budget or not at all, before the first paint.
+  // An open tab asks the config again when it is shown: a skin taken away drops at once.
+  if (config.skin !== undefined) {
+    const { bootSkin } = await import("./skin/kit.tsx");
+    await bootSkin(config.skin, async () => (await resolveSurfaceConfig())?.skin ?? null);
+  }
   useUi.setState({ persona: "patient", view: "find", theme: systemTheme() });
   void loadCatalogue();
+  // A manager's unsaved look, when the desk's Look screen opened this tab as its preview: from the page's own origin
+  // and the Adminium's it talks to (the served config), never from the address. Nothing at all for any other tab.
+  if (window.opener !== null) {
+    const { startLookPreview } = await import("./app/lookPreview.ts");
+    startLookPreview([window.location.origin, new URL(config.baseUrl, window.location.origin).origin]);
+  }
   // The privacy notice this Adminium names for public pages: linked where the practice keeps no notice of its own.
   void import("./screens/patient/privacyNotice.ts")
     .then(({ loadPrivacyNotice }) => loadPrivacyNotice(config.baseUrl))
@@ -93,18 +113,24 @@ async function bootPatients(): Promise<void> {
   const { loadPayments, comeBackFromPaying } = await import("./screens/patient/paying.ts");
   void loadPayments();
 
-  const [{ attachUrlSync }, { connectToHost }, { SURFACE_NAV, APP_KEY }, { go }] = await Promise.all([
+  const [{ attachUrlSync }, { connectToHost }, { SURFACE_NAV, APP_KEY }, { go, openLegal }] = await Promise.all([
     import("./urlSync.ts"),
     import("./embed.ts"),
     import("./surface-nav.ts"),
     import("./state/ui.ts"),
   ]);
   let bridge: { navigated: (path: string) => void } | null = null;
-  const sync = attachUrlSync({
-    nav: SURFACE_NAV,
+  // The practice's legal pages live at `legal/<page>`: one screen, a page each, kept in the address as the router's own.
+  const { LEGAL_PAGES, legalPath } = await import("./screens/patient/legal.ts");
+  const LEGAL_NAV = LEGAL_PAGES.map((page) => ({ id: `legal-${page}`, path: legalPath(page), view: `legal:${page}`, side: "customer" as const }));
+  const sync = attachUrlSync<string>({
+    nav: [...SURFACE_NAV, ...LEGAL_NAV],
     side: "customer",
-    go: (view) => go(view),
-    current: () => useUi.getState().view,
+    go: (view) => (view.startsWith("legal:") ? openLegal(view.slice("legal:".length) as (typeof LEGAL_PAGES)[number]) : go(view as import("./data/types.ts").View)),
+    current: () => {
+      const s = useUi.getState();
+      return s.view === "legal" && s.legalPage !== null ? `legal:${s.legalPage}` : s.view;
+    },
     onPath: (path) => bridge?.navigated(path),
   });
   bridge = await connectToHost(APP_KEY, "customer", sync.path(), {
@@ -313,6 +339,12 @@ async function bootDemo(): Promise<void> {
   demoTexts(db);
   // The reminders already due on the pinned morning have gone, as they would have on a real install.
   scanReminders(db);
+  // The patients' pages behind a surface's gate, asked for by the address (`?gate=closed`), as Adminium would put them.
+  const askedGate = new URLSearchParams(window.location.search).get("gate");
+  if (askedGate === "closed" || askedGate === "sign-in" || askedGate === "not-member") (await import("./app/gate.ts")).GATE.set(askedGate);
+  // One of the practice's built-in looks, asked for by the address (`?look=clear`): as if the practice had picked it.
+  const askedLook = new URLSearchParams(window.location.search).get("look");
+  if ((askedLook === "editorial" || askedLook === "clear") && db.rows.settings[0] !== undefined) db.rows.settings[0].look = askedLook;
 
   const [{ setDeskReads, loadDesk, useDesk }, { setSink }, { setPatientsPort, loadCatalogue }] = await Promise.all([
     import("./state/desk.ts"),
@@ -366,6 +398,9 @@ async function bootDemo(): Promise<void> {
   if (persona === "patient" || persona === "clinic") useUi.setState({ persona, view: persona === "patient" ? "find" : "daysheet" });
   const view = asked.get("view");
   if (view !== null && view !== "") useUi.setState({ view: view as never });
+  // One of the practice's legal pages: `?view=legal&page=privacy`.
+  const legalPage = asked.get("page");
+  if (view === "legal") useUi.setState({ legalPage: legalPage === "terms" || legalPage === "privacy" ? legalPage : "legal-notice" });
   const theme = asked.get("theme");
   if (theme === "light" || theme === "dark") useUi.setState({ theme });
   const lang = asked.get("lang");
@@ -381,6 +416,16 @@ async function bootDemo(): Promise<void> {
 
   const { startDemoBridge } = await import("./demoBridge.ts");
   startDemoBridge({ db, clock, relabel });
+  // The demo's own handles, for a run with no card around it (`e2e/visual/`): the card's moves, the stores, the words.
+  {
+    const [{ demoHandles }, { t }, { usePatients }, { useFlow }] = await Promise.all([
+      import("./demoBridge.ts"),
+      import("./i18n/ambient.ts"),
+      import("./state/patients.ts"),
+      import("./screens/patient/flow.ts"),
+    ]);
+    (window as unknown as { __clinic: unknown }).__clinic = { card: demoHandles({ db, clock, relabel }), t, ui: useUi, patients: usePatients, flow: useFlow, db };
+  }
   const { default: App } = await import("./app/App.tsx");
   render(App);
 }

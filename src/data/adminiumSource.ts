@@ -282,6 +282,18 @@ export function sessionDeskReads(
       return { patient, visits, visitsTotal: visitsPage.total ?? visits.length, recalls, payments, texts };
     },
 
+    async legalNeeds() {
+      try {
+        type Needs = { missing?: string[]; identityMissing?: boolean; importFailed?: boolean };
+        const reply = await transport.get<{ data?: { reads?: boolean; needs?: Needs | null } }>(`/api/v1/legal/apps/clinic?connectionId=${encodeURIComponent(await transport.connection())}`);
+        const needs = reply.data?.needs;
+        if (reply.data?.reads !== true || needs === undefined || needs === null) return null;
+        return { missing: needs.missing ?? [], identityMissing: needs.identityMissing === true, importFailed: needs.importFailed === true };
+      } catch {
+        return null;
+      }
+    },
+
     async textsReady() {
       try {
         return (await transport.get<{ data: { ready: boolean } }>("/api/v1/texts/ready")).data.ready === true;

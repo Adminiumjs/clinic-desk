@@ -72,6 +72,9 @@ const SPECS: PageSpec[] = [
         wide("desk_note"),
         f("channel", { control: "select" }),
         f("status", { control: "select" }),
+        // The legal texts the patient was shown as they booked, and when they accepted them: Adminium's, never typed.
+        f("legal_version"),
+        f("terms_accepted_at", { control: "datetime" }),
       ]),
       // Plotted by the visit's time, titled with the patient's name, coloured by visit type.
       calendar: { start: "starts_at", title: "patient_id.name", category: "visit_type_id" },
@@ -324,6 +327,7 @@ const SPECS: PageSpec[] = [
         wide("directions"),
         f("entrance_photo", { control: "image" }),
       ],
+      [f("logo", { control: "image" }), f("tagline"), f("accent"), f("accent_dark"), f("look", { control: "segmented" })],
       [
         f("slot_minutes", { control: "segmented" }),
         f("booking_days", { control: "stepper" }),
@@ -334,6 +338,8 @@ const SPECS: PageSpec[] = [
       [f("no_show_minutes", { control: "segmented" }), f("cancel_hours", { control: "segmented" })],
       [toggle("reminders_on"), f("default_lead_hours", { control: "segmented" })],
       [toggle("kiosk_on")],
+      // The EU's consumer parts (the terms): the owner's yes or no; unsaid, they show.
+      [toggle("sells_eu")],
       [f("currency"), f("language"), wide("pay_note"), wide("insurer_note"), f("privacy_link", { control: "url" })],
     ),
   },

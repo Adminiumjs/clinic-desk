@@ -16,6 +16,9 @@ import { setAmbient } from "../i18n/ambient.ts";
 import { SURFACE_SIDE } from "../surface.ts";
 import type { CustomerView, StaffView } from "../surface-nav.ts";
 import { useUi } from "../state/ui.ts";
+import { applyBrand } from "./brand.ts";
+import { isLook } from "./looks.ts";
+import { SKIN } from "../skin/kit.tsx";
 import { usePatients } from "../state/patients.ts";
 import { useDesk } from "../state/desk.ts";
 
@@ -55,6 +58,11 @@ import Prefs from "../screens/patient/Prefs.tsx";
 import Register from "../screens/patient/Register.tsx";
 import Faq from "../screens/patient/Faq.tsx";
 import PatientNotFound from "../screens/patient/NotFound.tsx";
+import LegalPage from "../screens/patient/LegalPage.tsx";
+import Look from "../screens/Look.tsx";
+import Gated from "../screens/patient/Gated.tsx";
+import type { PatientView } from "../data/types.ts";
+import { shownView, useGate } from "./gate.ts";
 import BookingClosed from "../screens/patient/BookingClosed.tsx";
 
 const DESK_SCREENS = {
@@ -70,6 +78,7 @@ const DESK_SCREENS = {
   outbox: Outbox,
   endofday: Endofday,
   settings: Settings,
+  look: Look,
   kiosk: Kiosk,
   notfound: NotFound,
 } satisfies Record<StaffView, ComponentType>;
@@ -87,6 +96,8 @@ const PATIENT_SCREENS = {
   register: Register,
   faq: Faq,
   notfound: PatientNotFound,
+  legal: LegalPage,
+  gated: Gated,
 } satisfies Record<CustomerView, ComponentType>;
 
 /**
@@ -125,17 +136,40 @@ function Desk() {
 
 function PatientSide() {
   const view = useUi((s) => s.view);
-  const closed = usePatients((s) => s.catalogue?.settings?.online_booking_on === false);
+  const accent = usePatients((s) => s.catalogue?.settings?.accent ?? null);
+  const accentDark = usePatients((s) => s.catalogue?.settings?.accent_dark ?? null);
+  const chosen = usePatients((s) => s.catalogue?.settings?.look ?? null);
+  // A practice's own skin package, when one is worn, is the look instead (the kit's start-up wears it).
+  const look = isLook(chosen) && SKIN.getState().skin === null ? chosen : null;
+  // The look the practice picked (tokens only), worn on the root while the patients' pages are drawn.
+  useEffect(() => {
+    if (look === null) return;
+    document.documentElement.dataset["look"] = look;
+    return () => {
+      delete document.documentElement.dataset["look"];
+    };
+  }, [look]);
+  // The owner's accent, held to AA over the look worn, while the patients' pages are drawn.
+  useEffect(() => applyBrand({ accent, accent_dark: accentDark }, look), [accent, accentDark, look]);
+  const gate = useGate();
+  const closed = usePatients((s) => s.catalogue?.settings?.online_booking_on === false) && gate === null;
   // Online booking switched off at the desk: the whole side is one page saying so.
-  if (closed) return <BookingClosed />;
-  const Screen = (PATIENT_SCREENS as Partial<Record<string, ComponentType>>)[view] ?? PatientNotFound;
+  // `.rh-patient` draws no box: it scopes the patient side's own tokens (every control's edge at 3:1).
+  if (closed)
+    return (
+      <div className="rh-patient">
+        <BookingClosed />
+      </div>
+    );
+  // Behind the surface's gate (closed, or for invited patients only), the gated screen; the legal pages stay open.
+  const Screen = (PATIENT_SCREENS as Partial<Record<string, ComponentType>>)[shownView(view as PatientView, gate)] ?? PatientNotFound;
   return (
-    <>
+    <div className="rh-patient">
       <PatientShell>
         <Screen />
       </PatientShell>
       <PatientOverlays />
-    </>
+    </div>
   );
 }
 

@@ -15,12 +15,14 @@ const views = (access: StaffAccess | null, role: DeskState["me"]["role"]) => vis
 
 describe("which screens show", () => {
   it("shows everything when the server said nothing about access", () => {
-    expect(views(null, null)).toHaveLength(12);
+    expect(views(null, null)).toHaveLength(13);
   });
   it("follows what the person may read, and settings only to someone who may change them", () => {
     const reception = tables({ appointments: ["read", "update"], patients: ["read"], registrations: ["read"], payments: ["read"], recalls: ["read"], opening_hours: ["read"], messages: ["read"], day_closes: ["read"], settings: ["read"] });
     expect(views(reception, "reception")).toEqual(["daysheet", "waiting", "patients", "registrations", "week", "accounts", "recalls", "hours", "outbox", "endofday"]);
-    expect(views(tables({ ...reception.tables, settings: ["read", "update"] }), "manager")).toContain("settings");
+    // The settings and the practice's look: only to someone who may change the settings (a manager).
+    expect(views(tables({ ...reception.tables, settings: ["read", "update"] }), "manager")).toEqual(expect.arrayContaining(["settings", "look"]));
+    expect(mayOpen(reception, "reception", "look")).toBe(false);
   });
   it("gives a clinician the day sheet, the waiting room and the patients only", () => {
     const clinician = tables({ appointments: ["read", "update"], patients: ["read"], recalls: ["read"], opening_hours: ["read"], settings: ["read"] });

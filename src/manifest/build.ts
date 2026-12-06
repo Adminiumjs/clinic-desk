@@ -34,7 +34,7 @@ import { TEXT_REPLIES, textTemplates } from "./texts.ts";
  * 0.3.5 changes no table: the patients' booking button reads the law's words
  * on a visit with a fee, and the booking form says where the privacy notice is.
  */
-export const VERSION = "0.3.5";
+export const VERSION = "0.3.6";
 
 /**
  * The Adminium release that first reads everything below: booking, the
@@ -52,9 +52,36 @@ export const VERSION = "0.3.5";
  * stands, read by the patient (0.3.61); and a booking door open only while the
  * practice takes payments online (0.3.62); and texts — text templates, an
  * outbox kind sent as a text to the patient's mobile, a public box for a yes
- * to texts, a person known by their number, and replies switched off (0.3.76).
+ * to texts, a person known by their number, and replies switched off (0.3.76);
+ * and a look of the practice's own: the skin a frontend names, its slots and
+ * hosts (0.3.82), the legal texts an install keeps and a booking placed under
+ * them (0.3.86, 0.3.89), and the customer side's gate and its served surface
+ * (0.3.91).
  */
-export const MIN_ADMINIUM = "0.3.76";
+export const MIN_ADMINIUM = "0.3.91";
+
+/**
+ * The skin contract the patient side speaks (`public/skin-contract.json`,
+ * served beside its `index.html`): a practice's own skin package written for
+ * it draws the announcement, the header and the footer (tier B).
+ */
+export const SKIN_CONTRACT = "1.1";
+
+/**
+ * The legal texts the patients' pages show, kept by Adminium per install (0.3.86+), written in Studio › Legal texts:
+ * a legal notice and a privacy notice, needed wherever the practice is, and the practice's terms, needed only while
+ * the pages show the EU's consumer parts (`eu_on`, worked out from "Treats consumers from the EU"; owner 2026-12-04).
+ * Treatment contracts carry no right of withdrawal (section 312(2) no. 7 BGB): no withdrawal text. The business is the
+ * practice's own settings while the owner has named none in Studio, never another install's; its profession (title,
+ * chamber, where granted, its rules) is written in Studio and drawn on the legal notice. 0.3.5 kept no legal text of
+ * its own (only a link to a privacy notice elsewhere, `privacy_link`), so there is nothing to import.
+ */
+export const LEGAL = {
+  kinds: ["legal_notice", "privacy", "terms"],
+  whenEu: ["terms"],
+  eu: { table: "settings", column: "eu_on" },
+  identity: { table: "settings", name: "practice_name", address: ["address"], email: "email", phone: "phone" },
+};
 
 const ENV = {
   VITE_ADMINIUM_API_BASE_URL: { required: false, example: "https://admin.example.com" },
@@ -106,6 +133,7 @@ export function buildManifest(): Record<string, unknown> {
           outbox: "/outbox",
           endofday: "/endofday",
           settings: "/settings",
+          look: "/look",
         },
       },
       {
@@ -114,6 +142,7 @@ export function buildManifest(): Record<string, unknown> {
         entry: "index.html",
         env: ENV,
         instances: true,
+        skin: { contract: SKIN_CONTRACT },
         routes: {
           find: "/",
           visits: "/my-visits",
@@ -140,6 +169,9 @@ export function buildManifest(): Record<string, unknown> {
     textReplies: TEXT_REPLIES,
     payments: PAYMENTS,
     documents: DOCUMENTS,
+    // The practice's legal texts, kept by Adminium per install: shown on the patients' band and pages, and the version
+    // a patient was shown kept on their booking (`tables.ts`).
+    legal: LEGAL,
     sampleData: { file: "seeds/clinic.sample.json", addOns: { inventory: { file: "seeds/clinic.inventory.sample.json" } } },
   };
 }

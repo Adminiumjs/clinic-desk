@@ -109,16 +109,16 @@ function Card({ cat, c }: { cat: Catalogue; c: Clinician }) {
       <div style={{ display: "flex", alignItems: "center", gap: 13 }}>
         <ClinicianTile name={c.name} color={c.color} size={54} />
         <span style={{ minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
-          <h2 id={`team-${String(c.id)}`} style={{ margin: 0, fontSize: 16, fontWeight: 800, letterSpacing: "-.028em", textWrap: "pretty", lineHeight: "normal" }}>
+          <h2 id={`team-${String(c.id)}`} style={{ margin: 0, fontSize: "calc(var(--text-base) + 1px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.028em", textWrap: "pretty", lineHeight: "normal" }}>
             {c.name}
           </h2>
-          <span style={{ fontSize: 12.5, fontWeight: 700, color: "var(--fg-subtle)" }}>{c.role_label}</span>
+          <span style={{ fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-bold)", color: "var(--fg-subtle)" }}>{c.role_label}</span>
         </span>
       </div>
-      {c.bio !== null && c.bio !== "" && <p style={{ margin: 0, fontSize: 13.5, fontWeight: 500, lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{c.bio}</p>}
-      {does !== "" && <span style={{ ...mono(11.5, 600, "var(--fg-subtle)"), whiteSpace: "normal", lineHeight: 1.55 }}>{does}</span>}
+      {c.bio !== null && c.bio !== "" && <p style={{ margin: 0, fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-medium)", lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{c.bio}</p>}
+      {does !== "" && <span style={{ ...mono("calc(var(--text-2xs) + 0.5px)", "var(--weight-semibold)", "var(--fg-subtle)"), whiteSpace: "normal", lineHeight: 1.55 }}>{does}</span>}
       {failed ? (
-        <span style={{ fontSize: 12.5, fontWeight: 600, color: "var(--fg-muted)" }}>{t("pShell.offline")}</span>
+        <span style={{ fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-semibold)", color: "var(--fg-muted)" }}>{t("pShell.offline")}</span>
       ) : openings === null ? (
         <div className="rh-skel" style={{ height: 60 }} />
       ) : (
@@ -129,7 +129,7 @@ function Card({ cat, c }: { cat: Catalogue; c: Clinician }) {
               ? t("team.nextOpen", { day: dayShort(openings.next.day), time: clockLabel(openings.next.day, openings.next.time) })
               : t("team.nothingOpen", { n: num(cat.settings?.booking_days ?? 10) })}
           </span>
-          <span style={mono(11.5, 600, "var(--fg-subtle)")}>{openings.leftToday > 0 ? t("team.leftToday", { n: num(openings.leftToday) }, openings.leftToday) : t("team.noneToday")}</span>
+          <span style={mono("calc(var(--text-2xs) + 0.5px)", "var(--weight-semibold)", "var(--fg-subtle)")}>{openings.leftToday > 0 ? t("team.leftToday", { n: num(openings.leftToday) }, openings.leftToday) : t("team.noneToday")}</span>
           {openings.three.length > 0 && (
             <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
               {openings.three.map((s) => {
@@ -141,7 +141,7 @@ function Card({ cat, c }: { cat: Catalogue; c: Clinician }) {
                     className="rh-slot"
                     onClick={() => book(s)}
                     aria-label={t("team.takeTime", { when: label, name: c.short_name })}
-                    style={{ ...timeChip, display: "inline-flex", alignItems: "center", height: 34, paddingInline: 11, background: "var(--surface-2)", fontSize: 11.5 }}
+                    style={{ ...timeChip, display: "inline-flex", alignItems: "center", height: 34, paddingInline: 11, background: "var(--surface-2)", fontSize: "calc(var(--text-2xs) + 0.5px)" }}
                   >
                     {label}
                   </button>

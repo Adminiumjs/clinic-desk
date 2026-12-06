@@ -78,12 +78,12 @@ export default function Confirm() {
     return (
       <div className="rh-screen" data-screen="Confirm" style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: 640, marginInline: "auto" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 14, paddingBlockStart: 10 }}>
-          <span aria-hidden="true" style={{ width: 64, height: 64, borderRadius: 22, background: "var(--surface-3)", color: "var(--fg-subtle)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <span aria-hidden="true" style={{ width: 64, height: 64, borderRadius: "calc(var(--radius-card) + 6px)", background: "var(--surface-3)", color: "var(--fg-subtle)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Calendar size={30} />
           </span>
           <div>
-            <h1 style={{ margin: 0, fontSize: "clamp(25px,3.6vw,33px)", fontWeight: 800, letterSpacing: "-.036em", lineHeight: 1.14 }}>{t("confirm.nothingTitle")}</h1>
-            <p style={{ margin: "9px 0 0", fontSize: 14, fontWeight: 600, lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{t("confirm.nothingBody")}</p>
+            <h1 style={{ margin: 0, fontSize: "clamp(calc(var(--text-2xl) + 1px), 3.6vw, calc(var(--text-3xl) + 1px))", fontWeight: "var(--weight-heavy)", letterSpacing: "-.036em", lineHeight: 1.14 }}>{t("confirm.nothingTitle")}</h1>
+            <p style={{ margin: "9px 0 0", fontSize: "var(--text-md)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{t("confirm.nothingBody")}</p>
           </div>
           <span style={monoPill("var(--surface-3)", "var(--fg-subtle)")}>—</span>
           <Btn icon={CalendarCheck} busy={busy} onClick={() => go("find")}>
@@ -135,20 +135,26 @@ export default function Confirm() {
   return (
     <div className="rh-screen" data-screen="Confirm" style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: 640, marginInline: "auto" }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 14, paddingBlockStart: 10 }}>
-        <span aria-hidden="true" style={{ width: 64, height: 64, borderRadius: 22, background: "var(--pos-soft)", color: "var(--pos)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <span aria-hidden="true" style={{ width: 64, height: 64, borderRadius: "calc(var(--radius-card) + 6px)", background: "var(--pos-soft)", color: "var(--pos)", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <Check size={34} />
         </span>
         <div>
-          <h1 style={{ margin: 0, fontSize: "clamp(25px,3.6vw,33px)", fontWeight: 800, letterSpacing: "-.036em", lineHeight: 1.14 }}>{title}</h1>
-          <p style={{ margin: "9px 0 0", fontSize: 14, fontWeight: 600, lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>
+          <h1 style={{ margin: 0, fontSize: "clamp(calc(var(--text-2xl) + 1px), 3.6vw, calc(var(--text-3xl) + 1px))", fontWeight: "var(--weight-heavy)", letterSpacing: "-.036em", lineHeight: 1.14 }}>{title}</h1>
+          <p style={{ margin: "9px 0 0", fontSize: "var(--text-md)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>
             {booked.moved
               ? t("confirm.movedSub", { ref: booked.ref })
               : t("confirm.sub", { n: num(booked.minutes), who: who?.short ?? t("find.whoever") })}
           </p>
         </div>
-        <span style={{ ...monoPill("var(--accent-soft)", "var(--accent)"), fontSize: 14, padding: "7px 14px" }} aria-label={t("confirm.refLabel", { ref: booked.ref })}>
+        <span style={{ ...monoPill("var(--accent-soft)", "var(--accent)"), fontSize: "var(--text-md)", padding: "7px 14px" }} aria-label={t("confirm.refLabel", { ref: booked.ref })}>
           {booked.ref}
         </span>
+        {/* A booking with a fee is a contract to pay: its receipt, without delay (§ 312i(1) no. 3 BGB). */}
+        {type !== undefined && type.fee > 0 && (
+          <p data-legal="receipt" style={{ margin: 0, fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
+            {t("confirm.receipt")}
+          </p>
+        )}
       </div>
       <section style={{ ...cardStyle, padding: "6px 18px" }}>
         <div>
@@ -156,12 +162,12 @@ export default function Confirm() {
             const Icon = r.icon;
             return (
               <div key={r.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "13px 0", ...(i > 0 ? { borderBlockStart: "1px solid var(--border)" } : {}) }}>
-                <span aria-hidden="true" style={{ width: 30, height: 30, flexShrink: 0, borderRadius: 9, background: "var(--surface-3)", color: "var(--fg-muted)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <span aria-hidden="true" style={{ width: 30, height: 30, flexShrink: 0, borderRadius: "calc(var(--radius-control) - 3px)", background: "var(--surface-3)", color: "var(--fg-muted)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <Icon size={15} />
                 </span>
                 <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
-                  <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: ".02em", color: "var(--fg-subtle)" }}>{r.label}</span>
-                  <span style={{ ...(r.isMono ? mono(13.5, 600, "var(--fg)") : { fontSize: 13.5, fontWeight: 700, letterSpacing: "-.015em", color: "var(--fg)", textWrap: "pretty" }) }}>{r.val}</span>
+                  <span style={{ fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-bold)", letterSpacing: ".02em", color: "var(--fg-subtle)" }}>{r.label}</span>
+                  <span style={{ ...(r.isMono ? mono("calc(var(--text-sm) + 0.5px)", "var(--weight-semibold)", "var(--fg)") : { fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-bold)", letterSpacing: "-.015em", color: "var(--fg)", textWrap: "pretty" }) }}>{r.val}</span>
                 </span>
               </div>
             );
@@ -170,19 +176,19 @@ export default function Confirm() {
       </section>
       {booked.paidAhead !== undefined ? (
         // Paid online as it was booked: the fee is said as paid, and the receipt comes by email.
-        <span role="status" style={{ ...pill("var(--pos-soft)", "var(--pos)"), alignSelf: "flex-start", fontSize: 13, padding: "7px 13px" }}>
+        <span role="status" style={{ ...pill("var(--pos-soft)", "var(--pos)"), alignSelf: "flex-start", fontSize: "var(--text-sm)", padding: "7px 13px" }}>
           <CheckCheck size={14} aria-hidden="true" />
           <Fill text={t("pay.paidAhead")} name="amount">
-            <span style={mono(13, 600, "var(--pos)")}>{money(booked.paidAhead, settings.currency)}</span>
+            <span style={mono("var(--text-sm)", "var(--weight-semibold)", "var(--pos)")}>{money(booked.paidAhead, settings.currency)}</span>
           </Fill>
         </span>
       ) : (
         type !== undefined && (
           <>
             {booked.payNotOpen === true && <Notice>{t("pay.notOpen")}</Notice>}
-            <p style={{ margin: 0, fontSize: 13, fontWeight: 600, lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>
+            <p style={{ margin: 0, fontSize: "var(--text-sm)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>
               <Fill text={t("confirm.fee")} name="fee">
-                <span style={mono(13, 600, "var(--fg)")}>{money(type.fee, settings.currency)}</span>
+                <span style={mono("var(--text-sm)", "var(--weight-semibold)", "var(--fg)")}>{money(type.fee, settings.currency)}</span>
               </Fill>
             </p>
           </>
@@ -194,18 +200,18 @@ export default function Confirm() {
           {t("confirm.addToCalendar")}
         </button>
         {!booked.moved && (
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 12.5, fontWeight: 600, color: "var(--fg-muted)", textWrap: "pretty" }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-semibold)", color: "var(--fg-muted)", textWrap: "pretty" }}>
             <Mail size={14} aria-hidden="true" style={{ flexShrink: 0 }} />
             {email}
           </span>
         )}
       </div>
-      <p style={{ margin: 0, fontSize: 12.5, fontWeight: 600, lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{t("confirm.cancelLine", { hours: num(settings.cancel_hours) })}</p>
+      <p style={{ margin: 0, fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{t("confirm.cancelLine", { hours: num(settings.cancel_hours) })}</p>
       <button
         type="button"
         className="rh-gi"
         onClick={() => go("visits")}
-        style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: 7, height: 34, paddingInline: 12, borderRadius: 10, border: "1px solid var(--border)", background: "var(--surface)", color: "var(--accent)", fontSize: 12.5, fontWeight: 800, cursor: "pointer" }}
+        style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: 7, height: 34, paddingInline: 12, borderRadius: "calc(var(--radius-control) - 2px)", border: "1px solid var(--border)", background: "var(--surface)", color: "var(--accent)", fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-heavy)", cursor: "pointer" }}
       >
         {t("confirm.seeVisits")}
         <Chevron size={14} aria-hidden="true" />

@@ -55,7 +55,7 @@ neighbourhood practice, so the day reads like a real Tuesday morning.
 
 ## Install
 
-Clinic Desk needs **Adminium 0.3.76 or later** and a database Adminium is
+Clinic Desk needs **Adminium 0.3.91 or later** and a database Adminium is
 connected to (Postgres, MySQL or SQLite).
 
 1. In Adminium, open **Studio → Hosted apps** and install **Clinic Desk**
@@ -292,6 +292,42 @@ Adminium's add-ons.
   Without Inventory the tab, the section and the setting are not there, and
   the desk is the desk it was. Clinic Desk 0.3.0 needs Inventory 1.0.8 or
   later for this.
+
+## Updating to 0.3.6
+
+0.3.6 needs **Adminium 0.3.91**: update Adminium first, then the app; an older
+Adminium refuses the update and names what it cannot read. It adds columns and
+keeps every row: the update is checked against a 0.3.1 practice with its data
+on SQLite, Postgres and MySQL, row by row, and two practices on one server, one
+left on 0.3.5, each read only what its own version serves.
+
+- **Your legal texts, kept by Adminium.** Write the legal notice, the privacy
+  notice and (while you treat consumers from the EU) your terms in **Studio →
+  Legal texts**, and publish them as a version. The patients' pages link them in
+  a band under the footer, and each online booking keeps the version the patient
+  was shown; its confirmation e-mail carries those terms. Name your business
+  there too, with your **profession** (title, where it was granted, your
+  chamber, and where your professional rules are read): the legal notice shows
+  them. The privacy page opens with a short block on health data (Art. 9(2)(h)
+  GDPR). Until you publish, **Desk settings** lists what is still missing, and
+  your *Privacy notice link* keeps working.
+- **A booking with a fee** now shows how the contract is made (folded, above the
+  fee), a line that the patient pays the fee themselves, and a receipt line on
+  the confirmation.
+- **Your look.** A manager's new **Look** screen sets the logo, the line under
+  your name, your accent colour (moved to read, where it would not, and the
+  screen shows it) and the look: your own, **Editorial** or **Clear** (larger
+  words, faces made for reading). **Preview** opens the patients' pages with the
+  changes, marked "Preview: not live", until you make them live.
+- **Your own skin package.** A practice may wear a skin package written for
+  Clinic Desk's patients' pages (header, footer, announcement); the booking
+  itself always keeps the practice's own faces and the law's words.
+- **A closed address.** When you switch the patients' address off in Adminium,
+  the page says the booking page is closed and shows your phone; the legal pages
+  stay open.
+
+Nothing changes for a practice that sets none of this, but the band under the
+footer once texts are published. This is product guidance, not legal advice.
 
 ## Updating to 0.3.5
 

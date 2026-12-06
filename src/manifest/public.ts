@@ -31,6 +31,12 @@ import { TEXT_BOX_VERSION, boxWording } from "./texts.ts";
 
 const setting = (column: string) => ({ table: "settings", column });
 
+/**
+ * A booking's column for the version of the legal texts its patient was shown (`tables.ts`): sent with the booking only
+ * where the install's config names it for that door, so an install still on 0.3.5 takes none.
+ */
+const LEGAL_VERSION = "legal_version";
+
 /** The words beside the box, as Adminium's text consent log keeps them with each answer. */
 const textWording = () => ({ version: TEXT_BOX_VERSION, text: boxWording() });
 
@@ -50,6 +56,8 @@ export const PUBLIC_ACCESS = [
   {
     table: "settings",
     methods: ["GET"],
+    // Read on every customer surface, a closed one too: the gated page names the practice and its phone (0.3.83+).
+    everySurface: true,
     select: [
       "practice_name",
       "mark",
@@ -63,6 +71,15 @@ export const PUBLIC_ACCESS = [
       "pay_note",
       "insurer_note",
       "privacy_link",
+      "logo",
+      "tagline",
+      "accent",
+      "accent_dark",
+      // The look the patients' pages wear: an install that serves none (0.3.5) reads as the practice's own.
+      "look",
+      // Whether the EU's consumer parts show (Adminium works it out from the owner's switch): the terms' link. An
+      // install that serves none reads as on.
+      "eu_on",
       "currency",
       "language",
       "slot_minutes",
@@ -158,6 +175,7 @@ export const PUBLIC_ACCESS = [
       "new_email",
       "language",
       "texts_ok",
+      LEGAL_VERSION,
     ],
     // A first visit's box for texts: the yes is kept for the mobile typed beside it, on the visit until the desk accepts it.
     textConsent: { column: "texts_ok", phone: "new_mobile", class: "service", wording: textWording() },
@@ -276,7 +294,7 @@ export const PUBLIC_ACCESS = [
     table: "appointments",
     methods: ["POST"],
     select: ["id", "ref", "starts_at", "minutes", "clinician_id", "status", "fee"],
-    writable: ["visit_type_id", "clinician_id", "starts_at", "reason", "desk_note", "language"],
+    writable: ["visit_type_id", "clinician_id", "starts_at", "reason", "desk_note", "language", LEGAL_VERSION],
     defaults: { status: "paying", channel: "online" },
     claimedBy: { table: "patients", column: "patient_id" },
     sensitive: false,

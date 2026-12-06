@@ -20,6 +20,8 @@
  * instant.
  */
 import { SUPPLIES } from "../lib/features.ts";
+import { euSettingsColumns } from "@adminiumjs/legal-kit/manifest";
+
 import { l, type Labels } from "./labels.ts";
 
 type Tone = "pos" | "warn" | "danger" | "info" | "neutral" | "accent";
@@ -233,6 +235,21 @@ export const TABLES: Table[] = [
       text("pay_note", 300, "How to pay", opt),
       text("insurer_note", 300, "Paying through an insurer", opt),
       text("privacy_link", 500, "Privacy notice link", { ...opt, rules: { validation: { format: "url" } } }),
+      // The practice's brand on the patients' pages: a logo in the letters' place, a line under its name, its accent
+      // (held to AA on every ground by the page: a colour that would not read is moved until it does).
+      text("logo", 500, "Logo", { ...opt, semantic: "image" }),
+      text("tagline", 60, "Tagline", opt),
+      text("accent", 7, "Accent colour", opt),
+      text("accent_dark", 7, "Accent colour, dark theme", opt),
+      // The look the patients' pages wear (tokens only): the practice's own (empty), Editorial or Clear.
+      choice("look", "Look", { rowan: "The practice’s own", editorial: "Editorial", clear: "Clear" }, opt),
+      // Whether the practice treats consumers from the EU (the owner's yes or no, left unsaid by default), and `eu_on`,
+      // worked out by Adminium on every write of the row: 1 while the EU's consumer parts show, empty while they do
+      // not. The practice keeps no country, so an unsaid switch shows them (the legal kit's rule: a practice that has
+      // said nothing never loses a duty it may have). Today they are: the terms, counted as needed and linked on the
+      // patients' pages. Treatment contracts carry no right of withdrawal (section 312(2) no. 7 BGB): no withdrawal
+      // page, no "Cancel a contract". Product research, not legal advice.
+      ...(euSettingsColumns({ switch: "sells_eu", country: null }) as Column[]),
       text("currency", 3, "Currency", { default: "USD" }),
       text("language", 16, "Language", { default: "en-US" }),
       picked("slot_minutes", "Booking grid (minutes)", [5, 10, 15, 20, 30], 15),
@@ -494,6 +511,14 @@ export const TABLES: Table[] = [
       money("paid_online", "Paid online", { ...opt, rules: { rollup: { from: "payments", via: "appointment_id", sum: "kept", where: { column: "method", eq: "online" } } } }),
       text("reason", 240, "What it is for", opt),
       text("desk_note", 280, "Note for the desk", opt),
+      // ── the legal texts (Adminium 0.3.86+) ──
+      // The version of the practice's legal texts the patient was shown as they booked: the page sends its number with
+      // the booking, only where the install's config names this column, and Adminium keeps that version's own id here,
+      // stamps when they accepted it, and marks a booking sent with none as assumed. Written by nobody but Adminium; a
+      // visit the desk books takes the newest, never accepted.
+      { ref: "legal_version", type: "text", nullable: true, maxLength: 30, label: l("Legal texts version"), rules: { personal: false, legalVersion: { acceptedAt: "terms_accepted_at", assumed: "legal_assumed" } } },
+      { ref: "terms_accepted_at", type: "timestamptz", nullable: true, label: l("Terms accepted") },
+      { ref: "legal_assumed", type: "bool", nullable: true, label: l("Legal texts version assumed") },
       choice("status", "Status", APPOINTMENT_STATUSES, {
         default: "booked",
         tones: { booked: "neutral", checked_in: "info", roomed: "info", with_clinician: "pos", ready: "pos", seen: "neutral", no_show: "danger", cancelled: "neutral" },

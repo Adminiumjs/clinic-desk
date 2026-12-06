@@ -29,7 +29,7 @@ export function TextBox({ id, phone, checked, onChange, style }: { id: string; p
   return (
     <div
       data-part="text-box"
-      style={{ display: "flex", alignItems: "flex-start", gap: 11, padding: "12px 13px", borderRadius: 13, border: "1px solid var(--border)", background: "var(--surface-2)", ...style }}
+      style={{ display: "flex", alignItems: "flex-start", gap: 11, padding: "12px 13px", borderRadius: "calc(var(--radius-control) + 1px)", border: "1px solid var(--border)", background: "var(--surface-2)", ...style }}
     >
       <input
         id={id}
@@ -42,17 +42,17 @@ export function TextBox({ id, phone, checked, onChange, style }: { id: string; p
         style={{ width: 18, height: 18, margin: "1px 0 0", flexShrink: 0, accentColor: "var(--accent)", cursor: china ? "not-allowed" : "pointer" }}
       />
       <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
-        <label htmlFor={id} style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "-.02em", lineHeight: 1.4, color: china ? "var(--fg-subtle)" : "var(--fg)", cursor: china ? "not-allowed" : "pointer", textWrap: "pretty" }}>
+        <label htmlFor={id} style={{ fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.02em", lineHeight: 1.4, color: china ? "var(--fg-subtle)" : "var(--fg)", cursor: china ? "not-allowed" : "pointer", textWrap: "pretty" }}>
           {t("texts.box.label")}
         </label>
-        <span id={subId} style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.5, color: "var(--fg-muted)", textWrap: "pretty" }}>
+        <span id={subId} style={{ fontSize: "var(--text-xs)", fontWeight: "var(--weight-bold)", lineHeight: 1.5, color: "var(--fg-muted)", textWrap: "pretty" }}>
           {t("texts.box.sub")}
         </span>
-        <span id={hintId} aria-live="polite" style={{ fontSize: 11.5, fontWeight: 600, lineHeight: 1.55, color: china ? "var(--warn)" : "var(--fg-subtle)", textWrap: "pretty" }}>
+        <span id={hintId} aria-live="polite" style={{ fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: china ? "var(--warn)" : "var(--fg-subtle)", textWrap: "pretty" }}>
           {china ? t("texts.box.cn") : t("texts.box.optional")}
         </span>
         {state.kind === "check" && (
-          <span id={checkId} role="status" style={{ fontSize: 11.5, fontWeight: 700, lineHeight: 1.5, color: "var(--warn)", textWrap: "pretty" }}>
+          <span id={checkId} role="status" style={{ fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-bold)", lineHeight: 1.5, color: "var(--warn)", textWrap: "pretty" }}>
             {t("texts.box.check")}
           </span>
         )}

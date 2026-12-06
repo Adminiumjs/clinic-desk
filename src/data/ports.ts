@@ -17,6 +17,7 @@
  * doors only ask it. (The demo answers the same questions with the same rule,
  * written once for the browser in `demo/booking.ts`.)
  */
+import type { LegalTexts } from "./legal.ts";
 import type {
   Appointment,
   CheckNote,
@@ -172,6 +173,11 @@ export interface DeskReads {
   days(query: SlotQuery & { from: Day; days: number }): Promise<DayState[]>;
   /** Whether a text can go at all (a provider and a sender set up in Adminium, texts not switched off). */
   textsReady(): Promise<boolean>;
+  /**
+   * What this install still needs of its legal texts, as Adminium reads it out (`GET /api/v1/legal/apps/clinic`):
+   * null where Adminium tells this person nothing, reads no texts of the install, or there is no Adminium (the demo).
+   */
+  legalNeeds?(): Promise<{ missing: string[]; identityMissing: boolean; importFailed: boolean } | null>;
   /** Where a patient stands on the practice's texts, as Adminium keeps it; null where nobody can tell (no Adminium). */
   textStanding(patientId: Id): Promise<TextStanding | null>;
   /**
@@ -202,6 +208,8 @@ export interface Catalogue {
   closures: Closure[];
   /** Whether a text can go at all: the box for texts is drawn only then (and only while the practice sends them). */
   textsReady: boolean;
+  /** The practice's legal texts, kept by Adminium for this install; none on an install that keeps none. */
+  legal: LegalTexts;
 }
 
 export type Level = "lookup" | "verified";
@@ -278,6 +286,8 @@ export interface NewVisit {
   language: string;
   /** A first visit by someone not on file. */
   newPatient?: { name: string; born_on: Day; mobile: string; email: string | null; textsOk?: boolean };
+  /** The version of the practice's legal texts the page showed at the press: sent only where the install takes it. */
+  legalVersion?: number | null;
 }
 
 /** One purpose of the practice's texts, as Adminium says a person stands on it. */
@@ -353,6 +363,8 @@ export class PortError extends Error {
 }
 
 export interface PatientsPort {
+  /** The practice's legal texts again (after a booking was refused for a newer version): none for any failure. */
+  legal(): Promise<LegalTexts>;
   /** The practice's clock: every day and time the pages show is on it. */
   timeZone(): string;
   catalogue(): Promise<Catalogue>;

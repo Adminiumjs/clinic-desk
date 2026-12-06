@@ -169,7 +169,7 @@ svg {
 }
 .rh-scroll::-webkit-scrollbar-thumb {
   background: var(--border-strong);
-  border-radius: 8px;
+  border-radius: calc(var(--radius-control) - 4px);
   border: 3px solid transparent;
   background-clip: padding-box;
 }
@@ -291,7 +291,7 @@ svg {
 }
 .rh-skel {
   height: 44px;
-  border-radius: 11px;
+  border-radius: calc(var(--radius-control) - 1px);
   background: linear-gradient(
     90deg,
     var(--surface-2),

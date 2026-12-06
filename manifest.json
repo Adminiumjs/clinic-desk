@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "key": "clinic",
   "name": "Clinic Desk",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "publisher": {
     "id": "adminium",
     "name": "Adminium",
@@ -18,7 +18,7 @@
     "operations"
   ],
   "compatibility": {
-    "minAdminiumVersion": "0.3.76",
+    "minAdminiumVersion": "0.3.91",
     "engines": [
       "sqlite",
       "postgres",
@@ -61,7 +61,8 @@
         "hours": "/hours",
         "outbox": "/outbox",
         "endofday": "/endofday",
-        "settings": "/settings"
+        "settings": "/settings",
+        "look": "/look"
       }
     },
     {
@@ -79,6 +80,9 @@
         }
       },
       "instances": true,
+      "skin": {
+        "contract": "1.1"
+      },
       "routes": {
         "find": "/",
         "visits": "/my-visits",
@@ -449,6 +453,184 @@
             "rules": {
               "validation": {
                 "format": "url"
+              }
+            }
+          },
+          {
+            "ref": "logo",
+            "type": "text",
+            "maxLength": 500,
+            "label": {
+              "en-US": "Logo",
+              "de-DE": "Logo",
+              "fr-FR": "Logo",
+              "da-DK": "Logo",
+              "cs-CZ": "Logo",
+              "ar-EG": "الشعار",
+              "zh-CN": "标志",
+              "zh-TW": "標誌"
+            },
+            "nullable": true,
+            "semantic": "image"
+          },
+          {
+            "ref": "tagline",
+            "type": "text",
+            "maxLength": 60,
+            "label": {
+              "en-US": "Tagline",
+              "de-DE": "Slogan",
+              "fr-FR": "Accroche",
+              "da-DK": "Slogan",
+              "cs-CZ": "Slogan",
+              "ar-EG": "العبارة التعريفية",
+              "zh-CN": "标语",
+              "zh-TW": "標語"
+            },
+            "nullable": true
+          },
+          {
+            "ref": "accent",
+            "type": "text",
+            "maxLength": 7,
+            "label": {
+              "en-US": "Accent colour",
+              "de-DE": "Akzentfarbe",
+              "fr-FR": "Couleur d’accent",
+              "da-DK": "Accentfarve",
+              "cs-CZ": "Barva zvýraznění",
+              "ar-EG": "لون التمييز",
+              "zh-CN": "强调色",
+              "zh-TW": "強調色"
+            },
+            "nullable": true
+          },
+          {
+            "ref": "accent_dark",
+            "type": "text",
+            "maxLength": 7,
+            "label": {
+              "en-US": "Accent colour, dark theme",
+              "de-DE": "Akzentfarbe, dunkles Design",
+              "fr-FR": "Couleur d’accent, thème sombre",
+              "da-DK": "Accentfarve, mørkt tema",
+              "cs-CZ": "Barva zvýraznění, tmavý motiv",
+              "ar-EG": "لون التمييز، المظهر الداكن",
+              "zh-CN": "强调色（深色主题）",
+              "zh-TW": "強調色（深色主題）"
+            },
+            "nullable": true
+          },
+          {
+            "ref": "look",
+            "type": "enum",
+            "enum": [
+              "rowan",
+              "editorial",
+              "clear"
+            ],
+            "label": {
+              "en-US": "Look",
+              "de-DE": "Erscheinungsbild",
+              "fr-FR": "Apparence",
+              "da-DK": "Udseende",
+              "cs-CZ": "Vzhled",
+              "ar-EG": "المظهر",
+              "zh-CN": "外观",
+              "zh-TW": "外觀"
+            },
+            "nullable": true,
+            "rules": {
+              "enumLabels": {
+                "labels": {
+                  "rowan": {
+                    "en-US": "The practice’s own",
+                    "de-DE": "Das eigene der Praxis",
+                    "fr-FR": "Celle du cabinet",
+                    "da-DK": "Klinikkens eget",
+                    "cs-CZ": "Vlastní vzhled ordinace",
+                    "ar-EG": "الخاص بالعيادة",
+                    "zh-CN": "诊所自有",
+                    "zh-TW": "診所自有"
+                  },
+                  "editorial": {
+                    "en-US": "Editorial",
+                    "de-DE": "Editorial",
+                    "fr-FR": "Éditorial",
+                    "da-DK": "Redaktionel",
+                    "cs-CZ": "Redakční",
+                    "ar-EG": "تحريري",
+                    "zh-CN": "杂志风",
+                    "zh-TW": "雜誌風"
+                  },
+                  "clear": {
+                    "en-US": "Clear",
+                    "de-DE": "Klar",
+                    "fr-FR": "Clair",
+                    "da-DK": "Klar",
+                    "cs-CZ": "Jasný",
+                    "ar-EG": "واضح",
+                    "zh-CN": "清晰",
+                    "zh-TW": "清晰"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "ref": "sells_eu",
+            "type": "bool",
+            "nullable": true,
+            "label": {
+              "en-US": "Sells to consumers in the EU",
+              "de-DE": "Verkauft an Verbraucher in der EU",
+              "fr-FR": "Vend à des consommateurs dans l’UE",
+              "da-DK": "Sælger til forbrugere i EU",
+              "cs-CZ": "Prodává spotřebitelům v EU",
+              "ar-EG": "يبيع للمستهلكين في الاتحاد الأوروبي",
+              "zh-CN": "向欧盟消费者销售",
+              "zh-TW": "向歐盟消費者銷售"
+            }
+          },
+          {
+            "ref": "eu_on",
+            "type": "int",
+            "nullable": true,
+            "label": {
+              "en-US": "EU consumer parts shown",
+              "de-DE": "EU-Verbraucherteile werden gezeigt",
+              "fr-FR": "Mentions pour les consommateurs de l’UE affichées",
+              "da-DK": "EU-forbrugerdele vises",
+              "cs-CZ": "Části pro spotřebitele v EU zobrazeny",
+              "ar-EG": "عرض أجزاء مستهلكي الاتحاد الأوروبي",
+              "zh-CN": "显示欧盟消费者部分",
+              "zh-TW": "顯示歐盟消費者部分"
+            },
+            "rules": {
+              "personal": false,
+              "formula": {
+                "if": [
+                  {
+                    "or": [
+                      {
+                        "eq": [
+                          "sells_eu",
+                          true
+                        ]
+                      },
+                      {
+                        "isNull": "sells_eu"
+                      }
+                    ]
+                  },
+                  1,
+                  {
+                    "div": [
+                      0,
+                      0
+                    ]
+                  }
+                ]
               }
             }
           },
@@ -3315,6 +3497,59 @@
               "zh-TW": "給櫃台的備註"
             },
             "nullable": true
+          },
+          {
+            "ref": "legal_version",
+            "type": "text",
+            "nullable": true,
+            "maxLength": 30,
+            "label": {
+              "en-US": "Legal texts version",
+              "de-DE": "Version der Rechtstexte",
+              "fr-FR": "Version des textes juridiques",
+              "da-DK": "Version af de juridiske tekster",
+              "cs-CZ": "Verze právních textů",
+              "ar-EG": "إصدار النصوص القانونية",
+              "zh-CN": "法律文本版本",
+              "zh-TW": "法律文本版本"
+            },
+            "rules": {
+              "personal": false,
+              "legalVersion": {
+                "acceptedAt": "terms_accepted_at",
+                "assumed": "legal_assumed"
+              }
+            }
+          },
+          {
+            "ref": "terms_accepted_at",
+            "type": "timestamptz",
+            "nullable": true,
+            "label": {
+              "en-US": "Terms accepted",
+              "de-DE": "AGB angenommen",
+              "fr-FR": "Conditions acceptées",
+              "da-DK": "Betingelser accepteret",
+              "cs-CZ": "Podmínky přijaty",
+              "ar-EG": "تم قبول الشروط",
+              "zh-CN": "已接受条款",
+              "zh-TW": "已接受條款"
+            }
+          },
+          {
+            "ref": "legal_assumed",
+            "type": "bool",
+            "nullable": true,
+            "label": {
+              "en-US": "Legal texts version assumed",
+              "de-DE": "Version der Rechtstexte angenommen",
+              "fr-FR": "Version des textes juridiques supposée",
+              "da-DK": "Version af de juridiske tekster antaget",
+              "cs-CZ": "Verze právních textů předpokládána",
+              "ar-EG": "إصدار النصوص القانونية مفترض",
+              "zh-CN": "法律文本版本为推定",
+              "zh-TW": "法律文本版本為推定"
+            }
           },
           {
             "ref": "status",
@@ -7522,6 +7757,13 @@
                 {
                   "column": "status",
                   "control": "select"
+                },
+                {
+                  "column": "legal_version"
+                },
+                {
+                  "column": "terms_accepted_at",
+                  "control": "datetime"
                 }
               ]
             }
@@ -8485,6 +8727,28 @@
               "id": "s2",
               "fields": [
                 {
+                  "column": "logo",
+                  "control": "image"
+                },
+                {
+                  "column": "tagline"
+                },
+                {
+                  "column": "accent"
+                },
+                {
+                  "column": "accent_dark"
+                },
+                {
+                  "column": "look",
+                  "control": "segmented"
+                }
+              ]
+            },
+            {
+              "id": "s3",
+              "fields": [
+                {
                   "column": "slot_minutes",
                   "control": "segmented"
                 },
@@ -8507,7 +8771,7 @@
               ]
             },
             {
-              "id": "s3",
+              "id": "s4",
               "fields": [
                 {
                   "column": "no_show_minutes",
@@ -8520,7 +8784,7 @@
               ]
             },
             {
-              "id": "s4",
+              "id": "s5",
               "fields": [
                 {
                   "column": "reminders_on",
@@ -8533,7 +8797,7 @@
               ]
             },
             {
-              "id": "s5",
+              "id": "s6",
               "fields": [
                 {
                   "column": "kiosk_on",
@@ -8542,7 +8806,16 @@
               ]
             },
             {
-              "id": "s6",
+              "id": "s7",
+              "fields": [
+                {
+                  "column": "sells_eu",
+                  "control": "toggle-row"
+                }
+              ]
+            },
+            {
+              "id": "s8",
               "fields": [
                 {
                   "column": "currency"
@@ -9042,7 +9315,8 @@
         "table:@appointments:read_pii",
         "table:@messages:read_pii",
         "addOn:holiday-calendars:settings",
-        "payments:@:refund"
+        "payments:@:refund",
+        "legal:@:edit"
       ],
       "tables": [
         {
@@ -9215,6 +9489,7 @@
       "methods": [
         "GET"
       ],
+      "everySurface": true,
       "select": [
         "practice_name",
         "mark",
@@ -9228,6 +9503,12 @@
         "pay_note",
         "insurer_note",
         "privacy_link",
+        "logo",
+        "tagline",
+        "accent",
+        "accent_dark",
+        "look",
+        "eu_on",
         "currency",
         "language",
         "slot_minutes",
@@ -9481,7 +9762,8 @@
         "new_mobile",
         "new_email",
         "language",
-        "texts_ok"
+        "texts_ok",
+        "legal_version"
       ],
       "textConsent": {
         "column": "texts_ok",
@@ -9861,7 +10143,8 @@
         "starts_at",
         "reason",
         "desk_note",
-        "language"
+        "language",
+        "legal_version"
       ],
       "defaults": {
         "status": "paying",
@@ -10319,6 +10602,8 @@
         "zh-TW": "預約確認"
       },
       "vars": [
+        "appointment.legal.version",
+        "appointment.legal.terms",
         "recipient.first_name",
         "appointment.ref",
         "appointment.starts_at",
@@ -10333,6 +10618,12 @@
         "practice.address",
         "practice.cancel_hours",
         "manage_url"
+      ],
+      "mustCarry": [
+        "keep-it",
+        "terms-title",
+        "terms",
+        "legal-version"
       ],
       "locales": {
         "en-US": {
@@ -10399,6 +10690,53 @@
                   "No charge to change or cancel until {{practice.cancel_hours}} hours before.",
                   "{{appointment.fee}} is payable at the desk."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "This e-mail confirms the contract. Keep it: it holds what was agreed and our terms."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Terms and conditions",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "The legal texts that apply to this booking are version {{appointment.legal.version}}."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
               }
             }
           ],
@@ -10469,6 +10807,53 @@
                   "Die Gebühr von {{appointment.fee}} zahlen Sie an der Anmeldung."
                 ]
               }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Diese E-Mail bestätigt den Vertrag. Bewahren Sie sie auf: Sie enthält, was vereinbart wurde, und unsere Geschäftsbedingungen."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Allgemeine Geschäftsbedingungen",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Für diese Buchung gelten die Rechtstexte in Version {{appointment.legal.version}}."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
             }
           ],
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
@@ -10537,6 +10922,53 @@
                   "Modification ou annulation sans frais jusqu’à {{practice.cancel_hours}} heures avant.",
                   "Le montant de {{appointment.fee}} est à régler à l’accueil."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Cet e-mail confirme le contrat. Conservez-le : il contient ce qui a été convenu et nos conditions."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Conditions générales",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Les textes juridiques applicables à cette réservation sont ceux de la version {{appointment.legal.version}}."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
               }
             }
           ],
@@ -10607,6 +11039,53 @@
                   "{{appointment.fee}} betales i receptionen."
                 ]
               }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Denne e-mail bekræfter aftalen. Gem den: den indeholder det aftalte og vores betingelser."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Handelsbetingelser",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "De juridiske tekster, der gælder for denne booking, er version {{appointment.legal.version}}."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
             }
           ],
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
@@ -10675,6 +11154,53 @@
                   "Termín můžete bez poplatku změnit nebo zrušit nejpozději {{practice.cancel_hours}} hodin předem.",
                   "Částku {{appointment.fee}} uhradíte na recepci."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Tento e-mail potvrzuje smlouvu. Uschovejte si ho: obsahuje, co bylo dohodnuto, a naše obchodní podmínky."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Obchodní podmínky",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Pro tuto rezervaci platí právní texty ve verzi {{appointment.legal.version}}."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
               }
             }
           ],
@@ -10745,6 +11271,53 @@
                   "يُدفع مبلغ {{appointment.fee}} في الاستقبال."
                 ]
               }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "تؤكد هذه الرسالة العقد. احتفظ بها: فهي تتضمن ما اتُّفق عليه وشروطنا."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "الشروط والأحكام",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "النصوص القانونية التي تسري على هذا الحجز هي الإصدار {{appointment.legal.version}}."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
             }
           ],
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
@@ -10814,6 +11387,53 @@
                   "费用{{appointment.fee}}请在前台支付。"
                 ]
               }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "此邮件确认合同。请保存：其中包含约定内容及我们的条款。"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "条款与条件",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "本次预约适用的法律文本为第 {{appointment.legal.version}} 版。"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
             }
           ],
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
@@ -10882,6 +11502,53 @@
                   "看診前{{practice.cancel_hours}}小時以前更改或取消，不收取任何費用。",
                   "費用{{appointment.fee}}請於櫃台支付。"
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "此郵件確認合約。請保存：其中包含約定內容及我們的條款。"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "條款與條件",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "本次預約適用的法律文本為第 {{appointment.legal.version}} 版。"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
               }
             }
           ],
@@ -12815,6 +13482,8 @@
         "zh-TW": "看診確認（已預付）"
       },
       "vars": [
+        "appointment.legal.version",
+        "appointment.legal.terms",
         "recipient.first_name",
         "appointment.ref",
         "appointment.starts_at",
@@ -12829,6 +13498,12 @@
         "practice.address",
         "practice.cancel_hours",
         "manage_url"
+      ],
+      "mustCarry": [
+        "keep-it",
+        "terms-title",
+        "terms",
+        "legal-version"
       ],
       "locales": {
         "en-US": {
@@ -12895,6 +13570,53 @@
                   "No charge to change or cancel until {{practice.cancel_hours}} hours before.",
                   "Paid ahead · {{appointment.paid}}. Your receipt comes in its own email."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "This e-mail confirms the contract. Keep it: it holds what was agreed and our terms."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Terms and conditions",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "The legal texts that apply to this booking are version {{appointment.legal.version}}."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
               }
             }
           ],
@@ -12965,6 +13687,53 @@
                   "Im Voraus bezahlt · {{appointment.paid}}. Ihre Quittung kommt in einer eigenen E-Mail."
                 ]
               }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Diese E-Mail bestätigt den Vertrag. Bewahren Sie sie auf: Sie enthält, was vereinbart wurde, und unsere Geschäftsbedingungen."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Allgemeine Geschäftsbedingungen",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Für diese Buchung gelten die Rechtstexte in Version {{appointment.legal.version}}."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
             }
           ],
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
@@ -13033,6 +13802,53 @@
                   "Modification ou annulation sans frais jusqu’à {{practice.cancel_hours}} heures avant.",
                   "Payé à l’avance · {{appointment.paid}}. Votre reçu arrive dans un e-mail à part."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Cet e-mail confirme le contrat. Conservez-le : il contient ce qui a été convenu et nos conditions."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Conditions générales",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Les textes juridiques applicables à cette réservation sont ceux de la version {{appointment.legal.version}}."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
               }
             }
           ],
@@ -13103,6 +13919,53 @@
                   "Betalt på forhånd · {{appointment.paid}}. Din kvittering kommer i en e-mail for sig."
                 ]
               }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Denne e-mail bekræfter aftalen. Gem den: den indeholder det aftalte og vores betingelser."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Handelsbetingelser",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "De juridiske tekster, der gælder for denne booking, er version {{appointment.legal.version}}."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
             }
           ],
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
@@ -13171,6 +14034,53 @@
                   "Termín můžete bez poplatku změnit nebo zrušit nejpozději {{practice.cancel_hours}} hodin předem.",
                   "Zaplaceno předem · {{appointment.paid}}. Doklad o platbě vám přijde v samostatném e-mailu."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Tento e-mail potvrzuje smlouvu. Uschovejte si ho: obsahuje, co bylo dohodnuto, a naše obchodní podmínky."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Obchodní podmínky",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Pro tuto rezervaci platí právní texty ve verzi {{appointment.legal.version}}."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
               }
             }
           ],
@@ -13241,6 +14151,53 @@
                   "مدفوعة مسبقًا · {{appointment.paid}}. يصلك الإيصال في رسالة منفصلة."
                 ]
               }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "تؤكد هذه الرسالة العقد. احتفظ بها: فهي تتضمن ما اتُّفق عليه وشروطنا."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "الشروط والأحكام",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "النصوص القانونية التي تسري على هذا الحجز هي الإصدار {{appointment.legal.version}}."
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
             }
           ],
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
@@ -13310,6 +14267,53 @@
                   "已预付 · {{appointment.paid}}。收据会另行通过电子邮件发送给您。"
                 ]
               }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "此邮件确认合同。请保存：其中包含约定内容及我们的条款。"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "条款与条件",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "本次预约适用的法律文本为第 {{appointment.legal.version}} 版。"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
             }
           ],
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
@@ -13378,6 +14382,53 @@
                   "看診前{{practice.cancel_hours}}小時以前更改或取消，不收取任何費用。",
                   "已預付 · {{appointment.paid}}。收據會另以電子郵件寄給您。"
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "此郵件確認合約。請保存：其中包含約定內容及我們的條款。"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
+              }
+            },
+            {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "條款與條件",
+                "level": 2
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{appointment.legal.terms}}"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "本次預約適用的法律文本為第 {{appointment.legal.version}} 版。"
+                ]
+              },
+              "showWhen": {
+                "var": "appointment.legal.version"
               }
             }
           ],
@@ -14012,6 +15063,29 @@
       }
     }
   ],
+  "legal": {
+    "kinds": [
+      "legal_notice",
+      "privacy",
+      "terms"
+    ],
+    "whenEu": [
+      "terms"
+    ],
+    "eu": {
+      "table": "settings",
+      "column": "eu_on"
+    },
+    "identity": {
+      "table": "settings",
+      "name": "practice_name",
+      "address": [
+        "address"
+      ],
+      "email": "email",
+      "phone": "phone"
+    }
+  },
   "sampleData": {
     "file": "seeds/clinic.sample.json",
     "addOns": {

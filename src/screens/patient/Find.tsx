@@ -139,13 +139,13 @@ export default function Find() {
       <PageHead size="find" title={t("find.title")} lede={t("find.lede")} ledeWidth="54ch" />
 
       {moving !== null && (
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", padding: "13px 15px", borderRadius: 14, border: "1px solid var(--accent)", background: "var(--accent-soft)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", padding: "13px 15px", borderRadius: "calc(var(--radius-control) + 2px)", border: "1px solid var(--accent)", background: "var(--accent-soft)" }}>
           <ClinicianTile name={who?.name ?? null} color={who?.color ?? null} size={34} />
           <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
-            <span style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "-.02em", color: "var(--accent)" }}>
+            <span style={{ fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.02em", color: "var(--accent)" }}>
               {t("find.moving", { ref: moving.ref, when: `${dayShort(dayOf(moving.startsAt))} ${timeOf(moving.startsAt)}` })}
             </span>
-            <span style={mono(11.5, 600, "var(--accent)")}>
+            <span style={mono("calc(var(--text-2xs) + 0.5px)", "var(--weight-semibold)", "var(--accent)")}>
               {t("find.movingSub", { type: lockedType?.name ?? "", n: num(minutes), who: who?.short ?? t("find.whoever") })}
             </span>
           </span>
@@ -156,7 +156,7 @@ export default function Find() {
               usePatients.setState({ moving: null, time: null });
               go("visits");
             }}
-            style={{ marginInlineStart: "auto", height: 32, paddingInline: 11, borderRadius: 9, border: "1px solid var(--border-strong)", background: "var(--surface)", color: "var(--fg-muted)", fontSize: 12, fontWeight: 700, cursor: "pointer" }}
+            style={{ marginInlineStart: "auto", height: 32, paddingInline: 11, borderRadius: "calc(var(--radius-control) - 3px)", border: "1px solid var(--border-strong)", background: "var(--surface)", color: "var(--fg-muted)", fontSize: "var(--text-xs)", fontWeight: "var(--weight-bold)", cursor: "pointer" }}
           >
             {t("find.keepIt")}
           </button>
@@ -168,10 +168,10 @@ export default function Find() {
           <span aria-hidden="true" style={stepBadge(true)}>
             {num(1)}
           </span>
-          <h2 id="find-q1" style={{ margin: 0, fontSize: 15, fontWeight: 800, letterSpacing: "-.022em", lineHeight: "normal" }}>
+          <h2 id="find-q1" style={{ margin: 0, fontSize: "var(--text-base)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.022em", lineHeight: "normal" }}>
             {t("find.q1")}
           </h2>
-          <span style={{ marginInlineStart: "auto", fontSize: 12, fontWeight: 700, color: "var(--fg-subtle)" }}>{t("find.setsLength")}</span>
+          <span style={{ marginInlineStart: "auto", fontSize: "var(--text-xs)", fontWeight: "var(--weight-bold)", color: "var(--fg-subtle)" }}>{t("find.setsLength")}</span>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(216px,1fr))", gap: 9, marginBlockStart: 14 }}>
           {shownTypes.map((x) => {
@@ -190,21 +190,21 @@ export default function Find() {
                   alignItems: "center",
                   gap: 11,
                   padding: 12,
-                  borderRadius: 13,
+                  borderRadius: "calc(var(--radius-control) + 1px)",
                   cursor: moving !== null ? "default" : "pointer",
                   textAlign: "start",
-                  border: `1.5px solid ${on ? "var(--accent)" : "var(--border-strong)"}`,
+                  border: `1.5px solid ${on ? "var(--accent)" : "var(--border-control)"}`,
                   background: on ? "var(--accent-soft)" : "var(--surface)",
                   color: on ? "var(--accent)" : "var(--fg)",
                   opacity: 1,
                 }}
               >
-                <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: on ? "var(--accent-soft)" : "var(--surface-3)", color: on ? "var(--accent)" : "var(--fg-muted)" }}>
+                <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: "calc(var(--radius-control) - 2px)", display: "flex", alignItems: "center", justifyContent: "center", background: on ? "var(--accent-soft)" : "var(--surface-3)", color: on ? "var(--accent)" : "var(--fg-muted)" }}>
                   <Icon size={16} />
                 </span>
                 <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 3, alignItems: "flex-start" }}>
-                  <span style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "-.018em", textAlign: "start", textWrap: "pretty" }}>{x.name}</span>
-                  <span style={{ ...mono(11.5, 600, on ? "var(--accent)" : "var(--fg-subtle)"), whiteSpace: "normal" }}>
+                  <span style={{ fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.018em", textAlign: "start", textWrap: "pretty" }}>{x.name}</span>
+                  <span style={{ ...mono("calc(var(--text-2xs) + 0.5px)", "var(--weight-semibold)", on ? "var(--accent)" : "var(--fg-subtle)"), whiteSpace: "normal" }}>
                     {t("find.typeMeta", { n: num(x.minutes), fee: money(x.fee, settings.currency) })}
                     {x.new_patients_only ? ` · ${t("find.forNew")}` : ""}
                   </span>
@@ -221,7 +221,7 @@ export default function Find() {
           <span aria-hidden="true" style={stepBadge(type !== null)}>
             {num(2)}
           </span>
-          <h2 id="find-q2" style={{ margin: 0, fontSize: 15, fontWeight: 800, letterSpacing: "-.022em", lineHeight: "normal" }}>
+          <h2 id="find-q2" style={{ margin: 0, fontSize: "var(--text-base)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.022em", lineHeight: "normal" }}>
             {t("find.q2")}
           </h2>
         </div>
@@ -241,10 +241,10 @@ export default function Find() {
                   alignItems: "center",
                   gap: 11,
                   padding: 11,
-                  borderRadius: 13,
+                  borderRadius: "calc(var(--radius-control) + 1px)",
                   cursor: moving !== null ? "default" : "pointer",
                   textAlign: "start",
-                  border: `1.5px solid ${on ? "var(--accent)" : "var(--border-strong)"}`,
+                  border: `1.5px solid ${on ? "var(--accent)" : "var(--border-control)"}`,
                   background: on ? "var(--accent-soft)" : "var(--surface)",
                   color: on ? "var(--accent)" : "var(--fg)",
                   opacity: 1,
@@ -252,8 +252,8 @@ export default function Find() {
               >
                 <ClinicianTile name={c.person?.name ?? null} color={c.person?.color ?? null} size={34} />
                 <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2, alignItems: "flex-start" }}>
-                  <span style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "-.018em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" }}>{c.name}</span>
-                  <span style={{ fontSize: 11.5, fontWeight: 700, color: on ? "var(--accent)" : "var(--fg-subtle)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" }}>{c.role}</span>
+                  <span style={{ fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.018em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" }}>{c.name}</span>
+                  <span style={{ fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-bold)", color: on ? "var(--accent)" : "var(--fg-subtle)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" }}>{c.role}</span>
                 </span>
                 {on && <Check size={15} aria-hidden="true" style={{ flexShrink: 0 }} />}
               </button>
@@ -294,17 +294,17 @@ export default function Find() {
             flexDirection: "column",
             gap: 10,
             padding: "14px 16px",
-            borderRadius: 16,
+            borderRadius: "var(--radius-card)",
             border: "1px solid var(--border-strong)",
             background: "var(--surface)",
-            boxShadow: "0 22px 44px -24px rgba(12,12,30,.34)",
+            boxShadow: "var(--shadow-md)",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
             <ClinicianTile name={who?.name ?? null} color={who?.color ?? null} size={36} />
             <span style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
-              <span style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "-.02em" }}>{who?.short ?? t("find.firstOpenClinician")}</span>
-              <span style={{ ...mono(12, 600, "var(--fg-muted)"), whiteSpace: "normal" }}>
+              <span style={{ fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.02em" }}>{who?.short ?? t("find.firstOpenClinician")}</span>
+              <span style={{ ...mono("var(--text-xs)", "var(--weight-semibold)", "var(--fg-muted)"), whiteSpace: "normal" }}>
                 {`${dayShort(shownDay)} · ${rangeLabel(shownDay, time, minutes)} · ${t("find.minShort", { n: num(minutes) })}`}
               </span>
             </span>

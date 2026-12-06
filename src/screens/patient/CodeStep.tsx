@@ -15,7 +15,7 @@ import { KeyRound, Mail, RotateCw } from "lucide-react";
 import type { CodeSent } from "../../data/ports.ts";
 import { PortError } from "../../data/ports.ts";
 import { useI18n } from "../../i18n/index.tsx";
-import { Btn, MONO } from "../../components/ui.tsx";
+import { Btn } from "../../components/ui.tsx";
 import { now } from "../../lib/clock.ts";
 import { checkCode, sendCode } from "../../state/patients.ts";
 import { useDemoSignal } from "../../state/demoSignal.ts";
@@ -138,13 +138,13 @@ export function CodeBoxes({
             minWidth: 0,
             height: 52,
             padding: 0,
-            borderRadius: 12,
-            border: `1px solid ${invalid ? "var(--danger)" : "var(--border-strong)"}`,
+            borderRadius: "var(--radius-control)",
+            border: `1px solid ${invalid ? "var(--danger)" : "var(--border-control)"}`,
             background: "var(--surface-2)",
             textAlign: "center",
-            fontFamily: MONO,
-            fontSize: 20,
-            fontWeight: 600,
+            fontFamily: "var(--rh-mono)",
+            fontSize: "var(--text-xl)",
+            fontWeight: "var(--weight-semibold)",
             color: "var(--fg)",
             letterSpacing: "-.01em",
           }}
@@ -269,14 +269,14 @@ export function CodeStep({
   return (
     <section aria-labelledby={headingId} style={{ ...cardStyle, display: "flex", flexDirection: "column", gap: 14 }}>
       <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-        <span aria-hidden="true" style={{ width: 34, height: 34, flexShrink: 0, borderRadius: 10, background: "var(--accent-soft)", color: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <span aria-hidden="true" style={{ width: 34, height: 34, flexShrink: 0, borderRadius: "calc(var(--radius-control) - 2px)", background: "var(--accent-soft)", color: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <Mail size={16} />
         </span>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <h2 id={headingId} style={{ margin: 0, fontSize: 15, fontWeight: 800, letterSpacing: "-.022em", lineHeight: "normal" }}>
+          <h2 id={headingId} style={{ margin: 0, fontSize: "var(--text-base)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.022em", lineHeight: "normal" }}>
             {t("code.title")}
           </h2>
-          <p style={{ margin: "5px 0 0", fontSize: 13, fontWeight: 600, lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>
+          <p style={{ margin: "5px 0 0", fontSize: "var(--text-sm)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>
             {t("code.sentTo", { to: sent.sentTo, minutes: codeMinutes(sent) })}
           </p>
         </div>
@@ -298,7 +298,7 @@ export function CodeStep({
         </Btn>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", paddingBlockStart: 12, borderBlockStart: "1px solid var(--border)" }}>
-        <span style={{ flex: 1, minWidth: 200, fontSize: 12.5, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
+        <span style={{ flex: 1, minWidth: 200, fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
           <WithPhone text={t("code.wrongEmail")} phone={phone} />
         </span>
         <button type="button" className="rh-gi" onClick={onBack} style={quietBtn}>

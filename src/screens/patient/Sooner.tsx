@@ -244,21 +244,21 @@ export default function Sooner() {
           </div>
         </form>
       ) : (
-        <section aria-labelledby="sooner-place" style={{ padding: 22, borderRadius: 16, border: "1px solid var(--border)", background: "var(--surface)", boxShadow: "var(--shadow)", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
-          <span aria-hidden="true" style={{ width: 46, height: 46, borderRadius: 15, background: "var(--pos-soft)", color: "var(--pos)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <section aria-labelledby="sooner-place" style={{ padding: 22, borderRadius: "var(--radius-card)", border: "1px solid var(--border)", background: "var(--surface)", boxShadow: "var(--shadow)", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
+          <span aria-hidden="true" style={{ width: 46, height: 46, borderRadius: "calc(var(--radius-card) - 1px)", background: "var(--pos-soft)", color: "var(--pos)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Check size={22} />
           </span>
-          <h2 id="sooner-place" ref={doneHead} tabIndex={-1} style={{ margin: 0, ...mono(15, 600, "var(--fg)"), whiteSpace: "normal", outline: "none" }}>
+          <h2 id="sooner-place" ref={doneHead} tabIndex={-1} style={{ margin: 0, ...mono("var(--text-base)", "var(--weight-semibold)", "var(--fg)"), whiteSpace: "normal", outline: "none" }}>
             {joined.rank === null ? t("sooner.placeNone") : t(placeKey(joined.rank), { n: num(joined.rank) })}
           </h2>
-          <span style={{ ...mono(12, 600, "var(--fg-subtle)"), whiteSpace: "normal" }}>
+          <span style={{ ...mono("var(--text-xs)", "var(--weight-semibold)", "var(--fg-subtle)"), whiteSpace: "normal" }}>
             {t("sooner.summary", {
               type: cat.visitTypes.find((vt) => vt.id === joined.wish.visit_type_id)?.name ?? "",
               clinician: joined.wish.clinician_id === null ? t("sooner.sumAnyone") : (cat.clinicians.find((c) => c.id === joined.wish.clinician_id)?.short_name ?? ""),
               part: t(PARTS.find((p) => p.id === joined.wish.part_of_day)?.sum ?? "sooner.sumAny"),
             })}
           </span>
-          <p style={{ margin: 0, fontSize: 13, fontWeight: 600, lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{t("sooner.keep")}</p>
+          <p style={{ margin: 0, fontSize: "var(--text-sm)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)", textWrap: "pretty" }}>{t("sooner.keep")}</p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <button type="button" className="rh-btn" onClick={() => go("visits")} style={btnPrimary}>
               {t("sooner.seeVisits")}

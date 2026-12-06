@@ -34,13 +34,13 @@ import {
 import type { Catalogue } from "../../data/ports.ts";
 import type { Hhmm, Id } from "../../data/types.ts";
 import { useI18n } from "../../i18n/index.tsx";
-import { MONO, cardStyle, fieldStyle, mono, tileStyle, useDark } from "../../components/ui.tsx";
+import { cardStyle, fieldStyle, mono, tileStyle, useDark } from "../../components/ui.tsx";
 import { initials } from "../../lib/color.ts";
 import { usePatients } from "../../state/patients.ts";
 
-export const labelStyle: CSSProperties = { fontSize: 11.5, fontWeight: 800, letterSpacing: ".02em", color: "var(--fg-subtle)" };
-export const sectionLabel: CSSProperties = { fontSize: 11, fontWeight: 800, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--fg-subtle)" };
-export const ledeStyle: CSSProperties = { margin: "9px 0 0", maxWidth: "52ch", fontSize: 14.5, fontWeight: 500, lineHeight: 1.65, color: "var(--fg-muted)", textWrap: "pretty" };
+export const labelStyle: CSSProperties = { fontSize: "calc(var(--text-2xs) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: ".02em", color: "var(--fg-subtle)" };
+export const sectionLabel: CSSProperties = { fontSize: "var(--text-2xs)", fontWeight: "var(--weight-heavy)", letterSpacing: ".08em", textTransform: "uppercase", color: "var(--fg-subtle)" };
+export const ledeStyle: CSSProperties = { margin: "9px 0 0", maxWidth: "52ch", fontSize: "calc(var(--text-md) + 0.5px)", fontWeight: "var(--weight-medium)", lineHeight: 1.65, color: "var(--fg-muted)", textWrap: "pretty" };
 export const screenColumn: CSSProperties = { display: "flex", flexDirection: "column", gap: 16 };
 export { cardStyle };
 
@@ -48,8 +48,8 @@ export { cardStyle };
 export function PageHead({ title, lede, size = "page", ledeWidth = "52ch" }: { title: ReactNode; lede?: ReactNode; size?: "find" | "page"; ledeWidth?: string }) {
   const h1: CSSProperties =
     size === "find"
-      ? { margin: 0, fontSize: "clamp(27px,4vw,35px)", fontWeight: 800, letterSpacing: "-.038em", lineHeight: 1.1 }
-      : { margin: 0, fontSize: "clamp(25px,3.6vw,33px)", fontWeight: 800, letterSpacing: "-.036em", lineHeight: 1.12 };
+      ? { margin: 0, fontSize: "clamp(calc(var(--text-2xl) + 3px), 4vw, calc(var(--text-3xl) + 3px))", fontWeight: "var(--weight-heavy)", letterSpacing: "-.038em", lineHeight: 1.1 }
+      : { margin: 0, fontSize: "clamp(calc(var(--text-2xl) + 1px), 3.6vw, calc(var(--text-3xl) + 1px))", fontWeight: "var(--weight-heavy)", letterSpacing: "-.036em", lineHeight: 1.12 };
   return (
     <div>
       <h1 style={h1}>{title}</h1>
@@ -126,11 +126,11 @@ export function Notice({ tone = "warn", id, children, style }: { tone?: "warn" |
         alignItems: "flex-start",
         gap: 9,
         padding: "12px 13px",
-        borderRadius: 12,
+        borderRadius: "var(--radius-control)",
         background: `var(--${tone}-soft)`,
         color: `var(--${tone})`,
-        fontSize: 12.5,
-        fontWeight: 700,
+        fontSize: "calc(var(--text-xs) + 0.5px)",
+        fontWeight: "var(--weight-bold)",
         lineHeight: 1.55,
         ...style,
       }}
@@ -142,8 +142,8 @@ export function Notice({ tone = "warn", id, children, style }: { tone?: "warn" |
 }
 
 /** The practice's phone number, in the design's mono. */
-export function Phone({ value, size = 12.5 }: { value: string; size?: number }) {
-  return <span style={mono(size, 600, "var(--fg)")}>{value}</span>;
+export function Phone({ value, size = "calc(var(--text-xs) + 0.5px)" }: { value: string; size?: string }) {
+  return <span style={mono(size, "var(--weight-semibold)", "var(--fg)")}>{value}</span>;
 }
 
 /**
@@ -202,7 +202,7 @@ export function ClinicianTile({ name, color, size }: { name: string | null; colo
     return (
       <span
         aria-hidden="true"
-        style={{ width: size, height: size, flexShrink: 0, borderRadius: Math.round(size * 0.33), background: "var(--surface-3)", color: "var(--fg-subtle)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 800 }}
+        style={{ width: size, height: size, flexShrink: 0, borderRadius: Math.round(size * 0.33), background: "var(--surface-3)", color: "var(--fg-subtle)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "var(--text-sm)", fontWeight: "var(--weight-heavy)" }}
       >
         ··
       </span>
@@ -256,13 +256,13 @@ export function PageSkeleton() {
 export const timeChip: CSSProperties = {
   height: 38,
   paddingInline: 13,
-  borderRadius: 10,
-  border: "1px solid var(--border-strong)",
+  borderRadius: "calc(var(--radius-control) - 2px)",
+  border: "1px solid var(--border-control)",
   background: "var(--surface)",
   cursor: "pointer",
-  fontFamily: MONO,
-  fontSize: 13,
-  fontWeight: 600,
+  fontFamily: "var(--rh-mono)",
+  fontSize: "var(--text-sm)",
+  fontWeight: "var(--weight-semibold)",
   color: "var(--fg)",
   letterSpacing: "-.01em",
   whiteSpace: "nowrap",
@@ -280,8 +280,8 @@ export function GoneBox({ near, dayLabel, onPick, timeLabel, away = false }: { n
   const { t } = useI18n();
   const said = away ? (near.length > 0 ? t("pay.goneLine") : t("pay.goneNone", { day: dayLabel })) : near.length > 0 ? t("details.gone") : t("details.goneNone", { day: dayLabel });
   return (
-    <div role={away ? "status" : "alert"} style={{ marginBlockStart: 14, display: "flex", flexDirection: "column", gap: 10, padding: 13, borderRadius: 13, background: "var(--warn-soft)", color: "var(--warn)" }}>
-      <span style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 12.5, fontWeight: 800, lineHeight: 1.5, textWrap: "pretty" }}>
+    <div role={away ? "status" : "alert"} style={{ marginBlockStart: 14, display: "flex", flexDirection: "column", gap: 10, padding: 13, borderRadius: "calc(var(--radius-control) + 1px)", background: "var(--warn-soft)", color: "var(--warn)" }}>
+      <span style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-heavy)", lineHeight: 1.5, textWrap: "pretty" }}>
         <ClockAlert size={15} aria-hidden="true" style={{ flexShrink: 0, marginBlockStart: 1 }} />
         <span>{said}</span>
       </span>
@@ -302,12 +302,12 @@ export function GoneBox({ near, dayLabel, onPick, timeLabel, away = false }: { n
 export const quietBtn: CSSProperties = {
   height: 32,
   paddingInline: 11,
-  borderRadius: 9,
+  borderRadius: "calc(var(--radius-control) - 3px)",
   border: "1px solid var(--border-strong)",
   background: "var(--surface)",
   color: "var(--fg-muted)",
-  fontSize: 12,
-  fontWeight: 700,
+  fontSize: "var(--text-xs)",
+  fontWeight: "var(--weight-bold)",
   cursor: "pointer",
   whiteSpace: "nowrap",
 };

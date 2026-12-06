@@ -23,7 +23,7 @@ import { ensureDays } from "./state/desk.ts";
 import { resync } from "./state/live.ts";
 import { loadCatalogue, usePatients } from "./state/patients.ts";
 import { sendDemoSignal } from "./state/demoSignal.ts";
-import { go, openPanel, overlayOpen, setPersona, toast, useUi } from "./state/ui.ts";
+import { go, openPanel, overlayOpen, setPersona, toast, useUi, openLegal } from "./state/ui.ts";
 import { instantOf } from "./data/publicPatients.ts";
 
 interface Bridge {
@@ -50,6 +50,10 @@ export function goToScreen(id: string): void {
   const screen = DEMO_SCREENS.find((s) => s.id === id);
   if (screen === undefined) return;
   if (useUi.getState().persona !== screen.persona) setPersona(screen.persona);
+  if (screen.view === "legal") {
+    openLegal(useUi.getState().legalPage ?? "legal-notice");
+    return;
+  }
   go(screen.view as View);
 }
 
@@ -161,6 +165,23 @@ function shortcuts(bridge: Bridge): Record<DemoShortcutId, () => void> {
       sendDemoSignal("kiosk.fill", { mobile: who.mobile, bornOn: who.born_on });
     },
     "part-payment": () => fill("accounts.partPayment"),
+  };
+}
+
+/**
+ * The card's `go` and shortcuts as plain calls, for a run that drives the demo
+ * without a card around it (the visual run, `e2e/visual/`): the same code the
+ * card's messages run, put on the window by the demo boot only.
+ */
+export function demoHandles(bridge: Bridge): { go: (screen: string) => void; play: (id: string) => void } {
+  const all = shortcuts(bridge) as Record<string, (() => void) | undefined>;
+  return {
+    go: goToScreen,
+    play: (id) => {
+      const run = all[id];
+      if (run === undefined) throw new Error(`no shortcut ${id}`);
+      run();
+    },
   };
 }
 

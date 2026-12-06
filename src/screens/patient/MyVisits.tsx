@@ -37,7 +37,7 @@ export default function MyVisits() {
   return (
     <div className="rh-screen" data-screen="MyVisits" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <PageHead title={t("visits.title")} lede={t("visits.lede")} />
-      {away && <div role="status" style={{ padding: "12px 13px", borderRadius: 12, background: "var(--warn-soft)", color: "var(--fg)", fontSize: 13, fontWeight: 700, lineHeight: 1.55, textWrap: "pretty" }}>{t("pay.away")}</div>}
+      {away && <div role="status" style={{ padding: "12px 13px", borderRadius: "var(--radius-control)", background: "var(--warn-soft)", color: "var(--fg)", fontSize: "var(--text-sm)", fontWeight: "var(--weight-bold)", lineHeight: 1.55, textWrap: "pretty" }}>{t("pay.away")}</div>}
       <VerifyFlow side="visits" findLabel={t("visits.find")} phone={phone}>
         <Found />
       </VerifyFlow>
@@ -66,8 +66,8 @@ export function PersonHeader({ size, extra }: { size: number; extra?: React.Reac
     <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
       <ClinicianTile name={found.name} color={cat?.visitTypes[0]?.color ?? "#3b6fbd"} size={size} />
       <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
-        <span style={{ fontSize: 16, fontWeight: 800, letterSpacing: "-.025em" }}>{found.name}</span>
-        <span style={{ ...mono(12, 600, "var(--fg-subtle)"), whiteSpace: "normal" }}>{meta}</span>
+        <span style={{ fontSize: "calc(var(--text-base) + 1px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.025em" }}>{found.name}</span>
+        <span style={{ ...mono("var(--text-xs)", "var(--weight-semibold)", "var(--fg-subtle)"), whiteSpace: "normal" }}>{meta}</span>
       </span>
       <span style={{ marginInlineStart: "auto", display: "flex", gap: 8, flexWrap: "wrap" }}>
         {extra}
@@ -110,7 +110,7 @@ function Found() {
   if (failed) {
     return (
       <div role="alert" style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-        <span style={{ fontSize: 13, fontWeight: 600, color: "var(--fg-muted)" }}>{t("pShell.offline")}</span>
+        <span style={{ fontSize: "var(--text-sm)", fontWeight: "var(--weight-semibold)", color: "var(--fg-muted)" }}>{t("pShell.offline")}</span>
         <Btn kind="ghostSm" icon={RotateCw} onClick={() => setAgain((n) => n + 1)}>
           {t("common.tryAgain")}
         </Btn>
@@ -152,11 +152,11 @@ function Found() {
         </h2>
         <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBlockStart: 11 }}>
           {visits === null ? (
-            <div className="rh-skel" style={{ height: 96, borderRadius: 15 }} />
+            <div className="rh-skel" style={{ height: 96, borderRadius: "calc(var(--radius-card) - 1px)" }} />
           ) : up.length === 0 ? (
-            <div style={{ padding: 18, borderRadius: 14, border: "1px dashed var(--border-strong)", background: "var(--surface-2)", fontSize: 13, fontWeight: 600, color: "var(--fg-muted)" }}>
+            <div style={{ padding: 18, borderRadius: "calc(var(--radius-control) + 2px)", border: "1px dashed var(--border-strong)", background: "var(--surface-2)", fontSize: "var(--text-sm)", fontWeight: "var(--weight-semibold)", color: "var(--fg-muted)" }}>
               <Fill text={t("visits.nothingUp")} name="link">
-                <button type="button" onClick={() => go("find")} style={{ border: "none", background: "transparent", padding: 0, color: "var(--accent)", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>
+                <button type="button" onClick={() => go("find")} style={{ border: "none", background: "transparent", padding: 0, color: "var(--accent)", fontWeight: "var(--weight-heavy)", fontSize: "var(--text-sm)", cursor: "pointer" }}>
                   {t("findUs.findTime")}
                 </button>
               </Fill>
@@ -172,9 +172,9 @@ function Found() {
         </h2>
         <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBlockStart: 11 }}>
           {visits === null ? (
-            <div className="rh-skel" style={{ height: 60, borderRadius: 14 }} />
+            <div className="rh-skel" style={{ height: 60, borderRadius: "calc(var(--radius-control) + 2px)" }} />
           ) : past.length === 0 ? (
-            <div style={{ padding: 18, borderRadius: 14, border: "1px dashed var(--border-strong)", background: "var(--surface-2)", fontSize: 13, fontWeight: 600, color: "var(--fg-muted)" }}>{t("visits.nothingPast")}</div>
+            <div style={{ padding: 18, borderRadius: "calc(var(--radius-control) + 2px)", border: "1px dashed var(--border-strong)", background: "var(--surface-2)", fontSize: "var(--text-sm)", fontWeight: "var(--weight-semibold)", color: "var(--fg-muted)" }}>{t("visits.nothingPast")}</div>
           ) : (
             past.map((v) => <PastRow key={v.id} v={v} />)
           )}
@@ -212,11 +212,11 @@ function UpcomingCard({ v, nowMs, today }: { v: OwnVisit; nowMs: number; today: 
   };
 
   return (
-    <div className="rh-card" style={{ ...cardStyle, padding: 16, borderRadius: 15, display: "flex", alignItems: "flex-start", gap: 13, flexWrap: "wrap" }}>
+    <div className="rh-card" style={{ ...cardStyle, padding: 16, borderRadius: "calc(var(--radius-card) - 1px)", display: "flex", alignItems: "flex-start", gap: 13, flexWrap: "wrap" }}>
       <ClinicianTile name={who?.name ?? null} color={who?.color ?? null} size={40} />
       <div style={{ flex: 1, minWidth: 180, display: "flex", flexDirection: "column", gap: 5 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 14.5, fontWeight: 800, letterSpacing: "-.022em" }}>{who === null ? (type?.name ?? "") : `${who.short} · ${who.role}`}</span>
+          <span style={{ fontSize: "calc(var(--text-md) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.022em" }}>{who === null ? (type?.name ?? "") : `${who.short} · ${who.role}`}</span>
           {v.late_cancel && <span style={pill("var(--surface-3)", "var(--fg-subtle)")}>{t("visits.lateChip")}</span>}
           {gone && <span style={pill("var(--surface-3)", "var(--fg-subtle)")}>{t("visits.cancelledChip")}</span>}
           {paidAhead && (
@@ -226,15 +226,15 @@ function UpcomingCard({ v, nowMs, today }: { v: OwnVisit; nowMs: number; today: 
             </span>
           )}
         </div>
-        <span style={{ ...mono(12.5, 600, "var(--fg)"), whiteSpace: "normal" }}>{`${dayShort(dayOf(v.starts_at))} · ${timeRange(v.starts_at, v.minutes)} · ${v.ref}`}</span>
-        <span style={{ fontSize: 13, fontWeight: 600, color: "var(--fg-muted)", textWrap: "pretty" }}>{v.reason !== null && v.reason !== "" ? v.reason : (type?.name ?? "")}</span>
+        <span style={{ ...mono("calc(var(--text-xs) + 0.5px)", "var(--weight-semibold)", "var(--fg)"), whiteSpace: "normal" }}>{`${dayShort(dayOf(v.starts_at))} · ${timeRange(v.starts_at, v.minutes)} · ${v.ref}`}</span>
+        <span style={{ fontSize: "var(--text-sm)", fontWeight: "var(--weight-semibold)", color: "var(--fg-muted)", textWrap: "pretty" }}>{v.reason !== null && v.reason !== "" ? v.reason : (type?.name ?? "")}</span>
       </div>
       {gone && paidInAll > 0 && (
-        <div role="status" style={{ flexBasis: "100%", display: "flex", alignItems: "flex-start", gap: 8, padding: "11px 12px", borderRadius: 11, background: goingBack ? "var(--pos-soft)" : "var(--warn-soft)", fontSize: 12.5, fontWeight: 700, lineHeight: 1.5, color: "var(--fg)", textWrap: "pretty" }}>
+        <div role="status" style={{ flexBasis: "100%", display: "flex", alignItems: "flex-start", gap: 8, padding: "11px 12px", borderRadius: "calc(var(--radius-control) - 1px)", background: goingBack ? "var(--pos-soft)" : "var(--warn-soft)", fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-bold)", lineHeight: 1.5, color: "var(--fg)", textWrap: "pretty" }}>
           {goingBack ? <Undo2 size={15} aria-hidden="true" style={{ flexShrink: 0, marginBlockStart: 1, color: "var(--pos)" }} /> : <Wallet size={15} aria-hidden="true" style={{ flexShrink: 0, marginBlockStart: 1, color: "var(--warn)" }} />}
           <span>
             <Fill text={goingBack ? t("pay.cancelledBack") : t("pay.cancelledOwed")} name="amount">
-              <span style={mono(12.5, 600, "var(--fg)")}>{money(paidInAll, settings.currency)}</span>
+              <span style={mono("calc(var(--text-xs) + 0.5px)", "var(--weight-semibold)", "var(--fg)")}>{money(paidInAll, settings.currency)}</span>
             </Fill>
           </span>
         </div>
@@ -246,9 +246,9 @@ function UpcomingCard({ v, nowMs, today }: { v: OwnVisit; nowMs: number; today: 
               {t("visits.reschedule")}
             </Btn>
           ) : (
-            <span style={{ maxWidth: "34ch", fontSize: 12, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
+            <span style={{ maxWidth: "34ch", fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
               <Fill text={t("visits.ringToMove", { hours: num(settings.cancel_hours) })} name="phone">
-                <Phone value={settings.phone} size={12} />
+                <Phone value={settings.phone} size="var(--text-xs)" />
               </Fill>
             </span>
           )}
@@ -286,18 +286,18 @@ function PastRow({ v }: { v: OwnVisit }) {
     }
   };
   return (
-    <div className="rh-row" style={{ display: "flex", flexDirection: "column", gap: 10, padding: "14px 16px", borderRadius: 14, border: "1px solid var(--border)", background: "var(--surface)" }}>
+    <div className="rh-row" style={{ display: "flex", flexDirection: "column", gap: 10, padding: "14px 16px", borderRadius: "calc(var(--radius-control) + 2px)", border: "1px solid var(--border)", background: "var(--surface)" }}>
     <div style={{ display: "flex", alignItems: "center", gap: 13, flexWrap: "wrap" }}>
-      <span style={{ ...mono(12.5, 600, "var(--fg-muted)"), minWidth: 52 }}>{dayMonth(dayOf(v.starts_at))}</span>
+      <span style={{ ...mono("calc(var(--text-xs) + 0.5px)", "var(--weight-semibold)", "var(--fg-muted)"), minWidth: 52 }}>{dayMonth(dayOf(v.starts_at))}</span>
       <Dot color={type?.color ?? "#5a5a65"} />
       <div style={{ flex: 1, minWidth: 160, display: "flex", flexDirection: "column", gap: 3 }}>
-        <span style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "-.02em" }}>{v.reason !== null && v.reason !== "" ? v.reason : (type?.name ?? "")}</span>
-        <span style={{ fontSize: 12, fontWeight: 700, color: "var(--fg-subtle)" }}>{who === null ? "" : `${who.short} · ${who.role}`}</span>
+        <span style={{ fontSize: "calc(var(--text-sm) + 0.5px)", fontWeight: "var(--weight-heavy)", letterSpacing: "-.02em" }}>{v.reason !== null && v.reason !== "" ? v.reason : (type?.name ?? "")}</span>
+        <span style={{ fontSize: "var(--text-xs)", fontWeight: "var(--weight-bold)", color: "var(--fg-subtle)" }}>{who === null ? "" : `${who.short} · ${who.role}`}</span>
       </div>
       {owes && !online && (
-        <span style={{ fontSize: 12.5, fontWeight: 700, color: "var(--warn)" }}>
+        <span style={{ fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-bold)", color: "var(--warn)" }}>
           <Fill text={t("visits.toPay")} name="amount">
-            <span style={mono(13, 600, "var(--warn)")}>{money(v.balance, settings.currency)}</span>
+            <span style={mono("var(--text-sm)", "var(--weight-semibold)", "var(--warn)")}>{money(v.balance, settings.currency)}</span>
           </Fill>
         </span>
       )}
@@ -316,9 +316,9 @@ function PastRow({ v }: { v: OwnVisit }) {
     </div>
       {owes && online && (
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 12.5, fontWeight: 700, color: "var(--warn)" }}>
+          <span style={{ fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-bold)", color: "var(--warn)" }}>
             <Fill text={t("pay.stillToPay")} name="amount">
-              <span style={mono(13, 600, "var(--warn)")}>{money(v.balance, settings.currency)}</span>
+              <span style={mono("var(--text-sm)", "var(--weight-semibold)", "var(--warn)")}>{money(v.balance, settings.currency)}</span>
             </Fill>
           </span>
           {step === null && told !== "confirming" && (
@@ -332,16 +332,16 @@ function PastRow({ v }: { v: OwnVisit }) {
       {step?.kind === "checking" && <CheckingBox compact />}
       {(failed || (step === null && told === "failed")) && <FailedBox compact />}
       {step === null && owes && told === "confirming" && (
-        <div role="status" style={{ display: "flex", flexDirection: "column", gap: 5, padding: "11px 12px", borderRadius: 11, background: "var(--info-soft)" }}>
-          <span style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 12.5, fontWeight: 800, lineHeight: 1.45, color: "var(--fg)" }}>
+        <div role="status" style={{ display: "flex", flexDirection: "column", gap: 5, padding: "11px 12px", borderRadius: "calc(var(--radius-control) - 1px)", background: "var(--info-soft)" }}>
+          <span style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-heavy)", lineHeight: 1.45, color: "var(--fg)" }}>
             <Landmark size={15} aria-hidden="true" style={{ flexShrink: 0, marginBlockStart: 1, color: "var(--info)" }} />
             {t("pay.bankTitle")}
           </span>
-          <span style={{ fontSize: 12, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", paddingInlineStart: 23, textWrap: "pretty" }}>{t("pay.bankBody")}</span>
+          <span style={{ fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", paddingInlineStart: 23, textWrap: "pretty" }}>{t("pay.bankBody")}</span>
         </div>
       )}
       {step === null && owes && told === "expired" && (
-        <div role="status" style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "10px 12px", borderRadius: 11, background: "var(--warn-soft)", fontSize: 12.5, fontWeight: 800, lineHeight: 1.5, color: "var(--fg)", textWrap: "pretty" }}>
+        <div role="status" style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "10px 12px", borderRadius: "calc(var(--radius-control) - 1px)", background: "var(--warn-soft)", fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-heavy)", lineHeight: 1.5, color: "var(--fg)", textWrap: "pretty" }}>
           <TimerOff size={15} aria-hidden="true" style={{ flexShrink: 0, marginBlockStart: 1, color: "var(--warn)" }} />
           {t("pay.expiredTitle")}
         </div>

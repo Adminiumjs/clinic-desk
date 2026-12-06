@@ -45,6 +45,16 @@ export interface Settings {
   pay_note: string | null;
   insurer_note: string | null;
   privacy_link: string | null;
+  logo: string | null;
+  tagline: string | null;
+  accent: string | null;
+  accent_dark: string | null;
+  /** The look the patients' pages wear (tokens only); null or `rowan`: the practice's own. */
+  look: "rowan" | "editorial" | "clear" | null;
+  /** Whether the practice treats consumers from the EU (the owner's yes or no; unsaid by default). */
+  sells_eu: boolean | null;
+  /** Adminium's answer from it: 1 while the EU's consumer parts show, empty while they do not. */
+  eu_on: number | null;
   currency: string;
   language: string;
   slot_minutes: number;
@@ -246,6 +256,10 @@ export interface Appointment {
   paid_online: number;
   reason: string | null;
   desk_note: string | null;
+  /** The version of the legal texts the patient was shown as they booked (Adminium's), when accepted, and whether assumed. */
+  legal_version: string | null;
+  terms_accepted_at: Instant | null;
+  legal_assumed: boolean | null;
   status: AppointmentStatus;
   channel: Channel;
   checked_in_at: Instant | null;
@@ -444,7 +458,7 @@ export type TableRef = keyof Tables;
  * error until a screen exists for it — that is what keeps every link, nav row
  * and card chip landing somewhere real.
  */
-export type PatientView = "find" | "details" | "confirm" | "visits" | "team" | "findus" | "prices" | "sooner" | "prefs" | "register" | "faq" | "notfound";
+export type PatientView = "find" | "details" | "confirm" | "visits" | "team" | "findus" | "prices" | "sooner" | "prefs" | "register" | "faq" | "notfound" | "legal" | "gated";
 export type DeskView =
   | "daysheet"
   | "waiting"
@@ -458,6 +472,7 @@ export type DeskView =
   | "outbox"
   | "endofday"
   | "settings"
+  | "look"
   | "kiosk"
   | "notfound";
 export type View = PatientView | DeskView;

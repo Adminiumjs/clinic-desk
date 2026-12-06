@@ -35,8 +35,9 @@ import {
   type LocaleTag,
 } from "./locales.ts";
 import { MESSAGES, type MessageKey } from "./messages/index.ts";
+import { mountKey } from "../lib/mountKey.ts";
 
-const STORAGE_KEY = "clinic-desk-locale";
+const STORAGE_KEY = mountKey("clinic-desk-locale");
 
 /** CLDR cardinal categories, in the order translators write `|` variants. */
 const PLURAL_ORDER: Record<LocaleTag, Intl.LDMLPluralRule[]> = {
