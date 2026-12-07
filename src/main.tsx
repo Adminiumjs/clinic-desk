@@ -91,6 +91,8 @@ async function bootPatients(): Promise<void> {
     showStartupFailure({ text: messageOf(error) }, codeOf(error));
     return;
   }
+  // A preview or throwaway server's built-in look, worn for this page load only (stored nowhere); a package draws over it.
+  (await import("./app/looks.ts")).takeServedLook(config.look);
   // The install's own skin, when it has one: loaded within the kit's budget or not at all, before the first paint.
   // An open tab asks the config again when it is shown: a skin taken away drops at once.
   if (config.skin !== undefined) {

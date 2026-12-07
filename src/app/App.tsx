@@ -17,7 +17,8 @@ import { SURFACE_SIDE } from "../surface.ts";
 import type { CustomerView, StaffView } from "../surface-nav.ts";
 import { useUi } from "../state/ui.ts";
 import { applyBrand } from "./brand.ts";
-import { isLook } from "./looks.ts";
+import { usePreview } from "./lookPreview.ts";
+import { wornLook } from "./looks.ts";
 import { SKIN } from "../skin/kit.tsx";
 import { usePatients } from "../state/patients.ts";
 import { useDesk } from "../state/desk.ts";
@@ -139,8 +140,11 @@ function PatientSide() {
   const accent = usePatients((s) => s.catalogue?.settings?.accent ?? null);
   const accentDark = usePatients((s) => s.catalogue?.settings?.accent_dark ?? null);
   const chosen = usePatients((s) => s.catalogue?.settings?.look ?? null);
-  // A practice's own skin package, when one is worn, is the look instead (the kit's start-up wears it).
-  const look = isLook(chosen) && SKIN.getState().skin === null ? chosen : null;
+  const previewing = usePreview((s) => s.preview !== null);
+  // A practice's own skin package, when one is worn, is the look instead (the kit's start-up wears it). A served look
+  // (a preview or throwaway server's) stands in for the saved choice; a preview tab's unsaved one still wins.
+  const worn = wornLook(chosen, previewing);
+  const look = SKIN.getState().skin === null ? worn : null;
   // The look the practice picked (tokens only), worn on the root while the patients' pages are drawn.
   useEffect(() => {
     if (look === null) return;

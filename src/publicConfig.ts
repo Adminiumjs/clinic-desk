@@ -30,6 +30,7 @@
 
 import { isClosedAnswer, surfaceOf, type ServedSurface } from "@adminiumjs/public-client/gate";
 
+import { isBuiltInLook, type BuiltInLook } from "./app/looks.ts";
 import { setAppName } from "./i18n/ambient.ts";
 import { HOSTED, SURFACE_SIDE } from "./surface.ts";
 // The mount-path math lives with the staff resolver because that is the one
@@ -69,6 +70,12 @@ export interface SurfaceConfig {
    * server.
    */
   skin?: unknown;
+  /**
+   * One of the patients' pages' built-in looks, by id, as a preview or throwaway server names it (plan 86 K2): worn
+   * for this page load instead of the practice's choice, stored nowhere. Absent everywhere else; an id the pages do
+   * not have is dropped here. A skin package still draws over it.
+   */
+  look?: BuiltInLook;
 }
 
 /** Test seams only — production call sites pass nothing. */
@@ -142,6 +149,7 @@ export async function resolveSurfaceConfig(
     const publicKeys = tablesOf((doc as { publicKeys?: unknown }).publicKeys);
     const rehearsal = (doc as { rehearsal?: { csrfToken?: unknown } | null }).rehearsal;
     const skin = (doc as { skin?: unknown }).skin;
+    const look = (doc as { look?: unknown }).look;
     const surface = surfaceOf((doc as { surface?: unknown }).surface);
     const rehearsalToken = typeof rehearsal?.csrfToken === "string" && rehearsal.csrfToken !== "" ? rehearsal.csrfToken : null;
     return {
@@ -151,6 +159,7 @@ export async function resolveSurfaceConfig(
       ...(publicKeys === null ? {} : { publicKeys }),
       ...(rehearsalToken === null ? {} : { rehearsal: { csrfToken: rehearsalToken } }),
       ...(skin === undefined || skin === null ? {} : { skin }),
+      ...(isBuiltInLook(look) ? { look } : {}),
       ...(surface === null ? {} : { surface }),
     };
   } catch {
