@@ -242,6 +242,10 @@ svg {
 }
 
 /* --- behaviour classes --- */
+/* The patient side (`App.tsx`), drawing no box of its own. */
+.rh-patient {
+  display: contents;
+}
 .rh-screen {
   animation: rh-fade 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
 }

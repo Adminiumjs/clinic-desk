@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 /*
  * The design's colour tokens, light and dark, exactly as the Rowan Health
  * design draws them (its `themeVars`): a quiet neutral ground, one accent
@@ -156,7 +157,4 @@
 /* A rules screen's figures are in the practice's own mono, whatever the look. */
 .rh-rules {
   --rh-mono: var(--app-font-mono);
-}
-.rh-patient {
-  display: contents;
 }
