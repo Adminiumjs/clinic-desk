@@ -17,6 +17,7 @@
  * doors only ask it. (The demo answers the same questions with the same rule,
  * written once for the browser in `demo/booking.ts`.)
  */
+import type { SkinPackage } from "./skinPackage.ts";
 import type { LegalTexts } from "./legal.ts";
 import type {
   Appointment,
@@ -178,6 +179,13 @@ export interface DeskReads {
    * null where Adminium tells this person nothing, reads no texts of the install, or there is no Adminium (the demo).
    */
   legalNeeds?(): Promise<{ missing: string[]; identityMissing: boolean; importFailed: boolean } | null>;
+  /**
+   * The practice's own skin package worn over its look, as the patients' served config says (`skinPackage.ts`):
+   * its name, and whether the server's admin chose it for every practice. Null for none, or no Adminium (the demo).
+   */
+  skinPackage?(): Promise<SkinPackage | null>;
+  /** Whether this person may open Studio's Skins (the bootstrap's `manifests.manage`); false where nobody can tell. */
+  studioSkins?(): Promise<boolean>;
   /** Where a patient stands on the practice's texts, as Adminium keeps it; null where nobody can tell (no Adminium). */
   textStanding(patientId: Id): Promise<TextStanding | null>;
   /**

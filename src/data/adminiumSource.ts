@@ -11,6 +11,7 @@
  * rule that judges the booking when it is saved, so a time the desk shows as
  * free is a time the save takes.
  */
+import { mayOpenStudioSkins, patientsBase, readSkinPackage } from "./skinPackage.ts";
 import type { SessionTransport } from "./sessionSource.ts";
 import type { ListCondition } from "./snapshotPort.ts";
 import { normalise, normaliseAll } from "./rows.ts";
@@ -293,6 +294,10 @@ export function sessionDeskReads(
         return null;
       }
     },
+
+    skinPackage: () => (typeof window === "undefined" ? Promise.resolve(null) : readSkinPackage(patientsBase(window.location.pathname), window.location.origin)),
+
+    studioSkins: () => mayOpenStudioSkins(<T>(path: string) => transport.get<T>(path)),
 
     async textsReady() {
       try {

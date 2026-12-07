@@ -7,21 +7,25 @@
  *   - The look: the practice's own, Editorial or Clear (tokens only: colours, faces, corners; Clear's larger words).
  *   - Preview: the patients' pages in a new tab with these values, unsaved ("Preview: not live"); "Make it live" there
  *     saves as Save does. In the website's demo the preview is shown in place.
+ *   - The practice's own skin package, when the patients' pages wear one over the look (`data/skinPackage.ts`): its
+ *     name, and who chose it (the practice in Studio › Skins, or the server's admin for every practice), with a link
+ *     to Studio › Skins for whoever may open it.
  *
  * Only a manager may change it (Adminium refuses anyone else's write, and offers the screen's row only to who may
  * write the settings, `requires`); everyone else reads it as it is.
  */
-import { Eye, Save } from "lucide-react";
+import { ArrowUpRight, Eye, Save } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { CLINIC_LOOK, heldAccent } from "../app/brand.ts";
 import { isLook, LOOKS } from "../app/looks.ts";
 import { lookHost, patientsAddress, showPreview, type LookValues } from "../app/lookPreview.ts";
 import { Btn, Chip, fieldStyle } from "../components/ui.tsx";
+import { STUDIO_SKINS, type SkinPackage } from "../data/skinPackage.ts";
 import type { Settings } from "../data/types.ts";
 import { useI18n } from "../i18n/index.tsx";
 import { saveSettings } from "../state/actions.ts";
-import { useCan, useDesk } from "../state/desk.ts";
+import { deskReads, useCan, useDesk } from "../state/desk.ts";
 import { go, setPersona, toast } from "../state/ui.ts";
 import { DEMO } from "../surface.ts";
 import { Screen, ScreenHead, cardStyle } from "./deskwork/parts.tsx";
@@ -51,15 +55,53 @@ function Field({ id, label, hint, children }: { id: string; label: string; hint?
   );
 }
 
+const LOOK_NAME_KEY = { rowan: "look.package.own", editorial: "look.editorial", clear: "look.clear" } as const;
+
+/**
+ * The skin package worn over the look, said where the look is picked: worn by the practice's own choice (made in Studio
+ * › Skins), or chosen by the server's admin for every practice, over the look. The link only for whoever may open
+ * Studio's Skins; nothing at all while no package is worn.
+ */
+export function PackageNote({ pkg, look, studio }: { pkg: SkinPackage | null; look: string | null; studio: boolean }) {
+  const { t } = useI18n();
+  if (pkg === null) return null;
+  const skin = t(LOOK_NAME_KEY[isLook(look) ? look : "rowan"]);
+  return (
+    <div data-part="look-package" role="note" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6, padding: "11px 13px", borderRadius: 12, background: "var(--surface-2)", border: "1px solid var(--border)" }}>
+      <p style={{ margin: 0, fontSize: 12.5, fontWeight: 700, color: "var(--fg-muted)" }}>{t(pkg.server ? "look.package.server" : "look.package.worn", { skin, name: pkg.name })}</p>
+      {studio && (
+        <a className="rh-gi" href={STUDIO_SKINS} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", gap: 5, color: "var(--accent)", fontSize: 12.5, fontWeight: 800, textDecoration: "none" }}>
+          {t("look.package.open")}
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      )}
+    </div>
+  );
+}
+
 export default function Look() {
   const { t } = useI18n();
   const settings = useDesk((s) => s.settings);
   const manager = useCan("settings", "update");
   const [draft, setDraft] = useState<LookValues | null>(null);
   const [saving, setSaving] = useState(false);
+  const [pkg, setPkg] = useState<{ pkg: SkinPackage | null; studio: boolean }>({ pkg: null, studio: false });
   useEffect(() => {
     if (settings !== null && draft === null) setDraft(valuesOf(settings));
   }, [settings, draft]);
+  // The package the patients' pages wear over the look, and whether this person may open Studio's Skins.
+  useEffect(() => {
+    let live = true;
+    const reads = deskReads();
+    void (async () => {
+      const worn = (await reads.skinPackage?.()) ?? null;
+      const studio = worn !== null && ((await reads.studioSkins?.()) ?? false);
+      if (live) setPkg({ pkg: worn, studio });
+    })().catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const current = useRef<LookValues | null>(null);
   current.current = draft;
@@ -145,6 +187,7 @@ export default function Look() {
           ))}
         </div>
         <p style={{ margin: 0, fontSize: 12.5, fontWeight: 600, color: "var(--fg-muted)" }}>{t("look.lookHint")}</p>
+        <PackageNote pkg={pkg.pkg} look={draft.look} studio={pkg.studio} />
 
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", paddingBlockStart: 6 }}>
           <Btn icon={Save} busy={saving} disabled={!manager || !dirty} onClick={() => void save()}>
