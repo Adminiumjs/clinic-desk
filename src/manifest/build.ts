@@ -56,16 +56,17 @@ export const VERSION = "0.3.6";
  * and a look of the practice's own: the skin a frontend names, its slots and
  * hosts (0.3.82), the legal texts an install keeps and a booking placed under
  * them (0.3.86, 0.3.89), and the customer side's gate and its served surface
- * (0.3.91).
+ * (0.3.91); and a skin contract on kit 1.2, and a package chosen for every
+ * practice by the server's admin (0.3.93).
  */
-export const MIN_ADMINIUM = "0.3.91";
+export const MIN_ADMINIUM = "0.3.93";
 
 /**
  * The skin contract the patient side speaks (`public/skin-contract.json`,
  * served beside its `index.html`): a practice's own skin package written for
  * it draws the announcement, the header and the footer (tier B).
  */
-export const SKIN_CONTRACT = "1.1";
+export const SKIN_CONTRACT = "1.2";
 
 /**
  * The legal texts the patients' pages show, kept by Adminium per install (0.3.86+), written in Studio › Legal texts:

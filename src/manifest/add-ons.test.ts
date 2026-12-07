@@ -104,7 +104,7 @@ describe("the add-ons Clinic Desk works with", () => {
   });
 
   it("asks for the Adminium that sends texts, as 0.3.4 did (0.3.5 is a 0.3, inside Holiday Calendars' range), and still updates a 0.2 install in place", () => {
-    expect([VERSION, MIN_ADMINIUM, manifest.version, manifest.compatibility.minAdminiumVersion]).toEqual(["0.3.6", "0.3.91", "0.3.6", "0.3.91"]);
+    expect([VERSION, MIN_ADMINIUM, manifest.version, manifest.compatibility.minAdminiumVersion]).toEqual(["0.3.6", "0.3.93", "0.3.6", "0.3.93"]);
     expect(manifest.compatibility.updatesFrom).toBe(">=0.2.0");
     const pkg = JSON.parse(readFileSync(join(REPO, "package.json"), "utf8")) as { version: string; repository?: unknown };
     expect(pkg.version).toBe(VERSION);

@@ -74,7 +74,7 @@ describe("the patient side's skin contract", () => {
   it("is a contract the kit reads", () => {
     expect(contractProblems(contract)).toEqual([]);
     const parsed = parseContract(contract);
-    expect([parsed.app, parsed.contract, parsed.kit, parsed.container]).toEqual(["clinic", "1.1", "1.1", "practice"]);
+    expect([parsed.app, parsed.contract, parsed.kit, parsed.container]).toEqual(["clinic", "1.2", "1.2", "practice"]);
   });
 
   it("names what the page's own code draws (the kit's conformance check)", () => {
@@ -157,11 +157,26 @@ describe("the patient side's skin contract", () => {
     const tokens = readFileSync(join(root, "src", "styles", "tokens.css"), "utf8");
     const named = [...tokens.matchAll(/--app-font-(?:text|mono):\s*([^;]+);/g)].flatMap((m) => [...m[1]!.matchAll(/"([^"]+)"/g)].map((f) => f[1]!));
     expect([...new Set(named)].sort()).toEqual([...contract.reservedFaces].sort());
-    // The tint is the accent at 10% (light) and 20% (dark) over its ground: measured at the darker share.
+    // The tint is the accent at 10% (light) and 20% (dark) over its ground: 1.2 derives it per theme, as drawn.
     expect(tokens).toMatch(/--accent-soft:\s*color-mix\(in srgb, var\(--rh-accent\) 10%, transparent\)/);
     expect(tokens).toMatch(/--accent-soft:\s*color-mix\(in srgb, var\(--rh-accent\) 20%, transparent\)/);
-    expect(contract.derived).toEqual({ "--accent-soft": ["--accent", "--surface", 20] });
+    expect(contract.derived).toEqual({ "--accent-soft": ["--accent", "--surface", { light: 10, dark: 20 }] });
     expect(contract.aaPairs).toEqual([{ fg: "--accent", on: "--accent-soft", need: 4.5 }]);
+  });
+
+  it("pins the contract button's corner at the practice's own, whatever corners a skin brings (1.2)", () => {
+    const tokens = readFileSync(join(root, "src", "styles", "tokens.css"), "utf8");
+    expect(tokens).toMatch(/--app-contract-radius:\s*var\(--radius-control\);/);
+    expect(tokens).toMatch(/--radius-control:\s*12px;/);
+    expect(contract.contractRadius).toBe("12px");
+  });
+
+  it("names no page title, no price and no card: nothing to draw as a heading, together or in a card's host (1.2)", () => {
+    for (const [id, slot] of Object.entries(contract.slots)) {
+      expect(slot.together, id).toBeUndefined();
+      expect(slot.reusable, id).toBeUndefined();
+      expect(JSON.stringify(slot.props), id).not.toContain('"heading"');
+    }
   });
 
   it("shows no pages: a booking door has no site to hold one", () => {
@@ -215,7 +230,7 @@ describe("the patient side's skin contract", () => {
     expect(SKIN_CONTRACT).toBe(contract.contract);
     expect(manifest.frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: contract.contract });
     expect(manifest.frontends.find((f) => f.side === "staff")?.skin).toBeUndefined();
-    expect((read("manifest.json") as typeof manifest).frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: "1.1" });
+    expect((read("manifest.json") as typeof manifest).frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: "1.2" });
   });
 });
 
