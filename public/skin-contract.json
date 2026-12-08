@@ -9,6 +9,23 @@
     "Manrope",
     "JetBrains Mono"
   ],
+  "looks": [
+    {
+      "id": "rowan",
+      "name": "The practice’s own",
+      "author": "the Clinic Desk authors"
+    },
+    {
+      "id": "editorial",
+      "name": "Editorial",
+      "author": "the Clinic Desk authors"
+    },
+    {
+      "id": "clear",
+      "name": "Clear",
+      "author": "the Clinic Desk authors"
+    }
+  ],
   "derived": {
     "--accent-soft": [
       "--accent",
