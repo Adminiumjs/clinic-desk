@@ -1,7 +1,7 @@
 {
   "name": "clinic-desk",
   "private": true,
-  "version": "0.3.6",
+  "version": "0.3.7",
   "type": "module",
   "description": "Clinic Desk — an open-source appointment-desk example app for Adminium.",
   "license": "AGPL-3.0-only",
@@ -29,9 +29,9 @@
     "dev:hosted": "VITE_ADMINIUM_SURFACE_SIDE=staff vite"
   },
   "dependencies": {
-    "@adminiumjs/legal-kit": "^0.3.93-rc.1",
-    "@adminiumjs/public-client": "^0.3.93-rc.1",
-    "@adminiumjs/skin-kit": "^0.3.93-rc.1",
+    "@adminiumjs/legal-kit": "^0.3.93",
+    "@adminiumjs/public-client": "^0.3.93",
+    "@adminiumjs/skin-kit": "^0.3.93",
     "lucide-react": "^0.462.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

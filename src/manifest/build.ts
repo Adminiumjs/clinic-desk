@@ -34,7 +34,7 @@ import { TEXT_REPLIES, textTemplates } from "./texts.ts";
  * 0.3.5 changes no table: the patients' booking button reads the law's words
  * on a visit with a fee, and the booking form says where the privacy notice is.
  */
-export const VERSION = "0.3.6";
+export const VERSION = "0.3.7";
 
 /**
  * The Adminium release that first reads everything below: booking, the

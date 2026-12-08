@@ -293,6 +293,25 @@ Adminium's add-ons.
   the desk is the desk it was. Clinic Desk 0.3.0 needs Inventory 1.0.8 or
   later for this.
 
+## Updating to 0.3.7
+
+0.3.7 needs **Adminium 0.3.93**: update Adminium first, then the app; an older
+Adminium refuses the update and names what it cannot read. It changes no table
+and keeps every row.
+
+- **Any licence for a skin.** A skin that uses only the published skin contract
+  may be under any licence: the AGPL's section 7 permission in `LICENSE` says
+  so. The built-in looks' token and face files are MIT.
+- **The patients' pages say who chose the look.** When a skin package is worn,
+  or the server's admin chose it, the Look screen says so and links Studio's
+  Skins tab.
+- **Skin contract 1.2.** The contract minor adds the accent's tint per theme and
+  pins the contract button's corner (12px), and lists the built-in looks (the
+  practice's own, Editorial and Clear), so a skin package can name them. A skin
+  written for 1.1 fits as it is.
+- **A built-in look named by the server.** When the served configuration names
+  one of the built-in looks, the patients' pages wear it for that load.
+
 ## Updating to 0.3.6
 
 0.3.6 needs **Adminium 0.3.91**: update Adminium first, then the app; an older
