@@ -77,6 +77,12 @@ describe("translations/", () => {
     expect(folder?.index.plural).toBe("pipe");
   });
 
+  it("locks the texts box's words, which the consent log keeps as shipped with each yes", async () => {
+    const { folder } = await readTranslationsFolder(diskReader(ROOT));
+    expect(folder?.index.locked).toEqual(["texts.box.label", "texts.box.sub", "texts.box.optional"]);
+    expect((config as { locked: string[] }).locked).toEqual(folder?.index.locked);
+  });
+
   it("is what `node scripts/words/convert.mjs` writes: each key where it is shown, and a second run changes nothing", async () => {
     const { files } = (await plan(ROOT, config)) as { files: Record<string, string> };
     expect(drift(ROOT, files), "run `node scripts/words/convert.mjs`").toEqual([]);

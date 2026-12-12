@@ -93,6 +93,12 @@ describe("a word", () => {
     expect(lookUp("no.such.key", "de-DE", {})).toBeNull();
   });
 
+  it("that is locked keeps the shipped words in the app's languages, and takes what was written in an added one", () => {
+    expect(lookUp("texts.box.label", "de-DE", { "texts.box.label": "SMS bitte" })).toEqual(lookUp("texts.box.label", "de-DE", {}));
+    expect(lookUp("texts.box.label", "de-DE", {})?.raw).toBe("Erinnerungen an meine Termine per SMS");
+    expect(lookUp("texts.box.label", "sw-KE", { "texts.box.label": "Nitumie vikumbusho" })).toEqual({ raw: "Nitumie vikumbusho", tag: "sw-KE" });
+  });
+
   it("of an add-on is its own, shipped in the add-on's languages and English in a language the server added", () => {
     registerAddOnMessages("words-probe", Object.fromEntries(LOCALE_TAGS.map((tag) => [tag, { "addon.words-probe.hello": tag === "de-DE" ? "Hallo" : `Hello (${tag})` }])));
     expect(lookUp("addon.words-probe.hello", "de-DE", {})).toEqual({ raw: "Hallo", tag: "de-DE" });

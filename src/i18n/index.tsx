@@ -45,7 +45,7 @@ import {
   resolveLocale,
   type LocaleTag,
 } from "./locales.ts";
-import { MESSAGES, type MessageKey } from "./messages/index.ts";
+import { LOCKED, MESSAGES, type MessageKey } from "./messages/index.ts";
 import { changedNow, changedWords, NO_CHANGES, type ChangedWords } from "./served.ts";
 import { mountKey } from "../lib/mountKey.ts";
 
@@ -79,10 +79,11 @@ export function pluralForm(raw: string, count: number, tag: string): string {
 
 /**
  * A word in one language: the changed word, the shipped one (an add-on's among them), else English, and the language
- * it is written in (its plural forms are that language's).
+ * it is written in (its plural forms are that language's). A locked key takes no change in a language the app ships:
+ * the words the consent log keeps are the words shown.
  */
 export function lookUp(key: string, tag: LocaleTag, changed: Readonly<Record<string, string>>): { raw: string; tag: LocaleTag } | null {
-  const edited = changed[key];
+  const edited = isShippedTag(tag) && LOCKED.has(key) ? undefined : changed[key];
   if (edited !== undefined && edited !== "") return { raw: edited, tag };
   const own = isShippedTag(tag) ? MESSAGES[tag][key] : undefined;
   if (own !== undefined && own !== "") return { raw: own, tag };

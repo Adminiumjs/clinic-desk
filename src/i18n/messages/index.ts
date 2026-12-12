@@ -41,6 +41,7 @@
  *   KEPT   — every key of this app's own is typed off the English.
  */
 import { LOCALE_TAGS, type ShippedTag } from "../locales.ts";
+import folderIndex from "../../../translations/index.json" with { type: "json" };
 import customerAr from "../../../translations/customer/ar-EG.json" with { type: "json" };
 import customerCs from "../../../translations/customer/cs-CZ.json" with { type: "json" };
 import customerDa from "../../../translations/customer/da-DK.json" with { type: "json" };
@@ -85,6 +86,12 @@ export const MESSAGES: Record<ShippedTag, Record<string, string>> = {
   "zh-CN": language(sharedZhCn, customerZhCn, staffZhCn),
   "zh-TW": language(sharedZhTw, customerZhTw, staffZhTw),
 };
+
+/**
+ * The keys nobody may change in the languages the app ships (`translations/index.json`, `locked`): the texts box's
+ * words, which the consent log keeps as shipped. A server refuses an edit to them there; the page ignores one too.
+ */
+export const LOCKED: ReadonlySet<string> = new Set(folderIndex.locked);
 
 /** Keys are typed off English — the source of truth — so a typo is a compile error. */
 export type MessageKey = keyof typeof sharedEn | keyof typeof customerEn | keyof typeof staffEn;

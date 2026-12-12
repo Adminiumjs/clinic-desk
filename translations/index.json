@@ -19,7 +19,11 @@
     "manifest"
   ],
   "plural": "pipe",
-  "locked": [],
+  "locked": [
+    "texts.box.label",
+    "texts.box.sub",
+    "texts.box.optional"
+  ],
   "sensitive": [],
   "accessibleNames": []
 }

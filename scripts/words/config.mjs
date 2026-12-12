@@ -88,8 +88,14 @@ export default {
   /** No review ledger: the app kept none before the folder, so there is no `translations/status/` to write. */
   status: undefined,
 
-  /** Keys the folder's `index.json` names as locked, read on signed-out screens, or announced: none of this app's own. */
-  locked: [],
+  /**
+   * Keys nobody may change on a server: the texts box's words, which Adminium's text consent log keeps as shipped
+   * with each yes (`boxWording`, `TEXT_BOX_VERSION`), so a patient reads exactly the sentence that is logged. A first
+   * run writes these into `index.json`; after that the folder's own list stands.
+   */
+  locked: ['texts.box.label', 'texts.box.sub', 'texts.box.optional'],
+
+  /** Keys read on signed-out screens, or announced: none of this app's own. */
   sensitive: [],
   accessibleNames: [],
 };
