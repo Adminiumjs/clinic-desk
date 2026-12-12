@@ -57,9 +57,14 @@ export const VERSION = "0.3.7";
  * hosts (0.3.82), the legal texts an install keeps and a booking placed under
  * them (0.3.86, 0.3.89), and the customer side's gate and its served surface
  * (0.3.91); and a skin contract on kit 1.2, and a package chosen for every
- * practice by the server's admin (0.3.93).
+ * practice by the server's admin (0.3.93); and (0.3.99) the words people
+ * changed in Adminium for this app, read by its screens over its own (the
+ * config's `translations: { v, base }` and `_words/<part>/<tag>.json`), the
+ * server's own languages offered on both sides (the config's `languages`), and
+ * the legal kit's words written there in a language the kit does not ship
+ * (`_words/legal`, read through the kit's `kitWordsIn`, first in the 0.3.99 kit).
  */
-export const MIN_ADMINIUM = "0.3.93";
+export const MIN_ADMINIUM = "0.3.99";
 
 /**
  * The skin contract the patient side speaks (`public/skin-contract.json`,
@@ -183,7 +188,7 @@ export function manifestText(): string {
   const missing = untranslated();
   if (missing.length > 0) {
     throw new Error(
-      `these labels have no translation in words.ts, so the manifest would show English in seven languages:\n  ${missing.join("\n  ")}`,
+      `these labels have no translation in translations/manifest, so the manifest would show English in seven languages:\n  ${missing.join("\n  ")}`,
     );
   }
   return text;
