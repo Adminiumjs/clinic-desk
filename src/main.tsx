@@ -6,7 +6,7 @@ import "./styles/base.css";
 import "./styles/rh.css";
 import "./styles/looks.css";
 
-import { I18nProvider, initialLocale, setHostLocale } from "./i18n/index.tsx";
+import { I18nProvider, initialLocale, preloadChangedWords, setHostLocale } from "./i18n/index.tsx";
 import { appName, setTenantCurrency, setTimezoneClaim } from "./i18n/ambient.ts";
 import { DEMO, HOSTED, SURFACE_SIDE } from "./surface.ts";
 import { setClockSource, setZone } from "./lib/clock.ts";
@@ -143,6 +143,9 @@ async function bootPatients(): Promise<void> {
   useUi.subscribe(sync.reflect);
   void comeBackFromPaying();
 
+  // The words people changed in Adminium for the language the page opens in, before the first frame (none asked
+  // when the config names no folder).
+  await preloadChangedWords();
   const { default: App } = await import("./app/App.tsx");
   render(App);
 }
@@ -269,6 +272,9 @@ async function bootDesk(): Promise<void> {
   }
   await wireHost("staff");
   startTicking();
+  // The words people changed in Adminium for the language the page opens in, before the first frame (none asked
+  // when the config names no folder).
+  await preloadChangedWords();
   const { default: App } = await import("./app/App.tsx");
   render(App);
 }
@@ -309,6 +315,9 @@ async function bootKiosk(staff: import("./staffConnection.ts").StaffConfig): Pro
   useUi.setState({ persona: "clinic", view: "kiosk", theme: systemTheme() });
   await wireHost("staff");
   useUi.setState({ view: "kiosk" });
+  // The words people changed in Adminium for the language the page opens in, before the first frame (none asked
+  // when the config names no folder).
+  await preloadChangedWords();
   const { default: App } = await import("./app/App.tsx");
   render(App);
 }
@@ -428,6 +437,9 @@ async function bootDemo(): Promise<void> {
     ]);
     (window as unknown as { __clinic: unknown }).__clinic = { card: demoHandles({ db, clock, relabel }), t, ui: useUi, patients: usePatients, flow: useFlow, db };
   }
+  // The words people changed in Adminium for the language the page opens in, before the first frame (none asked
+  // when the config names no folder).
+  await preloadChangedWords();
   const { default: App } = await import("./app/App.tsx");
   render(App);
 }

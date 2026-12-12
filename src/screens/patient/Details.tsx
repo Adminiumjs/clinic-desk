@@ -52,7 +52,7 @@ const areaStyle = {
 } as const;
 
 export default function Details() {
-  const { t, dir } = useI18n();
+  const { t, dir, legal } = useI18n();
   const cat = useCatalogue();
   const narrow = useNarrow();
   const today = useTodayDay();
@@ -443,7 +443,7 @@ export default function Details() {
           )}
           {problem === "legalMoved" ? (
             <Notice id="dt-moved" style={{ marginBlockStart: 12 }}>
-              <span role="alert">{t("details.moved", { press: fee > 0 ? bookWordsOf(locale()) : bookLabel })}</span>
+              <span role="alert">{t("details.moved", { press: fee > 0 ? bookWordsOf(locale(), legal) : bookLabel })}</span>
             </Notice>
           ) : problem !== null ? (
             <Notice style={{ marginBlockStart: 12 }}>{bookWords(t, problem, settings.phone)}</Notice>
