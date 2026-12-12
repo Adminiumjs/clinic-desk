@@ -1,19 +1,20 @@
 /**
- * The message registry.
+ * The message registry: the words this app ships, from `translations/`.
  *
- * The app's strings are split across area modules under `../strings/` (one per
- * part of the app: the desk's day, its work, its sheets, the patients' pages…) so
- * they can be authored without one enormous file. This module is the only
- * place that knows they are separate: it flattens them into one bundle per
- * locale, which is what the runtime looks keys up in.
+ * The screens' words are in the folder Adminium reads (`translations/<part>/<tag>.json`):
+ * `staff` (the desk), `customer` (the patients' pages) and `shared` (both),
+ * each key in one part only. This module is the only place that knows they
+ * are separate: it puts the three parts of a language together, which is what
+ * the runtime looks keys up in, under the words people changed in Adminium.
  *
- * Keys must be unique across areas — a later area silently wins a collision,
- * so namespace them by screen (`daysheet.*`, `sendOff.*`, `find.*`).
+ * A word is changed in the folder, never here (see "This app's words" in the
+ * README); a new key goes into every language's file of its part, and
+ * `npm run words` files it where its screen is.
  *
  * ── AN ADD-ON'S STRINGS ARE NOT IMPORTED HERE, AND WHAT THAT COST ───────────
  *
  * The obvious arrangement is an `import … from '../../add-ons/vendor/…'` line
- * folded into `AREAS` and into the `MessageKey` union, which would give an
+ * folded into the bundle and into the `MessageKey` union, which would give an
  * add-on's keys the same compile-time guarantees this app's own keys have. It
  * is the wrong trade: it makes this app's key vocabulary a function of which
  * add-ons happen to be vendored, and it makes this file — the i18n core — name
@@ -30,73 +31,63 @@
  *   LOST   — a locale missing a key inside an add-on's bundle is not a compile
  *            error HERE. It still is in the add-on's own repository, where the
  *            person who can fix it works.
+ *   LOST   — an add-on's words are not in this app's `translations/`, so they
+ *            are not offered for changing in Adminium as this app's words.
  *   KEPT   — the guarantee itself, moved from the type checker to
  *            `registerAddOnMessages`, which walks the bundle at registration
  *            and throws naming the add-on, the locale and the key. It runs on
  *            every boot, including the demo, so it cannot be skipped the way a
  *            test can.
- *   KEPT   — full compile-time parity for this app's own areas, below,
- *            entirely unchanged.
+ *   KEPT   — every key of this app's own is typed off the English.
  */
-import type { Translated } from "../untranslated.ts";
-import { LOCALE_TAGS, type LocaleTag } from "../locales.ts";
-import { nav } from "../strings/nav.ts";
-import { common } from "../strings/common.ts";
-import { deskDay } from "../strings/desk-day.ts";
-import { deskWork } from "../strings/desk-work.ts";
-import { deskSheets } from "../strings/desk-sheets.ts";
-import { patient } from "../strings/patient.ts";
-import { demo } from "../strings/demo.ts";
-import { waitlist } from "../strings/waitlist.ts";
-import { kiosk } from "../strings/kiosk.ts";
-import { supplies } from "../strings/supplies.ts";
-import { payments } from "../strings/payments.ts";
-import { texts } from "../strings/texts.ts";
+import { LOCALE_TAGS, type ShippedTag } from "../locales.ts";
+import customerAr from "../../../translations/customer/ar-EG.json" with { type: "json" };
+import customerCs from "../../../translations/customer/cs-CZ.json" with { type: "json" };
+import customerDa from "../../../translations/customer/da-DK.json" with { type: "json" };
+import customerDe from "../../../translations/customer/de-DE.json" with { type: "json" };
+import customerEn from "../../../translations/customer/en-US.json" with { type: "json" };
+import customerFr from "../../../translations/customer/fr-FR.json" with { type: "json" };
+import customerZhCn from "../../../translations/customer/zh-CN.json" with { type: "json" };
+import customerZhTw from "../../../translations/customer/zh-TW.json" with { type: "json" };
+import sharedAr from "../../../translations/shared/ar-EG.json" with { type: "json" };
+import sharedCs from "../../../translations/shared/cs-CZ.json" with { type: "json" };
+import sharedDa from "../../../translations/shared/da-DK.json" with { type: "json" };
+import sharedDe from "../../../translations/shared/de-DE.json" with { type: "json" };
+import sharedEn from "../../../translations/shared/en-US.json" with { type: "json" };
+import sharedFr from "../../../translations/shared/fr-FR.json" with { type: "json" };
+import sharedZhCn from "../../../translations/shared/zh-CN.json" with { type: "json" };
+import sharedZhTw from "../../../translations/shared/zh-TW.json" with { type: "json" };
+import staffAr from "../../../translations/staff/ar-EG.json" with { type: "json" };
+import staffCs from "../../../translations/staff/cs-CZ.json" with { type: "json" };
+import staffDa from "../../../translations/staff/da-DK.json" with { type: "json" };
+import staffDe from "../../../translations/staff/de-DE.json" with { type: "json" };
+import staffEn from "../../../translations/staff/en-US.json" with { type: "json" };
+import staffFr from "../../../translations/staff/fr-FR.json" with { type: "json" };
+import staffZhCn from "../../../translations/staff/zh-CN.json" with { type: "json" };
+import staffZhTw from "../../../translations/staff/zh-TW.json" with { type: "json" };
+
+type Words = Readonly<Record<string, string>>;
 
 /**
- * Parity guard. `en-US` defines the keys; the other seven must each carry a
- * string for every one of them. A translation module that is missing an English
- * key is a COMPILE error here rather than a silent per-key fallback to English
- * at runtime — which is the failure mode this whole layer exists to prevent.
+ * One language's words: the shared part, then the patients' pages' and the desk's (no key is in two). A fresh
+ * object, so an add-on's registration adds to it and never to the imported files.
  */
-type Area<EN extends Record<string, string>> = { "en-US": EN } & Record<
-  Exclude<LocaleTag, "en-US">,
-  Translated<EN>
->;
+const language = (shared: Words, customer: Words, staff: Words): Record<string, string> => ({ ...shared, ...customer, ...staff });
 
-const AREAS: [
-  Area<(typeof nav)["en-US"]>,
-  Area<(typeof common)["en-US"]>,
-  Area<(typeof deskDay)["en-US"]>,
-  Area<(typeof deskWork)["en-US"]>,
-  Area<(typeof deskSheets)["en-US"]>,
-  Area<(typeof patient)["en-US"]>,
-  Area<(typeof demo)["en-US"]>,
-  Area<(typeof waitlist)["en-US"]>,
-  Area<(typeof kiosk)["en-US"]>,
-  Area<(typeof supplies)["en-US"]>,
-  Area<(typeof payments)["en-US"]>,
-  Area<(typeof texts)["en-US"]>,
-] = [nav, common, deskDay, deskWork, deskSheets, patient, demo, waitlist, kiosk, supplies, payments, texts];
-
-export const MESSAGES = Object.fromEntries(
-  LOCALE_TAGS.map((t) => [t, Object.assign({}, ...AREAS.map((a) => a[t] ?? {}))]),
-) as Record<LocaleTag, Record<string, string>>;
+/** The words of every language the app ships, by tag. A language the server added has none here: it reads English under its changed words. */
+export const MESSAGES: Record<ShippedTag, Record<string, string>> = {
+  "en-US": language(sharedEn, customerEn, staffEn),
+  "de-DE": language(sharedDe, customerDe, staffDe),
+  "fr-FR": language(sharedFr, customerFr, staffFr),
+  "da-DK": language(sharedDa, customerDa, staffDa),
+  "cs-CZ": language(sharedCs, customerCs, staffCs),
+  "ar-EG": language(sharedAr, customerAr, staffAr),
+  "zh-CN": language(sharedZhCn, customerZhCn, staffZhCn),
+  "zh-TW": language(sharedZhTw, customerZhTw, staffZhTw),
+};
 
 /** Keys are typed off English — the source of truth — so a typo is a compile error. */
-export type MessageKey =
-  | keyof (typeof nav)["en-US"]
-  | keyof (typeof common)["en-US"]
-  | keyof (typeof deskDay)["en-US"]
-  | keyof (typeof deskWork)["en-US"]
-  | keyof (typeof deskSheets)["en-US"]
-  | keyof (typeof patient)["en-US"]
-  | keyof (typeof demo)["en-US"]
-  | keyof (typeof waitlist)["en-US"]
-  | keyof (typeof kiosk)["en-US"]
-  | keyof (typeof supplies)["en-US"]
-  | keyof (typeof payments)["en-US"]
-  | keyof (typeof texts)["en-US"];
+export type MessageKey = keyof typeof sharedEn | keyof typeof customerEn | keyof typeof staffEn;
 
 /** One add-on's bundle, as it travels on the add-on object. */
 export type AddOnMessages = Readonly<Record<string, Readonly<Record<string, string>>>>;

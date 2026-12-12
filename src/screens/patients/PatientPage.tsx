@@ -19,7 +19,8 @@ import { today } from "../../lib/clock.ts";
 import { ageOn, dayOf, daysBetween, dayShort, time, num } from "../../lib/format.ts";
 import { clinicianOf, typeOf } from "../../lib/desk.ts";
 import { useNow } from "../../lib/useNow.ts";
-import { texts } from "../../i18n/strings/texts.ts";
+import { MESSAGES as texts } from "../../i18n/messages/index.ts";
+import { isShippedTag } from "../../i18n/locales.ts";
 import { TEXT_BOX_VERSION } from "../../manifest/texts.ts";
 import { HOSTED } from "../../surface.ts";
 import { isEmbedded } from "../../embed.ts";
@@ -410,14 +411,16 @@ function TextsCard({ page }: { page: Page }) {
   }, [patient.id, patient.mobile, mayChange]);
   if (!mayChange || settings?.texts_on !== true || standing === undefined) return null;
 
-  // The box's words in the patient's language (the practice's otherwise): what they were read, and what is kept.
-  const tag = (patient.language ?? settings.language ?? locale) as keyof typeof texts;
-  const words = texts[tag] ?? texts["en-US"];
+  // The box's words in the patient's language (the practice's otherwise), as the app ships them (English for a
+  // language it ships no words in): what they were read, and what is kept.
+  const asked = patient.language ?? settings.language ?? locale;
+  const tag = isShippedTag(asked) ? asked : "en-US";
+  const words = texts[tag];
   const said = `${words["texts.box.label"]}. ${words["texts.box.sub"]} ${words["texts.box.optional"]}`;
   const record = async (state: "yes" | "no") => {
     setBusy(true);
     try {
-      const found = await deskReads().recordText(patient.id, state === "yes" ? { state, how, wording: { text: said, version: `v${String(TEXT_BOX_VERSION)} ${tag in texts ? tag : "en-US"}` } } : { state, how });
+      const found = await deskReads().recordText(patient.id, state === "yes" ? { state, how, wording: { text: said, version: `v${String(TEXT_BOX_VERSION)} ${tag}` } } : { state, how });
       setStanding(found);
       setAsking(null);
       toast(state === "yes" ? t("texts.record.savedYes") : t("texts.record.savedNo"), { icon: state === "yes" ? "circle-check" : "bell-off", tone: "pos" });

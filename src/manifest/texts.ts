@@ -27,7 +27,7 @@
  * phone. STOP still works. The owner may turn replies on in Adminium.
  */
 import type { Tag } from "./labels.ts";
-import { texts } from "../i18n/strings/texts.ts";
+import { MESSAGES } from "../i18n/messages/index.ts";
 
 /**
  * The version of the box's words, kept with every yes in Adminium's text
@@ -38,7 +38,7 @@ export const TEXT_BOX_VERSION = 1;
 /** The sentence beside the box, as the consent log keeps it: the label, its line, and how to stop. */
 export function boxWording(): Record<Tag, string> {
   return Object.fromEntries(
-    Object.entries(texts).map(([tag, words]) => [tag, `${words["texts.box.label"]}. ${words["texts.box.sub"]} ${words["texts.box.optional"]}`]),
+    Object.entries(MESSAGES).map(([tag, words]) => [tag, `${words["texts.box.label"]}. ${words["texts.box.sub"]} ${words["texts.box.optional"]}`]),
   ) as Record<Tag, string>;
 }
 

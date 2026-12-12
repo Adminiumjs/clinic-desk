@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 
 import { asksForYes, checkTextTemplate } from "../testing/manifest/text-messages.ts";
 import { placeholdersIn } from "../testing/manifest/placeholders.ts";
-import { texts } from "../i18n/strings/texts.ts";
+import { MESSAGES as texts } from "../i18n/messages/index.ts";
 import { buildManifest } from "./build.ts";
 import { TEXT_BOX_VERSION, TEXT_WORDS, boxWording } from "./texts.ts";
 

@@ -1,21 +1,30 @@
 /**
- * The desk-day strings, checked the way a translator's slip would show on a
- * screen: every language names the same placeholders as English, a plural
- * has exactly one variant per plural form of its language (or none), and no
- * string says anything the release sweep refuses — in English or in the
- * language's own words.
+ * The desk-day words (the day sheet, the waiting room, the week, a visit's
+ * panel, moving and cancelling, the desk's frame), checked the way a
+ * translator's slip would show on a screen: every language names the same
+ * placeholders as English, a plural has exactly one variant per plural
+ * category of its language (as `Intl` names them, what Adminium checks a `|`
+ * word against), and no string says anything the release sweep refuses — in
+ * English or in the language's own words.
  */
 import { describe, expect, it } from "vitest";
 
-import { IDEA_IN_LANGUAGE, OTHER_LANGUAGES, SUBSTRING_BANNED, type OtherLanguage } from "../../testing/kit/lexicon.ts";
-import { deskDay } from "./desk-day.ts";
+import { IDEA_IN_LANGUAGE, OTHER_LANGUAGES, SUBSTRING_BANNED, type OtherLanguage } from "../testing/kit/lexicon.ts";
+import { pluralOrder } from "./index.tsx";
+import { MESSAGES } from "./messages/index.ts";
 
-/** Plural forms per language, in the order the runtime reads `|` variants. */
-const FORMS: Record<string, number> = { "en-US": 2, "de-DE": 2, "fr-FR": 2, "da-DK": 2, "cs-CZ": 3, "ar-EG": 6, "zh-CN": 1, "zh-TW": 1 };
+/** The desk-day screens, by the first part of their keys. */
+const SCREENS = ["cancel", "daysheet", "deskDenied", "deskNotFound", "move", "panel", "shell", "waiting", "week"];
+const ofDeskDay = (key: string): boolean => SCREENS.includes(key.split(".")[0]!);
+
 const placeholders = (text: string): string[] => [...new Set(text.match(/\{\w+\}/g) ?? [])].sort();
 
-const english = deskDay["en-US"] as Record<string, string>;
-const all = Object.entries(deskDay) as [string, Record<string, string>][];
+const english = Object.fromEntries(Object.entries(MESSAGES["en-US"]).filter(([key]) => ofDeskDay(key)));
+const all = Object.entries(MESSAGES).map(([tag, bundle]) => [tag, Object.fromEntries(Object.entries(bundle).filter(([key]) => ofDeskDay(key)))] as [string, Record<string, string>]);
+
+it("reads the desk-day words", () => {
+  expect(Object.keys(english).length).toBeGreaterThan(90);
+});
 
 describe("the desk-day strings", () => {
   it("name the same placeholders as English, in every language", () => {
@@ -31,12 +40,13 @@ describe("the desk-day strings", () => {
     expect(wrong).toEqual([]);
   });
 
-  it("give a plural one variant per plural form, or a single form", () => {
+  it("give a plural one variant per plural category of its language", () => {
     const wrong: string[] = [];
     for (const [tag, bundle] of all) {
       for (const [key, text] of Object.entries(bundle)) {
         const variants = text.split("|").length;
-        if (variants !== 1 && variants !== FORMS[tag]) wrong.push(`${tag} ${key}: ${String(variants)} variants`);
+        const plural = english[key]!.includes("|");
+        if (plural ? variants !== pluralOrder(tag).length : variants !== 1) wrong.push(`${tag} ${key}: ${String(variants)} variants`);
       }
     }
     expect(wrong).toEqual([]);

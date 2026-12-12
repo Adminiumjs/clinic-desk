@@ -297,7 +297,7 @@ function AddOnDays() {
                     <span style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "-.022em" }}>{d.reason}</span>
                     <span style={mono(11.5, 600, "var(--fg-subtle)")}>{dayLong(d.date)}</span>
                   </span>
-                  {d.from !== null && <SourceChip addOnKey={d.from} messageKey="addon.host.fromAddOn" style={{ ...pill("var(--surface-3)", "var(--fg-muted)") }} />}
+                  {d.from !== null && <SourceChip addOnKey={d.from} messageKey="host.fromAddOn" style={{ ...pill("var(--surface-3)", "var(--fg-muted)") }} />}
                   {canAdd && (
                     <button
                       type="button"

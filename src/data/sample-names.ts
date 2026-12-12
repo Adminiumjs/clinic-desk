@@ -18,9 +18,9 @@
  * as written: the questions page fills them from the practice's settings, so
  * an answer never quotes a window the practice has since changed.
  */
-import type { LocaleTag } from "../i18n/locales.ts";
+import type { ShippedTag } from "../i18n/locales.ts";
 
-export type Names = Record<LocaleTag, string>;
+export type Names = Record<ShippedTag, string>;
 
 const n = (en: string, de: string, fr: string, da: string, cs: string, ar: string, zhCN: string, zhTW: string): Names => ({
   "en-US": en,

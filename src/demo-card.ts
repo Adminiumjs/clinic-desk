@@ -7,7 +7,7 @@
  * act on it ("Returning patient", "Someone takes this time"). The clock row
  * moves the demo's pinned Tuesday on by fifteen minutes and puts it back.
  *
- * Labels are message keys (`i18n/strings/demo.ts`), written out in all eight
+ * Labels are message keys (`translations/`), written out in all eight
  * languages. Icons are lucide names.
  */
 import type { DemoFrame } from "./demo-types.ts";

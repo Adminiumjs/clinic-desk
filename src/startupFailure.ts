@@ -12,7 +12,7 @@
  * shown as sent; the headline and this app's own sentences are translated.
  */
 import { MESSAGES } from "./i18n/messages/index.ts";
-import { dirFor, type LocaleTag } from "./i18n/locales.ts";
+import { dirFor, isShippedTag, type LocaleTag } from "./i18n/locales.ts";
 
 /** This app's name as a failure screen says it: the product's, never a practice's. */
 const PRODUCT = "Clinic Desk";
@@ -45,7 +45,8 @@ function titleKey(code: string | null): string {
 }
 
 function lookup(locale: LocaleTag, key: string): string {
-  return MESSAGES[locale]?.[key] ?? MESSAGES["en-US"][key] ?? key;
+  // The language's word, else the English; a key that names no word says nothing rather than show itself.
+  return (isShippedTag(locale) ? MESSAGES[locale][key] : undefined) ?? MESSAGES["en-US"][key] ?? "";
 }
 
 /** The words, language and direction of the failure screen. */

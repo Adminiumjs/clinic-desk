@@ -21,7 +21,7 @@
  *
  * ── THE TWO SENTENCES, AND WHOSE THEY ARE ──────────────────────────────────
  *
- * `namesCompany: true`  → THIS APP's line, `addon.host.notAffiliated`. It names
+ * `namesCompany: true`  → THIS APP's line, `host.notAffiliated`. It names
  *                         no add-on and no company, so holding it here does not
  *                         make this app know anything about which add-ons exist.
  * `namesCompany: false` → THE ADD-ON's own words, out of its own eight-locale
@@ -50,7 +50,7 @@ export function Affiliation({ addOn, style }: { addOn: AddOn; style?: CSSPropert
    * `i18n/index.tsx` records the whole trade next to the type.
    */
   const line = addOn.namesCompany
-    ? t("addon.host.notAffiliated")
+    ? t("host.notAffiliated")
     : (addOn.noCompanyKeys ?? []).map((key) => tAddOn(key)).join(" ");
   if (line.trim().length === 0) return null;
   return (
@@ -99,7 +99,7 @@ export function FromAddOn({
 }
 
 /** The two provenance sentences. Both are this app's own copy, not an add-on's. */
-export type ProvenanceKey = "addon.host.fromAddOn" | "addon.host.dayFrom";
+export type ProvenanceKey = "host.fromAddOn" | "host.dayFrom";
 
 /**
  * ── THE PAIR, AND WHY A LIST CANNOT USE `FromAddOn` ────────────────────────
