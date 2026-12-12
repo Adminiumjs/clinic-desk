@@ -335,6 +335,31 @@ The scripts in `scripts/words/` are generic: `config.mjs` says where this
 app's words were kept before the folder and which source files are the
 patients' pages' and which the desk's.
 
+## Updating to 0.3.8
+
+0.3.8 needs **Adminium 0.3.99 or later** (0.3.7 needed 0.3.93): update Adminium
+first, then the app; an older Adminium refuses the update and names what it
+cannot read. It updates a 0.3.7 practice in place. It changes no table and
+keeps every row, every setting and the practice's look.
+
+- **Change the app's words on your server.** Every word on the desk, on the
+  patients' pages and in the dashboard's labels for the app can be changed in
+  Studio › Translations, for this install or for every install, and the change
+  stays across updates.
+- **Your server's languages.** A language your server adds is offered on the
+  desk and on the patients' pages. Until someone writes its words, they read in
+  English.
+- **The words beside the texts box stay as shipped.** In the eight languages
+  the app ships, the sentence beside "Text me reminders for my visits" cannot
+  be changed, because Adminium's text consent log keeps it, word for word, with
+  each yes.
+- **The booking button's legal words.** In a language your server adds, the
+  button that books a visit with a fee reads the legal words written on your
+  server for that language, else the English. In the eight languages the app ships they stay the
+  law's own.
+- **Words that count.** When you change one, French takes three forms and
+  Czech four, the way your server asks for them. Every count reads as it did.
+
 ## Updating to 0.3.7
 
 0.3.7 needs **Adminium 0.3.93**: update Adminium first, then the app; an older
