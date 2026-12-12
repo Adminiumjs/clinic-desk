@@ -55,7 +55,7 @@ neighbourhood practice, so the day reads like a real Tuesday morning.
 
 ## Install
 
-Clinic Desk needs **Adminium 0.3.93 or later** and a database Adminium is
+Clinic Desk needs **Adminium 0.3.99 or later** and a database Adminium is
 connected to (Postgres, MySQL or SQLite).
 
 1. In Adminium, open **Studio → Hosted apps** and install **Clinic Desk**
@@ -293,6 +293,48 @@ Adminium's add-ons.
   the desk is the desk it was. Clinic Desk 0.3.0 needs Inventory 1.0.8 or
   later for this.
 
+## This app's words
+
+Every word the app shows is in `translations/`, the folder Adminium reads from
+0.3.99 (format `adminium-translations/1`), in eight languages: English (US),
+German, French, Danish, Czech, Arabic (Egypt) and Chinese (Simplified and
+Traditional). On a server, the people who run it can change any of these
+words, add a language of their own, and switch one off; the app reads what
+they wrote over its own words, offers the server's languages on the desk and
+on the patients' pages, and shows English for a word nobody wrote in a
+language. Adminium is updated first: an older one never names a change, and
+the app's own words stand.
+
+- **The parts.** `translations/customer/<tag>.json` holds the patients'
+  pages' words, `staff/` the desk's, `shared/` the words both show (and any
+  word no screen names in its source), and `manifest/` the dashboard's labels
+  for this app, keyed by their English. A key is in one part only.
+- **Changing a word.** Edit it in every language's file and run `npm test`.
+  The build writes `manifest.json`'s labels from `translations/manifest`
+  (`npm run manifest`), and a test fails when the two differ.
+- **A new key.** Add it to every language's file of a part, then run
+  `npm run words`: it moves the key to the part its screens name (a key the
+  patients' pages and the desk both name goes to `shared`), and
+  `npm run words -- --check` says whether a file would change.
+- **Plurals.** A word that counts is written `{count} visit|{count} visits`:
+  one form for each of the language's plural categories as `Intl` names them,
+  in the order zero, one, two, few, many, other. English, German and Danish
+  take two forms, French three, Czech four, Arabic six and Chinese one.
+- **The legal words.** The words on the booking button for a visit with a fee
+  are the legal kit's, locked in its eight languages. In a language the server
+  added they read the words written there for the kit, else the English.
+- **An add-on's words** (Holiday calendars') stay the add-on's own: it brings
+  them when it is registered, and they are not in this folder.
+- **The e-mails' words** stay in `src/manifest/email-words.ts`, written into
+  `manifest.json` with the e-mail templates.
+- **Checking it.** `adminium words check .` reads the folder as a server does;
+  `src/i18n/translations-folder.test.ts` runs a copy of the server's reader
+  over it.
+
+The scripts in `scripts/words/` are generic: `config.mjs` says where this
+app's words were kept before the folder and which source files are the
+patients' pages' and which the desk's.
+
 ## Updating to 0.3.7
 
 0.3.7 needs **Adminium 0.3.93**: update Adminium first, then the app; an older
@@ -475,14 +517,15 @@ Open the address Vite prints. One screen directly:
 | `npm test` | The unit, manifest and build tests. |
 | `npm run build:surface` | The two sides Adminium serves: `dist-surface/clinic/staff` and `…/customer`. |
 | `npm run build:demo` | The website's demo, at base `/demo/clinic-desk/app/`. |
-| `npm run manifest` | Write `manifest.json` from `src/manifest/` (never edit it by hand). |
+| `npm run manifest` | Write `manifest.json` from `src/manifest/` and `translations/manifest` (never edit it by hand). |
+| `npm run words` | File each screen word in `translations/` by the side that shows it; `-- --check` writes nothing. |
 | `npm run sample` | Write the sample bundle, `db/schema.sql` and `db/seed.sql` from `src/data/sample.ts`. |
 
 `manifest.json` — the tables and their rules (the booking rule, stamps, the
 capped balance), pages, roles, public access, the outbox and the email
 templates, the add-ons it offers and the receipt it ships — is generated from
-typed modules in `src/manifest/`, with every label in eight languages; the
-drift test fails when the two disagree.
+typed modules in `src/manifest/`, with every label in eight languages from
+`translations/manifest`; the drift test fails when the two disagree.
 
 `src/contract/` installs this manifest on a built Adminium, with the add-ons
 packed from a checkout of the add-ons repository, and drives it over HTTP on
