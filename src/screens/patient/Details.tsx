@@ -32,6 +32,7 @@ import { BookButton, bookWords as bookWordsOf } from "./law.tsx";
 import { bandLinks, written } from "./legal.ts";
 import { ContractSteps, LegalLink } from "./LegalPage.tsx";
 import { privacyHref, usePrivacyNotice } from "./privacyNotice.ts";
+import { ReviewNotice } from "./reviews.tsx";
 import { TextBox } from "./TextBox.tsx";
 import { useTodayDay } from "./useToday.ts";
 import { atInstant, clockLabel, rangeLabel } from "./when.ts";
@@ -183,6 +184,8 @@ export default function Details() {
         language: locale(),
         // The version of the practice's legal texts this page showed: sent only where the install takes it.
         legalVersion: cat?.legal.version ?? null,
+        // The box for review requests too, while the practice asks for reviews: unticked, it sends nothing.
+        noReview: settings.reviews_on === true && b.noReview,
         // The box for texts rides the booking itself: an unticked box sends nothing, and nothing waits on it.
         ...(returning ? {} : { newPatient: { name: b.name.trim(), born_on: b.bornOn.trim(), mobile: b.mobile.trim(), email: b.email.trim() === "" ? null : b.email.trim(), textsOk: texts && b.textsOk && !chinaMainland(b.mobile) } }),
       };
@@ -416,6 +419,8 @@ export default function Details() {
           {fee > 0 && b.gone === null && <ReadBefore />}
           {step?.kind === "failed" && <FailedBox />}
           {showChoices && b.gone === null && <PayChoices choice={choice} onChoice={setChoice} />}
+          {/* What happens after the visit, and the box that says no: right above the booking button (plan 91, LEG-5). */}
+          {b.gone === null && step === null && <ReviewNotice settings={settings} checked={b.noReview} onChange={(next) => setBooking({ noReview: next })} />}
           {step?.kind === "taking" ? (
             <TakingBox />
           ) : step?.kind === "checking" ? (

@@ -44,6 +44,7 @@ import Hours from "../screens/Hours.tsx";
 import Outbox from "../screens/Outbox.tsx";
 import Endofday from "../screens/Endofday.tsx";
 import Settings from "../screens/Settings.tsx";
+import Reviews from "../screens/Reviews.tsx";
 import NotFound, { Denied } from "../screens/NotFound.tsx";
 import { mayOpen } from "../components/desk/nav.ts";
 
@@ -62,6 +63,7 @@ import PatientNotFound from "../screens/patient/NotFound.tsx";
 import LegalPage from "../screens/patient/LegalPage.tsx";
 import Look from "../screens/Look.tsx";
 import Gated from "../screens/patient/Gated.tsx";
+import Review from "../screens/patient/Review.tsx";
 import type { PatientView } from "../data/types.ts";
 import { shownView, useGate } from "./gate.ts";
 import BookingClosed from "../screens/patient/BookingClosed.tsx";
@@ -79,6 +81,7 @@ const DESK_SCREENS = {
   outbox: Outbox,
   endofday: Endofday,
   settings: Settings,
+  reviews: Reviews,
   look: Look,
   kiosk: Kiosk,
   notfound: NotFound,
@@ -99,6 +102,7 @@ const PATIENT_SCREENS = {
   notfound: PatientNotFound,
   legal: LegalPage,
   gated: Gated,
+  review: Review,
 } satisfies Record<CustomerView, ComponentType>;
 
 /**

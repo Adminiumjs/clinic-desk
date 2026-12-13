@@ -17,6 +17,7 @@
  * doors only ask it. (The demo answers the same questions with the same rule,
  * written once for the browser in `demo/booking.ts`.)
  */
+import type { RvOpen, RvSent, RvSource } from "../reviews-module/index.ts";
 import type { SkinPackage } from "./skinPackage.ts";
 import type { LegalTexts } from "./legal.ts";
 import type {
@@ -140,6 +141,35 @@ export interface PatientSearch {
   offset: number;
 }
 
+/** Why a review is hidden: Forms & surveys' reasons, the patient's own request among them (Forms 1.0.34). */
+export type HideReason = "abusive" | "names-someone" | "not-about-us" | "looks-fake" | "author-asked";
+
+/**
+ * A review as Forms & surveys keeps it for the practice: its stars, words, the name it would show, how it stands, why it
+ * is hidden, the practice's reply, and when it came. Only the desk reads one: step 1 publishes none.
+ */
+export interface Review {
+  id: Id;
+  stars: number;
+  title: string | null;
+  body: string | null;
+  shown_name: string | null;
+  /** What it is about: the visit type, as Forms named it when the review came. */
+  about_name: string | null;
+  state: "waiting" | "published" | "hidden";
+  hide_reason: HideReason | null;
+  reply: string | null;
+  replied_at: Instant | null;
+  submitted_at: Instant | null;
+}
+
+/** What the desk changes of a review in step 1: hidden with a reason, put back to waiting, or answered. Never published. */
+export interface ReviewChange {
+  state?: "waiting" | "hidden";
+  hide_reason?: HideReason | null;
+  reply?: string | null;
+}
+
 export interface DeskReads {
   snapshot(today: Day, zone: string): Promise<DeskSnapshot>;
   /** Every visit starting in `[from, to)`, with the patients they name. */
@@ -197,6 +227,15 @@ export interface DeskReads {
   /** A patient's code lock: ten wrong codes in a day. */
   codeLock(patientId: Id): Promise<{ locked: boolean; failures: number }>;
   clearCodeLock(patientId: Id): Promise<void>;
+
+  // ── review requests (plan 91) ──
+  /**
+   * Every review Forms & surveys keeps for the practice, newest first. Null while Forms keeps none for the app, or this
+   * person reads none: the Reviews screen then says so.
+   */
+  reviews(): Promise<Review[] | null>;
+  /** One review hidden with its reason, put back to waiting, or answered. */
+  setReview(id: Id, values: ReviewChange): Promise<Review>;
 }
 
 // ── the patients' pages ─────────────────────────────────────────────────────
@@ -296,6 +335,8 @@ export interface NewVisit {
   newPatient?: { name: string; born_on: Day; mobile: string; email: string | null; textsOk?: boolean };
   /** The version of the practice's legal texts the page showed at the press: sent only where the install takes it. */
   legalVersion?: number | null;
+  /** "Don't send me a review request after my visit", ticked: sent only when ticked, and only where the door takes it. */
+  noReview?: boolean;
 }
 
 /** One purpose of the practice's texts, as Adminium says a person stands on it. */
@@ -434,4 +475,15 @@ export interface PatientsPort {
    * from a paid one.
    */
   simulatePay?(payUrl: string): Promise<void>;
+
+  // ── review requests (plan 91) ──
+  /** What a review e-mail's link says before its form shows (Adminium's review-link read); null for a link that is no more. */
+  readReviewLink(token: string): Promise<RvOpen | null>;
+  /** The review, sent through the link: Forms & surveys keeps it, for the practice's team to read. */
+  sendReviewLink(token: string, review: RvSent): Promise<void>;
+  /**
+   * The practice's published reviews, through Forms & surveys' doors on this key. Step 1 publishes none and no page
+   * reads them; kept for the block and the page built for later (plan 91 Q9).
+   */
+  reviewSource(): RvSource;
 }

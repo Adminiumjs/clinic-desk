@@ -1,5 +1,4 @@
 {
-  "common.cancel": "Annuler",
   "common.back": "Retour",
   "common.done": "Terminé",
   "common.none": "Aucun",
@@ -883,5 +882,17 @@
   "texts.record.savedNo": "Son refus est enregistré. Aucun SMS ne part.",
   "texts.record.failed": "Adminium ne l’a pas accepté. Réessayez.",
   "texts.record.noStart": "Seul son propre SMS START lève un STOP : un oui enregistré ici ne le fait pas.",
-  "texts.settings.notReady": "Les SMS ne sont pas encore configurés dans Adminium (Studio → SMS) : rien ne part, et les pages des patients n’affichent pas la case."
+  "texts.settings.notReady": "Les SMS ne sont pas encore configurés dans Adminium (Studio → SMS) : rien ne part, et les pages des patients n’affichent pas la case.",
+  "settings.reviews.title": "Demandes d’avis",
+  "settings.reviews.body": "Après une visite terminée, un e-mail demande au patient comment elle s’est passée, avec un rappel quatre jours plus tard. Jamais à un patient qui a dit non, et les avis restent avec votre équipe : aucun n’est publié.",
+  "settings.reviews.noForms": "Connectez d’abord Forms & surveys à cette app dans Adminium : c’est lui qui garde les avis.",
+  "settings.reviews.noEmail": "Ajoutez d’abord l’adresse e-mail du cabinet : l’e-mail la donne aux patients pour refuser.",
+  "settings.reviews.link": "Votre page sur un site d’avis (facultatif)",
+  "settings.reviews.linkBody": "Le remerciement après un avis y renvoie, pour un patient qui voudrait le dire là aussi.",
+  "settings.reviews.linkBad": "Saisissez une adresse web complète commençant par https://.",
+  "book.told.title": "Demandes d’avis",
+  "book.told.line": "« Après votre visite, nous vous demanderons un avis par e-mail, avec un rappel. Vous pouvez refuser à tout moment, sans frais : avec le lien de cet e-mail ou en nous écrivant. »",
+  "book.told.tick": "Je le lui ai lu",
+  "book.told.help": "Cochez seulement une fois que vous l’avez dit. Sans coche, aucun avis n’est demandé pour cette visite.",
+  "settings.reviews.save": "Enregistrer le lien"
 }

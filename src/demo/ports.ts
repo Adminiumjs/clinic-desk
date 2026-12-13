@@ -24,6 +24,7 @@ import { DEMO_LEGAL } from "./legal.ts";
 import { DemoRefusal, type DemoDb, type Writer } from "./db.ts";
 import { demoFormYes, demoStaffAnswer, demoStanding, recordDemoText } from "./texts.ts";
 import { days, slots } from "./booking.ts";
+import { demoReviews } from "./reviews.ts";
 
 /** The code the demo's emails would carry. */
 export const DEMO_CODE = "482913";
@@ -233,6 +234,10 @@ export function demoDeskReads(db: DemoDb): DeskReads {
       return { locked: false, failures: 0 };
     },
     async clearCodeLock() {},
+
+    // ── review requests: the demo's own reviews (`reviews.ts`) ──
+    reviews: async () => demoReviews(db).all(),
+    setReview: async (id, values) => demoReviews(db).change(id, values),
   };
 }
 
@@ -394,6 +399,8 @@ export function demoPatientsPort(db: DemoDb): PatientsPort {
           values["check_status"] = "to_check";
           if (p?.textsOk === true) values["texts_ok"] = true;
         }
+        // The box for review requests, ticked: this visit's no (the demo keeps no consent log of its own).
+        if (visit.noReview === true) values["no_review_request"] = true;
         const row = db.insert("appointments", values, patient);
         // The box ticked on a first visit: the yes is kept for the number typed beside it, if the practice sends texts.
         if (session === null && visit.newPatient?.textsOk === true && settings?.texts_on === true) demoFormYes(db, visit.newPatient.mobile, false);
@@ -481,6 +488,7 @@ export function demoPatientsPort(db: DemoDb): PatientsPort {
             patient_id: patientId,
             status: "paying",
             channel: "online",
+            ...(visit.noReview === true ? { no_review_request: true } : {}),
           },
           patient,
         );
@@ -521,6 +529,11 @@ export function demoPatientsPort(db: DemoDb): PatientsPort {
       db.insert("payments", { appointment_id: id, amount: visit.balance, method: "online", payment_ref: `demo-${String(id)}-${String(db.now())}`, currency: r.settings[0]?.currency ?? null }, system);
       if (visit.status === "paying") db.update("appointments", id, { status: "booked" }, system);
     },
+
+    // ── review requests: the demo's link stands for the e-mail's (`reviews.ts`) ──
+    readReviewLink: (token) => demoReviews(db).readLink(token),
+    sendReviewLink: (token, review) => demoReviews(db).send(token, review),
+    reviewSource: () => demoReviews(db).source(),
   };
 }
 

@@ -1,5 +1,4 @@
 {
-  "common.cancel": "Annullér",
   "common.back": "Tilbage",
   "common.done": "Færdig",
   "common.none": "Ingen",
@@ -883,5 +882,17 @@
   "texts.record.savedNo": "Deres nej er registreret. Der sendes ingen sms’er.",
   "texts.record.failed": "Adminium tog ikke imod det. Prøv igen.",
   "texts.record.noStart": "Kun deres egen START-sms ophæver et STOP: et ja registreret her gør ikke.",
-  "texts.settings.notReady": "Sms’er er endnu ikke sat op i Adminium (Studio → Sms’er): intet sendes, og patienternes sider viser intet felt."
+  "texts.settings.notReady": "Sms’er er endnu ikke sat op i Adminium (Studio → Sms’er): intet sendes, og patienternes sider viser intet felt.",
+  "settings.reviews.title": "Anmodninger om anmeldelser",
+  "settings.reviews.body": "Efter et afsluttet besøg spørger én e-mail patienten, hvordan det gik, med én påmindelse fire dage senere. Aldrig til en patient, der har sagt nej, og anmeldelser bliver hos jeres team: Ingen offentliggøres.",
+  "settings.reviews.noForms": "Forbind først Forms & surveys til denne app i Adminium: Den gemmer anmeldelserne.",
+  "settings.reviews.noEmail": "Tilføj først klinikkens e-mailadresse: E-mailen beder patienter skrive til den for at sige nej.",
+  "settings.reviews.link": "Jeres side på et anmeldelsessite (valgfrit)",
+  "settings.reviews.linkBody": "Takken efter en anmeldelse linker dertil, til en patient, der også vil sige det der.",
+  "settings.reviews.linkBad": "Skriv en fuld webadresse, der begynder med https://.",
+  "book.told.title": "Anmodninger om anmeldelser",
+  "book.told.line": "»Efter dit besøg skriver vi og beder om en anmeldelse, med én påmindelse. Du kan til enhver tid sige nej, uden omkostninger: brug linket i den e-mail, eller skriv til os.«",
+  "book.told.tick": "Jeg har læst det op for dem",
+  "book.told.help": "Sæt kun hak, når du har sagt det. Uden hak bliver der aldrig spurgt om dette besøg.",
+  "settings.reviews.save": "Gem linket"
 }

@@ -151,7 +151,17 @@ describe("the review columns", () => {
       expect(door.consent).toEqual({ column: "no_review_request", purpose: "surveys", means: "no", wording: NO_REVIEWS_WORDING });
       expect(door.defaults.channel).toBe("online");
     }
-    expect(Object.keys(NO_REVIEWS_WORDING.text).sort()).toEqual([...LOCALES].sort());
+    // Bookings' words, word for word, as the booking page shows them.
+    expect(NO_REVIEWS_WORDING.text).toEqual({
+      "en-US": "Don't send me a review request after my visit",
+      "de-DE": "Senden Sie mir nach meinem Besuch keine Bewertungsanfrage",
+      "fr-FR": "Ne m'envoyez pas de demande d'avis après ma visite",
+      "da-DK": "Send mig ikke en anmodning om anmeldelse efter mit besøg",
+      "cs-CZ": "Neposílejte mi po návštěvě žádost o recenzi",
+      "ar-EG": "لا ترسلوا لي طلب تقييم بعد زيارتي",
+      "zh-CN": "到访后请勿向我发送评价请求",
+      "zh-TW": "到訪後請勿傳送評價邀請給我",
+    });
     const settings = manifest.publicAccess.find((e: { table: string; key?: string }) => e.table === "settings" && e.key === undefined);
     expect(settings.select).toEqual(expect.arrayContaining(["email", "reviews_on", "review_link"]));
   });

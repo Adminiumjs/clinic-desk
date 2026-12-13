@@ -1,5 +1,4 @@
 {
-  "common.cancel": "Abbrechen",
   "common.back": "Zurück",
   "common.done": "Fertig",
   "common.none": "Keine",
@@ -883,5 +882,17 @@
   "texts.record.savedNo": "Das Nein ist erfasst. Es gehen keine SMS.",
   "texts.record.failed": "Adminium hat es nicht angenommen. Versuchen Sie es noch einmal.",
   "texts.record.noStart": "Nur die eigene START-SMS hebt ein STOP auf: ein hier erfasstes Ja nicht.",
-  "texts.settings.notReady": "SMS sind in Adminium noch nicht eingerichtet (Studio → SMS): Es geht nichts, und die Patientenseiten zeigen kein Kästchen."
+  "texts.settings.notReady": "SMS sind in Adminium noch nicht eingerichtet (Studio → SMS): Es geht nichts, und die Patientenseiten zeigen kein Kästchen.",
+  "settings.reviews.title": "Bewertungsanfragen",
+  "settings.reviews.body": "Nach einem abgeschlossenen Besuch fragt eine E-Mail die Person, wie es war, mit einer Erinnerung vier Tage später. Nie an jemanden, der Nein gesagt hat, und Bewertungen bleiben bei Ihrem Team: Keine wird veröffentlicht.",
+  "settings.reviews.noForms": "Verbinden Sie zuerst Forms & surveys in Adminium mit dieser App: Dort liegen die Bewertungen.",
+  "settings.reviews.noEmail": "Tragen Sie zuerst die E-Mail-Adresse der Praxis ein: Die E-Mail nennt sie für ein Nein.",
+  "settings.reviews.link": "Ihre Seite auf einem Bewertungsportal (optional)",
+  "settings.reviews.linkBody": "Der Dank nach einer Bewertung verlinkt dorthin, für alle, die es dort auch sagen möchten.",
+  "settings.reviews.linkBad": "Geben Sie eine vollständige Webadresse ein, die mit https:// beginnt.",
+  "book.told.title": "Bewertungsanfragen",
+  "book.told.line": "„Nach Ihrem Besuch bitten wir Sie per E-Mail um eine Bewertung, mit einer Erinnerung. Sie können jederzeit ohne Kosten widersprechen: über den Link in dieser E-Mail oder mit einer Nachricht an uns.“",
+  "book.told.tick": "Ich habe das vorgelesen",
+  "book.told.help": "Nur ankreuzen, wenn Sie es gesagt haben. Ohne Häkchen wird zu diesem Besuch nie gefragt.",
+  "settings.reviews.save": "Link speichern"
 }

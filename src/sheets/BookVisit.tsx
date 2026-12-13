@@ -24,6 +24,8 @@ import { actionKey, stepKey } from "../lib/keys.ts";
 import { ageOn, dayOf, dayShort, money, time } from "../lib/format.ts";
 import { useNow } from "../lib/useNow.ts";
 import { cliniciansFor, visitsOn } from "../lib/desk.ts";
+import { REVIEWS } from "../lib/features.ts";
+import { useFeature } from "../state/features.ts";
 import { bookVisit, type BookInput, type Refusal } from "../state/actions.ts";
 import { ensurePatients, upsert, useDesk } from "../state/desk.ts";
 import { startPlacing, stopPlacing, toast, type Sheet as SheetKind } from "../state/ui.ts";
@@ -75,6 +77,9 @@ export default function BookVisit({ sheet, onClose }: { sheet: Extract<SheetKind
   const [reload, setReload] = useState(0);
   // The booking's key: made once, kept through every retry until it saves.
   const [key, setKey] = useState(actionKey);
+  // The review-request line, read out (plan 91): ticked only once it is said, and only for a patient on file with an e-mail address.
+  const [told, setTold] = useState(false);
+  const asking = useFeature(REVIEWS) && desk.settings?.reviews_on === true;
 
   useEffect(() => {
     if (prefill.patientId !== undefined) void ensurePatients([prefill.patientId]).catch(() => undefined);
@@ -111,10 +116,13 @@ export default function BookVisit({ sheet, onClose }: { sheet: Extract<SheetKind
   const whoOk = patient !== undefined || newOk;
   const name = patient?.name ?? details.name.trim();
   const canBook = whoOk && pick !== null && typeId !== null && !busy;
+  const mayTell = asking && patient !== undefined && (patient.email ?? "").trim() !== "";
+  const toldReviews = mayTell && told;
   const hint = !whoOk ? (isNew ? (emailOk ? t("book.hint.newNeeds") : t("book.hint.email")) : t("book.hint.who")) : pick === null ? t("book.hint.time") : null;
 
   const change = (next: () => void) => {
     next();
+    setTold(false);
     setPick(null);
     setGone(false);
     setError(null);
@@ -144,7 +152,7 @@ export default function BookVisit({ sheet, onClose }: { sheet: Extract<SheetKind
   const book = async () => {
     if (!canBook || pick === null || typeId === null) return;
     const outcome = await run(() =>
-      bookVisit({ patient: who(), visitTypeId: typeId, clinicianId: pick.clinicianId, startsAt: pick.startsAt, channel: how, reason: null, deskNote: null, walkIn: pick.now === true, key }),
+      bookVisit({ patient: who(), visitTypeId: typeId, clinicianId: pick.clinicianId, startsAt: pick.startsAt, channel: how, reason: null, deskNote: null, walkIn: pick.now === true, toldReviews, key }),
     );
     if (outcome === null) return;
     if (!outcome.ok) return afterRefusal(outcome.reason);
@@ -164,6 +172,7 @@ export default function BookVisit({ sheet, onClose }: { sheet: Extract<SheetKind
     if (!whoOk || typeId === null || type === undefined) return;
     const patientInput = who();
     const placingKey = key;
+    const placingTold = toldReviews;
     startPlacing({
       what: "booking",
       patientName: name,
@@ -172,7 +181,7 @@ export default function BookVisit({ sheet, onClose }: { sheet: Extract<SheetKind
       clinicianId,
       day: from,
       place: (at) => {
-        void bookVisit({ patient: patientInput, visitTypeId: typeId, clinicianId: at.clinicianId, startsAt: at.startsAt, channel: how, reason: null, deskNote: null, key: placingKey }).then((outcome) => {
+        void bookVisit({ patient: patientInput, visitTypeId: typeId, clinicianId: at.clinicianId, startsAt: at.startsAt, channel: how, reason: null, deskNote: null, toldReviews: placingTold, key: placingKey }).then((outcome) => {
           if (!outcome.ok) {
             toast(t(`refusal.${outcome.reason}`), { icon: "circle-alert", tone: "warn" });
             return;
@@ -417,6 +426,24 @@ export default function BookVisit({ sheet, onClose }: { sheet: Extract<SheetKind
           {t("book.place")}
         </button>
       </section>
+
+      {mayTell && (
+        <section aria-labelledby="bk-rv" data-part="book-told-reviews" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <SectionLabel as="h3" id="bk-rv">
+            {t("book.told.title")}
+          </SectionLabel>
+          <blockquote id="bk-rv-line" style={{ margin: 0, padding: "10px 12px", borderRadius: 11, borderInlineStart: "3px solid var(--accent)", background: "var(--surface-2)", fontSize: 13, fontWeight: 600, lineHeight: 1.55, textWrap: "pretty" }}>
+            {t("book.told.line")}
+          </blockquote>
+          <label style={{ display: "flex", gap: 9, alignItems: "flex-start", fontSize: 13, fontWeight: 700, lineHeight: 1.5, cursor: "pointer" }}>
+            <input type="checkbox" checked={told} aria-describedby="bk-rv-line bk-rv-help" onChange={(e) => setTold(e.target.checked)} style={{ marginBlockStart: 3, accentColor: "var(--accent)" }} />
+            {t("book.told.tick")}
+          </label>
+          <span id="bk-rv-help" style={{ fontSize: 11.5, fontWeight: 600, lineHeight: 1.5, color: "var(--fg-subtle)", textWrap: "pretty" }}>
+            {t("book.told.help")}
+          </span>
+        </section>
+      )}
 
       <div style={{ display: "flex", flexDirection: "column", gap: 9, paddingBlockStart: 14, borderBlockStart: "1px solid var(--border)" }}>
         {summary !== null && <span style={{ fontSize: 13, fontWeight: 700, lineHeight: 1.55, color: "var(--fg)", textWrap: "pretty" }}>{summary}</span>}

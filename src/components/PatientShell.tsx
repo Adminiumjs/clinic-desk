@@ -45,6 +45,9 @@ export default function PatientShell({ children }: { children: ReactNode }) {
 
   // Every patients' screen is a rules screen (tier B): a skin draws the frame, never inside the main.
   const rules = SKIN.isRulesScreen(screenName(view));
+  // The review e-mail's page draws its own `<main id="main">` (the reviews module's): here, a frame around it, so a
+  // page never has two (plan 91).
+  const Main = view === "review" ? "div" : "main";
 
   return (
     <PracticeSkin view={view} language={locale}>
@@ -53,7 +56,7 @@ export default function PatientShell({ children }: { children: ReactNode }) {
       {announcement === null ? null : <Slot id="announcement" props={announcement} />}
         <Slot id="header" props={{ brand }} />
 
-        <main id="main" tabIndex={-1} {...(rules ? { "data-kit-rules-main": "" } : {})} className={RULES_VIEWS.has(view as PatientView) ? "rh-rules" : undefined} style={{ flex: 1, width: "100%", maxWidth: 980, marginInline: "auto", padding: "clamp(20px,3.4vw,34px) clamp(16px,3vw,26px) 120px", outline: "none" }}>
+        <Main {...(Main === "main" ? { id: "main", tabIndex: -1 } : {})} {...(rules ? { "data-kit-rules-main": "" } : {})} className={RULES_VIEWS.has(view as PatientView) ? "rh-rules" : undefined} style={{ flex: 1, width: "100%", maxWidth: 980, marginInline: "auto", padding: "clamp(20px,3.4vw,34px) clamp(16px,3vw,26px) 120px", outline: "none" }}>
           {failed ? (
             <div role="alert" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
               <p style={{ margin: 0, fontSize: "calc(var(--text-md) + 0.5px)", fontWeight: "var(--weight-semibold)", lineHeight: 1.6, color: "var(--fg-muted)" }}>{t("pShell.loadError")}</p>
@@ -69,7 +72,7 @@ export default function PatientShell({ children }: { children: ReactNode }) {
           ) : (
             <PageSkeleton />
           )}
-        </main>
+        </Main>
 
         <Slot id="footer" props={footer} />
         <LegalBand />

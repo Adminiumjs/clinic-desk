@@ -1,5 +1,4 @@
 {
-  "common.cancel": "取消",
   "common.back": "返回",
   "common.done": "完成",
   "common.none": "無",
@@ -883,5 +882,17 @@
   "texts.record.savedNo": "已記錄其拒絕。不會傳簡訊給對方。",
   "texts.record.failed": "Adminium 未接受。請再試一次。",
   "texts.record.noStart": "只有對方自己傳送的 START 才能解除 STOP：此處記錄的同意不能。",
-  "texts.settings.notReady": "Adminium 中尚未設定簡訊（Studio → 簡訊）：不會傳送任何簡訊，病患頁面也不顯示該選項。"
+  "texts.settings.notReady": "Adminium 中尚未設定簡訊（Studio → 簡訊）：不會傳送任何簡訊，病患頁面也不顯示該選項。",
+  "settings.reviews.title": "評價邀請",
+  "settings.reviews.body": "看診結束後，一封郵件詢問病人感受如何，四天後再提醒一次。絕不寄給已拒絕的病人，評價只留在您的團隊：不會發布任何評價。",
+  "settings.reviews.noForms": "請先在 Adminium 中將 Forms & surveys 連接到此應用程式：評價保存在那裡。",
+  "settings.reviews.noEmail": "請先新增診所的電子郵件地址：郵件會請病人寫信到該地址來拒絕。",
+  "settings.reviews.link": "您在評論網站上的頁面（選填）",
+  "settings.reviews.linkBody": "評價後的感謝頁會連結到這裡，方便想在那裡也說幾句的病人。",
+  "settings.reviews.linkBad": "請輸入以 https:// 開頭的完整網址。",
+  "book.told.title": "評價邀請",
+  "book.told.line": "「看診後我們會寄郵件請您評價，並提醒一次。您可以隨時拒絕，不收取任何費用：使用那封郵件中的連結，或寫信給我們。」",
+  "book.told.tick": "我已向對方唸過這段話",
+  "book.told.help": "只有在說過之後才勾選。不勾選，這次看診就不會被詢問評價。",
+  "settings.reviews.save": "儲存連結"
 }

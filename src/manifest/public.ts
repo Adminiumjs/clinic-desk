@@ -27,6 +27,8 @@
  * No entry exposes payments, messages, notes, other people's details, the
  * desk's note on anyone else's visit, or allergies.
  */
+import { MESSAGES } from "../i18n/messages/index.ts";
+import type { Tag } from "./labels.ts";
 import { TEXT_BOX_VERSION, boxWording } from "./texts.ts";
 
 const setting = (column: string) => ({ table: "settings", column });
@@ -41,20 +43,13 @@ const LEGAL_VERSION = "legal_version";
  * The box beside the booking button while the practice asks for reviews (plan 91): "Don't send me a review request
  * after my visit". Ticked, it is this visit's `no_review_request` (read by `review_ask`, whoever booked it), and, for a
  * patient on file, their "no" to review requests (`surveys`), kept by Adminium with these words. A first visit by
- * nobody yet has no person to keep it for: the visit's own column says it. Bookings' words, word for word.
+ * nobody yet has no person to keep it for: the visit's own column says it. Bookings' words, word for word
+ * (`reviews.test.ts`).
  */
 export const NO_REVIEWS_WORDING = {
   version: 1,
-  text: {
-    "en-US": "Don't send me a review request after my visit",
-    "de-DE": "Senden Sie mir nach meinem Besuch keine Bewertungsanfrage",
-    "fr-FR": "Ne m'envoyez pas de demande d'avis après ma visite",
-    "da-DK": "Send mig ikke en anmodning om anmeldelse efter mit besøg",
-    "cs-CZ": "Neposílejte mi po návštěvě žádost o recenzi",
-    "ar-EG": "لا ترسلوا لي طلب تقييم بعد زيارتي",
-    "zh-CN": "到访后请勿向我发送评价请求",
-    "zh-TW": "到訪後請勿傳送評價邀請給我",
-  },
+  // The box's own words on the booking page (`reviews.box.label`, locked): what the patient saw is what is kept.
+  text: Object.fromEntries(Object.entries(MESSAGES).map(([tag, words]) => [tag, words["reviews.box.label"]])) as Record<Tag, string>,
 };
 const NO_REVIEWS = { column: "no_review_request", purpose: "surveys", means: "no", wording: NO_REVIEWS_WORDING } as const;
 

@@ -20,7 +20,7 @@ import { saveSettings } from "../state/actions.ts";
 import { deskReads, useCan, useDesk } from "../state/desk.ts";
 import { useDeskPay } from "../state/deskPay.ts";
 import { SuppliesGone } from "../data/supplies.ts";
-import { SUPPLIES } from "../lib/features.ts";
+import { REVIEWS, SUPPLIES } from "../lib/features.ts";
 import { forgetAddOn, useFeature } from "../state/features.ts";
 import { suppliesPort } from "../state/supplies.ts";
 import { go, toast } from "../state/ui.ts";
@@ -48,6 +48,8 @@ export default function Settings() {
   const [saving, setSaving] = useState<string | null>(null);
   // The shelves supplies can come off: Inventory's places, read only where Inventory is connected.
   const supplies = useFeature(SUPPLIES);
+  // Review requests need Forms & surveys connected: it keeps the reviews (plan 91).
+  const reviewsOn = useFeature(REVIEWS);
   const [places, setPlaces] = useState<{ id: number; name: string }[] | null>(null);
   useEffect(() => {
     const port = suppliesPort();
@@ -185,6 +187,7 @@ export default function Settings() {
           )}
         </div>
         <TextsPart settings={settings} manager={manager} saving={saving} save={save} />
+        <ReviewsPart settings={settings} manager={manager} connected={reviewsOn} saving={saving} save={save} />
         <LegalNeedsPart />
         {payOn && settings.pay_ahead && (
           <Part id="st-hold" title={t("settings.hold")} body={t("settings.holdBody")}>
@@ -275,6 +278,90 @@ function LegalNeedsPart() {
         ))}
       </ul>
       <p style={{ margin: 0, fontSize: 12.5, fontWeight: 700, color: "var(--fg-muted)" }}>{lines.where}</p>
+    </div>
+  );
+}
+
+/**
+ * Review requests (plan 91): whether the practice e-mails a seen visit's patient to ask how it was, with one reminder,
+ * and the practice's page elsewhere the e-mail may also point to. Forms & surveys keeps the reviews, so the switch
+ * needs it connected; and the e-mail tells a patient to write to the practice's address to stop, so it needs one.
+ * Reviews stay private: nothing is published.
+ */
+export function ReviewsPart({ settings, manager, connected, saving, save }: { settings: Row; manager: boolean; connected: boolean; saving: string | null; save: (id: string, patch: Patch) => Promise<void> }) {
+  const { t } = useI18n();
+  const linkId = useId();
+  const helpId = useId();
+  const on = settings.reviews_on === true;
+  const email = (settings.email ?? "").trim();
+  const saved = (settings.review_link ?? "").trim();
+  const [link, setLink] = useState(saved);
+  useEffect(() => setLink((settings.review_link ?? "").trim()), [settings.review_link]);
+  const typed = link.trim();
+  const linkOk = typed === "" || /^https:\/\/[^\s/]+\.[^\s]+$/i.test(typed);
+  const dirty = typed !== saved;
+  return (
+    <div data-part="settings-reviews" style={{ display: "flex", flexDirection: "column", gap: 14, paddingBlockStart: 18, borderBlockStart: "1px solid var(--border)" }}>
+      <Toggle
+        label={t("settings.reviews.title")}
+        body={t("settings.reviews.body")}
+        on={on}
+        busy={saving === "rv"}
+        // Forms keeps the reviews, and the e-mail names the practice's address for a no: both first.
+        disabled={!manager || saving !== null || (!on && (!connected || email === ""))}
+        onChange={(next) => void save("rv", { reviews_on: next })}
+      />
+      {!connected && (
+        <p role="note" data-part="settings-reviews-no-forms" style={{ margin: 0, fontSize: 12, fontWeight: 700, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
+          {t("settings.reviews.noForms")}
+        </p>
+      )}
+      {email === "" && (
+        <p role="note" data-part="settings-reviews-no-email" style={{ margin: 0, fontSize: 12, fontWeight: 700, lineHeight: 1.55, color: "var(--warn)", textWrap: "pretty" }}>
+          {t("settings.reviews.noEmail")}
+        </p>
+      )}
+      <div>
+        <label htmlFor={linkId} style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "-.022em" }}>
+          {t("settings.reviews.link")}
+        </label>
+        <p id={helpId} style={{ margin: "5px 0 0", fontSize: 12.5, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
+          {t("settings.reviews.linkBody")}
+        </p>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!manager || !dirty || !linkOk) return;
+            void save("rvl", { review_link: typed === "" ? null : typed });
+          }}
+          style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBlockStart: 11 }}
+        >
+          <input
+            id={linkId}
+            className="rh-fld"
+            type="url"
+            inputMode="url"
+            value={link}
+            maxLength={400}
+            readOnly={!manager}
+            placeholder="https://"
+            aria-invalid={!linkOk || undefined}
+            aria-describedby={linkOk ? helpId : `${helpId} ${linkId}-err`}
+            onChange={(e) => setLink(e.target.value)}
+            style={{ ...fieldStyle(true), flex: "1 1 260px", minWidth: 0 }}
+          />
+          {manager && (
+            <Btn kind="ghostSm" type="submit" icon={Check} busy={saving === "rvl"} disabled={!dirty || !linkOk || saving !== null} style={{ height: 40 }}>
+              {t("settings.reviews.save")}
+            </Btn>
+          )}
+        </form>
+        {!linkOk && (
+          <p id={`${linkId}-err`} role="alert" style={{ margin: "8px 0 0", fontSize: 12, fontWeight: 700, lineHeight: 1.5, color: "var(--danger)" }}>
+            {t("settings.reviews.linkBad")}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

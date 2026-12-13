@@ -15,11 +15,13 @@ const views = (access: StaffAccess | null, role: DeskState["me"]["role"]) => vis
 
 describe("which screens show", () => {
   it("shows everything when the server said nothing about access", () => {
-    expect(views(null, null)).toHaveLength(13);
+    expect(views(null, null)).toHaveLength(14);
   });
   it("follows what the person may read, and settings only to someone who may change them", () => {
     const reception = tables({ appointments: ["read", "update"], patients: ["read"], registrations: ["read"], payments: ["read"], recalls: ["read"], opening_hours: ["read"], messages: ["read"], day_closes: ["read"], settings: ["read"] });
-    expect(views(reception, "reception")).toEqual(["daysheet", "waiting", "patients", "registrations", "week", "accounts", "recalls", "hours", "outbox", "endofday"]);
+    expect(views(reception, "reception")).toEqual(["daysheet", "waiting", "patients", "registrations", "week", "accounts", "recalls", "hours", "outbox", "reviews", "endofday"]);
+    // Patients' reviews (plan 91): whoever may change a visit, so not someone who only reads the day.
+    expect(views(tables({ ...reception.tables, appointments: ["read"] }), "reception")).not.toContain("reviews");
     // The settings and the practice's look: only to someone who may change the settings (a manager).
     expect(views(tables({ ...reception.tables, settings: ["read", "update"] }), "manager")).toEqual(expect.arrayContaining(["settings", "look"]));
     expect(mayOpen(reception, "reception", "look")).toBe(false);
@@ -27,6 +29,7 @@ describe("which screens show", () => {
   it("gives a clinician the day sheet, the waiting room and the patients only", () => {
     const clinician = tables({ appointments: ["read", "update"], patients: ["read"], recalls: ["read"], opening_hours: ["read"], settings: ["read"] });
     expect(views(clinician, "clinician")).toEqual(["daysheet", "waiting", "patients"]);
+    expect(mayOpen(clinician, "clinician", "reviews")).toBe(false);
   });
   it("opens by its address only what the sidebar offers", () => {
     // A clinician typed /accounts and read every patient's balance: the rule lived in the sidebar alone.

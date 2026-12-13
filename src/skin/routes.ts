@@ -9,7 +9,9 @@ import { SURFACE_NAV } from "../surface-nav.ts";
 import type { PatientView } from "../data/types.ts";
 import { go, openLegal } from "../state/ui.ts";
 
-const CUSTOMER = SURFACE_NAV.filter((e) => e.side === "customer");
+/** A review e-mail's page is opened by its link only (`#<code>`): no look links to it, so it is no route. */
+const UNLINKED: readonly string[] = ["review"];
+const CUSTOMER = SURFACE_NAV.filter((e) => e.side === "customer" && !UNLINKED.includes(e.id));
 
 export const LEGAL_ROUTES = ["legal-notice", "privacy", "terms"] as const;
 export type LegalRoute = (typeof LEGAL_ROUTES)[number];

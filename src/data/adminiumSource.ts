@@ -12,12 +12,12 @@
  * free is a time the save takes.
  */
 import { mayOpenStudioSkins, patientsBase, readSkinPackage } from "./skinPackage.ts";
-import type { SessionTransport } from "./sessionSource.ts";
+import { SessionPortError, type SessionTransport } from "./sessionSource.ts";
 import type { ListCondition } from "./snapshotPort.ts";
 import { normalise, normaliseAll } from "./rows.ts";
-import type { DayState, DeskReads, DeskSnapshot, PatientPage, PatientSearch, Reference, RefundReason, SlotQuery, SlotTime, TextStanding } from "./ports.ts";
+import type { DayState, DeskReads, DeskSnapshot, HideReason, PatientPage, PatientSearch, Reference, RefundReason, Review, SlotQuery, SlotTime, TextStanding } from "./ports.ts";
 import type { Appointment, Day, Id, Instant, Patient, TableRef, Tables } from "./types.ts";
-import { addDays, venueMidnight } from "./venueTime.ts";
+import { addDays, instant, venueMidnight } from "./venueTime.ts";
 
 /**
  * The columns the desk cannot work without, per table. Checked at boot, so a
@@ -67,8 +67,11 @@ export function sessionDeskReads(
    * their desk, rather than a refused read failing the whole desk.
    */
   readable: (ref: TableRef) => boolean = () => true,
+  /** Forms & surveys' reviews table, by its real name: Adminium's when the staff config says one, else the add-on's own. */
+  reviewsTable = "forms_reviews",
 ): DeskReads {
   const port = transport.port;
+  const reviewsRoute = async (rest: string) => `/api/v1/data/${encodeURIComponent(await transport.connection())}/${encodeURIComponent(reviewsTable)}${rest}`;
 
   /** Every row a condition matches, page by page, up to `limit`. */
   async function all<R extends TableRef>(ref: R, where?: ListCondition, order?: string, limit = MOST): Promise<Tables[R][]> {
@@ -283,6 +286,29 @@ export function sessionDeskReads(
       return { patient, visits, visitsTotal: visitsPage.total ?? visits.length, recalls, payments, texts };
     },
 
+    // ── review requests (plan 91): Forms & surveys' rows of this app, through the person's own grant ──
+    async reviews() {
+      try {
+        const rows: Review[] = [];
+        const where = encodeURIComponent(JSON.stringify({ column: "app", op: "eq", value: "clinic" }));
+        for (let offset = 0; offset < MOST; offset += PAGE) {
+          const got = await transport.get<{ data: Record<string, unknown>[] }>(await reviewsRoute(`?limit=${String(PAGE)}&offset=${String(offset)}&where=${where}&order=${encodeURIComponent("submitted_at.desc")}`));
+          rows.push(...got.data.map(reviewOf));
+          if (got.data.length < PAGE) break;
+        }
+        return rows;
+      } catch (error) {
+        // Not this person's to read, or not there (Forms disconnected meanwhile): none, said as none.
+        if (error instanceof SessionPortError && (error.status === 403 || error.status === 404 || error.status === 412)) return null;
+        throw error;
+      }
+    },
+
+    async setReview(id, values) {
+      const got = await transport.mutate<{ data: Record<string, unknown> }>(await reviewsRoute(`/${encodeURIComponent(String(id))}`), "PATCH", { values });
+      return reviewOf(got.data);
+    },
+
     async legalNeeds() {
       try {
         type Needs = { missing?: string[]; identityMissing?: boolean; importFailed?: boolean };
@@ -364,3 +390,33 @@ export function sessionDeskReads(
 /** One patient row in the app's spelling (for rows that arrive by live update). */
 export const patientRow = (raw: Record<string, unknown>): Patient => normalise("patients", raw);
 export const appointmentRow = (raw: Record<string, unknown>): Appointment => normalise("appointments", raw);
+
+const REVIEW_STATES = ["waiting", "published", "hidden"] as const;
+const HIDE_REASONS: readonly HideReason[] = ["abusive", "names-someone", "not-about-us", "looks-fake", "author-asked"];
+const textOf = (v: unknown): string | null => (v === null || v === undefined || String(v).trim() === "" ? null : String(v));
+/** A moment as the screens read it, an ISO instant, whatever the engine answered (SQLite and MySQL: wall-clock text). */
+const momentOf = (v: unknown): string | null => {
+  const raw = textOf(v);
+  if (raw === null) return null;
+  const ms = instant(raw);
+  return Number.isFinite(ms) ? new Date(ms).toISOString() : raw;
+};
+
+/** A review row as Forms answers it, read the same on every engine. */
+export function reviewOf(row: Record<string, unknown>): Review {
+  const state = String(row["state"] ?? "waiting");
+  const reason = textOf(row["hide_reason"]);
+  return {
+    id: Number(row["id"]),
+    stars: Math.min(5, Math.max(1, Math.round(Number(row["stars"] ?? 0)) || 1)),
+    title: textOf(row["title"]),
+    body: textOf(row["body"]),
+    shown_name: textOf(row["shown_name"]),
+    about_name: textOf(row["about_name"]),
+    state: (REVIEW_STATES as readonly string[]).includes(state) ? (state as Review["state"]) : "waiting",
+    hide_reason: reason !== null && (HIDE_REASONS as readonly string[]).includes(reason) ? (reason as HideReason) : null,
+    reply: textOf(row["reply"]),
+    replied_at: momentOf(row["replied_at"]),
+    submitted_at: momentOf(row["submitted_at"]),
+  };
+}

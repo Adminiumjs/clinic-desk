@@ -1,5 +1,4 @@
 {
-  "common.cancel": "Zrušit",
   "common.back": "Zpět",
   "common.done": "Hotovo",
   "common.none": "Žádný",
@@ -883,5 +882,17 @@
   "texts.record.savedNo": "Nesouhlas je zaznamenán. Žádné SMS neodejdou.",
   "texts.record.failed": "Adminium to nepřijalo. Zkuste to znovu.",
   "texts.record.noStart": "STOP ruší jen jejich vlastní SMS START: souhlas zaznamenaný zde ne.",
-  "texts.settings.notReady": "SMS ještě nejsou v Adminiu nastavené (Studio → SMS): nic neodchází a stránky pro pacienty políčko nezobrazují."
+  "texts.settings.notReady": "SMS ještě nejsou v Adminiu nastavené (Studio → SMS): nic neodchází a stránky pro pacienty políčko nezobrazují.",
+  "settings.reviews.title": "Žádosti o recenze",
+  "settings.reviews.body": "Po dokončené návštěvě se jeden e-mail zeptá pacienta, jaká byla, a o čtyři dny později přijde jedna připomínka. Nikdy pacientovi, který řekl ne, a recenze zůstávají u vašeho týmu: žádná se nezveřejní.",
+  "settings.reviews.noForms": "Nejdřív v Adminiu připojte k této aplikaci Forms & surveys: uchovává recenze.",
+  "settings.reviews.noEmail": "Nejdřív doplňte e-mailovou adresu ordinace: e-mail ji pacientům uvádí pro odmítnutí.",
+  "settings.reviews.link": "Vaše stránka na webu s recenzemi (nepovinné)",
+  "settings.reviews.linkBody": "Poděkování po recenzi na ni odkáže, pro pacienta, který by to chtěl napsat i tam.",
+  "settings.reviews.linkBad": "Zadejte celou webovou adresu začínající https://.",
+  "book.told.title": "Žádosti o recenze",
+  "book.told.line": "„Po návštěvě vás e-mailem požádáme o recenzi a jednou to připomeneme. Kdykoli to můžete bez poplatku odmítnout: odkazem v tom e-mailu nebo napsáním nám.“",
+  "book.told.tick": "Přečetl(a) jsem jim to",
+  "book.told.help": "Zaškrtněte, až když jste to řekli. Bez zaškrtnutí se na tuto návštěvu nikdy neptáme.",
+  "settings.reviews.save": "Uložit odkaz"
 }

@@ -37,6 +37,8 @@ export const SURFACE_NAV = [
   { id: "outbox", path: "outbox", view: "outbox", side: "staff", icon: "send", labelKey: "nav.outbox" },
   { id: "endofday", path: "end-of-day", view: "endofday", side: "staff", icon: "moon-star", labelKey: "nav.endofday" },
   { id: "settings", path: "settings", view: "settings", side: "staff", icon: "settings-2", labelKey: "nav.settings" },
+  // What patients wrote about their visits (plan 91): for the team to read, answer and take down. Never shown to patients.
+  { id: "reviews", path: "reviews", view: "reviews", side: "staff", icon: "star", labelKey: "nav.reviews" },
   // The practice's look on the patients' pages: offered only to who may write the settings (a manager).
   { id: "look", path: "look", view: "look", side: "staff", icon: "palette", labelKey: "nav.look", requires: "table:@settings:update" },
   /*
@@ -53,6 +55,9 @@ export const SURFACE_NAV = [
   { id: "prefs", path: "reminders", view: "prefs", side: "customer", labelKey: "nav.prefs" },
   { id: "register", path: "register", view: "register", side: "customer", labelKey: "nav.register" },
   { id: "faq", path: "questions", view: "faq", side: "customer", labelKey: "nav.faq" },
+  // "How was your visit?": the page a review e-mail's link opens (`/review#<code>`, plan 91). Reached from that link
+  // only: no nav row, no footer link and no skin route names it (`skin/routes.ts`).
+  { id: "review", path: "review", view: "review", side: "customer", labelKey: "rv.form.title" },
 ] as const satisfies readonly Entry[];
 
 /**

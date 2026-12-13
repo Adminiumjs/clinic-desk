@@ -83,7 +83,8 @@ async function bootPatients(): Promise<void> {
   }
   const [{ publicPatientsPort }, { setPatientsPort, loadCatalogue }] = await Promise.all([import("./data/publicPatients.ts"), import("./state/patients.ts")]);
   try {
-    const port = await publicPatientsPort(client, config.tables ?? {});
+    // The review link's two calls and the reviews' reads go on the same key with the page's own fetch (plan 91).
+    const port = await publicPatientsPort(client, config.tables ?? {}, { baseUrl: config.baseUrl, publishableKey: config.publishableKey });
     setPatientsPort(port);
     setZone(port.timeZone());
     setTimezoneClaim(port.timeZone(), "operator");
@@ -218,7 +219,8 @@ async function bootDesk(): Promise<void> {
   useDesk.setState({
     me: { name: staff.user?.name ?? "", email: staff.user?.email ?? null, role, roleName, access: staff.access },
   });
-  setDeskReads(sessionDeskReads(transport, tables, (ref) => can(ref, "read")));
+  // Forms & surveys' reviews table by Adminium's name for it, where the config says one (plan 91).
+  setDeskReads(sessionDeskReads(transport, tables, (ref) => can(ref, "read"), staff.tables["forms:reviews"] ?? "forms_reviews"));
   setSink(sessionSink(transport, tables));
   // Paying online, as the staff config says; all off when it says nothing, and the desk reads as it always has.
   const { setDeskPay } = await import("./state/deskPay.ts");

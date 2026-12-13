@@ -22,7 +22,8 @@
   "locked": [
     "texts.box.label",
     "texts.box.sub",
-    "texts.box.optional"
+    "texts.box.optional",
+    "reviews.box.label"
   ],
   "sensitive": [],
   "accessibleNames": []

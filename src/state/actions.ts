@@ -214,6 +214,11 @@ export interface BookInput {
   deskNote: string | null;
   /** Someone standing at the desk: booked into the current slot and checked in at once. */
   walkIn?: boolean;
+  /**
+   * The desk read the review-request line out to a patient on file with an e-mail address (plan 91): their visit,
+   * once seen, may be asked about. Never sent otherwise: a desk booking is asked about only when this is said.
+   */
+  toldReviews?: boolean;
   /** The action's key (`actionKey()`), kept until it succeeds. */
   key: string;
 }
@@ -240,6 +245,7 @@ export function bookVisit(input: BookInput): Promise<Outcome<Appointment>> {
       reason: input.reason,
       desk_note: input.deskNote,
       status: input.walkIn === true ? "checked_in" : "booked",
+      ...(input.toldReviews === true ? { told_reviews: true } : {}),
       client_key: stepKey(input.key, "b"),
     });
     return visit as unknown as Appointment;

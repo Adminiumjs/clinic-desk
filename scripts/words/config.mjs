@@ -91,9 +91,10 @@ export default {
   /**
    * Keys nobody may change on a server: the texts box's words, which Adminium's text consent log keeps as shipped
    * with each yes (`boxWording`, `TEXT_BOX_VERSION`), so a patient reads exactly the sentence that is logged. A first
-   * run writes these into `index.json`; after that the folder's own list stands.
+   * run writes these into `index.json`; after that the folder's own list stands. And the review requests' box
+   * (plan 91), whose words Adminium's consent log keeps with each no (`NO_REVIEWS_WORDING`).
    */
-  locked: ['texts.box.label', 'texts.box.sub', 'texts.box.optional'],
+  locked: ['texts.box.label', 'texts.box.sub', 'texts.box.optional', 'reviews.box.label'],
 
   /** Keys read on signed-out screens, or announced: none of this app's own. */
   sensitive: [],

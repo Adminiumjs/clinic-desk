@@ -112,6 +112,20 @@ describe("booking and moving", () => {
     expect(again).toMatchObject({ ok: false, reason: "taken" });
   });
 
+  it("says the review line was read out only when the desk ticked it (plan 91)", async () => {
+    const osei = clinicianNamed("Dr Osei");
+    const cormac = patientNamed("Cormac Ellery");
+    const told = await act.bookVisit({ patient: { id: cormac.id }, visitTypeId: typeNamed(15).id, clinicianId: osei.id, startsAt: freeTomorrow(osei.id, 15), channel: "phone", reason: null, deskNote: null, toldReviews: true, key: actionKey() });
+    expect(told.ok).toBe(true);
+    if (!told.ok) return;
+    expect(db.rows.appointments.find((a) => a.id === told.value.id)?.told_reviews).toBe(true);
+    const silent = await act.bookVisit({ patient: { id: cormac.id }, visitTypeId: typeNamed(15).id, clinicianId: osei.id, startsAt: freeTomorrow(osei.id, 15), channel: "phone", reason: null, deskNote: null, key: actionKey() });
+    expect(silent.ok).toBe(true);
+    if (!silent.ok) return;
+    // Never sent unticked: the column keeps its default, no.
+    expect(db.rows.appointments.find((a) => a.id === silent.value.id)?.told_reviews ?? false).toBe(false);
+  });
+
   it("books a new patient typed at the desk: the patient first, then the visit in their name — never a first visit to check", async () => {
     const osei = clinicianNamed("Dr Osei");
     const done = await act.bookVisit({

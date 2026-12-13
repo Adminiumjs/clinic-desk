@@ -79,7 +79,7 @@ describe("translations/", () => {
 
   it("locks the texts box's words, which the consent log keeps as shipped with each yes", async () => {
     const { folder } = await readTranslationsFolder(diskReader(ROOT));
-    expect(folder?.index.locked).toEqual(["texts.box.label", "texts.box.sub", "texts.box.optional"]);
+    expect(folder?.index.locked).toEqual(["texts.box.label", "texts.box.sub", "texts.box.optional", "reviews.box.label"]);
     expect((config as { locked: string[] }).locked).toEqual(folder?.index.locked);
   });
 

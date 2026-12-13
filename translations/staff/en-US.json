@@ -1,5 +1,4 @@
 {
-  "common.cancel": "Cancel",
   "common.back": "Back",
   "common.done": "Done",
   "common.none": "None",
@@ -883,5 +882,17 @@
   "texts.record.savedNo": "Their no is recorded. No texts go to them.",
   "texts.record.failed": "Adminium didn’t take it. Try again.",
   "texts.record.noStart": "Only their own START text lifts a STOP: a yes recorded here does not.",
-  "texts.settings.notReady": "Texts aren’t set up in Adminium yet (Studio → Texts): nothing goes, and the patients’ pages show no box."
+  "texts.settings.notReady": "Texts aren’t set up in Adminium yet (Studio → Texts): nothing goes, and the patients’ pages show no box.",
+  "settings.reviews.title": "Review requests",
+  "settings.reviews.body": "After a seen visit, one e-mail asks the patient how it went, with one reminder four days later. Never to a patient who said no, and reviews stay with your team: none is published.",
+  "settings.reviews.noForms": "Connect Forms & surveys to this app in Adminium first: it keeps the reviews.",
+  "settings.reviews.noEmail": "Add the practice's e-mail address first: the e-mail tells patients to write to it to stop.",
+  "settings.reviews.link": "Your page on a review site (optional)",
+  "settings.reviews.linkBody": "The thank-you after a review links to it, for a patient who'd like to say it there too.",
+  "settings.reviews.linkBad": "Enter a full web address starting with https://.",
+  "book.told.title": "Review requests",
+  "book.told.line": "“After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost: use the link in that e-mail or write to us.”",
+  "book.told.tick": "I read this out to them",
+  "book.told.help": "Tick only once you have said it. Left unticked, this visit is never asked about.",
+  "settings.reviews.save": "Save the link"
 }

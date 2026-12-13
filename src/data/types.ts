@@ -79,6 +79,13 @@ export interface Settings {
   texts_on: boolean;
   /** What a text calls the practice: its own name, or a plain one for a practice whose name says what it treats. */
   text_name: string | null;
+  /**
+   * Whether the practice asks patients how their visit was (plan 91): the review e-mails, the line and the box beside
+   * the booking button. Absent on an install from before them: off.
+   */
+  reviews_on?: boolean;
+  /** The practice's own page on a review site, offered after a review is sent; empty for none. */
+  review_link?: string | null;
 }
 
 export interface OpeningHours {
@@ -275,6 +282,15 @@ export interface Appointment {
   check_status: CheckStatus | null;
   client_key: string | null;
   created_at: Instant | null;
+  // ── the review request (plan 91): absent on a visit read from an install from before it ──
+  /** The desk told the patient about the review e-mail as it booked the visit. */
+  told_reviews?: boolean;
+  /** The patient's own "Don't send me a review request after my visit". */
+  no_review_request?: boolean;
+  /** 1 when the visit may be asked for a review (Adminium's formula). */
+  review_ask?: number | null;
+  /** When the visit's review was taken. */
+  reviewed_at?: Instant | null;
 }
 
 /**
@@ -458,7 +474,7 @@ export type TableRef = keyof Tables;
  * error until a screen exists for it — that is what keeps every link, nav row
  * and card chip landing somewhere real.
  */
-export type PatientView = "find" | "details" | "confirm" | "visits" | "team" | "findus" | "prices" | "sooner" | "prefs" | "register" | "faq" | "notfound" | "legal" | "gated";
+export type PatientView = "find" | "details" | "confirm" | "visits" | "team" | "findus" | "prices" | "sooner" | "prefs" | "register" | "faq" | "notfound" | "legal" | "gated" | "review";
 export type DeskView =
   | "daysheet"
   | "waiting"
@@ -473,6 +489,7 @@ export type DeskView =
   | "endofday"
   | "settings"
   | "look"
+  | "reviews"
   | "kiosk"
   | "notfound";
 export type View = PatientView | DeskView;

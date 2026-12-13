@@ -11,7 +11,7 @@
  */
 import { outboxWaiting } from "../../lib/outbox.ts";
 import type { LucideIcon } from "lucide-react";
-import { Armchair, BellRing, CalendarDays, CalendarRange, Clock, Inbox, ListOrdered, MoonStar, Palette, Send, Settings2, Users, Wallet } from "lucide-react";
+import { Armchair, BellRing, CalendarDays, CalendarRange, Clock, Inbox, ListOrdered, MoonStar, Palette, Send, Settings2, Star, Users, Wallet } from "lucide-react";
 
 import type { Appointment, Day, DeskRole, DeskView, TableRef } from "../../data/types.ts";
 import type { MessageKey } from "../../i18n/index.tsx";
@@ -40,6 +40,9 @@ export const NAV: readonly NavItem[] = [
   { view: "recalls", labelKey: "nav.recalls", icon: BellRing, needs: ["recalls", "read"] },
   { view: "hours", labelKey: "nav.hours", icon: Clock, needs: ["opening_hours", "read"] },
   { view: "outbox", labelKey: "nav.outbox", icon: Send, needs: ["messages", "read"] },
+  // Patients' reviews (plan 91): the front desk's and the manager's, who answer for the visits (Forms' table is not one
+  // of the app's, so the item goes by the visits; a clinician never sees it).
+  { view: "reviews", labelKey: "nav.reviews", icon: Star, needs: ["appointments", "update"] },
   { view: "endofday", labelKey: "nav.endofday", icon: MoonStar, needs: ["day_closes", "read"] },
   { view: "settings", labelKey: "nav.settings", icon: Settings2, needs: ["settings", "update"] },
   { view: "look", labelKey: "nav.look", icon: Palette, needs: ["settings", "update"] },

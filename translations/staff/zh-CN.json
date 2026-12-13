@@ -1,5 +1,4 @@
 {
-  "common.cancel": "取消",
   "common.back": "返回",
   "common.done": "完成",
   "common.none": "无",
@@ -883,5 +882,17 @@
   "texts.record.savedNo": "已记录其拒绝。不会向其发送短信。",
   "texts.record.failed": "Adminium 未接受。请重试。",
   "texts.record.noStart": "只有对方自己发送的 START 才能解除 STOP：此处记录的同意不能。",
-  "texts.settings.notReady": "Adminium 中尚未设置短信（Studio → 短信）：不会发送任何短信，病人页面也不显示该选项。"
+  "texts.settings.notReady": "Adminium 中尚未设置短信（Studio → 短信）：不会发送任何短信，病人页面也不显示该选项。",
+  "settings.reviews.title": "评价请求",
+  "settings.reviews.body": "就诊结束后，一封邮件询问患者感受如何，四天后再提醒一次。绝不发给已拒绝的患者，评价只留在您的团队：不会发布任何评价。",
+  "settings.reviews.noForms": "请先在 Adminium 中将 Forms & surveys 连接到此应用：评价保存在那里。",
+  "settings.reviews.noEmail": "请先添加诊所的电子邮箱：邮件会请患者写信到该邮箱来拒绝。",
+  "settings.reviews.link": "您在点评网站上的页面（可选）",
+  "settings.reviews.linkBody": "评价后的感谢页会链接到这里，方便想在那里也说几句的患者。",
+  "settings.reviews.linkBad": "请输入以 https:// 开头的完整网址。",
+  "book.told.title": "评价请求",
+  "book.told.line": "“就诊后我们会发邮件请您评价，并提醒一次。您可以随时拒绝，不收取任何费用：使用那封邮件中的链接，或写信给我们。”",
+  "book.told.tick": "我已向对方读过这段话",
+  "book.told.help": "只有在说过之后才勾选。不勾选，这次就诊就不会被询问评价。",
+  "settings.reviews.save": "保存链接"
 }

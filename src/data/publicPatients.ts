@@ -31,6 +31,20 @@ import {
   type TextStanding,
 } from "./ports.ts";
 import type { TableRef } from "./types.ts";
+import { reviewsSource, type RvOpen, type RvSent, type RvSource } from "../reviews-module/index.ts";
+
+/**
+ * Forms & surveys' own doors on the patients' key, while it keeps reviews for the app: the practice's published reviews
+ * and their totals. The add-on names them, whatever the app's tables are called. Step 1 publishes none.
+ */
+export const REVIEW_REFS = { reviews: "forms_reviews", totals: "forms_review_totals" } as const;
+
+/** Where the page's own calls go, beside the client: the review link's two calls are no entry of the client's. */
+export interface RawDoor {
+  baseUrl: string;
+  publishableKey: string;
+  fetch?: typeof fetch;
+}
 
 interface Refs {
   settings: string;
@@ -129,7 +143,32 @@ const ownDetails = (raw: Record<string, unknown>): OwnDetails => {
 /** Where a person stands, as the page reads it: the service purpose and the stop (the practice sends no offers). */
 const standingOf = (raw: TextStanding): TextStanding => ({ ready: raw.ready === true, masked: raw.masked ?? null, service: raw.service, stopped: raw.stopped ?? null });
 
-export async function publicPatientsPort(client: PublicClient, tables: Record<string, string>): Promise<PatientsPort> {
+/**
+ * A call on the patients' key with the page's own fetch, its JSON answered, a refusal thrown as the server's code.
+ * Never the client's `list()` for a counted list (its rows come back lost).
+ */
+function rawCaller(door: RawDoor | undefined) {
+  return async <T,>(path: string, init: RequestInit = {}): Promise<T> => {
+    if (door === undefined) throw new PortError("PUBLIC_SETUP", "this page has no key to read reviews with");
+    const headers: Record<string, string> = { authorization: `Bearer ${door.publishableKey}`, ...(init.body === undefined ? {} : { "content-type": "application/json" }) };
+    const run = door.fetch ?? ((input: RequestInfo | URL, more?: RequestInit) => globalThis.fetch(input, more));
+    let res: Response;
+    try {
+      res = await run(`${door.baseUrl.replace(/\/$/, "")}${path}`, { ...init, headers });
+    } catch (cause) {
+      throw new PortError("PUBLIC_NETWORK_UNAVAILABLE", `could not reach ${door.baseUrl}: ${String(cause)}`);
+    }
+    const body = (await res.json().catch(() => null)) as { error?: { code?: string; message?: string; params?: Record<string, unknown>; details?: Record<string, unknown> } } | null;
+    if (!res.ok) {
+      const err = body?.error ?? {};
+      // The status and the code, both: the reviews module reads "not there" by either.
+      throw Object.assign(new PortError(err.code ?? "PUBLIC_QUERY_REFUSED", err.message ?? "refused", err.params ?? err.details ?? {}), { status: res.status });
+    }
+    return body as T;
+  };
+}
+
+export async function publicPatientsPort(client: PublicClient, tables: Record<string, string>, door?: RawDoor): Promise<PatientsPort> {
   const config = await guard(() => client.config());
   const refs = refsOf(config, tables);
   const zone = config.timezone;
@@ -137,6 +176,10 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
   const versions = versionColumns(config);
   /** The catalogue is read once a visit to the page. */
   let catalogue: Promise<Catalogue> | null = null;
+  const raw = rawCaller(door);
+  let reviews: RvSource | null = null;
+  /** Whether a booking door takes the patient's "Don't send me a review request" (none on an install from before it). */
+  const takesNoReview = (ref: string | null) => ref !== null && (config.refs[ref]?.writable ?? []).includes("no_review_request");
 
   const listAll = async <R extends TableRef>(table: R, ref: string) =>
     normaliseAll(table, (await client.list<Record<string, unknown>>(ref, { limit: 200 })).data);
@@ -286,6 +329,8 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
           // The box for texts goes only when ticked: an unticked box writes nothing.
           if (visit.newPatient.textsOk === true) values["texts_ok"] = true;
         }
+        // The box for review requests too: ticked, it is this visit's no, and a patient on file's no to them all.
+        if (visit.noReview === true && takesNoReview(refs.book)) values["no_review_request"] = true;
         const row = normalise("appointments", await client.create<Record<string, unknown>>(refs.book, values));
         return { ref: row.ref, starts_at: row.starts_at, minutes: row.minutes, clinician_id: row.clinician_id, status: row.status };
       }),
@@ -351,6 +396,7 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
             desk_note: visit.desk_note,
             language: visit.language,
             ...versionToSend(versions, refs.payBook, visit.legalVersion),
+            ...(visit.noReview === true && takesNoReview(refs.payBook) ? { no_review_request: true } : {}),
           }),
         );
         // The link to pay it, for the visit this page has just made and can read; none while the practice cannot take it.
@@ -402,6 +448,16 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
       if (held.expiresAt <= Date.now()) return;
       client.adoptSession({ token: held.token, expiresAt: held.expiresAt, ...(held.level === "lookup" || held.level === "verified" ? { level: held.level } : {}) });
     },
+
+    // ── review requests (plan 91) ──
+    // A link that no longer works reads as a refusal: the module says so ("This review link no longer works").
+    readReviewLink: async (token) => (await raw<{ data: RvOpen }>("/api/v1/public/review-link", { method: "POST", body: JSON.stringify({ token }) })).data,
+
+    sendReviewLink: async (token, review: RvSent) => {
+      await raw("/api/v1/public/review-link/take", { method: "POST", body: JSON.stringify({ token, stars: review.stars, ...(review.title === null ? {} : { title: review.title }), body: review.body }) });
+    },
+
+    reviewSource: () => (reviews ??= reviewsSource((path) => raw(path), REVIEW_REFS)),
   };
 }
 

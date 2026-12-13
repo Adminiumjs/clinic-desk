@@ -49,6 +49,8 @@ export interface Booking {
   deskNote: string;
   /** The box for visit texts: unticked until the person ticks it. */
   textsOk: boolean;
+  /** "Don't send me a review request after my visit" (plan 91): unticked until the person ticks it. */
+  noReview: boolean;
   /** "That time has just gone": the nearest free times instead. */
   gone: Hhmm[] | null;
 }
@@ -80,6 +82,7 @@ const emptyBooking = (): Booking => ({
   reason: "",
   deskNote: "",
   textsOk: false,
+  noReview: false,
   gone: null,
 });
 const emptyRegistering = (): Registering => ({ name: "", bornOn: "", mobile: "", email: "", address: "", contact: "", textsOk: false, done: null });
