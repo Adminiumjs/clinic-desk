@@ -5,6 +5,7 @@ import { APP_KEY, APP_LABEL_KEY, SURFACE_NAV } from "./src/surface-nav.ts";
 import { MESSAGES } from "./src/i18n/messages/index.ts";
 
 import { defineConfig } from "vite";
+import { configDefaults } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
 // https://vite.dev/config/
@@ -67,9 +68,24 @@ const server = {
   proxy: { "/api": { target: ADMINIUM_DEV_API, changeOrigin: false } },
 };
 
+const test = {
+  /*
+   * THE REVIEWS MODULE'S OWN TEST IS THE MASTER'S, NOT THIS RUN'S (plan 91).
+   * It is copied byte for byte (`scripts/reviews-module-hash.mjs --check`
+   * holds every file to `HASHES`) and renders in jsdom; this host declares
+   * host-kit tier 1, whose guard refuses a DOM among its dependencies
+   * (`src/add-ons/host-kit.config.ts`). So the module's behaviour is proved
+   * where it is written, in the Shop's run, and here by its hashes; the
+   * Clinic's own glue around it is tested without a DOM.
+   */
+  exclude: [...configDefaults.exclude, "src/reviews-module/reviews-module.test.tsx"],
+};
+
 export default defineConfig({
   define,
   server,
+  // Vitest reads its own block from here (`test`, typed by vitest, not by vite).
+  ...{ test },
   plugins: [
     react(),
     /*
