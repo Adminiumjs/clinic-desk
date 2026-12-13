@@ -47,8 +47,10 @@ describe("the patient side's slots", () => {
 
 describe("the patient side's routes (N3: from the router)", () => {
   it("are the router's customer entries, the earlier-time list among them, and the legal pages", () => {
-    const customer = SURFACE_NAV.filter((e) => e.side === "customer");
+    // A review e-mail's page is opened by its link only: no look links to it (plan 91).
+    const customer = SURFACE_NAV.filter((e) => e.side === "customer" && e.id !== "review");
     expect(ROUTES.slice(0, customer.length)).toEqual(customer.map((e) => e.id));
+    expect(ROUTES).not.toContain("review");
     expect(hrefOf("sooner")).toBe("earlier-times");
     expect(viewOf("sooner")).toBe("sooner");
     expect([...ROUTES].slice(-3)).toEqual(["legal-notice", "privacy", "terms"]);

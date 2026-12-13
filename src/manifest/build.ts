@@ -71,9 +71,11 @@ export const MIN_ADMINIUM = "0.3.99";
 /**
  * The skin contract the patient side speaks (`public/skin-contract.json`,
  * served beside its `index.html`): a practice's own skin package written for
- * it draws the announcement, the header and the footer (tier B).
+ * it draws the announcement, the header and the footer (tier B). 1.3 adds
+ * the page a review e-mail's link opens (`review`, plan 91), a rules screen
+ * with no slot of its own: a skin written for 1.0 to 1.2 fits 1.3 unchanged.
  */
-export const SKIN_CONTRACT = "1.2";
+export const SKIN_CONTRACT = "1.3";
 
 /**
  * The legal texts the patients' pages show, kept by Adminium per install (0.3.86+), written in Studio › Legal texts:
