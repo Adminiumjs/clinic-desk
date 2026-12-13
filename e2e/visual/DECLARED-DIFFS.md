@@ -101,4 +101,5 @@ reminder; say no as you book, by the e-mail's link or by writing; only the team 
 so "How long" and "Your rights" move down. Added (11): `review-link` (4 stars chosen from the mail; 1280 light and
 dark, 390, 390 Arabic), `review-link-sent` (1280, 390 Arabic), `review-link-gone` (a link that no longer works),
 `reviews` (1280 light and dark, 390 Arabic: the private note, "You aren't asking patients for reviews" with Desk
-settings, To read / Hidden), `reviews-hide` (a review's hide reasons). Axe green.
+settings, To read / Hidden; no way back for a hidden one, as Forms & surveys moves a hidden review only to published),
+`reviews-hide` (a review's hide reasons, and that a hidden review stays hidden). Axe green.
