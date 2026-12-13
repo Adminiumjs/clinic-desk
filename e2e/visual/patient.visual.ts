@@ -128,13 +128,13 @@ function seedRandom(): void {
 }
 
 /** A fresh practice in a look, opened on a patient screen as the address asks. */
-async function open(page: Page, l: Look, view: string, legalPage?: string, look?: string, persona = "patient", gate?: string): Promise<void> {
+async function open(page: Page, l: Look, view: string, legalPage?: string, look?: string, persona = "patient", gate?: string, hash = ""): Promise<void> {
   await page.setViewportSize({ width: l.width, height: HEIGHT[l.width] });
   await page.emulateMedia({ colorScheme: l.theme, reducedMotion: "reduce" });
   await page.clock.setFixedTime(DEMO_START);
   await page.addInitScript(seedRandom);
   const q = new URLSearchParams({ persona, view, lang: l.lang, theme: l.theme, ...(legalPage === undefined ? {} : { page: legalPage }), ...(look === undefined ? {} : { look }), ...(gate === undefined ? {} : { gate }) });
-  await page.goto(`./?${q.toString()}`);
+  await page.goto(`./?${q.toString()}${hash}`);
   await page.waitForFunction(() => (window as unknown as { __clinic?: unknown }).__clinic !== undefined);
   await expect(page.locator("main#main")).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", l.lang);
@@ -235,6 +235,8 @@ interface State {
   persona?: "clinic";
   /** The surface's gate the page is behind (`?gate=`). */
   gate?: "closed" | "not-member";
+  /** What follows `#` in the address: a review e-mail's link. */
+  hash?: string;
   /** What a patient (or the card) does once it is open. */
   drive?: (page: Page) => Promise<void>;
   /** The selector or heading key that proves the state was reached. */
@@ -252,6 +254,8 @@ interface State {
 }
 
 const RAIL = 'aside[aria-labelledby="dt-rail"]';
+/** The demo's review link to its latest seen visit (`src/demo/reviews.ts` `DEMO_REVIEW_LINK`). */
+const REVIEW_LINK = "rowan-health-demo-review-link-for-visit-latest";
 const resend = async (page: Page) => [(await say(page, "code.resendIn", { time: "" })).trim()];
 
 const STATES: State[] = [
@@ -393,6 +397,32 @@ const STATES: State[] = [
     proof: "[data-preview-band]",
     more: [PHONE],
   },
+  // Plan 91: the page a review e-mail's link opens (the demo's own link to the latest seen visit, the star tapped in the
+  // mail already chosen), sent, and a link that no longer works; and the desk's private Reviews, with a hide's reasons.
+  { id: "review-link", view: "review", hash: `#${REVIEW_LINK}&star=4`, proof: { h1: "rv.form.title" }, more: [DARK, PHONE, PHONE_AR] },
+  {
+    id: "review-link-sent",
+    view: "review",
+    hash: `#${REVIEW_LINK}&star=5`,
+    drive: async (page) => {
+      await page.getByRole("textbox", { name: await say(page, "rv.form.body") }).fill("Seen on time, and the desk rang back the same day.");
+      await press(page, "rv.form.send");
+    },
+    proof: { h1: "rv.thanks.title" },
+    more: [PHONE_AR],
+  },
+  { id: "review-link-gone", view: "review", hash: `#${"x".repeat(40)}`, proof: { h1: "rv.expired.title" } },
+  { id: "reviews", persona: "clinic", view: "reviews", proof: { h1: "krv.title" }, more: [DARK, PHONE_AR] },
+  {
+    id: "reviews-hide",
+    persona: "clinic",
+    view: "reviews",
+    drive: async (page) => {
+      await page.locator('main [data-part="review"]').first().getByRole("button", { name: await say(page, "krv.hide"), exact: true }).click();
+    },
+    proof: "main fieldset",
+    at: "main fieldset",
+  },
   ...(["editorial", "clear"] as const).flatMap((look): State[] => [
     { id: `${look}-find`, look, view: "find", proof: { h1: "find.title" }, more: [DARK, PHONE_AR] },
     { id: `${look}-details-found`, look, view: "find", drive: found, proof: { h1: "details.title" }, looks: [PHONE, PHONE_DARK] },
@@ -465,7 +495,7 @@ for (const state of STATES) {
           if (url.protocol !== "data:" && url.protocol !== "blob:" && url.host !== new URL(info.project.use.baseURL!).host) outside.push(r.url());
         });
 
-        await open(page, l, state.view, state.page, state.look, state.persona, state.gate);
+        await open(page, l, state.view, state.page, state.look, state.persona, state.gate, state.hash);
         if (state.drive !== undefined) await state.drive(page);
         await expect(await proofOf(page, state.proof), `never reached ${JSON.stringify(state.proof)}`).toBeVisible({ timeout: 15_000 });
         await expect(page.locator(TOAST)).toHaveCount(0, { timeout: 10_000 });

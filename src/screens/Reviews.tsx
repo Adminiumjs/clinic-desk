@@ -107,7 +107,8 @@ export default function Reviews() {
             ids={ids}
             value={tab}
             onChange={setTab}
-            style={{ alignSelf: "flex-start" }}
+            // Each tab's words and count on one line: the track is only as wide as they are.
+            style={{ alignSelf: "flex-start", whiteSpace: "nowrap" }}
             tabs={[
               { id: "waiting", label: `${t("krv.waiting")} · ${String(count("waiting"))}` },
               { id: "hidden", label: `${t("krv.hidden")} · ${String(count("hidden"))}` },

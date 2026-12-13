@@ -390,7 +390,9 @@ async function bootDemo(): Promise<void> {
   // What a practice that takes payments would hold this morning: a visit paid ahead, and one owed back.
   const { seedDemoPayments } = await import("./demo/payments.ts");
   seedDemoPayments(db);
-  setConnectedAddOns({ inventory: { version: "", settings: {} } });
+  // And Forms & surveys, which keeps the patients' reviews (plan 91): the desk's Reviews reads the demo's own sample
+  // reviews (`demo/reviews.ts`), and the practice may turn its review requests on in Desk settings.
+  setConnectedAddOns({ inventory: { version: "", settings: {} }, forms: { version: "", settings: {} } });
   useDesk.setState({
     me: {
       name: DEMO_DESK.name,

@@ -66,7 +66,8 @@ export default function PatientShell({ children }: { children: ReactNode }) {
             </div>
           ) : loaded ? (
             <>
-              <TestBand />
+              {/* The pay band is the booking's: never on the review page, whose main is the module's own. */}
+              {Main === "main" ? <TestBand /> : null}
               {children}
             </>
           ) : (

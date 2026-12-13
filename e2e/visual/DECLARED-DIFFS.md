@@ -89,3 +89,16 @@ preview); hosted, it opens them in a new tab through the kit's handshake. No exi
 The patients' pages behind their customer surface's gate (`src/app/gate.ts`, the engine's `@adminiumjs/public-client/gate`):
 closed, or for invited patients only, draw the gated screen; the legal pages stay open. No existing shot moved.
 Added (3): `gated-closed` (1280, 390 Arabic), `gated-invited` (390). Axe green.
+
+## Plan 91 §11: review requests, step 1 (private)
+
+The page a review e-mail's link opens (`/review#<code>&star=n`, a rules screen of skin contract 1.3; its `<main>` is
+the shared reviews module's, so the shell draws a plain frame there and no pay band), the desk's private Reviews
+(nav row `reviews`), and the practice's privacy notice. The demo says Forms & surveys is connected (as it says
+Inventory is) and answers from its own sample reviews (`src/demo/reviews.ts`); the install sample has none.
+Moved (2): `legal-privacy` (1280, 390): the sample privacy notice gains "Review requests" (asked after a visit, with one
+reminder; say no as you book, by the e-mail's link or by writing; only the team reads a review, none is published),
+so "How long" and "Your rights" move down. Added (11): `review-link` (4 stars chosen from the mail; 1280 light and
+dark, 390, 390 Arabic), `review-link-sent` (1280, 390 Arabic), `review-link-gone` (a link that no longer works),
+`reviews` (1280 light and dark, 390 Arabic: the private note, "You aren't asking patients for reviews" with Desk
+settings, To read / Hidden), `reviews-hide` (a review's hide reasons). Axe green.
