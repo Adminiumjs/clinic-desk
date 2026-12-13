@@ -453,6 +453,8 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} practice to ${TO}${w
             // visit was paid and given back: both asked of whoever updates, and allowed here.
             roleGrants: true,
             publicWider: true,
+            // The front desk's and the manager's reads of Forms & surveys' reviews (plan 91): asked too, and allowed.
+            roleTables: true,
             // The practice that set up its stock first connects it as it updates.
             ...(run.inventory ? { addOns: [{ key: "inventory", version: packedVersion("inventory").version }] } : {}),
           });

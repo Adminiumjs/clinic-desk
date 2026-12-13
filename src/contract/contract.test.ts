@@ -266,6 +266,8 @@ describe.skipIf(why !== null)(`the contract with a built Adminium${why === null 
           ).plan;
           expect(plan.installable).toBe(true);
           expect(plan.addOns.map((a) => [a.key, a.need, a.checked, a.action]).sort()).toEqual([
+            // Forms & surveys keeps the patients' reviews (plan 91): ticked, and not on this server, so nothing of it shows.
+            ["forms", "feature", true, null],
             ["holiday-calendars", "suggests", true, "install"],
             // Offered, and not on this server: the practice runs without it, and nothing of it shows.
             ["inventory", "feature", false, null],
@@ -925,11 +927,12 @@ describe.skipIf(why !== null)(`the contract with a built Adminium${why === null 
           await upload(at.staff, "apps", next);
           // Invoices & Receipts left out for now: the practice connects it later.
           const choice = { addOns: [{ key: "holiday-calendars", version: packedVersion("holiday-calendars").version }] };
-          // The roles' reads of Inventory's tables are new since 0.2.0: Adminium asks the operator to allow them, with nothing moved until they do.
+          // The roles' reads of Inventory's tables, and of Forms & surveys' reviews (plan 91), are new since 0.2.0: Adminium
+          // asks the operator to allow them, with nothing moved until they do.
           const asked = await at.staff.post("/api/v1/apps/clinic/update", choice);
           expect([asked.status, asked.code, asked.details["reason"]]).toEqual([422, "VALIDATION_FAILED", "ROLE_TABLES_WIDER"]);
           const widened = asked.details["roleTables"] as { role: string; addOn: string }[];
-          expect([...new Set(widened.map((entry) => entry.addOn))]).toEqual(["inventory"]);
+          expect([...new Set(widened.map((entry) => entry.addOn))].sort()).toEqual(["forms", "inventory"]);
           expect([...new Set(widened.map((entry) => entry.role))].sort()).toEqual(["clinician", "manager", "reception"]);
           expect((await rows(at, "payments")).length).toBe(before.length);
           // Reception's and the manager's say over Holiday calendars' settings are new since 0.2.0 too: asked next, still with nothing moved.
@@ -955,7 +958,7 @@ describe.skipIf(why !== null)(`the contract with a built Adminium${why === null 
           // pages (its logo, line and accent pair, the built-in look it picked) and whether the EU's parts show.
           expect(wider.map((entry) => [entry.ref, [...entry.methods].sort(), [...entry.columns].sort(), entry.rows]).sort((a, b) => String(a[0]).localeCompare(String(b[0])))).toEqual([
             ["clinic_appointments_verified", [], ["paid", "refunded"], false],
-            [expect.stringMatching(/^clinic_settings/), [], ["accent", "accent_dark", "auto_refund", "eu_on", "logo", "look", "pay_ahead", "tagline", "texts_on"], false],
+            [expect.stringMatching(/^clinic_settings/), [], ["accent", "accent_dark", "auto_refund", "eu_on", "logo", "look", "pay_ahead", "review_link", "reviews_on", "tagline", "texts_on"], false],
           ]);
           expect((await rows(at, "payments")).length).toBe(before.length);
           const updated = await at.staff.post<{ from: string; to: string; app: { addOns?: { installed: { key: string }[] } } }>("/api/v1/apps/clinic/update", { ...choice, roleTables: true, roleGrants: true, publicWider: true });

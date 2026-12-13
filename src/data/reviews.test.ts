@@ -115,25 +115,27 @@ describe("a review row, as every engine answers it", () => {
   it("reads Postgres's values as they are", () => {
     expect(
       reviewOf({ id: 3, stars: 4, title: "On time", body: "Fine.", shown_name: "Maya L.", about_name: "Routine check", state: "hidden", hide_reason: "author-asked", reply: null, replied_at: null, submitted_at: "2026-07-27T09:00:00.000Z" }),
-    ).toEqual({ id: 3, stars: 4, title: "On time", body: "Fine.", shown_name: "Maya L.", about_name: "Routine check", state: "hidden", hide_reason: "author-asked", reply: null, replied_at: null, submitted_at: "2026-07-27T09:00:00.000Z" });
+    ).toEqual({ id: "3", stars: 4, title: "On time", body: "Fine.", shown_name: "Maya L.", about_name: "Routine check", state: "hidden", hide_reason: "author-asked", reply: null, replied_at: null, submitted_at: "2026-07-27T09:00:00.000Z" });
   });
 
   it("reads SQLite's and MySQL's text, numbers as strings and wall-clock moments the same", () => {
     const row = reviewOf({ id: "3", stars: "5", title: "", body: "Kind desk.", shown_name: null, about_name: null, state: "waiting", hide_reason: "", reply: "Thanks", replied_at: "2026-07-27 10:15:00", submitted_at: "2026-07-27T09:00:00Z" });
-    expect(row).toMatchObject({ id: 3, stars: 5, title: null, hide_reason: null, reply: "Thanks", state: "waiting" });
+    expect(row).toMatchObject({ id: "3", stars: 5, title: null, hide_reason: null, reply: "Thanks", state: "waiting" });
     expect(Date.parse(row.replied_at!)).not.toBeNaN();
     expect(row.submitted_at).toBe("2026-07-27T09:00:00.000Z");
   });
 
   it("files an unknown state with the ones to read, and never reads a reason Forms does not have", () => {
     expect(reviewOf({ id: 1, stars: 9, state: "odd", hide_reason: "their stars" })).toMatchObject({ stars: 5, state: "waiting", hide_reason: null });
+    // Forms & surveys' key is the engine's own id: text where the engine makes one, kept as given (never NaN).
+    expect(reviewOf({ id: "01KYKX3M0Z8Q", stars: 3 }).id).toBe("01KYKX3M0Z8Q");
   });
 });
 
 describe("the demo's reviews", () => {
   const world = () => createDemoDb(resolveSample(bundle as never, { now: DEMO_START, zone: DEMO_ZONE, locale: "en-US" }) as never, () => DEMO_START, DEMO_ZONE);
 
-  it("keeps every review private: hidden with its reason, put back, noted, and never published", async () => {
+  it("keeps every review private: hidden with its reason and for good, noted, and never published", async () => {
     const db = world();
     const desk = demoDeskReads(db);
     const all = await desk.reviews();
@@ -141,7 +143,8 @@ describe("the demo's reviews", () => {
     expect(all!.every((r) => r.state !== "published")).toBe(true);
     const first = all!.find((r) => r.state === "waiting")!;
     expect(await desk.setReview(first.id, { state: "hidden", hide_reason: "author-asked" })).toMatchObject({ state: "hidden", hide_reason: "author-asked" });
-    expect(await desk.setReview(first.id, { state: "waiting", hide_reason: null })).toMatchObject({ state: "waiting", hide_reason: null });
+    // As Forms & surveys moves one: a hidden review goes on only by being published.
+    await expect(desk.setReview(first.id, { state: "waiting", hide_reason: null } as never)).rejects.toMatchObject({ code: "STATE_MOVE_REFUSED" });
     expect((await desk.setReview(first.id, { reply: "Called back." })).replied_at).not.toBeNull();
     await expect(desk.setReview(first.id, { state: "published" } as never)).rejects.toMatchObject({ code: "COLUMN_FORBIDDEN" });
     // The patients' pages read none.

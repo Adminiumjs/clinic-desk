@@ -173,7 +173,7 @@ describe("the reviews, in step 1", () => {
     const grants = (role: string) => (manifest.roles.find((r: { key: string }) => r.key === role).tables ?? []).filter((t: { addOn?: string }) => t.addOn === "forms");
     for (const role of ["reception", "manager"]) {
       expect(grants(role), role).toEqual([
-        { addOn: "forms", table: "reviews", actions: ["read", "update"], limit: { writable: ["state", "hide_reason", "reply"], writableValues: { state: ["waiting", "hidden"] } } },
+        { addOn: "forms", table: "reviews", actions: ["read", "update"], limit: { writable: ["state", "hide_reason", "reply"], writableValues: { state: ["hidden"] } } },
         { addOn: "forms", table: "review_totals", actions: ["read"] },
       ]);
     }

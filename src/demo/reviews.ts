@@ -12,7 +12,7 @@
  * DEMO BUILD ONLY — nothing in a real build imports it.
  */
 import { PortError, type Review, type ReviewChange } from "../data/ports.ts";
-import type { Appointment, Id } from "../data/types.ts";
+import type { Appointment } from "../data/types.ts";
 import type { RvOpen, RvPage, RvSent, RvSource, RvTotals } from "../reviews-module/index.ts";
 import type { DemoDb } from "./db.ts";
 
@@ -55,7 +55,7 @@ export class DemoReviews {
     const now = db.now();
     const types = db.rows.visit_types;
     this.rows = SAMPLE.map((r, i) => ({
-      id: i + 1,
+      id: String(i + 1),
       stars: r.stars,
       title: r.title,
       body: r.body,
@@ -75,13 +75,16 @@ export class DemoReviews {
     return [...this.rows].sort((a, b) => String(b.submitted_at).localeCompare(String(a.submitted_at))).map((r) => ({ ...r }));
   }
 
-  change(id: Id, values: ReviewChange): Review {
-    const row = this.rows.find((r) => r.id === Number(id));
+  change(id: string, values: ReviewChange): Review {
+    const row = this.rows.find((r) => r.id === String(id));
     if (row === undefined) throw new PortError("NOT_FOUND", "No such review.");
     // As the desk's grant holds it: never published in step 1, and hidden only with a reason.
     if ((values.state as string | undefined) === "published") throw new PortError("COLUMN_FORBIDDEN", "Your role may not set state to \"published\" on this table.");
+    // As Forms & surveys moves a review: a hidden one goes on only by being published.
+    const to = values.state as string | undefined;
+    if (row.state === "hidden" && to !== undefined && to !== "hidden") throw new PortError("STATE_MOVE_REFUSED", `A review cannot go from hidden to ${to}.`);
     if (values.state === "hidden" && (values.hide_reason ?? row.hide_reason) === null) throw new PortError("VALIDATION_FAILED", "Say why it is hidden.", { fields: { hide_reason: { code: "required" } } });
-    Object.assign(row, values, values.state === "waiting" ? { hide_reason: null } : {}, values.reply !== undefined ? { replied_at: values.reply === null ? null : new Date(this.db.now()).toISOString() } : {});
+    Object.assign(row, values, values.reply !== undefined ? { replied_at: values.reply === null ? null : new Date(this.db.now()).toISOString() } : {});
     return { ...row };
   }
 
@@ -123,7 +126,7 @@ export class DemoReviews {
       const patient = this.db.rows.patients.find((p) => p.id === visit.patient_id);
       const type = this.db.rows.visit_types.find((t) => t.id === visit.visit_type_id);
       this.rows.push({
-        id: this.nextId++,
+        id: String(this.nextId++),
         stars: review.stars,
         title: review.title,
         body: review.body,

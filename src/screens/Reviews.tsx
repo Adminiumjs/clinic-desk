@@ -11,7 +11,7 @@
  * Forms keeps no reviews for this app, or the person reads none, a line says so.
  */
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { CircleSlash, EyeOff, Lock, Mail, MessageSquare, RotateCcw, Settings2, Undo2 } from "lucide-react";
+import { CircleSlash, EyeOff, Lock, Mail, MessageSquare, Settings2, Undo2 } from "lucide-react";
 
 import type { HideReason, Review, ReviewChange } from "../data/ports.ts";
 import { useI18n, type MessageKey } from "../i18n/index.tsx";
@@ -252,7 +252,9 @@ export function ReviewCard({ review, change }: { review: Review; change: (review
               {t(HIDE_REASONS[key])}
             </label>
           ))}
-          <p style={{ margin: 0, fontSize: 12, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>{t("krv.hideNote")}</p>
+          <p style={{ margin: 0, fontSize: 12, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>
+            {t("krv.hideNote")} {t("krv.stays")}
+          </p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <Btn kind="primary" busy={busy} style={{ height: 36, paddingInline: 14, fontSize: "calc(var(--text-xs) + 0.5px)" }} onClick={() => void run(async () => change(review, { state: "hidden", hide_reason: reason }, "krv.toast.hidden"))}>
               {t("krv.hide")}
@@ -276,11 +278,6 @@ export function ReviewCard({ review, change }: { review: Review; change: (review
               </button>
             )}
           </>
-        )}
-        {hidden && (
-          <Btn kind="ghostSm" icon={RotateCcw} busy={busy} onClick={() => void run(async () => change(review, { state: "waiting", hide_reason: null }, "krv.toast.back"))}>
-            {t("krv.putBack")}
-          </Btn>
         )}
         {!replying && (
           <button ref={replyButton} type="button" className="rh-btn" disabled={busy} onClick={() => setReplying(true)} style={btnGhostSm}>

@@ -9421,7 +9421,6 @@
             ],
             "writableValues": {
               "state": [
-                "waiting",
                 "hidden"
               ]
             }
@@ -10008,7 +10007,6 @@
             ],
             "writableValues": {
               "state": [
-                "waiting",
                 "hidden"
               ]
             }

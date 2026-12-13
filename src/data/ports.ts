@@ -149,7 +149,8 @@ export type HideReason = "abusive" | "names-someone" | "not-about-us" | "looks-f
  * is hidden, the practice's reply, and when it came. Only the desk reads one: step 1 publishes none.
  */
 export interface Review {
-  id: Id;
+  /** Its key as Forms & surveys gives it: the engine's own id, which may be text (never read as a number). */
+  id: string;
   stars: number;
   title: string | null;
   body: string | null;
@@ -165,7 +166,8 @@ export interface Review {
 
 /** What the desk changes of a review in step 1: hidden with a reason, put back to waiting, or answered. Never published. */
 export interface ReviewChange {
-  state?: "waiting" | "hidden";
+  /** Hidden, and so for good: Forms & surveys moves a hidden review on only by publishing it, which step 1 never does. */
+  state?: "hidden";
   hide_reason?: HideReason | null;
   reply?: string | null;
 }
@@ -235,7 +237,7 @@ export interface DeskReads {
    */
   reviews(): Promise<Review[] | null>;
   /** One review hidden with its reason, put back to waiting, or answered. */
-  setReview(id: Id, values: ReviewChange): Promise<Review>;
+  setReview(id: string, values: ReviewChange): Promise<Review>;
 }
 
 // ── the patients' pages ─────────────────────────────────────────────────────

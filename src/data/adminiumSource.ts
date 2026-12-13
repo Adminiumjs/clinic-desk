@@ -407,7 +407,7 @@ export function reviewOf(row: Record<string, unknown>): Review {
   const state = String(row["state"] ?? "waiting");
   const reason = textOf(row["hide_reason"]);
   return {
-    id: Number(row["id"]),
+    id: String(row["id"]),
     stars: Math.min(5, Math.max(1, Math.round(Number(row["stars"] ?? 0)) || 1)),
     title: textOf(row["title"]),
     body: textOf(row["body"]),

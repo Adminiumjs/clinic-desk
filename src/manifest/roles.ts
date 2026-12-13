@@ -129,7 +129,7 @@ const DESK_VISITS = {
  * `published`), and nobody deletes one.
  */
 const REVIEWS = [
-  { addOn: "forms", table: "reviews", actions: ["read", "update"], limit: { writable: ["state", "hide_reason", "reply"], writableValues: { state: ["waiting", "hidden"] } } },
+  { addOn: "forms", table: "reviews", actions: ["read", "update"], limit: { writable: ["state", "hide_reason", "reply"], writableValues: { state: ["hidden"] } } },
   { addOn: "forms", table: "review_totals", actions: ["read"] },
 ];
 

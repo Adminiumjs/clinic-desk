@@ -13,7 +13,7 @@
  */
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
@@ -30,7 +30,7 @@ const read = (path: string) => readFileSync(path, "utf8");
 export const ADMINIUM_REPO = process.env["ADMINIUM_REPO"] ?? "";
 export const ADD_ONS_REPO = process.env["ADD_ONS_REPO"] ?? join(REPO, "..", "add-ons");
 const E2E_SERVER = join(ADMINIUM_REPO, "apps", "e2e", "scripts", "e2e-server.mjs");
-const ADD_ON_DIRS = { invoices: "invoices", "holiday-calendars": "holiday-calendars", inventory: "inventory" } as const;
+const ADD_ON_DIRS = { invoices: "invoices", "holiday-calendars": "holiday-calendars", inventory: "inventory", forms: "forms" } as const;
 export type AddOnKey = keyof typeof ADD_ON_DIRS;
 const addOnDir = (key: AddOnKey) => join(ADD_ONS_REPO, "packages", ADD_ON_DIRS[key]);
 
@@ -49,6 +49,12 @@ export function missing(): string | null {
   if (!existsSync(join(addOnDir("invoices"), "dist", "server.js"))) return `no built Invoices & Receipts in ${ADD_ONS_REPO}`;
   if (!existsSync(join(addOnDir("holiday-calendars"), "dist", "client.js"))) return `no built Holiday calendars in ${ADD_ONS_REPO}`;
   if (!existsSync(join(addOnDir("inventory"), "dist", "server.js"))) return `no built Inventory in ${ADD_ONS_REPO}`;
+  return null;
+}
+
+/** Why an add-on the contract packs is not in the add-ons checkout, or null when it is (Forms & surveys, plan 91). */
+export function missingAddOn(key: AddOnKey): string | null {
+  if (!existsSync(join(addOnDir(key), "manifest.json"))) return `no ${key} add-on in ${ADD_ONS_REPO}`;
   return null;
 }
 
@@ -282,6 +288,8 @@ export interface Server {
   sink: string;
   /** What the server has said so far (its log), for a failure to show. */
   log(): string;
+  /** Set the server's clock to `at` (epoch ms), running on from there (`clock.mjs`). */
+  setClock(at: number): Promise<void>;
   stop(): Promise<void>;
 }
 
@@ -306,6 +314,8 @@ export interface BootOptions {
  */
 export async function boot(engine: Engine, port: number, now: number, database: string, options: BootOptions = {}): Promise<Server> {
   const checkout = options.adminium ?? ADMINIUM_REPO;
+  // Where `setClock` writes the next "now" for the server's clock to read.
+  const clockFile = join(tmpdir(), `clinic-contract-clock-${String(port)}-${String(process.pid)}`);
   const env: NodeJS.ProcessEnv = {
     ...process.env,
     ...(options.keep === undefined ? {} : { STUDIO_ADMINIUM: checkout, STUDIO_DIR: options.keep }),
@@ -314,7 +324,8 @@ export async function boot(engine: Engine, port: number, now: number, database: 
     // bytes, so since Adminium 0.3.66 its server code loads only when a
     // developer's server is told to run it by name. Without it, Invoices' receipt
     // is never made for the app. Ignored in production.
-    ADMINIUM_ADD_ON_DEV_TRUST: "inventory,invoices,holiday-calendars",
+    // Forms & surveys too, which keeps the patients' reviews (plan 91).
+    ADMINIUM_ADD_ON_DEV_TRUST: "inventory,invoices,holiday-calendars,forms",
     // Adminium 0.3.67 refuses DEV_TRUST unless the server runs as test or development.
     NODE_ENV: process.env.NODE_ENV ?? "test",
     E2E_ENGINE: engine,
@@ -325,6 +336,7 @@ export async function boot(engine: Engine, port: number, now: number, database: 
     // Its own database, so a contract never meets another run's rows.
     E2E_DATABASE: database,
     CONTRACT_NOW: String(now),
+    CONTRACT_CLOCK_FILE: clockFile,
     NODE_OPTIONS: [process.env["NODE_OPTIONS"] ?? "", `--import=${pathToFileURL(fileURLToPath(new URL("./clock.mjs", import.meta.url))).href}`, ...(options.preload ?? []).map((path) => `--import=${pathToFileURL(path).href}`)].join(" ").trim(),
   };
   const script = options.keep === undefined ? join(checkout, "apps", "e2e", "scripts", "e2e-server.mjs") : fileURLToPath(new URL("./studio-server.mjs", import.meta.url));
@@ -352,6 +364,12 @@ export async function boot(engine: Engine, port: number, now: number, database: 
     base,
     sink: `http://127.0.0.1:${String(port + 2)}`,
     log: () => log,
+    setClock: async (at) => {
+      writeFileSync(clockFile, String(at));
+      child.kill("SIGUSR2");
+      // The signal is handled on the server's next turn of its loop.
+      await new Promise((resolve) => setTimeout(resolve, 300));
+    },
     stop: () =>
       new Promise<void>((resolve) => {
         if (child.exitCode !== null) return resolve();

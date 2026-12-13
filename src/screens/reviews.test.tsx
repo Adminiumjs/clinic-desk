@@ -19,7 +19,7 @@ const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&#3
 
 const SETTINGS = { id: 1, practice_name: "Rowan Health", phone: "020 7946 0001", email: "desk@rowan.example", reviews_on: true, review_link: null } as unknown as Row;
 const review = (over: Partial<Review> = {}): Review => ({
-  id: 4,
+  id: "4",
   stars: 4,
   title: "Seen on time",
   body: "The desk was friendly.",
@@ -67,10 +67,10 @@ describe("a review on the desk", () => {
     expect(html).toContain('aria-label="4 stars out of 5"');
   });
 
-  it("says why a hidden one is hidden, and offers it back", () => {
+  it("says why a hidden one is hidden, and offers no way back (Forms moves a hidden review on only by publishing it)", () => {
     const words = text(draw(<ReviewCard review={review({ state: "hidden", hide_reason: "author-asked", reply: "Called back." })} change={async () => true} />));
     expect(words).toContain("Hidden · The patient asked");
-    expect(words).toContain("Put back");
+    expect(words).not.toMatch(/Put back|Publish|Hide/);
     expect(words).toContain("Team note Called back.");
     expect(words).not.toContain("take it down");
   });
