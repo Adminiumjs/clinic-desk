@@ -12,6 +12,7 @@ import { buildManifest } from "./build.ts";
 import { LOCALES } from "./labels.ts";
 import { REVIEW_KINDS, REVIEW_REMINDER_DAYS } from "./outbox.ts";
 import { NO_REVIEWS_WORDING } from "./public.ts";
+import { TOLD_HELP } from "./pages.ts";
 import { REVIEW_DECIDED, SAID_AT_BOOKING } from "./roles.ts";
 
 const manifest = buildManifest() as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -180,5 +181,19 @@ describe("the reviews, in step 1", () => {
     expect(grants("kiosk")).toEqual([]);
     // No patients' door reads a review, its totals, or anything of Forms.
     expect(manifest.publicAccess.filter((e: { addOn?: string; table: string }) => e.addOn !== undefined || /review/.test(e.table))).toEqual([]);
+  });
+});
+
+describe("the visit page's review fields", () => {
+  it("keep each form field's words inside what Adminium takes (help ≤ 200, label and placeholder ≤ 80), or the form is refused", () => {
+    const manifest = buildManifest() as unknown as { pages?: { ref: string; config?: { form?: { sections: { fields: Record<string, unknown>[] }[] } } }[] };
+    const fields = (manifest.pages ?? []).flatMap((page) => (page.config?.form?.sections ?? []).flatMap((section) => section.fields.map((field): Record<string, unknown> & { page: string } => ({ ...field, page: page.ref }))));
+    expect(fields.some((field) => field["column"] === "told_reviews" && field["help"] === TOLD_HELP)).toBe(true);
+    for (const field of fields) {
+      if (typeof field["help"] === "string") expect(field["help"].trim().length, `${field.page} ${String(field["column"])}`).toBeLessThanOrEqual(200);
+      for (const key of ["label", "placeholder"]) if (typeof field[key] === "string") expect((field[key] as string).trim().length, `${field.page} ${String(field["column"])} ${key}`).toBeLessThanOrEqual(80);
+    }
+    // The sentence the desk reads out says the patient may say no at no cost.
+    expect(TOLD_HELP).toContain("at no cost");
   });
 });

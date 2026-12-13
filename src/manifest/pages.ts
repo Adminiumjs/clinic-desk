@@ -31,10 +31,10 @@ const form = (...sections: Field[][]) => ({
 
 /**
  * Beside "Told about the review e-mail" on a visit made here: the sentence to read the patient first (plan 91, LEG-6).
- * The dashboard's field help is one language; the practice's own address is in Practice settings.
+ * The dashboard's field help is one language, and at most 200 characters (Adminium refuses the page's form otherwise).
  */
 export const TOLD_HELP =
-  "Read it out first: “After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost: use the link in that e-mail or write to us.” Tick only once you have said it, and only for a patient on file with an e-mail address.";
+  "Say it first: “After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost.” Tick only then, for a patient on file with an e-mail.";
 
 interface PageSpec {
   ref: string;
