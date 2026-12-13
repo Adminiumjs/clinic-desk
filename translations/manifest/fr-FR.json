@@ -260,5 +260,17 @@
   "Asked to stop texts": "A demandé l’arrêt des SMS",
   "First visit: texts": "Première visite : SMS",
   "Texts": "SMS",
-  "Text outcome": "Résultat du SMS"
+  "Text outcome": "Résultat du SMS",
+  "Ask patients for a review": "Demander un avis aux patients",
+  "Ask patients how their visit was, for your team to read": "Demander aux patients comment s’est passée leur visite, pour votre équipe",
+  "Asked for a review": "Avis demandé",
+  "No review request for this visit": "Pas de demande d’avis pour cette visite",
+  "Resend key": "Clé de renvoi",
+  "Review reminder": "Rappel de demande d’avis",
+  "Review request": "Demande d’avis",
+  "Review request possible from": "Demande d’avis possible à partir du",
+  "Review us elsewhere (link)": "Laissez-nous un avis ailleurs (lien)",
+  "Reviewed": "Avis donné",
+  "Reviews": "Avis",
+  "Told about the review e-mail": "Informé de l’e-mail de demande d’avis"
 }

@@ -260,5 +260,17 @@
   "Asked to stop texts": "طلب إيقاف الرسائل",
   "First visit: texts": "الزيارة الأولى: الرسائل النصية",
   "Texts": "الرسائل النصية",
-  "Text outcome": "نتيجة الرسالة"
+  "Text outcome": "نتيجة الرسالة",
+  "Ask patients for a review": "اطلب من المرضى تقييمًا",
+  "Ask patients how their visit was, for your team to read": "اسأل المرضى عن زيارتهم ليقرأ فريقك ردودهم",
+  "Asked for a review": "طُلب التقييم",
+  "No review request for this visit": "لا طلب تقييم لهذه الزيارة",
+  "Resend key": "مفتاح إعادة الإرسال",
+  "Review reminder": "تذكير بطلب التقييم",
+  "Review request": "طلب تقييم",
+  "Review request possible from": "طلب التقييم ممكن من",
+  "Review us elsewhere (link)": "قيّمنا في مكان آخر (رابط)",
+  "Reviewed": "تم التقييم",
+  "Reviews": "التقييمات",
+  "Told about the review e-mail": "أُبلغ برسالة طلب التقييم"
 }

@@ -37,6 +37,27 @@ const setting = (column: string) => ({ table: "settings", column });
  */
 const LEGAL_VERSION = "legal_version";
 
+/**
+ * The box beside the booking button while the practice asks for reviews (plan 91): "Don't send me a review request
+ * after my visit". Ticked, it is this visit's `no_review_request` (read by `review_ask`, whoever booked it), and, for a
+ * patient on file, their "no" to review requests (`surveys`), kept by Adminium with these words. A first visit by
+ * nobody yet has no person to keep it for: the visit's own column says it. Bookings' words, word for word.
+ */
+export const NO_REVIEWS_WORDING = {
+  version: 1,
+  text: {
+    "en-US": "Don't send me a review request after my visit",
+    "de-DE": "Senden Sie mir nach meinem Besuch keine Bewertungsanfrage",
+    "fr-FR": "Ne m'envoyez pas de demande d'avis après ma visite",
+    "da-DK": "Send mig ikke en anmodning om anmeldelse efter mit besøg",
+    "cs-CZ": "Neposílejte mi po návštěvě žádost o recenzi",
+    "ar-EG": "لا ترسلوا لي طلب تقييم بعد زيارتي",
+    "zh-CN": "到访后请勿向我发送评价请求",
+    "zh-TW": "到訪後請勿傳送評價邀請給我",
+  },
+};
+const NO_REVIEWS = { column: "no_review_request", purpose: "surveys", means: "no", wording: NO_REVIEWS_WORDING } as const;
+
 /** The words beside the box, as Adminium's text consent log keeps them with each answer. */
 const textWording = () => ({ version: TEXT_BOX_VERSION, text: boxWording() });
 
@@ -94,6 +115,10 @@ export const PUBLIC_ACCESS = [
       "auto_refund",
       // Whether the practice sends visit texts: the box for them shows only then.
       "texts_on",
+      // Whether the practice asks for reviews (the line and the box beside the booking button show only then), and its
+      // page on a review site, offered after a review is sent (plan 91).
+      "reviews_on",
+      "review_link",
     ],
   },
   { table: "opening_hours", methods: ["GET"], select: ["weekday", "open", "opens", "closes", "break_start", "break_end"] },
@@ -176,9 +201,13 @@ export const PUBLIC_ACCESS = [
       "language",
       "texts_ok",
       LEGAL_VERSION,
+      // The patient's own "Don't send me a review request after my visit" (plan 91).
+      "no_review_request",
     ],
     // A first visit's box for texts: the yes is kept for the mobile typed beside it, on the visit until the desk accepts it.
     textConsent: { column: "texts_ok", phone: "new_mobile", class: "service", wording: textWording() },
+    // …and the box for review requests: this visit's no, and a patient on file's no to them all.
+    consent: NO_REVIEWS,
     defaults: { status: "booked", channel: "online", check_status: "to_check" },
     claimedBy: { table: "patients", column: "patient_id", optional: true },
     onClaim: { clear: ["new_name", "new_born_on", "new_mobile", "new_email", "check_status"] },
@@ -294,7 +323,8 @@ export const PUBLIC_ACCESS = [
     table: "appointments",
     methods: ["POST"],
     select: ["id", "ref", "starts_at", "minutes", "clinician_id", "status", "fee"],
-    writable: ["visit_type_id", "clinician_id", "starts_at", "reason", "desk_note", "language", LEGAL_VERSION],
+    writable: ["visit_type_id", "clinician_id", "starts_at", "reason", "desk_note", "language", LEGAL_VERSION, "no_review_request"],
+    consent: NO_REVIEWS,
     defaults: { status: "paying", channel: "online" },
     claimedBy: { table: "patients", column: "patient_id" },
     sensitive: false,

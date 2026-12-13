@@ -29,6 +29,13 @@ const form = (...sections: Field[][]) => ({
   form: { v: 2, sections: sections.map((fields, i) => ({ id: `s${String(i + 1)}`, fields })) },
 });
 
+/**
+ * Beside "Told about the review e-mail" on a visit made here: the sentence to read the patient first (plan 91, LEG-6).
+ * The dashboard's field help is one language; the practice's own address is in Practice settings.
+ */
+export const TOLD_HELP =
+  "Read it out first: “After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost: use the link in that e-mail or write to us.” Tick only once you have said it, and only for a patient on file with an e-mail address.";
+
 interface PageSpec {
   ref: string;
   template: string;
@@ -75,6 +82,13 @@ const SPECS: PageSpec[] = [
         // The legal texts the patient was shown as they booked, and when they accepted them: Adminium's, never typed.
         f("legal_version"),
         f("terms_accepted_at", { control: "datetime" }),
+        // Its review request (plan 91). "Told them" is ticked only as a visit is made here, once the patient has heard
+        // the sentence; the rest is Adminium's, or the patient's own box.
+        { column: "told_reviews", control: "toggle-row", help: TOLD_HELP },
+        toggle("no_review_request"),
+        f("review_ask", { control: "number" }),
+        f("review_ask_from", { control: "datetime" }),
+        f("reviewed_at", { control: "datetime" }),
       ]),
       // Plotted by the visit's time, titled with the patient's name, coloured by visit type.
       calendar: { start: "starts_at", title: "patient_id.name", category: "visit_type_id" },
@@ -338,6 +352,9 @@ const SPECS: PageSpec[] = [
       [f("no_show_minutes", { control: "segmented" }), f("cancel_hours", { control: "segmented" })],
       [toggle("reminders_on"), f("default_lead_hours", { control: "segmented" })],
       [toggle("kiosk_on")],
+      // Asking patients how their visit was (plan 91): only the practice's team reads a review. The e-mail above is where
+      // a patient writes to say no, or to have a review taken down.
+      [toggle("reviews_on"), f("review_link", { control: "url" })],
       // The EU's consumer parts (the terms): the owner's yes or no; unsaid, they show.
       [toggle("sells_eu")],
       [f("currency"), f("language"), wide("pay_note"), wide("insurer_note"), f("privacy_link", { control: "url" })],

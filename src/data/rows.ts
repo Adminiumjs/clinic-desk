@@ -38,6 +38,8 @@ export const COLUMN_KINDS: Readonly<Record<TableRef, Readonly<Record<string, Kin
     texts_on: "bool",
     sells_eu: "bool",
     eu_on: "int",
+    // Asking patients for a review (plan 91): SQLite and MySQL hand back 0 or 1.
+    reviews_on: "bool",
   },
   opening_hours: { id: "int", open: "bool" },
   clinicians: { id: "int", bookable_online: "bool", active: "bool", position: "int" },
@@ -71,6 +73,12 @@ export const COLUMN_KINDS: Readonly<Record<TableRef, Readonly<Record<string, Kin
     late_cancel: "bool",
     recall_weeks: "int",
     created_at: "instant",
+    // The review request (plan 91): yes/no read as yes/no, its moments as moments, on every engine.
+    review_ask_from: "instant",
+    told_reviews: "bool",
+    no_review_request: "bool",
+    review_ask: "int",
+    reviewed_at: "instant",
   },
   // `qty` is a count with up to three decimals: held as a number, like money.
   appointment_supplies: { id: "int", appointment_id: "int", kit_id: "int", item_id: "int", qty: "money", not_used_at: "instant", batch_id: "int", place_id: "int", recorded_at: "instant", changed_at: "instant" },

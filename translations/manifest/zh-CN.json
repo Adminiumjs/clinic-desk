@@ -260,5 +260,17 @@
   "Asked to stop texts": "要求停止短信",
   "First visit: texts": "首次就诊：短信",
   "Texts": "短信",
-  "Text outcome": "短信结果"
+  "Text outcome": "短信结果",
+  "Ask patients for a review": "请患者评价",
+  "Ask patients how their visit was, for your team to read": "询问患者就诊感受，仅供您的团队阅读",
+  "Asked for a review": "已邀请评价",
+  "No review request for this visit": "此次就诊不发送评价邀请",
+  "Resend key": "重发密钥",
+  "Review reminder": "评价提醒",
+  "Review request": "评价邀请",
+  "Review request possible from": "可发送评价邀请的起始时间",
+  "Review us elsewhere (link)": "在其他网站评价我们（链接）",
+  "Reviewed": "已评价",
+  "Reviews": "评价",
+  "Told about the review e-mail": "已告知评价邮件"
 }

@@ -260,5 +260,17 @@
   "Asked to stop texts": "SMS abbestellt",
   "First visit: texts": "Erster Besuch: SMS",
   "Texts": "SMS",
-  "Text outcome": "SMS-Ergebnis"
+  "Text outcome": "SMS-Ergebnis",
+  "Ask patients for a review": "Patienten um eine Bewertung bitten",
+  "Ask patients how their visit was, for your team to read": "Patienten fragen, wie ihr Besuch war – nur für Ihr Team",
+  "Asked for a review": "Um Bewertung gebeten",
+  "No review request for this visit": "Keine Bewertungsanfrage für diesen Besuch",
+  "Resend key": "Schlüssel für erneutes Senden",
+  "Review reminder": "Bewertungserinnerung",
+  "Review request": "Bewertungsanfrage",
+  "Review request possible from": "Bewertungsanfrage möglich ab",
+  "Review us elsewhere (link)": "Bewerten Sie uns auch anderswo (Link)",
+  "Reviewed": "Bewertet",
+  "Reviews": "Bewertungen",
+  "Told about the review e-mail": "Über die Bewertungs-E-Mail informiert"
 }

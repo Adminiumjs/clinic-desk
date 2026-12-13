@@ -18,10 +18,14 @@ export const INSURER_RECEIPTS = "insurer-receipts";
 /** What a visit used, recorded on the visit and taken off the shelf when it is seen: counted by Inventory. */
 export const SUPPLIES = "supplies";
 
+/** A patient's review of their visit, asked by e-mail and read by the practice's team: kept by Forms & surveys. */
+export const REVIEWS = "reviews";
+
 /** Each feature and the add-on keys it needs, every one of them. */
 export const FEATURES = {
   [INSURER_RECEIPTS]: ["invoices"],
   [SUPPLIES]: ["inventory"],
+  [REVIEWS]: ["forms"],
 } as const satisfies Record<string, readonly string[]>;
 
 export type FeatureId = keyof typeof FEATURES;

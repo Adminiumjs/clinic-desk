@@ -22,7 +22,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { FEATURES, INSURER_RECEIPTS, SUPPLIES } from "../lib/features.ts";
+import { FEATURES, INSURER_RECEIPTS, REVIEWS, SUPPLIES } from "../lib/features.ts";
 import { buildManifest, MIN_ADMINIUM, VERSION } from "./build.ts";
 import { LOCALES } from "./labels.ts";
 
@@ -82,23 +82,27 @@ function translated(labels: Labels): string[] {
 }
 
 describe("the add-ons Clinic Desk works with", () => {
-  it("requires none, and offers Holiday calendars, Invoices & Receipts and Inventory, each with its reason", () => {
+  it("requires none, and offers Holiday calendars, Invoices & Receipts, Inventory and Forms & surveys, each with its reason", () => {
     expect(manifest.addOns.requires).toBeUndefined();
     expect(manifest.addOns.suggests.map((s) => [s.key, s.range, s.checked])).toEqual([
       ["holiday-calendars", ">=1.0.8", true],
       ["invoices", ">=1.0.4", false],
       ["inventory", ">=1.0.8", false],
+      // the patients' reviews (plan 91): ticked, from the release that hides one its author asked to take down.
+      ["forms", "^1.0.34", true],
     ]);
     expect(manifest.addOns.suggests.find((s) => s.key === "holiday-calendars")!.reason["en-US"]).toBe("Mark public holidays as closures");
     expect(manifest.addOns.suggests.find((s) => s.key === "invoices")!.reason["en-US"]).toBe("Email or print a receipt a patient can claim with");
     expect(manifest.addOns.suggests.find((s) => s.key === "inventory")!.reason["en-US"]).toBe("Record the supplies a visit uses and keep the cupboard counted");
+    expect(manifest.addOns.suggests.find((s) => s.key === "forms")!.reason["en-US"]).toBe("Ask patients how their visit was, for your team to read");
     for (const s of manifest.addOns.suggests) expect(translated(s.reason), s.key).toEqual([]);
   });
 
-  it("switches off receipts for insurers without Invoices & Receipts, and a visit's supplies without Inventory — the same list the desk reads", () => {
+  it("switches off receipts for insurers without Invoices & Receipts, a visit's supplies without Inventory, and reviews without Forms & surveys — the same list the desk reads", () => {
     expect(manifest.addOns.features.map((f) => [f.id, f.requires])).toEqual([
       [INSURER_RECEIPTS, [...FEATURES[INSURER_RECEIPTS]]],
       [SUPPLIES, [...FEATURES[SUPPLIES]]],
+      [REVIEWS, ["forms"]],
     ]);
     for (const f of manifest.addOns.features) expect(translated(f.label), f.id).toEqual([]);
   });
@@ -195,8 +199,13 @@ describe("a visit's supplies, counted by Inventory", () => {
     const [posting] = supplies.postings!;
     for (const from of posting!.reverse!.on["from"] as string[]) expect(limit.writableFrom!["status"]).not.toContain(from);
     expect(limit.writableFrom!["status"]).not.toContain("ready");
-    // Nobody else is held to it: reception sends off, a manager takes back.
-    for (const key of ["reception", "manager"]) expect(role(key).limits?.["appointments"], key).toBeUndefined();
+    // Nobody else is held to it: reception sends off, a manager takes back (their limit is the review request's, plan 91).
+    for (const key of ["reception", "manager"]) {
+      const theirs = role(key).limits?.["appointments"];
+      expect(theirs?.writableFrom, key).toBeUndefined();
+      expect(theirs?.writable, key).toContain("status");
+      expect(theirs?.writableValues?.["status"], key).toBeUndefined();
+    }
     // Reception reads the lines and writes none; the kiosk has no table at all.
     expect(role("reception").permissions.filter((p) => p.includes("appointment_supplies"))).toEqual(["table:@appointment_supplies:read"]);
     expect(role("kiosk").permissions.filter((p) => p.startsWith("table:"))).toEqual([]);
@@ -207,7 +216,8 @@ describe("a visit's supplies, counted by Inventory", () => {
     const COSTS = ["cost_avg", "supplier_cost", "value", "amount", "unit_cost", "on_hand"];
     const HISTORY = ["postings", "movements", "uses", "reservations", "receipts", "receipt_lines"];
     for (const key of ["reception", "clinician", "manager"]) {
-      const grants = role(key).tables!;
+      // Forms & surveys' reviews are the other add-on a role reaches (plan 91: `reviews.test.ts`).
+      const grants = role(key).tables!.filter((g) => g.addOn !== "forms");
       expect(grants.length, key).toBeLessThanOrEqual(12);
       for (const grant of grants) {
         expect(grant.addOn, `${key} ${grant.table}`).toBe("inventory");
@@ -217,7 +227,7 @@ describe("a visit's supplies, counted by Inventory", () => {
         expect(HISTORY, `${key} ${grant.table}`).not.toContain(grant.table);
       }
     }
-    const tablesOf = (key: string) => role(key).tables!.map((g) => g.table);
+    const tablesOf = (key: string) => role(key).tables!.filter((g) => g.addOn === "inventory").map((g) => g.table);
     expect(tablesOf("reception")).toEqual(["items", "units", "kits", "batches", "stock_points", "places"]);
     expect(tablesOf("clinician")).toEqual(["items", "units", "kits", "batches", "stock_points", "places", "kit_lines", "links", "levels"]);
     expect(tablesOf("manager")).toEqual(tablesOf("clinician"));

@@ -63,7 +63,9 @@ CREATE TABLE clinic_settings (
   auto_refund BOOLEAN NOT NULL DEFAULT TRUE,
   supplies_place_id INTEGER,
   texts_on BOOLEAN NOT NULL DEFAULT FALSE,
-  text_name VARCHAR(40)
+  text_name VARCHAR(40),
+  reviews_on BOOLEAN NOT NULL DEFAULT FALSE,
+  review_link VARCHAR(400)
 );
 
 CREATE TABLE clinic_opening_hours (
@@ -219,7 +221,12 @@ CREATE TABLE clinic_appointments (
   booked_by VARCHAR(120),
   check_status TEXT CHECK (check_status IN ('to_check', 'rang', 'accepted', 'linked', 'declined')),
   client_key VARCHAR(36) UNIQUE,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  review_ask_from TIMESTAMPTZ,
+  told_reviews BOOLEAN NOT NULL DEFAULT FALSE,
+  no_review_request BOOLEAN NOT NULL DEFAULT FALSE,
+  review_ask INTEGER,
+  reviewed_at TIMESTAMPTZ
 );
 
 CREATE TABLE clinic_appointment_supplies (
@@ -310,7 +317,7 @@ CREATE TABLE clinic_waiting_list (
 
 CREATE TABLE clinic_messages (
   id SERIAL PRIMARY KEY,
-  kind TEXT NOT NULL CHECK (kind IN ('confirmation', 'reminder', 'missed', 'recall', 'cancelled', 'receipt', 'paid_ahead', 'balance', 'reminder_text', 'missed_text')),
+  kind TEXT NOT NULL CHECK (kind IN ('confirmation', 'reminder', 'missed', 'recall', 'cancelled', 'receipt', 'paid_ahead', 'balance', 'reminder_text', 'missed_text', 'review_request', 'review_reminder')),
   patient_id INTEGER REFERENCES clinic_patients (id),
   appointment_id INTEGER REFERENCES clinic_appointments (id),
   recall_id INTEGER REFERENCES clinic_recalls (id),
@@ -325,7 +332,8 @@ CREATE TABLE clinic_messages (
   sent_at TIMESTAMPTZ,
   created_by VARCHAR(120),
   client_key VARCHAR(36) UNIQUE,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  repeat_key VARCHAR(64)
 );
 
 CREATE TABLE clinic_day_closes (

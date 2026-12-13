@@ -260,5 +260,17 @@
   "Asked to stop texts": "Bad om stop for sms’er",
   "First visit: texts": "Første besøg: sms",
   "Texts": "Sms’er",
-  "Text outcome": "Sms-resultat"
+  "Text outcome": "Sms-resultat",
+  "Ask patients for a review": "Bed patienter om en anmeldelse",
+  "Ask patients how their visit was, for your team to read": "Spørg patienter, hvordan deres besøg var – kun til jeres team",
+  "Asked for a review": "Bedt om anmeldelse",
+  "No review request for this visit": "Ingen anmodning om anmeldelse for dette besøg",
+  "Resend key": "Gensendelsesnøgle",
+  "Review reminder": "Påmindelse om anmeldelse",
+  "Review request": "Anmodning om anmeldelse",
+  "Review request possible from": "Anmodning om anmeldelse mulig fra",
+  "Review us elsewhere (link)": "Anmeld os også andre steder (link)",
+  "Reviewed": "Anmeldt",
+  "Reviews": "Anmeldelser",
+  "Told about the review e-mail": "Informeret om anmeldelsesmailen"
 }

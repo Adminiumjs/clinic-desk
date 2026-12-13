@@ -48,10 +48,54 @@
  * patient who never ticked the box gets nothing: the row reads "Not sent:
  * this person has not agreed to texts", which the desk shows as "No text".
  *
+ * And two that ask a patient how their visit was (plan 91), the only mail a
+ * patient may refuse:
+ *
+ *   review_request   "How was your visit?", at 10:00 the day after the visit
+ *                    was seen, about that one visit;
+ *   review_reminder  four days after the request, only while the visit has
+ *                    no review. Both are sent for the `surveys` purpose:
+ *                    each carries Adminium's stop link, and a "no" there,
+ *                    or the box ticked as the patient booked, stops them.
+ *                    Only for a visit the practice may ask
+ *                    (`appointments.review_ask`: booked online, or by the
+ *                    desk for a patient who was told, not refused as it was
+ *                    booked, with a patient on file), while "Ask patients
+ *                    for a review" is on and Forms & surveys keeps reviews.
+ *                    A seen taken back drops both; seen again, it asks again.
+ *                    Step 1 keeps every review private: the mail promises it.
+ *
  * The log is the dedupe: a kind already queued or sent for a visit is not
  * queued again, so the desk's early "Send now" is never followed by the
  * automatic one, and a moved visit gets a fresh reminder.
  */
+/** The review request's reminder: four days after the request, as Bookings (plan 91). */
+export const REVIEW_REMINDER_DAYS = 4;
+
+/** The two review e-mails: the only ones a patient may refuse, and each prints its visit's review link. */
+export const REVIEW_KINDS = ["review_request", "review_reminder"] as const;
+
+/**
+ * Both review e-mails hear the visit being seen, only for a visit the practice may ask (`review_ask`), and only while
+ * the switch is on and Forms keeps reviews: the request at 10:00 the day after, the reminder four days after that. One
+ * for each time it is seen (its stamp): a seen taken back makes `review_ask` 0, which drops both while they wait, and
+ * the visit seen again asks again. The reminder overtakes a request still waiting; one due after the visit was
+ * reviewed is dropped.
+ */
+const reviewMail = (kind: (typeof REVIEW_KINDS)[number]) => ({
+  kind,
+  link: "appointment_id",
+  gate: { feature: "reviews", setting: { table: "settings", column: "reviews_on" } },
+  onChange: { table: "appointments", column: "status", to: "seen", where: { column: "review_ask", eq: 1 } },
+  due: { date: "seen_at", days: kind === "review_request" ? 1 : 1 + REVIEW_REMINDER_DAYS, at: "10:00" },
+  repeatBy: "seen_at",
+  supersede: "review",
+  dropWhen: [
+    { column: "review_ask", eq: 0, reason: "no-longer-needed" },
+    { column: "reviewed_at", isNull: false, reason: "no-longer-needed" },
+  ],
+});
+
 export const OUTBOX = {
   table: "messages",
   columns: {
@@ -64,6 +108,8 @@ export const OUTBOX = {
     error: "error",
     // A text row's outcome as Adminium's code: what the desk reads, never the English sentence.
     textReason: "text_reason",
+    // The digest of what a review e-mail was sent for (the time its visit was seen): `repeatBy` below.
+    repeatKey: "repeat_key",
   },
   links: {
     patient: "patient_id",
@@ -101,6 +147,8 @@ export const OUTBOX = {
     balance: "clinic-balance",
     reminder_text: "clinic-reminder-text",
     missed_text: "clinic-missed-text",
+    review_request: "clinic-review-request",
+    review_reminder: "clinic-review-reminder",
   },
   channels: { reminder_text: "sms", missed_text: "sms" },
   // About the patient's own care and money, every one: none is stopped by the do-not-email list.
@@ -115,7 +163,14 @@ export const OUTBOX = {
     balance: "service",
     reminder_text: "service",
     missed_text: "service",
+    // About the patient's own visit too, and sent for the `surveys` purpose below: a "no" to it stops them.
+    review_request: "service",
+    review_reminder: "service",
   },
+  // The review e-mails are the only ones a patient may refuse: Adminium's stop link in each (plan 91).
+  purposes: Object.fromEntries(REVIEW_KINDS.map((kind) => [kind, "surveys"])),
+  // Each prints `{{reviewLink}}`: a link that reviews its one visit and nothing else, opening the patients' `/review`.
+  reviewLinks: { kinds: [...REVIEW_KINDS], link: "appointment", page: "/review" },
   producers: [
     // A visit booked by the desk, or by a patient already on file. One made waiting for its
     // payment is not confirmed yet: its message waits a few seconds and is dropped, and one of
@@ -189,5 +244,8 @@ export const OUTBOX = {
         where: { column: "status", eq: "booked" },
       },
     },
+    // "How was your visit?", the morning after it was seen, and one reminder.
+    reviewMail("review_request"),
+    reviewMail("review_reminder"),
   ],
 } as const;

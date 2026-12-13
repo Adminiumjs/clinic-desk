@@ -260,5 +260,17 @@
   "Asked to stop texts": "Odhlášeno ze SMS",
   "First visit: texts": "První návštěva: SMS",
   "Texts": "SMS",
-  "Text outcome": "Výsledek SMS"
+  "Text outcome": "Výsledek SMS",
+  "Ask patients for a review": "Žádat pacienty o recenzi",
+  "Ask patients how their visit was, for your team to read": "Ptát se pacientů, jaká byla návštěva – jen pro váš tým",
+  "Asked for a review": "Požádáno o recenzi",
+  "No review request for this visit": "Žádná žádost o recenzi k této návštěvě",
+  "Resend key": "Klíč opětovného odeslání",
+  "Review reminder": "Připomenutí žádosti o recenzi",
+  "Review request": "Žádost o recenzi",
+  "Review request possible from": "Žádost o recenzi možná od",
+  "Review us elsewhere (link)": "Ohodnoťte nás i jinde (odkaz)",
+  "Reviewed": "Ohodnoceno",
+  "Reviews": "Recenze",
+  "Told about the review e-mail": "Informován o e-mailu s žádostí o recenzi"
 }

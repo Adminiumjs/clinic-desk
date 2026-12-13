@@ -62,7 +62,8 @@
         "outbox": "/outbox",
         "endofday": "/endofday",
         "settings": "/settings",
-        "look": "/look"
+        "look": "/look",
+        "reviews": "/reviews"
       }
     },
     {
@@ -91,7 +92,8 @@
         "prices": "/prices",
         "prefs": "/reminders",
         "register": "/register",
-        "faq": "/questions"
+        "faq": "/questions",
+        "review": "/review"
       }
     }
   ],
@@ -171,6 +173,21 @@
           "zh-CN": "记录每次就诊用掉的耗材，并让柜中库存保持准确",
           "zh-TW": "記錄每次看診用掉的耗材，並讓櫃中庫存保持準確"
         }
+      },
+      {
+        "key": "forms",
+        "range": "^1.0.34",
+        "checked": true,
+        "reason": {
+          "en-US": "Ask patients how their visit was, for your team to read",
+          "de-DE": "Patienten fragen, wie ihr Besuch war – nur für Ihr Team",
+          "fr-FR": "Demander aux patients comment s’est passée leur visite, pour votre équipe",
+          "da-DK": "Spørg patienter, hvordan deres besøg var – kun til jeres team",
+          "cs-CZ": "Ptát se pacientů, jaká byla návštěva – jen pro váš tým",
+          "ar-EG": "اسأل المرضى عن زيارتهم ليقرأ فريقك ردودهم",
+          "zh-CN": "询问患者就诊感受，仅供您的团队阅读",
+          "zh-TW": "詢問病患就診感受，僅供您的團隊閱讀"
+        }
       }
     ],
     "features": [
@@ -204,6 +221,22 @@
         },
         "requires": [
           "inventory"
+        ]
+      },
+      {
+        "id": "reviews",
+        "label": {
+          "en-US": "Reviews",
+          "de-DE": "Bewertungen",
+          "fr-FR": "Avis",
+          "da-DK": "Anmeldelser",
+          "cs-CZ": "Recenze",
+          "ar-EG": "التقييمات",
+          "zh-CN": "评价",
+          "zh-TW": "評價"
+        },
+        "requires": [
+          "forms"
         ]
       }
     ]
@@ -1013,6 +1046,43 @@
             "nullable": true,
             "rules": {
               "personal": false
+            }
+          },
+          {
+            "ref": "reviews_on",
+            "type": "bool",
+            "default": false,
+            "label": {
+              "en-US": "Ask patients for a review",
+              "de-DE": "Patienten um eine Bewertung bitten",
+              "fr-FR": "Demander un avis aux patients",
+              "da-DK": "Bed patienter om en anmeldelse",
+              "cs-CZ": "Žádat pacienty o recenzi",
+              "ar-EG": "اطلب من المرضى تقييمًا",
+              "zh-CN": "请患者评价",
+              "zh-TW": "請病患評價"
+            }
+          },
+          {
+            "ref": "review_link",
+            "type": "text",
+            "maxLength": 400,
+            "label": {
+              "en-US": "Review us elsewhere (link)",
+              "de-DE": "Bewerten Sie uns auch anderswo (Link)",
+              "fr-FR": "Laissez-nous un avis ailleurs (lien)",
+              "da-DK": "Anmeld os også andre steder (link)",
+              "cs-CZ": "Ohodnoťte nás i jinde (odkaz)",
+              "ar-EG": "قيّمنا في مكان آخر (رابط)",
+              "zh-CN": "在其他网站评价我们（链接）",
+              "zh-TW": "在其他網站評價我們（連結）"
+            },
+            "nullable": true,
+            "rules": {
+              "personal": false,
+              "validation": {
+                "format": "url"
+              }
             }
           }
         ]
@@ -3120,6 +3190,34 @@
             }
           ]
         },
+        "review": {
+          "by": {
+            "addOn": "forms"
+          },
+          "needs": "reviews",
+          "about": {
+            "link": "visit_type_id",
+            "name": [
+              "visit_type_id",
+              "name"
+            ]
+          },
+          "when": {
+            "path": [
+              "review_ask"
+            ],
+            "in": [
+              1
+            ]
+          },
+          "person": [
+            "patient_id"
+          ],
+          "shownName": {
+            "full": "name"
+          },
+          "stamp": "reviewed_at"
+        },
         "columns": [
           {
             "ref": "id",
@@ -4157,6 +4255,154 @@
               "ar-EG": "تاريخ الإنشاء",
               "zh-CN": "创建时间",
               "zh-TW": "建立時間"
+            }
+          },
+          {
+            "ref": "review_ask_from",
+            "type": "timestamptz",
+            "label": {
+              "en-US": "Review request possible from",
+              "de-DE": "Bewertungsanfrage möglich ab",
+              "fr-FR": "Demande d’avis possible à partir du",
+              "da-DK": "Anmodning om anmeldelse mulig fra",
+              "cs-CZ": "Žádost o recenzi možná od",
+              "ar-EG": "طلب التقييم ممكن من",
+              "zh-CN": "可发送评价邀请的起始时间",
+              "zh-TW": "可傳送評價邀請的起始時間"
+            },
+            "nullable": true,
+            "rules": {
+              "personal": false,
+              "stamp": {
+                "set": "now",
+                "on": "create",
+                "strict": true
+              }
+            }
+          },
+          {
+            "ref": "told_reviews",
+            "type": "bool",
+            "default": false,
+            "label": {
+              "en-US": "Told about the review e-mail",
+              "de-DE": "Über die Bewertungs-E-Mail informiert",
+              "fr-FR": "Informé de l’e-mail de demande d’avis",
+              "da-DK": "Informeret om anmeldelsesmailen",
+              "cs-CZ": "Informován o e-mailu s žádostí o recenzi",
+              "ar-EG": "أُبلغ برسالة طلب التقييم",
+              "zh-CN": "已告知评价邮件",
+              "zh-TW": "已告知評價郵件"
+            }
+          },
+          {
+            "ref": "no_review_request",
+            "type": "bool",
+            "default": false,
+            "label": {
+              "en-US": "No review request for this visit",
+              "de-DE": "Keine Bewertungsanfrage für diesen Besuch",
+              "fr-FR": "Pas de demande d’avis pour cette visite",
+              "da-DK": "Ingen anmodning om anmeldelse for dette besøg",
+              "cs-CZ": "Žádná žádost o recenzi k této návštěvě",
+              "ar-EG": "لا طلب تقييم لهذه الزيارة",
+              "zh-CN": "此次就诊不发送评价邀请",
+              "zh-TW": "此次就診不傳送評價邀請"
+            }
+          },
+          {
+            "ref": "review_ask",
+            "type": "int",
+            "nullable": true,
+            "label": {
+              "en-US": "Asked for a review",
+              "de-DE": "Um Bewertung gebeten",
+              "fr-FR": "Avis demandé",
+              "da-DK": "Bedt om anmeldelse",
+              "cs-CZ": "Požádáno o recenzi",
+              "ar-EG": "طُلب التقييم",
+              "zh-CN": "已邀请评价",
+              "zh-TW": "已邀請評價"
+            },
+            "rules": {
+              "personal": false,
+              "formula": {
+                "if": [
+                  {
+                    "isNull": "review_ask_from"
+                  },
+                  0,
+                  {
+                    "if": [
+                      {
+                        "isNull": "patient_id"
+                      },
+                      0,
+                      {
+                        "if": [
+                          {
+                            "eq": [
+                              "no_review_request",
+                              true
+                            ]
+                          },
+                          0,
+                          {
+                            "if": [
+                              {
+                                "and": [
+                                  {
+                                    "eq": [
+                                      "status",
+                                      "seen"
+                                    ]
+                                  },
+                                  {
+                                    "or": [
+                                      {
+                                        "eq": [
+                                          "channel",
+                                          "online"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "told_reviews",
+                                          true
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              1,
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "ref": "reviewed_at",
+            "type": "timestamptz",
+            "label": {
+              "en-US": "Reviewed",
+              "de-DE": "Bewertet",
+              "fr-FR": "Avis donné",
+              "da-DK": "Anmeldt",
+              "cs-CZ": "Ohodnoceno",
+              "ar-EG": "تم التقييم",
+              "zh-CN": "已评价",
+              "zh-TW": "已評價"
+            },
+            "nullable": true,
+            "rules": {
+              "personal": false
             }
           }
         ]
@@ -5783,7 +6029,9 @@
               "paid_ahead",
               "balance",
               "reminder_text",
-              "missed_text"
+              "missed_text",
+              "review_request",
+              "review_reminder"
             ],
             "label": {
               "en-US": "Kind",
@@ -5897,6 +6145,26 @@
                     "ar-EG": "رسالة موعد فائت",
                     "zh-CN": "错过预约短信",
                     "zh-TW": "錯過預約簡訊"
+                  },
+                  "review_request": {
+                    "en-US": "Review request",
+                    "de-DE": "Bewertungsanfrage",
+                    "fr-FR": "Demande d’avis",
+                    "da-DK": "Anmodning om anmeldelse",
+                    "cs-CZ": "Žádost o recenzi",
+                    "ar-EG": "طلب تقييم",
+                    "zh-CN": "评价邀请",
+                    "zh-TW": "評價邀請"
+                  },
+                  "review_reminder": {
+                    "en-US": "Review reminder",
+                    "de-DE": "Bewertungserinnerung",
+                    "fr-FR": "Rappel de demande d’avis",
+                    "da-DK": "Påmindelse om anmeldelse",
+                    "cs-CZ": "Připomenutí žádosti o recenzi",
+                    "ar-EG": "تذكير بطلب التقييم",
+                    "zh-CN": "评价提醒",
+                    "zh-TW": "評價提醒"
                   }
                 }
               }
@@ -6203,6 +6471,22 @@
               "zh-CN": "创建时间",
               "zh-TW": "建立時間"
             }
+          },
+          {
+            "ref": "repeat_key",
+            "type": "text",
+            "maxLength": 64,
+            "label": {
+              "en-US": "Resend key",
+              "de-DE": "Schlüssel für erneutes Senden",
+              "fr-FR": "Clé de renvoi",
+              "da-DK": "Gensendelsesnøgle",
+              "cs-CZ": "Klíč opětovného odeslání",
+              "ar-EG": "مفتاح إعادة الإرسال",
+              "zh-CN": "重发密钥",
+              "zh-TW": "重發金鑰"
+            },
+            "nullable": true
           }
         ]
       },
@@ -7764,6 +8048,27 @@
                 {
                   "column": "terms_accepted_at",
                   "control": "datetime"
+                },
+                {
+                  "column": "told_reviews",
+                  "control": "toggle-row",
+                  "help": "Read it out first: “After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost: use the link in that e-mail or write to us.” Tick only once you have said it, and only for a patient on file with an e-mail address."
+                },
+                {
+                  "column": "no_review_request",
+                  "control": "toggle-row"
+                },
+                {
+                  "column": "review_ask",
+                  "control": "number"
+                },
+                {
+                  "column": "review_ask_from",
+                  "control": "datetime"
+                },
+                {
+                  "column": "reviewed_at",
+                  "control": "datetime"
                 }
               ]
             }
@@ -8809,13 +9114,26 @@
               "id": "s7",
               "fields": [
                 {
+                  "column": "reviews_on",
+                  "control": "toggle-row"
+                },
+                {
+                  "column": "review_link",
+                  "control": "url"
+                }
+              ]
+            },
+            {
+              "id": "s8",
+              "fields": [
+                {
                   "column": "sells_eu",
                   "control": "toggle-row"
                 }
               ]
             },
             {
-              "id": "s8",
+              "id": "s9",
               "fields": [
                 {
                   "column": "currency"
@@ -8902,6 +9220,99 @@
         "table:@messages:read_pii",
         "addOn:holiday-calendars:settings"
       ],
+      "limits": {
+        "appointments": {
+          "writable": [
+            "ref",
+            "patient_id",
+            "new_name",
+            "new_born_on",
+            "new_mobile",
+            "new_email",
+            "texts_ok",
+            "clinician_id",
+            "visit_type_id",
+            "starts_at",
+            "minutes",
+            "fee",
+            "balance",
+            "reason",
+            "desk_note",
+            "legal_version",
+            "terms_accepted_at",
+            "legal_assumed",
+            "status",
+            "channel",
+            "checked_in_at",
+            "roomed_at",
+            "seen_at",
+            "cancelled_at",
+            "late_cancel",
+            "cancelled_by",
+            "recall_weeks",
+            "language",
+            "receipt_email",
+            "booked_by",
+            "check_status",
+            "client_key",
+            "created_at"
+          ],
+          "writableValues": {
+            "channel": [
+              "phone",
+              "desk",
+              "walk_in",
+              "waiting_list",
+              "recall"
+            ]
+          },
+          "creatable": [
+            "ref",
+            "patient_id",
+            "new_name",
+            "new_born_on",
+            "new_mobile",
+            "new_email",
+            "texts_ok",
+            "clinician_id",
+            "visit_type_id",
+            "starts_at",
+            "minutes",
+            "fee",
+            "balance",
+            "reason",
+            "desk_note",
+            "legal_version",
+            "terms_accepted_at",
+            "legal_assumed",
+            "status",
+            "channel",
+            "checked_in_at",
+            "roomed_at",
+            "seen_at",
+            "cancelled_at",
+            "late_cancel",
+            "cancelled_by",
+            "recall_weeks",
+            "language",
+            "receipt_email",
+            "booked_by",
+            "check_status",
+            "client_key",
+            "created_at",
+            "told_reviews"
+          ],
+          "creatableValues": {
+            "channel": [
+              "phone",
+              "desk",
+              "walk_in",
+              "waiting_list",
+              "recall"
+            ]
+          }
+        }
+      },
       "tables": [
         {
           "addOn": "inventory",
@@ -8994,6 +9405,34 @@
               "name"
             ]
           }
+        },
+        {
+          "addOn": "forms",
+          "table": "reviews",
+          "actions": [
+            "read",
+            "update"
+          ],
+          "limit": {
+            "writable": [
+              "state",
+              "hide_reason",
+              "reply"
+            ],
+            "writableValues": {
+              "state": [
+                "waiting",
+                "hidden"
+              ]
+            }
+          }
+        },
+        {
+          "addOn": "forms",
+          "table": "review_totals",
+          "actions": [
+            "read"
+          ]
         }
       ]
     },
@@ -9318,6 +9757,99 @@
         "payments:@:refund",
         "legal:@:edit"
       ],
+      "limits": {
+        "appointments": {
+          "writable": [
+            "ref",
+            "patient_id",
+            "new_name",
+            "new_born_on",
+            "new_mobile",
+            "new_email",
+            "texts_ok",
+            "clinician_id",
+            "visit_type_id",
+            "starts_at",
+            "minutes",
+            "fee",
+            "balance",
+            "reason",
+            "desk_note",
+            "legal_version",
+            "terms_accepted_at",
+            "legal_assumed",
+            "status",
+            "channel",
+            "checked_in_at",
+            "roomed_at",
+            "seen_at",
+            "cancelled_at",
+            "late_cancel",
+            "cancelled_by",
+            "recall_weeks",
+            "language",
+            "receipt_email",
+            "booked_by",
+            "check_status",
+            "client_key",
+            "created_at"
+          ],
+          "writableValues": {
+            "channel": [
+              "phone",
+              "desk",
+              "walk_in",
+              "waiting_list",
+              "recall"
+            ]
+          },
+          "creatable": [
+            "ref",
+            "patient_id",
+            "new_name",
+            "new_born_on",
+            "new_mobile",
+            "new_email",
+            "texts_ok",
+            "clinician_id",
+            "visit_type_id",
+            "starts_at",
+            "minutes",
+            "fee",
+            "balance",
+            "reason",
+            "desk_note",
+            "legal_version",
+            "terms_accepted_at",
+            "legal_assumed",
+            "status",
+            "channel",
+            "checked_in_at",
+            "roomed_at",
+            "seen_at",
+            "cancelled_at",
+            "late_cancel",
+            "cancelled_by",
+            "recall_weeks",
+            "language",
+            "receipt_email",
+            "booked_by",
+            "check_status",
+            "client_key",
+            "created_at",
+            "told_reviews"
+          ],
+          "creatableValues": {
+            "channel": [
+              "phone",
+              "desk",
+              "walk_in",
+              "waiting_list",
+              "recall"
+            ]
+          }
+        }
+      },
       "tables": [
         {
           "addOn": "inventory",
@@ -9460,6 +9992,34 @@
               "expires_on"
             ]
           }
+        },
+        {
+          "addOn": "forms",
+          "table": "reviews",
+          "actions": [
+            "read",
+            "update"
+          ],
+          "limit": {
+            "writable": [
+              "state",
+              "hide_reason",
+              "reply"
+            ],
+            "writableValues": {
+              "state": [
+                "waiting",
+                "hidden"
+              ]
+            }
+          }
+        },
+        {
+          "addOn": "forms",
+          "table": "review_totals",
+          "actions": [
+            "read"
+          ]
         }
       ]
     },
@@ -9520,7 +10080,9 @@
         "cancel_hours",
         "pay_ahead",
         "auto_refund",
-        "texts_on"
+        "texts_on",
+        "reviews_on",
+        "review_link"
       ]
     },
     {
@@ -9763,7 +10325,8 @@
         "new_email",
         "language",
         "texts_ok",
-        "legal_version"
+        "legal_version",
+        "no_review_request"
       ],
       "textConsent": {
         "column": "texts_ok",
@@ -9780,6 +10343,24 @@
             "ar-EG": "أرسلوا لي تذكيرات بمواعيدي عبر الرسائل النصية. اسم العيادة والتاريخ والوقت فقط. اختياري. يمكنك الإيقاف في أي وقت، وكل رسالة توضح لك الطريقة.",
             "zh-CN": "通过短信提醒我就诊时间. 仅包含诊所名称、日期和时间。 可选。您可随时退订，每条短信都会说明退订方式。",
             "zh-TW": "以簡訊提醒我看診時間. 僅包含診所名稱、日期與時間。 可選。您可隨時退訂，每則簡訊都會說明退訂方式。"
+          }
+        }
+      },
+      "consent": {
+        "column": "no_review_request",
+        "purpose": "surveys",
+        "means": "no",
+        "wording": {
+          "version": 1,
+          "text": {
+            "en-US": "Don't send me a review request after my visit",
+            "de-DE": "Senden Sie mir nach meinem Besuch keine Bewertungsanfrage",
+            "fr-FR": "Ne m'envoyez pas de demande d'avis après ma visite",
+            "da-DK": "Send mig ikke en anmodning om anmeldelse efter mit besøg",
+            "cs-CZ": "Neposílejte mi po návštěvě žádost o recenzi",
+            "ar-EG": "لا ترسلوا لي طلب تقييم بعد زيارتي",
+            "zh-CN": "到访后请勿向我发送评价请求",
+            "zh-TW": "到訪後請勿傳送評價邀請給我"
           }
         }
       },
@@ -10144,8 +10725,27 @@
         "reason",
         "desk_note",
         "language",
-        "legal_version"
+        "legal_version",
+        "no_review_request"
       ],
+      "consent": {
+        "column": "no_review_request",
+        "purpose": "surveys",
+        "means": "no",
+        "wording": {
+          "version": 1,
+          "text": {
+            "en-US": "Don't send me a review request after my visit",
+            "de-DE": "Senden Sie mir nach meinem Besuch keine Bewertungsanfrage",
+            "fr-FR": "Ne m'envoyez pas de demande d'avis après ma visite",
+            "da-DK": "Send mig ikke en anmodning om anmeldelse efter mit besøg",
+            "cs-CZ": "Neposílejte mi po návštěvě žádost o recenzi",
+            "ar-EG": "لا ترسلوا لي طلب تقييم بعد زيارتي",
+            "zh-CN": "到访后请勿向我发送评价请求",
+            "zh-TW": "到訪後請勿傳送評價邀請給我"
+          }
+        }
+      },
       "defaults": {
         "status": "paying",
         "channel": "online"
@@ -10352,7 +10952,8 @@
       "due": "due_at",
       "sentAt": "sent_at",
       "error": "error",
-      "textReason": "text_reason"
+      "textReason": "text_reason",
+      "repeatKey": "repeat_key"
     },
     "links": {
       "patient": "patient_id",
@@ -10398,7 +10999,9 @@
       "paid_ahead": "clinic-paid-ahead",
       "balance": "clinic-balance",
       "reminder_text": "clinic-reminder-text",
-      "missed_text": "clinic-missed-text"
+      "missed_text": "clinic-missed-text",
+      "review_request": "clinic-review-request",
+      "review_reminder": "clinic-review-reminder"
     },
     "channels": {
       "reminder_text": "sms",
@@ -10414,7 +11017,21 @@
       "paid_ahead": "service",
       "balance": "service",
       "reminder_text": "service",
-      "missed_text": "service"
+      "missed_text": "service",
+      "review_request": "service",
+      "review_reminder": "service"
+    },
+    "purposes": {
+      "review_request": "surveys",
+      "review_reminder": "surveys"
+    },
+    "reviewLinks": {
+      "kinds": [
+        "review_request",
+        "review_reminder"
+      ],
+      "link": "appointment",
+      "page": "/review"
     },
     "producers": [
       {
@@ -10585,6 +11202,84 @@
             "eq": "booked"
           }
         }
+      },
+      {
+        "kind": "review_request",
+        "link": "appointment_id",
+        "gate": {
+          "feature": "reviews",
+          "setting": {
+            "table": "settings",
+            "column": "reviews_on"
+          }
+        },
+        "onChange": {
+          "table": "appointments",
+          "column": "status",
+          "to": "seen",
+          "where": {
+            "column": "review_ask",
+            "eq": 1
+          }
+        },
+        "due": {
+          "date": "seen_at",
+          "days": 1,
+          "at": "10:00"
+        },
+        "repeatBy": "seen_at",
+        "supersede": "review",
+        "dropWhen": [
+          {
+            "column": "review_ask",
+            "eq": 0,
+            "reason": "no-longer-needed"
+          },
+          {
+            "column": "reviewed_at",
+            "isNull": false,
+            "reason": "no-longer-needed"
+          }
+        ]
+      },
+      {
+        "kind": "review_reminder",
+        "link": "appointment_id",
+        "gate": {
+          "feature": "reviews",
+          "setting": {
+            "table": "settings",
+            "column": "reviews_on"
+          }
+        },
+        "onChange": {
+          "table": "appointments",
+          "column": "status",
+          "to": "seen",
+          "where": {
+            "column": "review_ask",
+            "eq": 1
+          }
+        },
+        "due": {
+          "date": "seen_at",
+          "days": 5,
+          "at": "10:00"
+        },
+        "repeatBy": "seen_at",
+        "supersede": "review",
+        "dropWhen": [
+          {
+            "column": "review_ask",
+            "eq": 0,
+            "reason": "no-longer-needed"
+          },
+          {
+            "column": "reviewed_at",
+            "isNull": false,
+            "reason": "no-longer-needed"
+          }
+        ]
       }
     ]
   },
@@ -14458,7 +15153,7 @@
       ],
       "locales": {
         "en-US": {
-          "subject": "Your visit on {{appointment.starts_at.day_month}}",
+          "subject": "Your visit on {{appointment.starts_at.date}}",
           "preheader": "{{appointment.balance}} still to pay · {{appointment.ref}}",
           "blocks": [
             {
@@ -14504,7 +15199,7 @@
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
         },
         "de-DE": {
-          "subject": "Ihr Termin am {{appointment.starts_at.day_month}}",
+          "subject": "Ihr Termin am {{appointment.starts_at.date}}",
           "preheader": "Noch zu zahlen: {{appointment.balance}} · {{appointment.ref}}",
           "blocks": [
             {
@@ -14550,7 +15245,7 @@
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
         },
         "fr-FR": {
-          "subject": "Votre rendez-vous du {{appointment.starts_at.day_month}}",
+          "subject": "Votre rendez-vous du {{appointment.starts_at.date}}",
           "preheader": "Reste à payer : {{appointment.balance}} · {{appointment.ref}}",
           "blocks": [
             {
@@ -14596,7 +15291,7 @@
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
         },
         "da-DK": {
-          "subject": "Dit besøg den {{appointment.starts_at.day_month}}",
+          "subject": "Dit besøg den {{appointment.starts_at.date}}",
           "preheader": "Mangler at betale: {{appointment.balance}} · {{appointment.ref}}",
           "blocks": [
             {
@@ -14642,7 +15337,7 @@
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
         },
         "cs-CZ": {
-          "subject": "Vaše návštěva {{appointment.starts_at.day_month}}",
+          "subject": "Vaše návštěva {{appointment.starts_at.date}}",
           "preheader": "Zbývá zaplatit: {{appointment.balance}} · {{appointment.ref}}",
           "blocks": [
             {
@@ -14688,7 +15383,7 @@
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
         },
         "ar-EG": {
-          "subject": "زيارتك في {{appointment.starts_at.day_month}}",
+          "subject": "زيارتك في {{appointment.starts_at.date}}",
           "preheader": "متبقٍّ للدفع: {{appointment.balance}} · {{appointment.ref}}",
           "blocks": [
             {
@@ -14734,7 +15429,7 @@
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
         },
         "zh-CN": {
-          "subject": "您 {{appointment.starts_at.day_month}} 的就诊",
+          "subject": "您 {{appointment.starts_at.date}} 的就诊",
           "preheader": "尚需支付 {{appointment.balance}} · {{appointment.ref}}",
           "blocks": [
             {
@@ -14780,7 +15475,7 @@
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
         },
         "zh-TW": {
-          "subject": "您 {{appointment.starts_at.day_month}} 的看診",
+          "subject": "您 {{appointment.starts_at.date}} 的看診",
           "preheader": "尚需支付 {{appointment.balance}} · {{appointment.ref}}",
           "blocks": [
             {
@@ -14824,6 +15519,1731 @@
             }
           ],
           "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}"
+        }
+      }
+    },
+    {
+      "key": "clinic-review-request",
+      "name": {
+        "en-US": "Review request",
+        "de-DE": "Bewertungsanfrage",
+        "fr-FR": "Demande d’avis",
+        "da-DK": "Anmodning om anmeldelse",
+        "cs-CZ": "Žádost o recenzi",
+        "ar-EG": "طلب تقييم",
+        "zh-CN": "评价邀请",
+        "zh-TW": "評價邀請"
+      },
+      "vars": [
+        "recipient.first_name",
+        "appointment.starts_at",
+        "practice.practice_name",
+        "practice.address",
+        "practice.phone",
+        "practice.email"
+      ],
+      "locales": {
+        "en-US": {
+          "subject": "How was your visit to {{appName}}?",
+          "preheader": "Tap a star and tell us how it was.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "How was your visit, {{recipient.first_name}}?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "You came to see us on {{appointment.starts_at.date}}. Tell us how it went: it takes a minute."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Tap a star to open the review page."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Write a review",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "Only our team reads your review. We don’t put patients’ reviews on our website."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "Stop review requests",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "Don’t want these? Write to {{practice.email}} and we won’t ask again.",
+              "data": {
+                "paras": [
+                  "One click. You don’t need to sign in."
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}. You’re getting this because you visited us. We ask once, with one reminder."
+        },
+        "de-DE": {
+          "subject": "Wie war Ihr Besuch bei {{appName}}?",
+          "preheader": "Tippen Sie auf einen Stern und sagen Sie uns, wie es war.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Wie war Ihr Besuch, {{recipient.first_name}}?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Sie waren am {{appointment.starts_at.date}} bei uns. Sagen Sie uns, wie es war: Es dauert nur eine Minute."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Tippen Sie auf einen Stern, um die Bewertungsseite zu öffnen."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Bewertung schreiben",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "Ihre Bewertung liest nur unser Team. Bewertungen von Patientinnen und Patienten stellen wir nicht auf unsere Website."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "Keine Bewertungsanfragen mehr",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "Sie möchten diese E-Mails nicht? Schreiben Sie an {{practice.email}}, dann fragen wir nicht mehr.",
+              "data": {
+                "paras": [
+                  "Ein Klick. Sie müssen sich nicht anmelden."
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}. Sie erhalten diese E-Mail, weil Sie bei uns waren. Wir fragen einmal und erinnern einmal."
+        },
+        "fr-FR": {
+          "subject": "Comment s’est passée votre visite chez {{appName}} ?",
+          "preheader": "Touchez une étoile et dites-nous comment cela s’est passé.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Comment s’est passée votre visite, {{recipient.first_name}} ?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Vous nous avez rendu visite le {{appointment.starts_at.date}}. Dites-nous comment cela s’est passé : cela prend une minute."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Touchez une étoile pour ouvrir la page d’avis."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Écrire un avis",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "Seule notre équipe lit votre avis. Nous ne publions pas les avis des patients sur notre site."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "Ne plus recevoir de demandes d’avis",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "Vous n’en voulez pas ? Écrivez à {{practice.email}} et nous ne vous demanderons plus rien.",
+              "data": {
+                "paras": [
+                  "Un clic. Inutile de vous connecter."
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}. Vous recevez cet e-mail parce que vous nous avez rendu visite. Nous demandons une fois, avec un seul rappel."
+        },
+        "da-DK": {
+          "subject": "Hvordan var dit besøg hos {{appName}}?",
+          "preheader": "Tryk på en stjerne, og fortæl os, hvordan det var.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Hvordan var dit besøg, {{recipient.first_name}}?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Du var hos os den {{appointment.starts_at.date}}. Fortæl os, hvordan det gik: det tager et minut."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Tryk på en stjerne for at åbne siden til anmeldelser."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Skriv en anmeldelse",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "Kun vores team læser din anmeldelse. Vi lægger ikke patienters anmeldelser på vores hjemmeside."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "Stop anmodninger om anmeldelser",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "Vil du ikke have disse? Skriv til {{practice.email}}, så spørger vi ikke igen.",
+              "data": {
+                "paras": [
+                  "Et klik. Du behøver ikke at logge ind."
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}. Du får denne e-mail, fordi du har været hos os. Vi spørger én gang med én påmindelse."
+        },
+        "cs-CZ": {
+          "subject": "Jaká byla vaše návštěva u {{appName}}?",
+          "preheader": "Klepněte na hvězdičku a řekněte nám, jaké to bylo.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Jaká byla vaše návštěva, {{recipient.first_name}}?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Byli jste u nás {{appointment.starts_at.date}}. Řekněte nám, jak to proběhlo: zabere to minutu."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Klepnutím na hvězdičku otevřete stránku s recenzí."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Napsat recenzi",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "Vaši recenzi čte jen náš tým. Recenze pacientů na náš web nedáváme."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "Už neposílat žádosti o recenzi",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "Nechcete je dostávat? Napište na {{practice.email}} a už se nebudeme ptát.",
+              "data": {
+                "paras": [
+                  "Jedno kliknutí. Nemusíte se přihlašovat."
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}. Tento e-mail dostáváte, protože jste byli u nás. Ptáme se jednou, s jedním připomenutím."
+        },
+        "ar-EG": {
+          "subject": "كيف كانت زيارتك إلى {{appName}}؟",
+          "preheader": "اضغط على نجمة وأخبرنا كيف كانت.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "كيف كانت زيارتك يا {{recipient.first_name}}؟"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "زرتنا في {{appointment.starts_at.date}}. أخبرنا كيف كانت: لن يستغرق الأمر سوى دقيقة."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "اضغط على نجمة لفتح صفحة التقييم."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "اكتب تقييمًا",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "لا يقرأ تقييمك إلا فريقنا. لا ننشر تقييمات المرضى على موقعنا."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "إيقاف طلبات التقييم",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "لا تريد هذه الرسائل؟ اكتب إلى {{practice.email}} ولن نسألك مرة أخرى.",
+              "data": {
+                "paras": [
+                  "نقرة واحدة. لا تحتاج إلى تسجيل الدخول."
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}. تصلك هذه الرسالة لأنك زرتنا. نسأل مرة واحدة مع تذكير واحد."
+        },
+        "zh-CN": {
+          "subject": "您在 {{appName}} 的就诊体验如何？",
+          "preheader": "点一颗星，告诉我们您的感受。",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "{{recipient.first_name}}，这次就诊感觉如何？"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "您于 {{appointment.starts_at.date}} 来过我们这里。告诉我们感觉如何：只需一分钟。"
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "点一颗星即可打开评价页面。"
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "写评价",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "只有我们的团队会阅读您的评价。我们不会把患者的评价放到网站上。"
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "不再接收评价邀请",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "不想收到这类邮件？请写信至 {{practice.email}}，我们不会再询问。",
+              "data": {
+                "paras": [
+                  "点一下即可，无需登录。"
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}。您收到这封邮件，是因为您来过我们这里。我们只询问一次，并提醒一次。"
+        },
+        "zh-TW": {
+          "subject": "您在 {{appName}} 的就診體驗如何？",
+          "preheader": "點一顆星，告訴我們您的感受。",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "{{recipient.first_name}}，這次就診感覺如何？"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "您於 {{appointment.starts_at.date}} 來過我們這裡。告訴我們感覺如何：只需一分鐘。"
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "點一顆星即可開啟評價頁面。"
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "寫評價",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "只有我們的團隊會閱讀您的評價。我們不會把病患的評價放到網站上。"
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "不再接收評價邀請",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "不想收到這類郵件？請寫信至 {{practice.email}}，我們不會再詢問。",
+              "data": {
+                "paras": [
+                  "點一下即可，無需登入。"
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}。您收到這封郵件，是因為您來過我們這裡。我們只詢問一次，並提醒一次。"
+        }
+      }
+    },
+    {
+      "key": "clinic-review-reminder",
+      "name": {
+        "en-US": "Review reminder",
+        "de-DE": "Bewertungserinnerung",
+        "fr-FR": "Rappel de demande d’avis",
+        "da-DK": "Påmindelse om anmeldelse",
+        "cs-CZ": "Připomenutí žádosti o recenzi",
+        "ar-EG": "تذكير بطلب التقييم",
+        "zh-CN": "评价提醒",
+        "zh-TW": "評價提醒"
+      },
+      "vars": [
+        "recipient.first_name",
+        "practice.practice_name",
+        "practice.address",
+        "practice.phone",
+        "practice.email"
+      ],
+      "locales": {
+        "en-US": {
+          "subject": "One last question about your visit to {{appName}}",
+          "preheader": "Just this once more, then we won’t ask about this visit again.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "How was your visit, {{recipient.first_name}}?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Just this once more, then we won’t ask about this visit again."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Tap a star to open the review page."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Write a review",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "Only our team reads your review. We don’t put patients’ reviews on our website."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "Stop review requests",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "Don’t want these? Write to {{practice.email}} and we won’t ask again.",
+              "data": {
+                "paras": [
+                  "One click. You don’t need to sign in."
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}. You’re getting this because you visited us. We ask once, with one reminder."
+        },
+        "de-DE": {
+          "subject": "Eine letzte Frage zu Ihrem Besuch bei {{appName}}",
+          "preheader": "Nur noch dieses eine Mal, dann fragen wir zu diesem Besuch nicht mehr.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Wie war Ihr Besuch, {{recipient.first_name}}?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Nur noch dieses eine Mal, dann fragen wir zu diesem Besuch nicht mehr."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Tippen Sie auf einen Stern, um die Bewertungsseite zu öffnen."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Bewertung schreiben",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "Ihre Bewertung liest nur unser Team. Bewertungen von Patientinnen und Patienten stellen wir nicht auf unsere Website."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "Keine Bewertungsanfragen mehr",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "Sie möchten diese E-Mails nicht? Schreiben Sie an {{practice.email}}, dann fragen wir nicht mehr.",
+              "data": {
+                "paras": [
+                  "Ein Klick. Sie müssen sich nicht anmelden."
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}. Sie erhalten diese E-Mail, weil Sie bei uns waren. Wir fragen einmal und erinnern einmal."
+        },
+        "fr-FR": {
+          "subject": "Une dernière question sur votre visite chez {{appName}}",
+          "preheader": "Une dernière fois, puis nous ne vous demanderons plus rien sur cette visite.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Comment s’est passée votre visite, {{recipient.first_name}} ?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Une dernière fois, puis nous ne vous demanderons plus rien sur cette visite."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Touchez une étoile pour ouvrir la page d’avis."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Écrire un avis",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "Seule notre équipe lit votre avis. Nous ne publions pas les avis des patients sur notre site."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "Ne plus recevoir de demandes d’avis",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "Vous n’en voulez pas ? Écrivez à {{practice.email}} et nous ne vous demanderons plus rien.",
+              "data": {
+                "paras": [
+                  "Un clic. Inutile de vous connecter."
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}. Vous recevez cet e-mail parce que vous nous avez rendu visite. Nous demandons une fois, avec un seul rappel."
+        },
+        "da-DK": {
+          "subject": "Et sidste spørgsmål om dit besøg hos {{appName}}",
+          "preheader": "Kun denne ene gang mere, så spørger vi ikke igen om dette besøg.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Hvordan var dit besøg, {{recipient.first_name}}?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Kun denne ene gang mere, så spørger vi ikke igen om dette besøg."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Tryk på en stjerne for at åbne siden til anmeldelser."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Skriv en anmeldelse",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "Kun vores team læser din anmeldelse. Vi lægger ikke patienters anmeldelser på vores hjemmeside."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "Stop anmodninger om anmeldelser",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "Vil du ikke have disse? Skriv til {{practice.email}}, så spørger vi ikke igen.",
+              "data": {
+                "paras": [
+                  "Et klik. Du behøver ikke at logge ind."
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}. Du får denne e-mail, fordi du har været hos os. Vi spørger én gang med én påmindelse."
+        },
+        "cs-CZ": {
+          "subject": "Poslední otázka k vaší návštěvě u {{appName}}",
+          "preheader": "Ještě jen tentokrát, pak už se na tuto návštěvu nebudeme ptát.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Jaká byla vaše návštěva, {{recipient.first_name}}?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Ještě jen tentokrát, pak už se na tuto návštěvu nebudeme ptát."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Klepnutím na hvězdičku otevřete stránku s recenzí."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Napsat recenzi",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "Vaši recenzi čte jen náš tým. Recenze pacientů na náš web nedáváme."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "Už neposílat žádosti o recenzi",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "Nechcete je dostávat? Napište na {{practice.email}} a už se nebudeme ptát.",
+              "data": {
+                "paras": [
+                  "Jedno kliknutí. Nemusíte se přihlašovat."
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}. Tento e-mail dostáváte, protože jste byli u nás. Ptáme se jednou, s jedním připomenutím."
+        },
+        "ar-EG": {
+          "subject": "سؤال أخير عن زيارتك إلى {{appName}}",
+          "preheader": "هذه المرة فقط، ثم لن نسألك عن هذه الزيارة مرة أخرى.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "كيف كانت زيارتك يا {{recipient.first_name}}؟"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "هذه المرة فقط، ثم لن نسألك عن هذه الزيارة مرة أخرى."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "اضغط على نجمة لفتح صفحة التقييم."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "اكتب تقييمًا",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "لا يقرأ تقييمك إلا فريقنا. لا ننشر تقييمات المرضى على موقعنا."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "إيقاف طلبات التقييم",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "لا تريد هذه الرسائل؟ اكتب إلى {{practice.email}} ولن نسألك مرة أخرى.",
+              "data": {
+                "paras": [
+                  "نقرة واحدة. لا تحتاج إلى تسجيل الدخول."
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}. تصلك هذه الرسالة لأنك زرتنا. نسأل مرة واحدة مع تذكير واحد."
+        },
+        "zh-CN": {
+          "subject": "关于您在 {{appName}} 就诊的最后一个问题",
+          "preheader": "仅此一次，之后我们不会再就这次就诊询问您。",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "{{recipient.first_name}}，这次就诊感觉如何？"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "仅此一次，之后我们不会再就这次就诊询问您。"
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "点一颗星即可打开评价页面。"
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "写评价",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "只有我们的团队会阅读您的评价。我们不会把患者的评价放到网站上。"
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "不再接收评价邀请",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "不想收到这类邮件？请写信至 {{practice.email}}，我们不会再询问。",
+              "data": {
+                "paras": [
+                  "点一下即可，无需登录。"
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}。您收到这封邮件，是因为您来过我们这里。我们只询问一次，并提醒一次。"
+        },
+        "zh-TW": {
+          "subject": "關於您在 {{appName}} 就診的最後一個問題",
+          "preheader": "僅此一次，之後我們不會再就這次就診詢問您。",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "{{recipient.first_name}}，這次就診感覺如何？"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "僅此一次，之後我們不會再就這次就診詢問您。"
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1/5",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2/5",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3/5",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4/5",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5/5",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "點一顆星即可開啟評價頁面。"
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "寫評價",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "private",
+              "data": {
+                "paras": [
+                  "只有我們的團隊會閱讀您的評價。我們不會把病患的評價放到網站上。"
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "data": {
+                "links": [
+                  {
+                    "label": "不再接收評價邀請",
+                    "url": "{{stopLink}}"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "showWhen": {
+                "var": "stopLink"
+              },
+              "otherwise": "不想收到這類郵件？請寫信至 {{practice.email}}，我們不會再詢問。",
+              "data": {
+                "paras": [
+                  "點一下即可，無需登入。"
+                ]
+              }
+            }
+          ],
+          "footer": "{{practice.practice_name}} · {{practice.address}} · {{practice.phone}}。您收到這封郵件，是因為您來過我們這裡。我們只詢問一次，並提醒一次。"
         }
       }
     }

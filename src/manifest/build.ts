@@ -142,6 +142,8 @@ export function buildManifest(): Record<string, unknown> {
           endofday: "/endofday",
           settings: "/settings",
           look: "/look",
+          // What patients wrote about their visits, for the team to read and answer (plan 91).
+          reviews: "/reviews",
         },
       },
       {
@@ -160,6 +162,9 @@ export function buildManifest(): Record<string, unknown> {
           prefs: "/reminders",
           register: "/register",
           faq: "/questions",
+          // "How was your visit?": the page a review e-mail's link opens (`/review#<code>`, the outbox's
+          // `reviewLinks.page`). Step 1 keeps every review private, so no page shows them to patients.
+          review: "/review",
         },
       },
     ],

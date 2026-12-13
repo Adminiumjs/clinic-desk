@@ -96,6 +96,43 @@ const STOCK_RECORDING = [
   stock("levels", ["id", "stock_point_id", "batch_id", "qty", "expires_on"]),
 ];
 
+/**
+ * A visit's review request (plan 91), and who may say what of it. When it could first be asked and when it was reviewed
+ * are Adminium's alone, so nobody at the desk clears a stamp and asks a patient twice; "Don't send me a review request"
+ * is the patient's own box, never ticked or unticked for them; whether the desk told the patient about the review
+ * e-mail is said as the desk books the visit, and only then. (`review_ask`, a formula, no role writes anyway.)
+ */
+export const REVIEW_DECIDED: readonly string[] = ["review_ask_from", "reviewed_at", "no_review_request"];
+export const SAID_AT_BOOKING: readonly string[] = ["told_reviews"];
+/** How a visit was booked: online only through the patients' pages, never a desk's choice. */
+const DESK_CHANNELS = ["phone", "desk", "walk_in", "waiting_list", "recall"];
+
+/** Every column of a visit a person at the desk writes: each but Adminium's own and the patient's (above). */
+const DESK_VISIT = TABLES.find((t) => t.ref === "appointments")!
+  .columns.filter((c) => c.ref !== "id" && !REVIEW_DECIDED.includes(c.ref) && c.rules?.["formula"] === undefined && c.rules?.["rollup"] === undefined)
+  .map((c) => c.ref);
+
+/**
+ * The desk's limit on visits: what it always wrote, never the review request's own columns, the "told them" tick only
+ * as it books, and never a visit that reads as booked online (the review e-mail goes to an online booking unasked).
+ */
+const DESK_VISITS = {
+  writable: DESK_VISIT.filter((c) => !SAID_AT_BOOKING.includes(c)),
+  writableValues: { channel: DESK_CHANNELS },
+  creatable: DESK_VISIT,
+  creatableValues: { channel: DESK_CHANNELS },
+};
+
+/**
+ * Forms & surveys' reviews of the practice's visits, for the desk's Reviews screen: read, hidden with a reason, put
+ * back to waiting, and answered. Step 1 keeps every review private (plan 91 Q9): no role publishes one (`state` never
+ * `published`), and nobody deletes one.
+ */
+const REVIEWS = [
+  { addOn: "forms", table: "reviews", actions: ["read", "update"], limit: { writable: ["state", "hide_reason", "reply"], writableValues: { state: ["waiting", "hidden"] } } },
+  { addOn: "forms", table: "review_totals", actions: ["read"] },
+];
+
 /** Holiday Calendars' own (non-secret) settings: the days picked on Hours & closures are kept there. */
 const HOLIDAY_SETTINGS = "addOn:holiday-calendars:settings";
 
@@ -115,8 +152,10 @@ export const ROLES = [
       // The days Holiday Calendars suggests are picked on Hours & closures, and kept in the add-on's own settings.
       HOLIDAY_SETTINGS,
     ],
-    // Reception sees what a visit used, by name; it records none of it.
-    tables: STOCK_NAMES,
+    // The review request's own columns are never reception's (plan 91).
+    limits: { appointments: DESK_VISITS },
+    // Reception sees what a visit used, by name; it records none of it. And the patients' reviews, to read and answer.
+    tables: [...STOCK_NAMES, ...REVIEWS],
   },
   {
     key: "clinician",
@@ -169,7 +208,9 @@ export const ROLES = [
       // The practice's own legal texts and business in Adminium's Studio (this install's, never another's).
       "legal:@:edit",
     ],
-    tables: STOCK_RECORDING,
+    // The review request's own columns are never a manager's either (plan 91).
+    limits: { appointments: DESK_VISITS },
+    tables: [...STOCK_RECORDING, ...REVIEWS],
   },
   {
     key: "kiosk",

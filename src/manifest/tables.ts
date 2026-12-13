@@ -56,6 +56,8 @@ export interface Table {
   states?: Record<string, unknown>;
   /** The law makes the practice keep these rows (a patient's record, their visits, its money): an erasure leaves them as they are. */
   keep?: { law: "tax" | "health" | "contract" | "safety" };
+  /** What a review of a row is about, and who may write it: kept by an add-on. */
+  review?: Record<string, unknown>;
   columns: Column[];
 }
 
@@ -172,6 +174,33 @@ export const HELD = ["paying", ...COUNTED];
 const setting = (column: string) => ({ table: "settings", column });
 
 /**
+ * Whether a visit is asked for a review (`appointments.review_ask`, plan 91): 1 only once it is seen, made after the
+ * update (`review_ask_from`), a patient's on file (`patient_id`: a first visit has none until the desk accepts it, and
+ * no review can be taken without one), not refused as it was booked (`no_review_request`), and booked online, or by
+ * the desk for a patient who was told. Every condition nested, since a formula has no "not"; the visit seen inside it,
+ * since the review word's `when` reads one path (a seen taken back reads 0, which drops a waiting request).
+ */
+const REVIEW_ASK = {
+  if: [
+    { isNull: "review_ask_from" },
+    0,
+    {
+      if: [
+        { isNull: "patient_id" },
+        0,
+        {
+          if: [
+            { eq: ["no_review_request", true] },
+            0,
+            { if: [{ and: [{ eq: ["status", "seen"] }, { or: [{ eq: ["channel", "online"] }, { eq: ["told_reviews", true] }] }] }, 1, 0] },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+/**
  * A visit's day, step by step, as every desk and the server take it: booked,
  * in, into a room, with the clinician, ready, seen — or a no-show, or
  * cancelled. A visit is made booked, or checked in (a walk-in), or — booked
@@ -275,6 +304,13 @@ export const TABLES: Table[] = [
       // What a text calls the practice. A practice whose name says what it treats writes a plain one here,
       // and gives its sender the same plain name in Adminium. Empty: no text goes (it would print nothing).
       text("text_name", 40, "Name in texts", { ...opt, rules: { personal: false } }),
+      // ── review requests (plan 91, step 1: private) ──
+      // Off until a manager turns it on, on a new install and an updated one alike: the settings row is the owner's own
+      // (its name, letters, address and phone are theirs to type), so no starting row may make it.
+      bool("reviews_on", "Ask patients for a review", false),
+      // The practice's own page on a review site, offered to everyone who sends a review, whatever the stars. Empty at
+      // first: a practice adds one only if it wants to.
+      text("review_link", 400, "Review us elsewhere (link)", { ...opt, rules: { personal: false, validation: { format: "url" } } }),
     ],
   },
   {
@@ -471,6 +507,19 @@ export const TABLES: Table[] = [
       cancel: { hours: setting("cancel_hours"), mode: "flag", flag: "late_cancel", when: { column: "status", to: "cancelled" } },
     },
     states: APPOINTMENT_STATES,
+    // A seen visit may be reviewed once, by its patient, through the link in their review e-mail: kept by Forms &
+    // surveys, about the visit type. Step 1 keeps every review private (plan 91 Q9): nothing a patient writes is shown
+    // on the patients' pages, and the desk never publishes one. The name it would carry is the patient's, cut to
+    // "Ava R.".
+    review: {
+      by: { addOn: "forms" },
+      needs: "reviews",
+      about: { link: "visit_type_id", name: ["visit_type_id", "name"] },
+      when: { path: ["review_ask"], in: [1] },
+      person: ["patient_id"],
+      shownName: { full: "name" },
+      stamp: "reviewed_at",
+    },
     columns: [
       id,
       text("ref", 12, "Reference", { rules: { code: { prefix: "RH-", length: 4 } } }),
@@ -551,6 +600,18 @@ export const TABLES: Table[] = [
       ),
       clientKey,
       createdAt,
+      // ── the review request (plan 91) ──
+      // Set as it is made, so a visit from before the update (empty) is never asked for a review.
+      at("review_ask_from", "Review request possible from", { ...opt, rules: { personal: false, stamp: { set: "now", on: "create", strict: true } } }),
+      // A visit the desk books is asked only when the desk told the patient about the review e-mail, as it booked it.
+      bool("told_reviews", "Told about the review e-mail", false),
+      // The patient's own box as they book online: "Don't send me a review request after my visit". This visit, whoever
+      // books it; and, for a patient on file, their "no" to review requests, kept by Adminium.
+      bool("no_review_request", "No review request for this visit", false),
+      // 1 when the visit may be asked for a review: what both review e-mails and the review itself wait on.
+      { ref: "review_ask", type: "int", nullable: true, label: l("Asked for a review"), rules: { personal: false, formula: REVIEW_ASK } },
+      // Written by Adminium when the visit's review is taken: a visit is reviewed once.
+      at("reviewed_at", "Reviewed", { ...opt, rules: { personal: false } }),
     ],
   },
   {
@@ -719,6 +780,8 @@ export const TABLES: Table[] = [
         balance: "Still to pay",
         reminder_text: "Reminder text",
         missed_text: "Missed visit text",
+        review_request: "Review request",
+        review_reminder: "Review reminder",
       }),
       fk("patient_id", "patients", "Patient", true),
       fk("appointment_id", "appointments", "Appointment", true),
@@ -742,6 +805,9 @@ export const TABLES: Table[] = [
       text("created_by", 120, "Queued by", { ...opt, rules: stampWho }),
       clientKey,
       createdAt,
+      // Which time a visit was seen a review e-mail went for (Adminium's digest): seen again after it was taken back,
+      // the visit is asked again (plan 91).
+      text("repeat_key", 64, "Resend key", opt),
     ],
   },
   {
