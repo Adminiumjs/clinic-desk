@@ -12,7 +12,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 
-import { isEmbedded } from "../embed.ts";
+import { isEmbedded } from "@adminiumjs/app-kit/embed";
 import { useI18n } from "../i18n/index.tsx";
 import { initials } from "../lib/color.ts";
 import { today } from "../lib/clock.ts";

@@ -13,8 +13,7 @@
  */
 import { deleteReview, readHolds } from "../reviews-module/index.ts";
 import { mayOpenStudioSkins, patientsBase, readSkinPackage } from "./skinPackage.ts";
-import { SessionPortError, type SessionTransport } from "./sessionSource.ts";
-import type { ListCondition } from "./snapshotPort.ts";
+import { SessionPortError, type ListCondition, type SessionTransport } from "@adminiumjs/app-kit/staff";
 import { normalise, normaliseAll } from "./rows.ts";
 import type { DayState, DeskReads, DeskSnapshot, HideReason, PatientPage, PatientSearch, Reference, RefundReason, Review, SlotQuery, SlotTime, TextStanding } from "./ports.ts";
 import type { Appointment, Day, Id, Instant, Patient, TableRef, Tables } from "./types.ts";

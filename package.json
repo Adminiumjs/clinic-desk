@@ -17,7 +17,7 @@
     "visual:update": "playwright test -c e2e/visual/playwright.config.ts --update-snapshots",
     "test": "vitest run",
     "manifest": "vite-node scripts/write-manifest.ts",
-    "words": "node scripts/words/convert.mjs",
+    "words": "adminium-app words",
     "sample": "vite-node db/write-sample.ts",
     "add-ons:status": "bash scripts/sync-add-ons.sh status",
     "add-ons:sync": "bash scripts/sync-add-ons.sh sync",
@@ -31,7 +31,7 @@
   },
   "dependencies": {
     "@adminiumjs/legal-kit": "^0.4.0-rc.0",
-    "@adminiumjs/public-client": "^0.3.99",
+    "@adminiumjs/public-client": "0.4.0-rc.7",
     "@adminiumjs/skin-kit": "^0.3.99",
     "lucide-react": "^0.462.0",
     "react": "^19.0.0",
@@ -40,6 +40,7 @@
   },
   "devDependencies": {
     "@adminium/i18n": "npm:@adminiumjs/i18n@^0.3.99",
+    "@adminiumjs/app-kit": "0.4.0-rc.7",
     "@adminiumjs/manifest": "0.3.99",
     "@axe-core/playwright": "4.13.0",
     "@playwright/test": "1.62.1",

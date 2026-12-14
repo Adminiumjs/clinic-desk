@@ -9,12 +9,12 @@
  * `FEATURE_OFF` whatever this said at boot, and the desk then takes the
  * feature away (`state/features.ts`).
  *
- * Read beside the staff config rather than inside it: `staffConnection.ts` is
- * the fleet's shared copy, and this is the one thing only this app asks of the
- * document so far. An older server sends no `addOns`: nothing is connected.
+ * Read beside the staff config rather than inside it, with this app's own
+ * rules for an entry (a key it can name, a version as text). An older server
+ * sends no `addOns`: nothing is connected.
  */
 import { HOSTED, SURFACE_SIDE } from "../surface.ts";
-import { configBase } from "../staffConnection.ts";
+import { configBase } from "@adminiumjs/app-kit/staff";
 
 export interface ConnectedAddOn {
   version: string;

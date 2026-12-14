@@ -331,9 +331,9 @@ the app's own words stand.
   `src/i18n/translations-folder.test.ts` runs a copy of the server's reader
   over it.
 
-The scripts in `scripts/words/` are generic: `config.mjs` says where this
-app's words were kept before the folder and which source files are the
-patients' pages' and which the desk's.
+`npm run words` is the shared app kit's `adminium-app words`
+(`@adminiumjs/app-kit`). `scripts/words/config.mjs` says which source files
+are the patients' pages' and which the desk's, and which sentences are locked.
 
 ## Updating to 0.3.9
 

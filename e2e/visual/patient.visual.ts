@@ -11,7 +11,7 @@
  * commit and says so in `DECLARED-DIFFS.md`.
  *
  * What it drives. The demo build (`npm run build:demo`), served as the website
- * frames it (`serve.mjs`), with no Adminium anywhere: the demo practice lives
+ * frames it (`adminium-app serve-demo`), with no Adminium anywhere: the demo practice lives
  * in the page (`src/demo/`). The demo reads its persona, screen, language and
  * theme from the address as it starts (`src/main.tsx`), so the look is set
  * before the first paint, never by a card message. A state is then reached

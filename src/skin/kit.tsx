@@ -31,7 +31,7 @@ import type { MouseEvent, ReactNode } from "react";
 
 import CONTRACT_JSON from "../../public/skin-contract.json";
 import { t } from "../i18n/ambient.ts";
-import { surfaceBase } from "../urlSync.ts";
+import { surfaceBase } from "@adminiumjs/app-kit/url";
 import { HOST_DRAWERS } from "./hosts.tsx";
 import { FREE_PATIENT_VIEWS, screenName, type SlotId } from "./props.ts";
 import { hrefOf, routeOf, ROUTES, type RouteId } from "./routes.ts";

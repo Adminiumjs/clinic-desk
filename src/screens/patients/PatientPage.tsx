@@ -23,7 +23,7 @@ import { MESSAGES as texts } from "../../i18n/messages/index.ts";
 import { isShippedTag } from "../../i18n/locales.ts";
 import { TEXT_BOX_VERSION } from "../../manifest/texts.ts";
 import { HOSTED } from "../../surface.ts";
-import { isEmbedded } from "../../embed.ts";
+import { isEmbedded } from "@adminiumjs/app-kit/embed";
 import { deskReads, deskVisits, upsert, useCan, useDesk } from "../../state/desk.ts";
 import { go, openPanel, openSheet, toast, useUi } from "../../state/ui.ts";
 import { Btn, Chip, Dot, Skeleton, Tile, btnGhostSm, mono, monoPill, pill, useDark } from "../../components/ui.tsx";

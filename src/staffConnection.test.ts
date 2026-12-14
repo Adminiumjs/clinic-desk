@@ -1,151 +1,43 @@
 /**
- * The staff surface's connection binding.
- *
- * Every case here is a way the answer can be ABSENT, because absent is the
- * common case — unbound surfaces, and any Adminium older than the binding —
- * and all of them must keep the app booting on its old inference.
+ * The Clinic's own part of the staff config: the wrapper asks nothing outside
+ * a hosted staff build, and hands the document's name and words to the app.
+ * Reading the document is the kit's, and tested there.
  */
-import { describe, expect, it, vi } from "vitest";
+import { loadStaffConfig as loadServed } from "@adminiumjs/app-kit/staff";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { configBase, loadStaffConfig, resolveStaffConnectionId } from "./staffConnection.ts";
+import { appName, setAppName } from "./i18n/ambient.ts";
+import { loadStaffConfig, onStaffDocument } from "./staffConnection.ts";
 
 const ok = (doc: unknown) =>
-  vi.fn(async () =>
-    new Response(JSON.stringify(doc), {
-      status: 200,
-      headers: { "content-type": "application/json" },
-    }),
-  ) as unknown as typeof fetch;
+  vi.fn(async () => new Response(JSON.stringify(doc), { status: 200, headers: { "content-type": "application/json" } })) as unknown as typeof fetch;
 
-describe("resolveStaffConnectionId", () => {
-  it("reads the bound connection from the served document", async () => {
-    const fetchImpl = ok({ connectionId: "con_42" });
-    expect(
-      await resolveStaffConnectionId({ hostedStaff: true, base: "/apps/clients/staff/", fetchImpl }),
-    ).toBe("con_42");
-  });
-
-  it("returns null for an UNBOUND surface — a complete answer, not a failure", async () => {
-    const fetchImpl = ok({ connectionId: null });
-    expect(
-      await resolveStaffConnectionId({ hostedStaff: true, base: "/apps/clients/staff/", fetchImpl }),
-    ).toBeNull();
-  });
-
-  it("returns null when an older server answers with the SPA index", async () => {
-    // The route does not exist there; the wildcard serves index.html and
-    // `json()` throws. The app must still boot against that Adminium.
-    const fetchImpl = vi.fn(
-      async () => new Response("<!doctype html><html></html>", { status: 200 }),
-    ) as unknown as typeof fetch;
-    expect(
-      await resolveStaffConnectionId({ hostedStaff: true, base: "/apps/clients/staff/", fetchImpl }),
-    ).toBeNull();
-  });
-
-  it("never asks on a non-staff build", async () => {
-    // A demo or customer bundle has no session and no business fetching this.
-    const fetchImpl = ok({ connectionId: "con_42" });
-    expect(await resolveStaffConnectionId({ hostedStaff: false, fetchImpl })).toBeNull();
-    expect(fetchImpl).not.toHaveBeenCalled();
-  });
+afterEach(() => {
+  setAppName(null);
+  vi.unstubAllGlobals();
 });
 
-describe("configBase", () => {
-  const BAKED = "/apps/clients/staff/";
-
-  it("asks the INSTANCE mount when the page is served from one", () => {
-    expect(configBase(BAKED, "/apps/clients/berlin/staff/invoices")).toBe(
-      "/apps/clients/berlin/staff/",
-    );
-  });
-
-  it("keeps the baked base on the unslugged mount", () => {
-    expect(configBase(BAKED, "/apps/clients/staff/invoices")).toBe(BAKED);
-  });
-
-  it("asks `/` on a MAPPED DOMAIN, which is the only place its instance is known", () => {
-    /*
-     * Reversed deliberately. This returned the baked `/apps/…` form while
-     * nothing answered at the root — but a mapped host can now point at an
-     * instance, and the bundle never sees the domain map, so the root document
-     * is the only thing that can tell it which database it belongs to. Asking
-     * the baked form would pin every mapped host to the app's own.
-     */
-    expect(configBase(BAKED, "/invoices/7")).toBe("/");
-    expect(configBase(BAKED, "/")).toBe("/");
-  });
-
-  it("never reads the unslugged mount as an instance called `staff`", () => {
-    // `/apps/clients/staff/staff` is a deep link, not an instance.
-    expect(configBase(BAKED, "/apps/clients/staff/staff")).toBe(BAKED);
-  });
-
-  it("ignores an instance path belonging to a DIFFERENT app or side", () => {
-    // One bundle must never fetch another surface's binding.
-    expect(configBase(BAKED, "/apps/clinic/berlin/staff/x")).toBe(BAKED);
-    expect(configBase(BAKED, "/apps/clients/berlin/customer/x")).toBe(BAKED);
-  });
-});
-
-describe("loadStaffConfig", () => {
-  it("reads everything a till boots from, and keeps nothing it does not understand", async () => {
-    const fetchImpl = ok({
-      connectionId: "con_42",
-      installId: "ins_7",
-      appName: null,
-      tables: { tickets: "pos_tickets", odd: 7 },
-      settings: { business_type: "retail" },
-      timezone: "Europe/Lisbon",
-      timezoneSource: "operator",
-      serverTimezone: "UTC",
-      currency: "EUR",
-      user: { id: "usr_1", name: "Cara", email: "cara@example.com" },
-      csrfToken: "tok",
-      publicKeys: { kiosk: "adm_pub_k", broken: 3 },
-      access: { tables: { tickets: ["read", "update", "fly"], odd: "all" }, roles: [{ slug: "pos-cashier", name: "POS cashier" }, { name: "no slug" }] },
-      payments: { on: true, online: true, test: "yes", refund: true },
-      kit: { contract: 1, entry: "/kit/kit-abc.js", styles: ["/kit/kit-abc.css", "https://elsewhere.example/x.css", 4] },
-    });
-    expect(await loadStaffConfig({ hostedStaff: true, base: "/apps/pos/staff/", fetchImpl })).toEqual({
-      connectionId: "con_42",
-      installId: "ins_7",
-      appName: null,
-      tables: { tickets: "pos_tickets" },
-      settings: { business_type: "retail" },
-      timezone: "Europe/Lisbon",
-      timezoneSource: "operator",
-      serverTimezone: "UTC",
-      currency: "EUR",
-      user: { id: "usr_1", name: "Cara", email: "cara@example.com" },
-      csrfToken: "tok",
-      publicKeys: { kiosk: "adm_pub_k" },
-      access: { tables: { tickets: ["read", "update"] }, roles: [{ slug: "pos-cashier", name: "POS cashier" }] },
-      // Each flag only when the server said it; the kit only from this same address.
-      payments: { on: true, online: true, test: false, refund: true },
-      kit: { entry: "/kit/kit-abc.js", styles: ["/kit/kit-abc.css"] },
-    });
-  });
-
-  it("reads payments as off, and no kit, when the server says nothing of them: the desk then reads as it always has", async () => {
-    const config = await loadStaffConfig({ hostedStaff: true, base: "/apps/pos/staff/", fetchImpl: ok({ connectionId: "con_42", tables: {} }) });
-    expect([config?.payments, config?.kit]).toEqual([{ on: false, online: false, test: false, refund: false }, null]);
-    const elsewhere = await loadStaffConfig({ hostedStaff: true, base: "/apps/pos/staff/", fetchImpl: ok({ connectionId: "con_42", kit: { entry: "https://elsewhere.example/kit.js" } }) });
-    expect(elsewhere?.kit).toBeNull();
-  });
-
-  it("says nothing of access when the server said nothing, so no button is hidden on a guess", async () => {
-    const fetchImpl = ok({ connectionId: "con_42", tables: {} });
-    const config = await loadStaffConfig({ hostedStaff: true, base: "/apps/pos/staff/", fetchImpl });
-    expect(config?.access).toBeNull();
-    expect(config?.publicKeys).toEqual({});
-    // An Adminium older than installs per database names none: the screens then send no install header.
-    expect(config?.installId).toBeNull();
-  });
-
-  it("is null outside a hosted staff build", async () => {
+describe("the staff config", () => {
+  it("is null outside a hosted staff build, and asks nothing", async () => {
     const fetchImpl = ok({});
-    expect(await loadStaffConfig({ hostedStaff: false, fetchImpl })).toBeNull();
+    vi.stubGlobal("fetch", fetchImpl);
+    vi.stubGlobal("location", { pathname: "/apps/clinic/staff/daysheet" });
+    expect(await loadStaffConfig()).toBeNull();
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it("takes the operator's name for the app from the document", async () => {
+    const fetchImpl = ok({ connectionId: "con_42", appName: "Ashgrove Practice" });
+    const config = await loadServed({ hosted: true, base: "/apps/clinic/staff/", pathname: "/apps/clinic/staff/daysheet", fetch: fetchImpl, onDocument: onStaffDocument });
+    expect(config?.connectionId).toBe("con_42");
+    expect(appName()).toBe("Ashgrove Practice");
+  });
+
+  it("says nothing of payments or the kit when the server said nothing: the desk reads them off", async () => {
+    const config = await loadServed({ hosted: true, base: "/apps/clinic/staff/", pathname: null, fetch: ok({ connectionId: "con_42" }), onDocument: onStaffDocument });
+    expect(config?.payments).toBeNull();
+    expect(config?.kit).toBeNull();
+    expect(config?.access).toBeNull();
+    expect(config?.installId).toBeNull();
   });
 });

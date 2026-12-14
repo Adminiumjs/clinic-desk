@@ -17,7 +17,7 @@
  * Hosted staff builds only: the stream is the signed-in person's, on
  * Adminium's own origin.
  */
-import type { SessionTransport } from "./sessionSource.ts";
+import type { SessionTransport } from "@adminiumjs/app-kit/staff";
 import type { TableRef } from "./types.ts";
 
 export type LiveKind = "record.create" | "record.update" | "record.delete";

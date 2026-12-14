@@ -42,7 +42,7 @@ import { publicPatientsPort } from "../data/publicPatients.ts";
 import { DEMO_START, DEMO_ZONE } from "../lib/clock.ts";
 import { VERSION } from "../manifest/build.ts";
 import { resolveSurfaceConfig } from "../publicConfig.ts";
-import { appBundle, boot, Caller, ENGINES, LAST_TARBALL, missing, ok, releasedBundle, skinBundle, until, type Engine, type Server } from "./harness.ts";
+import { appBundle, boot, Caller, ENGINES, LAST_TARBALL, missing, ok, releasedBundle, skinBundle, until, type Engine, type Server } from "../testing/contract-harness.ts";
 
 const REPO = fileURLToPath(new URL("../..", import.meta.url));
 const built = existsSync(join(REPO, "dist-surface", "clinic", "customer", "skin-contract.json"));

@@ -20,7 +20,7 @@ import type { Day } from "../../data/types.ts";
 import { dayLong } from "../../lib/format.ts";
 import { useI18n } from "../../i18n/index.tsx";
 import { go, openLegal, useUi } from "../../state/ui.ts";
-import { surfaceBase } from "../../urlSync.ts";
+import { surfaceBase } from "@adminiumjs/app-kit/url";
 import { blocksOf, bookingSteps, isLegalPage, KIND_OF, legalPath, offered, pageName, type LegalPage as Page } from "./legal.ts";
 import { PageHead, useCatalogue } from "./parts.tsx";
 

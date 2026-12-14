@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /**
- * THIS APP'S WORDS: WHERE THEY WERE, AND WHICH FILES ARE WHICH SIDE'S.
+ * THIS APP'S WORDS: WHICH FILES ARE WHICH SIDE'S.
  *
- * `convert.mjs` reads this. The other scripts here are the same in every app;
- * an app that copies them writes its own of this file.
+ * `adminium-app words` (the kit's) reads this. The folder is the words' only
+ * source now: the area modules and the manifest's label module it was written
+ * from are gone, so no layout is read beside it.
  */
 
 /** The desk's own screens: every screen under `src/screens/` that is not one of the patients' pages. */
@@ -18,7 +19,7 @@ export default {
 
   /**
    * The plural categories the app's own runtime wrote each language's `|` forms in before the folder (its
-   * `PLURAL_ORDER`): a word moves with every category given the form that runtime showed (`pipe.mjs`).
+   * `PLURAL_ORDER`): a word moves with every category given the form that runtime showed.
    */
   pluralOrder: {
     'en-US': ['one', 'other'],
@@ -30,16 +31,6 @@ export default {
     'zh-TW': ['other'],
     'ar-EG': ['zero', 'one', 'two', 'few', 'many', 'other'],
   },
-
-  /** The screens' words before the folder: area modules, every language in one (layout `areas`), in the registry's order. */
-  screens: {
-    layout: 'areas',
-    dir: 'src/i18n/strings',
-    areas: ['nav', 'common', 'desk-day', 'desk-work', 'desk-sheets', 'patient', 'demo', 'waitlist', 'kiosk', 'supplies', 'payments', 'texts'],
-  },
-
-  /** The manifest's labels before the folder: a module keyed by the English label (layout `english-keyed`). */
-  manifest: { layout: 'english-keyed', modules: [{ file: 'src/manifest/words.ts', name: 'WORDS' }] },
 
   /**
    * The source files a key is looked for in, and those that name nothing (tests, the words' own modules, test kits,
@@ -91,8 +82,8 @@ export default {
   /**
    * Keys nobody may change on a server: the texts box's words, which Adminium's text consent log keeps as shipped
    * with each yes (`boxWording`, `TEXT_BOX_VERSION`), so a patient reads exactly the sentence that is logged. A first
-   * run writes these into `index.json`; after that the folder's own list stands. And the review requests' box
-   * (plan 91), whose words Adminium's consent log keeps with each no (`NO_REVIEWS_WORDING`).
+   * run writes these into `index.json`; after that the folder's own list stands. And the review requests' box,
+   * whose words Adminium's consent log keeps with each no (`NO_REVIEWS_WORDING`).
    */
   locked: ['texts.box.label', 'texts.box.sub', 'texts.box.optional', 'reviews.box.label'],
 

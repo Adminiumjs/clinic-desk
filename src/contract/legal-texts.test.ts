@@ -23,7 +23,7 @@ import type { TableRef } from "../data/types.ts";
 import { addDays, venueDay } from "../data/venueTime.ts";
 import { DEMO_START, DEMO_ZONE } from "../lib/clock.ts";
 import { resolveSurfaceConfig } from "../publicConfig.ts";
-import { appBundle, boot, Caller, ENGINES, missing, ok, until, type Engine, type Server } from "./harness.ts";
+import { appBundle, boot, Caller, ENGINES, missing, ok, until, type Engine, type Server } from "../testing/contract-harness.ts";
 
 const why = missing();
 if (why !== null && process.env["ADMINIUM_REQUIRE_CONTRACT"] === "1") throw new Error(`the legal texts contract must run here, and cannot: ${why}`);

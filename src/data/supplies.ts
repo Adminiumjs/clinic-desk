@@ -21,8 +21,7 @@
  * disconnected while the desk is open. A read of its tables then answers 403
  * or 404, and `load` throws `SuppliesGone`: the desk hides the feature.
  */
-import type { SessionTransport } from "./sessionSource.ts";
-import type { ListCondition } from "./snapshotPort.ts";
+import type { ListCondition, SessionTransport } from "@adminiumjs/app-kit/staff";
 import { normaliseAll } from "./rows.ts";
 import type { Day, Id, SupplyLine } from "./types.ts";
 

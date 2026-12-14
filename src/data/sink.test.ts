@@ -7,7 +7,7 @@
  */
 import { describe, expect, it, vi } from "vitest";
 
-import type { SessionTransport } from "./sessionSource.ts";
+import type { SessionTransport } from "@adminiumjs/app-kit/staff";
 import { sessionSink, SinkError } from "./sink.ts";
 import { TABLE_OF_REF } from "./tableOfRef.ts";
 
@@ -24,6 +24,9 @@ function transport(mutate: SessionTransport["mutate"], found: Record<string, unk
     tableId: async (name) => name,
     relation: async () => "rel",
     refresh: vi.fn(async () => undefined),
+    systemActions: async () => [],
+    onSessionEnded: () => undefined,
+    csrf: () => "csrf",
   };
 }
 const fail = (status: number, code: string, details?: unknown) => Object.assign(new Error(code), { status, code, details });

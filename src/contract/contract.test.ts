@@ -66,7 +66,7 @@ import { addDays, venueDay, venueTime } from "../data/venueTime.ts";
 import { days as demoDays, slots as demoSlots, type Practice } from "../demo/booking.ts";
 import { DEMO_START, DEMO_ZONE } from "../lib/clock.ts";
 import { resolveSurfaceConfig } from "../publicConfig.ts";
-import { addOnBundle, appBundle, boot, Caller, ENGINES, missing, ok, packedFloor, packedVersion, rehearsedAttach, RELEASED, releasedReadable, until, type Engine, type Reply, type Server } from "./harness.ts";
+import { addOnBundle, appBundle, boot, Caller, ENGINES, missing, ok, packedFloor, packedVersion, rehearsedAttach, RELEASED, releasedReadable, until, type Engine, type Reply, type Server } from "../testing/contract-harness.ts";
 
 type Row = Record<string, unknown> & { id: number };
 interface SinkMessage {

@@ -1,115 +1,55 @@
 /**
- * `resolveSurfaceConfig` — the resolution
- * order is the contract: baked wins outright; only a hosted CUSTOMER build
- * fetches; every malformed answer degrades to null (the app's hard-stop),
- * never to a thrown boot.
+ * The Clinic's own part of the patients' pages' config: it reads its built-in
+ * looks, takes the operator's name from the document, and tells a surface
+ * Adminium closed from a missing key. The resolution order and every way a
+ * reply degrades to null are the public client's, and tested there.
  */
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { resolveSurfaceConfig } from "./publicConfig.ts";
+import { appName, setAppName } from "./i18n/ambient.ts";
+import { resolveSurfaceConfig, surfaceClosed } from "./publicConfig.ts";
 
 const CONFIG = { baseUrl: "", publishableKey: "adm_pub_livekey0.secret" };
 
-function jsonRes(status: number, body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { "content-type": "application/json" },
-  });
-}
+const jsonRes = (status: number, body: unknown): Response =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+
+const answering = (res: Response) => vi.fn().mockResolvedValue(res) as unknown as typeof fetch;
+
+const read = async (doc: unknown) =>
+  resolveSurfaceConfig({ baked: {}, hostedCustomer: true, base: "/apps/clinic/customer/", origin: "https://practice.example", fetchImpl: answering(jsonRes(200, doc)) });
+
+afterEach(() => setAppName(null));
 
 describe("resolveSurfaceConfig", () => {
-  it("baked vars win outright — no fetch happens", async () => {
-    const fetchImpl = vi.fn();
-    const config = await resolveSurfaceConfig({
-      baked: { baseUrl: "https://api.example.com", publishableKey: "adm_pub_baked.k" },
-      hostedCustomer: true,
-      fetchImpl: fetchImpl as unknown as typeof fetch,
-    });
-    expect(config).toEqual({ baseUrl: "https://api.example.com", publishableKey: "adm_pub_baked.k" });
-    expect(fetchImpl).not.toHaveBeenCalled();
-  });
-
-  it("a hosted customer build fetches the base-derived absolute path, uncached", async () => {
+  it("asks the base it is given, uncached, and reads a served \"\" base URL as this origin", async () => {
     const fetchImpl = vi.fn().mockResolvedValue(jsonRes(200, CONFIG));
-    const config = await resolveSurfaceConfig({
-      baked: {},
-      hostedCustomer: true,
-      base: "/apps/clients/customer/",
-      origin: "https://shop.example.com",
-      fetchImpl: fetchImpl as unknown as typeof fetch,
-    });
-    expect(fetchImpl).toHaveBeenCalledWith("/apps/clients/customer/surface-config.json", {
-      cache: "no-store",
-    });
-    // The served "" baseUrl means THIS origin, normalized here once.
-    expect(config).toEqual({
-      baseUrl: "https://shop.example.com",
-      publishableKey: "adm_pub_livekey0.secret",
-    });
+    const config = await resolveSurfaceConfig({ baked: {}, hostedCustomer: true, base: "/apps/clinic/customer/", origin: "https://practice.example", fetchImpl: fetchImpl as unknown as typeof fetch });
+    expect(fetchImpl).toHaveBeenCalledWith("/apps/clinic/customer/surface-config.json", { cache: "no-store" });
+    expect(config).toEqual({ baseUrl: "https://practice.example", publishableKey: "adm_pub_livekey0.secret" });
   });
 
-  it("carries the tables' real names when Adminium sends them, and nothing that is not a name", async () => {
-    const fetchImpl = vi
-      .fn()
-      .mockResolvedValue(jsonRes(200, { ...CONFIG, tables: { reservations: "pos_reservations", settings: "pos_settings", bad: 7, empty: "" } }));
-    const config = await resolveSurfaceConfig({
-      baked: {},
-      hostedCustomer: true,
-      base: "/apps/pos/customer/",
-      origin: "https://book.example.com",
-      fetchImpl: fetchImpl as unknown as typeof fetch,
-    });
-    expect(config?.tables).toEqual({ reservations: "pos_reservations", settings: "pos_settings" });
+  it("reads a look only when it is one of the pages' built-in looks", async () => {
+    expect((await read({ ...CONFIG, look: "rowan" }))?.look).toBe("rowan");
+    for (const look of ["no-such-look", "", 7, null]) expect(await read({ ...CONFIG, look })).not.toHaveProperty("look");
   });
 
-  it("a served absolute baseUrl passes through untouched", async () => {
-    const fetchImpl = vi
-      .fn()
-      .mockResolvedValue(jsonRes(200, { ...CONFIG, baseUrl: "https://api.other.example" }));
-    const config = await resolveSurfaceConfig({
-      baked: {},
-      hostedCustomer: true,
-      base: "/apps/clients/customer/",
-      origin: "https://shop.example.com",
-      fetchImpl: fetchImpl as unknown as typeof fetch,
-    });
-    expect(config?.baseUrl).toBe("https://api.other.example");
+  it("says a surface Adminium closed as null, and surfaceClosed() tells it from a missing key", async () => {
+    const at = { baked: {}, hostedCustomer: true, base: "/apps/clinic/customer/" };
+    expect(await resolveSurfaceConfig({ ...at, fetchImpl: answering(jsonRes(503, { error: { code: "SURFACE_CLOSED" } })) })).toBeNull();
+    expect(surfaceClosed()).toBe(true);
+    expect(await resolveSurfaceConfig({ ...at, fetchImpl: answering(jsonRes(404, { error: { code: "NOT_FOUND" } })) })).toBeNull();
+    expect(surfaceClosed()).toBe(false);
+  });
+
+  it("takes the operator's name for the pages from the document", async () => {
+    await read({ ...CONFIG, appName: "Ashgrove Practice" });
+    expect(appName()).toBe("Ashgrove Practice");
   });
 
   it("anything but a hosted customer build never fetches", async () => {
     const fetchImpl = vi.fn();
-    expect(
-      await resolveSurfaceConfig({
-        baked: {},
-        hostedCustomer: false,
-        fetchImpl: fetchImpl as unknown as typeof fetch,
-      }),
-    ).toBeNull();
+    expect(await resolveSurfaceConfig({ baked: {}, hostedCustomer: false, fetchImpl: fetchImpl as unknown as typeof fetch })).toBeNull();
     expect(fetchImpl).not.toHaveBeenCalled();
-  });
-
-  it.each([
-    ["a 404 (nothing bound)", () => jsonRes(404, { error: { code: "NOT_FOUND" } })],
-    ["an empty key", () => jsonRes(200, { baseUrl: "", publishableKey: "" })],
-    ["a non-object body", () => jsonRes(200, "nope")],
-    [
-      "the SPA fallback answering HTML (older server)",
-      () => new Response("<!doctype html>", { status: 200, headers: { "content-type": "text/html" } }),
-    ],
-    ["a network failure", () => Promise.reject(new Error("offline"))],
-  ])("degrades to null on %s — the hard-stop's job, never a throw", async (_name, answer) => {
-    const fetchImpl = vi.fn().mockImplementation(() => {
-      const value = answer();
-      return value instanceof Promise ? value : Promise.resolve(value);
-    });
-    expect(
-      await resolveSurfaceConfig({
-        baked: {},
-        hostedCustomer: true,
-        base: "/apps/clients/customer/",
-        origin: "https://shop.example.com",
-        fetchImpl: fetchImpl as unknown as typeof fetch,
-      }),
-    ).toBeNull();
   });
 });

@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 
 import { sessionDeskReads } from "./adminiumSource.ts";
-import type { SessionTransport } from "./sessionSource.ts";
+import type { SessionTransport } from "@adminiumjs/app-kit/staff";
 import { TABLE_OF_REF } from "./tableOfRef.ts";
 import type { TableRef } from "./types.ts";
 

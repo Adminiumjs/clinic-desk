@@ -8,7 +8,7 @@
  */
 import { describe, expect, it } from "vitest";
 
-import type { ListCondition } from "./snapshotPort.ts";
+import type { ListCondition } from "@adminiumjs/app-kit/staff";
 import { loadVisitSupplies, proposalsOf, SuppliesGone, suppliesPort, VISIT_TYPES_REF, type StockReads, type StockTable, type StockWord } from "./supplies.ts";
 import type { Id, SupplyLine } from "./types.ts";
 

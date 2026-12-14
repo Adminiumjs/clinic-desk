@@ -117,8 +117,8 @@ async function bootPatients(): Promise<void> {
   void loadPayments();
 
   const [{ attachUrlSync }, { connectToHost }, { SURFACE_NAV, APP_KEY }, { go, openLegal }] = await Promise.all([
-    import("./urlSync.ts"),
-    import("./embed.ts"),
+    import("@adminiumjs/app-kit/url"),
+    import("@adminiumjs/app-kit/embed"),
     import("./surface-nav.ts"),
     import("./state/ui.ts"),
   ]);
@@ -129,6 +129,7 @@ async function bootPatients(): Promise<void> {
   const sync = attachUrlSync<string>({
     nav: [...SURFACE_NAV, ...LEGAL_NAV],
     side: "customer",
+    bakedBase: import.meta.env.BASE_URL,
     go: (view) => (view.startsWith("legal:") ? openLegal(view.slice("legal:".length) as (typeof LEGAL_PAGES)[number]) : go(view as import("./data/types.ts").View)),
     current: () => {
       const s = useUi.getState();
@@ -160,9 +161,9 @@ async function bootPatients(): Promise<void> {
  * under their grants and the audit trail.
  */
 async function bootDesk(): Promise<void> {
-  const [{ loadStaffConfig }, { createSessionTransport }, { realTables }, { REQUIRED, sessionDeskReads }, { sessionSink }] = await Promise.all([
+  const [{ loadStaffConfig }, { createSessionTransport, PAYMENTS_OFF }, { realTables }, { REQUIRED, sessionDeskReads }, { sessionSink }] = await Promise.all([
     import("./staffConnection.ts"),
-    import("./data/sessionSource.ts"),
+    import("@adminiumjs/app-kit/staff"),
     import("./data/tableOfRef.ts"),
     import("./data/adminiumSource.ts"),
     import("./data/sink.ts"),
@@ -224,9 +225,10 @@ async function bootDesk(): Promise<void> {
   setSink(sessionSink(transport, tables));
   // Paying online, as the staff config says; all off when it says nothing, and the desk reads as it always has.
   const { setDeskPay } = await import("./state/deskPay.ts");
-  setDeskPay({ ...staff.payments, kit: staff.kit, connectionId: staff.connectionId, csrfToken: staff.csrfToken });
+  const payments = staff.payments ?? PAYMENTS_OFF;
+  setDeskPay({ ...payments, kit: staff.kit, connectionId: staff.connectionId, csrfToken: staff.csrfToken });
   // A visit is named to Adminium's payments by its table as Adminium knows it (with its schema).
-  if (staff.payments.on) {
+  if (payments.on) {
     void Promise.all([transport.connection(), transport.tableId(tables.appointments)]).then(
       ([connectionId, visitsTable]) => setDeskPay({ connectionId, visitsTable }),
       () => undefined,
@@ -294,7 +296,7 @@ async function bootKiosk(staff: import("./staffConnection.ts").StaffConfig): Pro
     import("@adminiumjs/public-client"),
     import("./data/kiosk.ts"),
     import("./state/desk.ts"),
-    import("./urlSync.ts"),
+    import("@adminiumjs/app-kit/url"),
   ]);
   // The practice's clock: "today" and the times the kiosk says are the practice's, not the tablet's.
   const zone = staff.timezone ?? "UTC";
@@ -467,8 +469,8 @@ async function wireAddOns(connected: import("./data/connectedAddOns.ts").Connect
 async function wireHost(side: "staff" | "customer"): Promise<void> {
   if (!HOSTED) return;
   const [{ attachUrlSync }, { connectToHost }, { SURFACE_NAV, APP_KEY }, { go }] = await Promise.all([
-    import("./urlSync.ts"),
-    import("./embed.ts"),
+    import("@adminiumjs/app-kit/url"),
+    import("@adminiumjs/app-kit/embed"),
     import("./surface-nav.ts"),
     import("./state/ui.ts"),
   ]);
@@ -476,6 +478,7 @@ async function wireHost(side: "staff" | "customer"): Promise<void> {
   const sync = attachUrlSync({
     nav: SURFACE_NAV,
     side,
+    bakedBase: import.meta.env.BASE_URL,
     go: (view) => go(view),
     current: () => useUi.getState().view,
     onPath: (path) => bridge?.navigated(path),

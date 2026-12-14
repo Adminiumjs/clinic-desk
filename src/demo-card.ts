@@ -1,6 +1,6 @@
 /**
  * What the website's demo card offers for this app — written into `demo.json`
- * beside the demo build (`demo-emit.ts`, wired in `vite.config.ts`).
+ * beside the demo build (the kit's `adminiumApp()`, wired in `vite.config.ts`).
  *
  * Two sides, the patients' pages and the desk, each with its own screens; the
  * card shows only the current side's. Each screen may carry shortcuts that

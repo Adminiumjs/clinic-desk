@@ -54,12 +54,12 @@ import { randomBytes } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { FLU_LINES, SUPPLIES_VISIT } from "../data/sample-supplies.ts";
-import type { SessionTransport } from "../data/sessionSource.ts";
+import type { SessionTransport } from "@adminiumjs/app-kit/staff";
 import { sessionStockReads, SuppliesGone, suppliesPort } from "../data/supplies.ts";
 import type { Id } from "../data/types.ts";
 import { DEMO_START, DEMO_ZONE } from "../lib/clock.ts";
 import { ROLES } from "../manifest/roles.ts";
-import { addOnBundle, appBundle, boot, Caller, ENGINES, missing, ok, packedVersion, until, type Engine, type Server } from "./harness.ts";
+import { addOnBundle, appBundle, boot, Caller, ENGINES, missing, ok, packedVersion, until, type Engine, type Server } from "../testing/contract-harness.ts";
 
 type Row = Record<string, unknown> & { id: number };
 interface Posted {

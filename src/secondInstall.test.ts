@@ -10,13 +10,13 @@
  * stock words and saves an add-on's values for THIS practice, not the first
  * install's (with two installs and no header, those routes answer 409).
  */
+import { createSessionTransport, INSTALL_HEADER, loadStaffConfig } from "@adminiumjs/app-kit/staff";
 import { describe, expect, it, vi } from "vitest";
 
-import { createSessionTransport, INSTALL_HEADER } from "./data/sessionSource.ts";
 import { sessionSink } from "./data/sink.ts";
 import { sessionStockReads } from "./data/supplies.ts";
 import { realTables } from "./data/tableOfRef.ts";
-import { configBase, loadStaffConfig } from "./staffConnection.ts";
+import { onStaffDocument } from "./staffConnection.ts";
 
 const BAKED = "/apps/clinic/staff/";
 
@@ -50,7 +50,7 @@ function server() {
 
 async function deskAt(pathname: string) {
   const { sent, fetchImpl } = server();
-  const staff = await loadStaffConfig({ hostedStaff: true, base: configBase(BAKED, pathname), fetchImpl });
+  const staff = await loadStaffConfig({ hosted: true, base: BAKED, pathname, fetch: fetchImpl, onDocument: onStaffDocument });
   if (staff === null) throw new Error("no staff config");
   // Built the way `main.tsx` builds the desk's transport.
   const transport = createSessionTransport({

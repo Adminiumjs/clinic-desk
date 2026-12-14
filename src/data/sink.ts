@@ -29,7 +29,7 @@
  * refusal the desk must show, so only a found action key counts as saved.
  */
 import { APP_KEY } from "../surface-nav.ts";
-import type { SessionTransport } from "./sessionSource.ts";
+import type { SessionTransport } from "@adminiumjs/app-kit/staff";
 import { normalise } from "./rows.ts";
 import type { TableRef } from "./types.ts";
 

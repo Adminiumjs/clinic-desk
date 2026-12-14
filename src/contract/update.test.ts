@@ -67,7 +67,7 @@ import { instantOf } from "../data/publicPatients.ts";
 import { addDays, venueDay } from "../data/venueTime.ts";
 import { DEMO_START, DEMO_ZONE } from "../lib/clock.ts";
 import { TABLES } from "../manifest/tables.ts";
-import { addOnBundle, appBundle, boot, Caller, ENGINES, FROM_ADMINIUM, missing, ok, packedVersion, rawTables, releasedBundle, releasedMissing, until, type Engine, type RawTable, type Server } from "./harness.ts";
+import { addOnBundle, appBundle, boot, Caller, ENGINES, FROM_ADMINIUM, missing, ok, packedVersion, rawTables, releasedBundle, releasedMissing, until, type Engine, type RawTable, type Server } from "../testing/contract-harness.ts";
 
 type Row = Record<string, unknown> & { id: number };
 

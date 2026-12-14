@@ -3,7 +3,7 @@
  * read:
  *
  *   `App.tsx`        which components a build renders,
- *   `urlSync.ts`     which path selects which screen,
+ *   the kit's URL sync which path selects which screen,
  *   `surface.json`   which rows Adminium's sidebar offers for the desk.
  *
  * Order is the sidebar's order. Icons are lucide NAMES, never components:
@@ -15,7 +15,7 @@
  */
 import type { View } from "./data/types.ts";
 import type { MessageKey } from "./i18n/messages/index.ts";
-import type { SurfaceNavEntry } from "./surface-types.ts";
+import type { SurfaceNavEntry } from "@adminiumjs/app-kit/url";
 
 export const APP_KEY = "clinic";
 

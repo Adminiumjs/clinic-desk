@@ -15,7 +15,7 @@
  *
  * Only the demo build contains this.
  */
-import type { ListCondition } from "../data/snapshotPort.ts";
+import type { ListCondition } from "@adminiumjs/app-kit/staff";
 import { VISIT_TYPES_REF, suppliesPort, type StockReads, type StockTable, type SuppliesPort } from "../data/supplies.ts";
 import type { Id, SupplyLine } from "../data/types.ts";
 import { addDays } from "../data/venueTime.ts";
