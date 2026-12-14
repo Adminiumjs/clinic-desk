@@ -62,9 +62,9 @@ const RELEASED = "0.3.5";
 const NEXT: string = VERSION;
 /**
  * The columns this build's patients' pages may read that the release behind serves none of: the practice's own look,
- * and whether it asks for reviews and its page on a review site.
+ * whether it asks for reviews and its page on a review site, and whether its pages show reviews and how they go out.
  */
-const NEW_SERVED: Record<string, string[]> = { settings: ["accent", "accent_dark", "eu_on", "logo", "look", "review_link", "reviews_on", "tagline"] };
+const NEW_SERVED: Record<string, string[]> = { settings: ["accent", "accent_dark", "eu_on", "logo", "look", "review_link", "reviews_on", "reviews_public", "reviews_publish", "tagline"] };
 /**
  * What this build may write that the release behind takes nowhere: the version of the legal texts shown at a booking,
  * and the patient's "Don't send me a review request after my visit".

@@ -120,19 +120,27 @@ const BRAND_COLUMNS: Record<string, string[]> = { settings: ["accent", "accent_d
 /** 0.3.6's legal texts: the EU switch and what it works out, and the version a booking was placed under. */
 const LEGAL_COLUMNS: Record<string, string[]> = { settings: ["eu_on", "look", "sells_eu"], appointments: ["legal_assumed", "legal_version", "terms_accepted_at"] };
 /**
- * The review requests: the practice's switch and its page on a review site; on a visit, from when it may be asked
- * (empty on every visit made before the update, so none is ever asked), whether the desk told the patient, the
- * patient's own no, whether it is asked (worked out), and when it was reviewed.
+ * The review requests: the practice's switch and its page on a review site, how a new review goes out, whether its
+ * pages show reviews (and who read the warning, and when), and whether its Reviews screen offered the change; on a
+ * visit, from when it may be asked (empty on every visit made before the update, so none is ever asked), whether the
+ * desk told the patient, the patient's own no, whether it is asked (worked out), when it was reviewed, and the
+ * patient's yes to showing it and the name it is shown with.
  */
 const REVIEW_COLUMNS: Record<string, string[]> = {
-  settings: ["review_link", "reviews_on"],
-  appointments: ["no_review_request", "review_ask", "review_ask_from", "reviewed_at", "told_reviews"],
+  settings: ["review_link", "reviews_mode_noted", "reviews_on", "reviews_public", "reviews_publish", "reviews_warned_at", "reviews_warned_by", "reviews_warning_ok"],
+  appointments: ["may_show_review", "no_review_request", "review_ask", "review_ask_from", "review_name", "reviewed_at", "told_reviews"],
   // What a review e-mail was sent for (the time its visit was seen): empty on every message that was there.
   messages: ["repeat_key"],
 };
 const NEW_COLUMNS = merged(BEFORE_PAYING ? PAYING_COLUMNS : {}, TEXT_COLUMNS, BRAND_COLUMNS, LEGAL_COLUMNS, REVIEW_COLUMNS);
 /** The enums this build widens, and only these: each keeps every value it had. */
 const WIDER_ENUMS: Record<string, string[]> = BEFORE_PAYING ? { appointments: ["status"], payments: ["method"], messages: ["kind"] } : { messages: ["kind"] };
+
+/**
+ * The columns this build lets be empty, and only these: a new install's settings row starts without the practice's
+ * name, letters, address and phone, for the owner to type. The update drops their NOT NULL, and changes nothing else.
+ */
+const LOOSENED: Record<string, string[]> = { settings: ["address", "mark", "phone", "practice_name"] };
 
 /** The new columns that are unique, and only these: each engine's index (and Postgres's constraint) on it comes. */
 const NEW_UNIQUE: Record<string, string[]> = BEFORE_PAYING ? { payments: ["payment_ref"] } : {};
@@ -183,7 +191,9 @@ const FILLED: Record<string, string[]> = merged(
   { settings: ["eu_on"] },
   // The review requests' boxes, unticked, and whether a visit is asked, worked out: 0 on every visit that was there,
   // since none has a time it may be asked from (asserted below).
-  { settings: ["reviews_on"], appointments: ["no_review_request", "review_ask", "told_reviews"] },
+  // How reviews go out, as an updated install's: each checked first, the pages showing none, the note not yet seen;
+  // and a visit's patient said nothing about showing a review: "A patient", not shown.
+  { settings: ["reviews_mode_noted", "reviews_on", "reviews_public", "reviews_publish", "reviews_warning_ok"], appointments: ["may_show_review", "no_review_request", "review_ask", "review_name", "told_reviews"] },
 );
 
 /** The yes/no columns of a table, as the manifest being installed declares them. */
@@ -469,11 +479,15 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} practice to ${TO}${w
             const planned = byRef[ref]!;
             // The app's own table, kept where it is, under its name.
             expect([ref, planned.action, planned.class, planned.table, planned.renameExistingTo, planned.blocked]).toEqual([ref, "reuse", "own-leftover", `${PREFIX}${ref}`, undefined, []]);
-            // Only additions: columns added, and enums given new values; never a column changed in type or width.
+            // Only additions: columns added, enums given new values and a few columns let be empty; never a column
+            // changed in type or width.
             expect([ref, planned.edits.filter((e) => e.kind === "add-column").map((e) => e.column).sort()]).toEqual([ref, NEW_COLUMNS[ref] ?? []]);
             const others = planned.edits.filter((e) => e.kind !== "add-column");
-            expect([ref, [...new Set(others.map((e) => e.column))].sort()]).toEqual([ref, WIDER_ENUMS[ref] ?? []]);
-            for (const edit of others) expect([ref, edit.column, edit.kind]).toEqual([ref, edit.column, expect.stringMatching(/enum/i)]);
+            expect([ref, [...new Set(others.map((e) => e.column))].sort()]).toEqual([ref, [...(WIDER_ENUMS[ref] ?? []), ...(LOOSENED[ref] ?? [])].sort()]);
+            for (const edit of others) {
+              const loosened = (LOOSENED[ref] ?? []).includes(edit.column);
+              expect([ref, edit.column, edit.kind]).toEqual([ref, edit.column, expect.stringMatching(loosened ? /null/i : /enum/i)]);
+            }
           }
         }, 120_000);
 
@@ -530,7 +544,10 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} practice to ${TO}${w
           }
           console.info(`[redeclared, ${engine}${run.title}] ${JSON.stringify(redeclared)}`);
           // Only the widened enums are declared again (with every value they had, and the new ones).
-          expect(redeclared.filter((line) => !Object.entries(WIDER_ENUMS).some(([ref, columns]) => columns.some((c) => line.startsWith(`${PREFIX}${ref}.${c}:`))))).toEqual([]);
+          // And the columns let be empty: the same type, only its NOT NULL gone.
+          const loosenedLine = (line: string) =>
+            Object.entries(LOOSENED).some(([ref, columns]) => columns.some((c) => new RegExp(`^${PREFIX}${ref}\\.${c}: (.+) NOT NULL → \\1$`).test(line)));
+          expect(redeclared.filter((line) => !loosenedLine(line) && !Object.entries(WIDER_ENUMS).some(([ref, columns]) => columns.some((c) => line.startsWith(`${PREFIX}${ref}.${c}:`))))).toEqual([]);
           // What a payment keeps is what it took: nothing went back yet, so every visit's money is what it was.
           const payments = await rows("payments");
           for (const p of payments) expect([p.id, Number(p["refunded"]), Number(p["kept"])]).toEqual([p.id, 0, Number(p["amount"])]);

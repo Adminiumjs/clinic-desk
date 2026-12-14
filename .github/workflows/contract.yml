@@ -53,8 +53,8 @@ env:
   # The last release: one of two practices on one server stays on it (multi-install.test.ts).
   LAST_VERSION: 0.3.5
   FROM_REF: v0.3.20
-  # The release before the review requests (plan 91): updated in place to them (review-update.test.ts).
-  REVIEW_FROM_VERSION: 0.3.8
+  # The last release: updated in place to how reviews go out (review-update.test.ts).
+  REVIEW_FROM_VERSION: 0.3.9
 
 jobs:
   contract:
@@ -185,7 +185,7 @@ jobs:
           CONTRACT_FROM_TARBALL: ${{ runner.temp }}/clinic-${{ env.FROM_VERSION }}.tgz
           CONTRACT_FROM_ADD_ONS: ${{ runner.temp }}/add-ons-from
           CONTRACT_LAST_TARBALL: ${{ runner.temp }}/clinic-${{ env.LAST_VERSION }}.tgz
-          CONTRACT_FROM_038: ${{ runner.temp }}/clinic-${{ env.REVIEW_FROM_VERSION }}.tgz
+          CONTRACT_REVIEW_FROM: ${{ runner.temp }}/clinic-${{ env.REVIEW_FROM_VERSION }}.tgz
           TEST_POSTGRES_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
           TEST_MYSQL_URL: mysql://root@127.0.0.1:3306
         run: npx vitest run

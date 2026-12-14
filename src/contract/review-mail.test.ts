@@ -1,23 +1,27 @@
 /**
- * THE REVIEW E-MAIL, ON EVERY ENGINE (plan 91, step 1: the Clinic's reviews are private).
+ * THE REVIEW E-MAIL, ON EVERY ENGINE (the Clinic's reviews stay private until a patient can say theirs may be
+ * shown).
  *
  * This build installed on a BUILT Adminium with Forms & surveys ticked, its sample added at the demo's moment (09:20 on
  * Tuesday 28 July 2026 in London). Visits booked on the patients' own pages by patients on file, and at the desk by
  * the front desk; each seen at the desk. Then:
  *
  *   - the sample adds no review and asks about no sample visit;
- *   - a new install asks nobody (`reviews_on` off), and while it asks nobody a seen visit queues no review e-mail;
+ *   - a new install's one settings row is the seed's: asking, publishing at once with flagged ones held, and nothing
+ *     made up (the sample fills its name and address); while it asks nobody a seen visit queues no review e-mail;
  *   - asking, a visit booked online and seen queues the request at 10:00 the next morning and the reminder four days
  *     after that, to the patient on file;
  *   - none for a visit whose box said no; none for a desk booking without the "told them" tick, and one with it is
  *     asked; the desk cannot book "online", nor tick it afterwards; and the desk's yes/no columns read as yes/no;
  *   - a seen taken back drops both;
- *   - at the request's hour the e-mail goes out with its stars, its private promise and its way to say no; its link
- *     names the visit type, refuses a review with an address in it, takes one review into Forms & surveys, waiting,
- *     stamps the visit, and refuses a second;
- *   - the front desk reads it through the desk's own reads, takes it down at the patient's word, and cannot publish it;
- *     a clinician reads none;
- *   - and once the visit is reviewed, the reminder is never sent.
+ *   - at the request's hour the e-mail goes out with its stars, its private promise and its stop link (a review
+ *     request carries one or is not sent: the server has a public https address here, as a live practice's has); its
+ *     link names the visit type, refuses a review with an address in it, takes one review into Forms & surveys,
+ *     answering "waiting", stamps the visit, and refuses a second;
+ *   - the front desk reads it through the desk's own reads, with why it waits (private: its patient did not say it
+ *     may be shown), takes it down at the patient's word, and cannot publish it; a clinician reads none;
+ *   - once the visit is reviewed, the reminder is never sent;
+ *   - and the server's Admin deletes it for good with a reason, which the app's roles cannot.
  *
  * It runs where an Adminium checkout with its built server and dashboard is (`ADMINIUM_REPO`) and the add-ons checkout
  * with Forms & surveys (`ADD_ONS_REPO`), and says why it skipped when they are not; `ADMINIUM_REQUIRE_CONTRACT=1` makes
@@ -49,6 +53,7 @@ const PORT_BASE = Number(process.env["CONTRACT_REVIEWS_PORT_BASE"] ?? Number(pro
 const SUFFIX = process.env["CONTRACT_DB_SUFFIX"] ?? "";
 const ADMIN = { email: process.env["E2E_ADMIN_EMAIL"] ?? "e2e@adminium.local", password: process.env["E2E_ADMIN_PASSWORD"] ?? "adminium-e2e-password" };
 const PRACTICE_EMAIL = "desk@rowan-reviews.dev";
+const PUBLIC_ORIGIN = "https://clinic.rowan-reviews.dev";
 const KINDS = ["review_request", "review_reminder"];
 
 /** The real clock, whatever `Date` is made to say. */
@@ -114,8 +119,10 @@ describe.skipIf(why !== null)(`the review e-mail on a built Adminium${why === nu
         const connections = ok(await staff.get<{ connections: { id: string; name: string }[] }>("/api/v1/connections"));
         connectionId = connections.connections.find((c) => c.name === "northwind")!.id;
         ok(await staff.patch(`/api/v1/connections/${connectionId}`, { timezone: DEMO_ZONE, currency: "GBP" }));
-        // The server's public address: a review e-mail's link is made from it (without one, Adminium sends none).
-        ok(await staff.put("/api/v1/settings/email", { publicOrigin: server.base }));
+        // The server's public address: a review e-mail's link and its stop link are made from it. A review request
+        // carries a stop link or is not sent, and Adminium makes one only on a public https address, as a live
+        // practice's is: this server is reached at 127.0.0.1 all the same (the link's code is all the test reads).
+        ok(await staff.put("/api/v1/settings/email", { publicOrigin: PUBLIC_ORIGIN }));
         // Forms & surveys, ticked, then the app.
         const forms = addOnBundle("forms");
         const stagedAddOn = await staff.post(`/api/v1/add-ons/upload?expectedSha512=${encodeURIComponent(forms.integrity)}`, forms.buffer);
@@ -132,6 +139,7 @@ describe.skipIf(why !== null)(`the review e-mail on a built Adminium${why === nu
         const schema = ok(await staff.get<{ model: { tables: { id: string; name: string }[] } }>(`/api/v1/connections/${connectionId}/schema`));
         for (const table of schema.model.tables) ids[table.name] = table.id;
         expect(ids["forms_reviews"], Object.keys(ids).join(" ")).toBeDefined();
+        seeded = await rows("clinic_settings");
         ok(await staff.post("/api/v1/apps/clinic/sample-data"));
         await until(async () => (ok(await staff.get<{ loaded: boolean }>("/api/v1/apps/clinic/sample-data")).loaded ? true : undefined), "the sample to be added", 600_000);
         ok(await staff.put("/api/v1/public-api", { enabled: true }));
@@ -224,6 +232,8 @@ describe.skipIf(why !== null)(`the review e-mail on a built Adminium${why === nu
         return caller;
       };
       const signIns = new Map<Caller, { email: string; password: string }>();
+      /** The settings as the install left them, before the sample. */
+      let seeded: Row[] = [];
       /** The desk's own reads, over one person's session, as the desk makes them. */
       const deskOf = (caller: Caller) => {
         const transport = {
@@ -243,6 +253,14 @@ describe.skipIf(why !== null)(`the review e-mail on a built Adminium${why === nu
         return sessionDeskReads(transport, {} as never, () => true, "forms_reviews");
       };
 
+      it("starts with one settings row that publishes at once, holding flagged ones, and nothing made up; the sample fills it", async () => {
+        expect(seeded.map((r) => [r["reviews_on"], r["reviews_publish"], r["reviews_mode_noted"], r["reviews_public"], r["practice_name"], r["email"] ?? null])).toEqual([[true, "hold", true, false, "", null]]);
+        const now = await rows("clinic_settings");
+        expect(now).toHaveLength(1);
+        expect([now[0]!.id, now[0]!["reviews_publish"], now[0]!["reviews_mode_noted"]]).toEqual([seeded[0]!.id, "hold", true]);
+        expect(String(now[0]!["practice_name"])).not.toBe("");
+      });
+
       it("adds no review with the sample, and asks about no sample visit", async () => {
         expect(await rows("forms_reviews")).toEqual([]);
         const sample = (await rows("clinic_appointments")).filter((v) => v["status"] === "seen");
@@ -252,7 +270,8 @@ describe.skipIf(why !== null)(`the review e-mail on a built Adminium${why === nu
         expect(await reviewMails()).toEqual([]);
       });
 
-      it("starts asking nobody, and queues nothing for a visit seen while it asks nobody", async () => {
+      it("queues nothing for a visit seen while it asks nobody", async () => {
+        ok(await staff.patch(`${data("clinic_settings")}/${String((await settings()).id)}`, { values: { reviews_on: false } }));
         const row = await settings();
         expect([row["reviews_on"], row["review_link"] ?? null]).toEqual([false, null]);
         const booked = await online("ada");
@@ -358,10 +377,10 @@ describe.skipIf(why !== null)(`the review e-mail on a built Adminium${why === nu
         });
         const words = flat(mail.text);
         expect(words).toContain(EMAIL_EN.review.private);
-        // A contract server's only address is http://127.0.0.1, so Adminium makes no stop link: the mail says no the
-        // other way, by the practice's address (the stop link itself: src/manifest/reviews.test.ts).
-        expect(words).not.toContain(EMAIL_EN.review.stop);
-        expect(words).toContain(flat(EMAIL_EN.review.noStop.replace("{{practice.email}}", PRACTICE_EMAIL)));
+        // Adminium's stop link, one click on the server's public address; never the words for a mail that has none.
+        expect(words).toContain(EMAIL_EN.review.stop);
+        expect(mail.html).toContain(`${PUBLIC_ORIGIN}/m/u/`);
+        expect(words).not.toContain(flat(EMAIL_EN.review.noStop.replace("{{practice.email}}", PRACTICE_EMAIL)));
         // Nothing about the visit's care: not even what kind of visit it was (the link's page names that, to the patient).
         const types = await rows("clinic_visit_types");
         const kind = String(types.find((t) => t.id === asked["visit_type_id"])!["name"]);
@@ -377,7 +396,8 @@ describe.skipIf(why !== null)(`the review e-mail on a built Adminium${why === nu
         const port = await patientPort();
         expect((await refusal(() => port.sendReviewLink(token, { stars: 5, title: null, body: "See https://rowan.example for more." }))).code).toBe("PUBLIC_WRITE_REJECTED");
         expect(await rows("forms_reviews")).toEqual([]);
-        await port.sendReviewLink(token, { stars: 4, title: "Seen on time", body: "Called in a few minutes after I arrived." });
+        // Waiting, as Adminium answers it: its patient could not say it may be shown.
+        expect(await port.sendReviewLink(token, { stars: 4, title: "Seen on time", body: "Called in a few minutes after I arrived." })).toEqual({ state: "waiting" });
         const review = await until(async () => (await rows("forms_reviews")).find((r) => String(r["subject_key"]) === String(asked.id)), "the review in Forms", 30_000);
         expect([review["state"], Number(review["stars"]), review["title"]]).toEqual(["waiting", 4, "Seen on time"]);
         expect((await visit(asked.id))["reviewed_at"]).not.toBeNull();
@@ -394,6 +414,10 @@ describe.skipIf(why !== null)(`the review e-mail on a built Adminium${why === nu
         // Read the same on every engine: the raw row and the desk's.
         expect(list![0]).toEqual(reviewOf((await rows("forms_reviews"))[0]!));
         const id = list![0]!.id;
+        // Why it waits: private for good, as it came while the site showed no reviews; nothing the filter found.
+        const holds = await desk.reviewHolds([id]);
+        expect(holds.get(id)).toMatchObject({ id, reasons: [], private: "site-off" });
+        expect(await desk.mayDeleteReviews()).toBe(false);
         await expect(desk.setReview(id, { state: "published" } as never)).rejects.toBeInstanceOf(SessionPortError);
         expect((await desk.setReview(id, { state: "hidden", hide_reason: "author-asked" })).hide_reason).toBe("author-asked");
         expect((await desk.setReview(id, { reply: "Thank you, rang to say so." })).reply).toBe("Thank you, rang to say so.");
@@ -416,6 +440,17 @@ describe.skipIf(why !== null)(`the review e-mail on a built Adminium${why === nu
         await new Promise((resolve) => setTimeout(resolve, 3_000));
         expect((await sink()).slice(before).filter((m) => m.to.includes(address("bea")) && m.subject === subject)).toEqual([]);
       }, 300_000);
+
+      it("is deleted for good by the server's Admin, with a reason, and by no role of the app", async () => {
+        const reception = deskOf(await person("Clinic reception", "lee"));
+        const id = (await reception.reviews())![0]!.id;
+        await expect(reception.deleteReview(id, "author-asked")).rejects.toBeInstanceOf(SessionPortError);
+        const admin = deskOf(staff);
+        expect(await admin.mayDeleteReviews()).toBe(true);
+        await admin.deleteReview(id, "author-asked");
+        expect(await rows("forms_reviews")).toEqual([]);
+        expect(await reception.reviews()).toEqual([]);
+      }, 120_000);
     });
   });
 });

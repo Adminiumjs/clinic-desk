@@ -958,7 +958,7 @@ describe.skipIf(why !== null)(`the contract with a built Adminium${why === null 
           // pages (its logo, line and accent pair, the built-in look it picked) and whether the EU's parts show.
           expect(wider.map((entry) => [entry.ref, [...entry.methods].sort(), [...entry.columns].sort(), entry.rows]).sort((a, b) => String(a[0]).localeCompare(String(b[0])))).toEqual([
             ["clinic_appointments_verified", [], ["paid", "refunded"], false],
-            [expect.stringMatching(/^clinic_settings/), [], ["accent", "accent_dark", "auto_refund", "eu_on", "logo", "look", "pay_ahead", "review_link", "reviews_on", "tagline", "texts_on"], false],
+            [expect.stringMatching(/^clinic_settings/), [], ["accent", "accent_dark", "auto_refund", "eu_on", "logo", "look", "pay_ahead", "review_link", "reviews_on", "reviews_public", "reviews_publish", "tagline", "texts_on"], false],
           ]);
           expect((await rows(at, "payments")).length).toBe(before.length);
           const updated = await at.staff.post<{ from: string; to: string; app: { addOns?: { installed: { key: string }[] } } }>("/api/v1/apps/clinic/update", { ...choice, roleTables: true, roleGrants: true, publicWider: true });
