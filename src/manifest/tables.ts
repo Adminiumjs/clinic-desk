@@ -252,10 +252,12 @@ export const TABLES: Table[] = [
     keyField: "practice_name",
     columns: [
       id,
-      text("practice_name", 80, "Practice name", { semantic: "name" }),
-      text("mark", 2, "Letters on the tile"),
-      text("address", 200, "Address", { rules: { personal: false } }),
-      text("phone", 32, "Desk phone", { rules: { personal: false, validation: { format: "phone" } } }),
+      // The practice's own name, letters, address and phone: empty on a new install (its one settings row is written
+      // as it installs, with nothing made up), until the owner types them.
+      text("practice_name", 80, "Practice name", { ...opt, semantic: "name" }),
+      text("mark", 2, "Letters on the tile", opt),
+      text("address", 200, "Address", { ...opt, rules: { personal: false } }),
+      text("phone", 32, "Desk phone", { ...opt, rules: { personal: false, validation: { format: "phone" } } }),
       text("email", 254, "Desk email", { ...opt, semantic: "email", rules: { personal: false, validation: { format: "email" } } }),
       text("intro", 300, "A line about the practice", opt),
       text("directions", 500, "Directions", opt),
@@ -304,13 +306,25 @@ export const TABLES: Table[] = [
       // What a text calls the practice. A practice whose name says what it treats writes a plain one here,
       // and gives its sender the same plain name in Adminium. Empty: no text goes (it would print nothing).
       text("text_name", 40, "Name in texts", { ...opt, rules: { personal: false } }),
-      // ── review requests (plan 91, step 1: private) ──
-      // Off until a manager turns it on, on a new install and an updated one alike: the settings row is the owner's own
-      // (its name, letters, address and phone are theirs to type), so no starting row may make it.
+      // ── review requests ──
+      // Off on an updated install, until a manager turns it on; a new install's settings row starts with it on (`SEEDS`).
       bool("reviews_on", "Ask patients for a review", false),
       // The practice's own page on a review site, offered to everyone who sends a review, whatever the stars. Empty at
       // first: a practice adds one only if it wants to.
       text("review_link", 400, "Review us elsewhere (link)", { ...opt, rules: { personal: false, validation: { format: "url" } } }),
+      // How a new review goes out: each checked first (an updated install, and every review before this switch), or
+      // published at once with the flagged ones held (a new install), or published at once. Only a review the patient
+      // said may be shown ever goes on the practice's pages, and only while they show reviews.
+      choice("reviews_publish", "How new reviews go out", { check: "Check each first", hold: "Publish at once, hold flagged ones", open: "Publish at once, no filter" }, { default: "check" }),
+      // Whether the practice's pages show its published reviews. Off until a manager turns it on, and only once they
+      // ticked the warning about showing patients' reviews: Adminium keeps who ticked it and when, and refuses the
+      // switch on without it.
+      bool("reviews_public", "Show reviews on our site", false),
+      bool("reviews_warning_ok", "Read the warning about showing patients' reviews", false),
+      at("reviews_warned_at", "Warning read", { ...opt, rules: { personal: false, stamp: { set: "now", on: { column: "reviews_warning_ok", values: [true] }, strict: true }, requiredWhen: { column: "reviews_public", in: [true] } } }),
+      text("reviews_warned_by", 120, "Warning read by", { ...opt, rules: { personal: false, stamp: { set: "user-name", on: { column: "reviews_warning_ok", values: [true] }, strict: true } } }),
+      // An updated install's Reviews screen offers "publish at once, hold flagged ones" once; a new install never asks.
+      bool("reviews_mode_noted", "Seen the note on how reviews go out", false),
     ],
   },
   {
@@ -508,9 +522,10 @@ export const TABLES: Table[] = [
     },
     states: APPOINTMENT_STATES,
     // A seen visit may be reviewed once, by its patient, through the link in their review e-mail: kept by Forms &
-    // surveys, about the visit type. Step 1 keeps every review private (plan 91 Q9): nothing a patient writes is shown
-    // on the patients' pages, and the desk never publishes one. The name it would carry is the patient's, cut to
-    // "Ava R.".
+    // surveys, about the visit type (never shown on the patients' pages, nor the clinician). How it goes out is the
+    // practice's settings' (`publish`): a review is published only while the pages show reviews, and only if its
+    // patient said it may be shown (`may_show_review`); without that, it stays private for good. It shows the
+    // patient's name cut to "Ava R." only if they chose so (`review_name`), else "A patient".
     review: {
       by: { addOn: "forms" },
       needs: "reviews",
@@ -519,6 +534,12 @@ export const TABLES: Table[] = [
       person: ["patient_id"],
       shownName: { full: "name" },
       stamp: "reviewed_at",
+      publish: {
+        mode: setting("reviews_publish"),
+        site: setting("reviews_public"),
+        mayPublish: ["may_show_review"],
+        showAs: { path: ["review_name"], name: ["name"] },
+      },
     },
     columns: [
       id,
@@ -612,6 +633,9 @@ export const TABLES: Table[] = [
       { ref: "review_ask", type: "int", nullable: true, label: l("Asked for a review"), rules: { personal: false, formula: REVIEW_ASK } },
       // Written by Adminium when the visit's review is taken: a visit is reviewed once.
       at("reviewed_at", "Reviewed", { ...opt, rules: { personal: false } }),
+      // The patient's own: "You may show my review" (unticked: it stays with the team for good), and the name it shows.
+      bool("may_show_review", "Patient: you may show my review", false),
+      choice("review_name", "Review shown as", { patient: "A patient", name: "Their first name and initial" }, { default: "patient" }),
     ],
   },
   {

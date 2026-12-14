@@ -466,6 +466,10 @@ export function buildSample(): SampleBundle {
   // ── the practice ──
   const settings: SampleRow[] = [
     {
+      // A new install writes its own settings row as it installs (empty but for asking for reviews): the sample fills
+      // what that row holds nothing in, and never writes over a value. A table with no row takes this one whole.
+      "@onlyIfEmpty": true,
+      "@fillEmpty": true,
       practice_name: "Rowan Health",
       mark: "RH",
       address: "12 Rowan Walk, Ashgrove BS7 4QN",

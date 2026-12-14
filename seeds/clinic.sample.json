@@ -7,6 +7,8 @@
       "ref": "settings",
       "rows": [
         {
+          "@onlyIfEmpty": true,
+          "@fillEmpty": true,
           "practice_name": "Rowan Health",
           "mark": "RH",
           "address": "12 Rowan Walk, Ashgrove BS7 4QN",

@@ -40,6 +40,10 @@ export const COLUMN_KINDS: Readonly<Record<TableRef, Readonly<Record<string, Kin
     eu_on: "int",
     // Asking patients for a review (plan 91): SQLite and MySQL hand back 0 or 1.
     reviews_on: "bool",
+    reviews_public: "bool",
+    reviews_warning_ok: "bool",
+    reviews_warned_at: "instant",
+    reviews_mode_noted: "bool",
   },
   opening_hours: { id: "int", open: "bool" },
   clinicians: { id: "int", bookable_online: "bool", active: "bool", position: "int" },
@@ -77,6 +81,7 @@ export const COLUMN_KINDS: Readonly<Record<TableRef, Readonly<Record<string, Kin
     review_ask_from: "instant",
     told_reviews: "bool",
     no_review_request: "bool",
+    may_show_review: "bool",
     review_ask: "int",
     reviewed_at: "instant",
   },
@@ -114,6 +119,14 @@ export const COLUMN_KINDS: Readonly<Record<TableRef, Readonly<Record<string, Kin
 /** Totals a row always has, even before the server has settled them. */
 const ZERO_WHEN_EMPTY: Partial<Record<TableRef, readonly string[]>> = {
   appointments: ["waived", "paid", "balance"],
+};
+
+/**
+ * Words a row always has, read as nothing ("") while empty: a new install's settings row, written as it installs,
+ * holds no name, letters, address or phone until the owner types them.
+ */
+const BLANK_WHEN_EMPTY: Partial<Record<TableRef, readonly string[]>> = {
+  settings: ["practice_name", "mark", "address", "phone"],
 };
 
 const TRUE = new Set<unknown>([true, 1, "1", "t", "true"]);
@@ -160,6 +173,9 @@ export function normalise<R extends TableRef>(ref: R, raw: Record<string, unknow
   }
   for (const column of ZERO_WHEN_EMPTY[ref] ?? []) {
     if (out[column] === null || out[column] === undefined) out[column] = 0;
+  }
+  for (const column of BLANK_WHEN_EMPTY[ref] ?? []) {
+    if (column in out && (out[column] === null || out[column] === undefined)) out[column] = "";
   }
   return out as unknown as Tables[R];
 }

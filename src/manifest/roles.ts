@@ -102,7 +102,7 @@ const STOCK_RECORDING = [
  * is the patient's own box, never ticked or unticked for them; whether the desk told the patient about the review
  * e-mail is said as the desk books the visit, and only then. (`review_ask`, a formula, no role writes anyway.)
  */
-export const REVIEW_DECIDED: readonly string[] = ["review_ask_from", "reviewed_at", "no_review_request"];
+export const REVIEW_DECIDED: readonly string[] = ["review_ask_from", "reviewed_at", "no_review_request", "may_show_review", "review_name"];
 export const SAID_AT_BOOKING: readonly string[] = ["told_reviews"];
 /** How a visit was booked: online only through the patients' pages, never a desk's choice. */
 const DESK_CHANNELS = ["phone", "desk", "walk_in", "waiting_list", "recall"];
@@ -124,9 +124,11 @@ const DESK_VISITS = {
 };
 
 /**
- * Forms & surveys' reviews of the practice's visits, for the desk's Reviews screen: read, hidden with a reason, put
- * back to waiting, and answered. Step 1 keeps every review private (plan 91 Q9): no role publishes one (`state` never
- * `published`), and nobody deletes one.
+ * Forms & surveys' reviews of the practice's visits, for the desk's Reviews screen: read, hidden with a reason, and
+ * answered. No role publishes one yet (`state` never `published`): a review may go on the practice's pages only with
+ * its patient's own "You may show my review", which Adminium does not yet take with a review, and a review sent
+ * before this version was promised to stay with the team. Deleting one is the server's Super Admin's and Admin's
+ * alone, never a desk role's.
  */
 const REVIEWS = [
   { addOn: "forms", table: "reviews", actions: ["read", "update"], limit: { writable: ["state", "hide_reason", "reply"], writableValues: { state: ["hidden"] } } },

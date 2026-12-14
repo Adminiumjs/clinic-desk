@@ -189,9 +189,20 @@ export function buildManifest(): Record<string, unknown> {
     // The practice's legal texts, kept by Adminium per install: shown on the patients' band and pages, and the version
     // a patient was shown kept on their booking (`tables.ts`).
     legal: LEGAL,
+    seeds: SEEDS,
     sampleData: { file: "seeds/clinic.sample.json", addOns: { inventory: { file: "seeds/clinic.inventory.sample.json" } } },
   };
 }
+
+/**
+ * A new install's one settings row, written as it installs (an update writes none: its settings row is there). It says
+ * only what a new practice starts with: asking patients for a review, and a new review published at once unless
+ * Adminium's filter flags it (and only ever a review its patient said may be shown, while the pages show reviews,
+ * which they don't until a manager turns them on), with no note offering it. Nothing else: the practice's name,
+ * letters, address and phone are the owner's to type, so they start empty (a review request then says no by its stop
+ * link alone). The sample's settings row fills what is empty (`@fillEmpty`).
+ */
+export const SEEDS = [{ table: "settings", rows: [{ reviews_on: true, reviews_publish: "hold", reviews_mode_noted: true }] }];
 
 /** The manifest as it is written to disk: two-space JSON and a final newline. */
 export function manifestText(): string {

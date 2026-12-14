@@ -114,6 +114,10 @@ export const PUBLIC_ACCESS = [
       // page on a review site, offered after a review is sent (plan 91).
       "reviews_on",
       "review_link",
+      // Whether the pages show the practice's published reviews, and how a new one goes out: what the review page
+      // tells a patient will happen to theirs.
+      "reviews_public",
+      "reviews_publish",
     ],
   },
   { table: "opening_hours", methods: ["GET"], select: ["weekday", "open", "opens", "closes", "break_start", "break_end"] },

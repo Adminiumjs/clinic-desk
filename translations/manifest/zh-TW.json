@@ -272,5 +272,18 @@
   "Review us elsewhere (link)": "在其他網站評價我們（連結）",
   "Reviewed": "已評價",
   "Reviews": "評價",
-  "Told about the review e-mail": "已告知評價郵件"
+  "Told about the review e-mail": "已告知評價郵件",
+  "How new reviews go out": "新評價如何發布",
+  "Check each first": "每則先審核",
+  "Publish at once, hold flagged ones": "立即發布，標記的先暫緩",
+  "Publish at once, no filter": "立即發布，不過濾",
+  "Show reviews on our site": "在我們的網站上展示評價",
+  "Read the warning about showing patients' reviews": "已閱讀關於展示病人評價的提醒",
+  "Warning read": "閱讀提醒時間",
+  "Warning read by": "閱讀提醒的人",
+  "Seen the note on how reviews go out": "已看過評價發布方式的提示",
+  "Patient: you may show my review": "病人：你們可以展示我的評價",
+  "Review shown as": "評價展示名稱",
+  "A patient": "一位病患",
+  "Their first name and initial": "名字和姓氏首字母"
 }

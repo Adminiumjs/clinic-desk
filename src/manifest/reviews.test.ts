@@ -4,11 +4,13 @@
  * is no longer to be asked or is reviewed; in every language the stars as links, the write button, the promise that only
  * the team reads a review, the stop link with words for a mail that has none, the postal address in the footer, and
  * nothing about the care itself; no template asks for the two links the engine fills. The columns: Adminium's own, the
- * desk's "told them" said only as it books, the patient's own no. And the reviews: nobody publishes one in step 1.
+ * desk's "told them" said only as it books, the patient's own no. And how reviews go out: the practice's mode and its
+ * site switch behind the ticked warning (who and when kept), the patient's own yes and name choice; and no app role
+ * publishes one yet (no patient can yet give that yes with a review).
  */
 import { describe, expect, it } from "vitest";
 
-import { buildManifest } from "./build.ts";
+import { buildManifest, SEEDS } from "./build.ts";
 import { LOCALES } from "./labels.ts";
 import { REVIEW_KINDS, REVIEW_REMINDER_DAYS } from "./outbox.ts";
 import { NO_REVIEWS_WORDING } from "./public.ts";
@@ -66,6 +68,12 @@ describe("the review e-mails' producers", () => {
       person: ["patient_id"],
       shownName: { full: "name" },
       stamp: "reviewed_at",
+      publish: {
+        mode: { table: "settings", column: "reviews_publish" },
+        site: { table: "settings", column: "reviews_public" },
+        mayPublish: ["may_show_review"],
+        showAs: { path: ["review_name"], name: ["name"] },
+      },
     });
     expect(manifest.addOns.suggests.find((s: { key: string }) => s.key === "forms")).toMatchObject({ range: "^1.0.34", checked: true });
     expect(manifest.addOns.features.find((f: { id: string }) => f.id === "reviews")).toMatchObject({ requires: ["forms"] });
@@ -77,11 +85,9 @@ describe("the review e-mails' producers", () => {
       expect(formula).toContain(part);
     }
     expect(column("appointments", "review_ask_from").rules.stamp).toEqual({ set: "now", on: "create", strict: true });
-    // Off on every install, new and updated: the settings row is the owner's own to type.
+    // Off on an updated install (the column's default); a new install's seeded row starts with it on.
     expect(column("settings", "reviews_on")).toMatchObject({ type: "bool", default: false });
     expect(column("settings", "review_link")).toMatchObject({ type: "text", nullable: true });
-    // Private in step 1: no switch that would show reviews to patients.
-    expect(table("settings").columns.map((c: { ref: string }) => c.ref)).not.toContain("reviews_public");
     // No consent mirror on the patients' table (UPD-12): Adminium keeps the no.
     expect(manifest.people.find((p: { table: string }) => p.table === "patients").consent).toBeUndefined();
   });
@@ -125,7 +131,7 @@ describe.each(LOCALES)("the review e-mails in %s", (tag) => {
 
 describe("the review columns", () => {
   it("are Adminium's to decide, but for the tick the desk sets as it books and the patient's own no", () => {
-    expect([...REVIEW_DECIDED].sort()).toEqual(["no_review_request", "review_ask_from", "reviewed_at"]);
+    expect([...REVIEW_DECIDED].sort()).toEqual(["may_show_review", "no_review_request", "review_ask_from", "review_name", "reviewed_at"]);
     expect(SAID_AT_BOOKING).toEqual(["told_reviews"]);
     for (const role of ["reception", "manager"]) {
       const limit = visitsOf(role);
@@ -170,8 +176,40 @@ describe("the review columns", () => {
   });
 });
 
-describe("the reviews, in step 1", () => {
-  it("are read and answered by the desk, hidden with a reason, put back to waiting, and never published or deleted by any app role", () => {
+describe("how reviews go out", () => {
+  it("checks each first on an updated install, and a new install's row publishes at once, holding flagged ones", () => {
+    expect(column("settings", "reviews_publish")).toMatchObject({ type: "enum", enum: ["check", "hold", "open"], default: "check" });
+    expect(column("settings", "reviews_mode_noted")).toMatchObject({ type: "bool", default: false });
+    expect(manifest.seeds).toEqual(SEEDS);
+    expect(SEEDS).toEqual([{ table: "settings", rows: [{ reviews_on: true, reviews_publish: "hold", reviews_mode_noted: true }] }]);
+    // The seed is a whole row: every column it leaves out has a default or may be empty.
+    const said = Object.keys(SEEDS[0]!.rows[0]!);
+    const unfilled = table("settings").columns.filter((c: { ref: string; nullable?: boolean; default?: unknown; role?: string; rules?: { stamp?: unknown; formula?: unknown } }) => !said.includes(c.ref) && c.nullable !== true && c.default === undefined && c.role !== "pk" && c.rules?.stamp === undefined && c.rules?.formula === undefined);
+    expect(unfilled.map((c: { ref: string }) => c.ref)).toEqual([]);
+    for (const name of ["practice_name", "mark", "address", "phone"]) expect(column("settings", name), name).toMatchObject({ nullable: true });
+  });
+
+  it("shows nothing on the site until the warning is ticked, keeping who ticked it and when", () => {
+    expect(column("settings", "reviews_public")).toMatchObject({ type: "bool", default: false });
+    expect(column("settings", "reviews_warning_ok")).toMatchObject({ type: "bool", default: false });
+    const at = column("settings", "reviews_warned_at");
+    expect(at.rules.stamp).toEqual({ set: "now", on: { column: "reviews_warning_ok", values: [true] }, strict: true });
+    expect(at.rules.requiredWhen).toEqual({ column: "reviews_public", in: [true] });
+    expect(column("settings", "reviews_warned_by").rules.stamp).toEqual({ set: "user-name", on: { column: "reviews_warning_ok", values: [true] }, strict: true });
+    // The patients' pages read the switch and the mode (for the review page's promise), never who ticked the warning.
+    const settings = manifest.publicAccess.find((e: { table: string; key?: string }) => e.table === "settings" && e.key === undefined);
+    expect(settings.select).toEqual(expect.arrayContaining(["reviews_public", "reviews_publish"]));
+    expect(settings.select).not.toContain("reviews_warned_by");
+  });
+
+  it("asks the patient's own yes, unticked, and shows them as \"A patient\" unless they choose their name", () => {
+    expect(column("appointments", "may_show_review")).toMatchObject({ type: "bool", default: false });
+    expect(column("appointments", "review_name")).toMatchObject({ type: "enum", enum: ["patient", "name"], default: "patient" });
+  });
+});
+
+describe("the reviews, as the desk's roles may move them", () => {
+  it("are read and answered by the desk and hidden with a reason; no app role publishes one (no patient can yet say theirs may be shown)", () => {
     const grants = (role: string) => (manifest.roles.find((r: { key: string }) => r.key === role).tables ?? []).filter((t: { addOn?: string }) => t.addOn === "forms");
     for (const role of ["reception", "manager"]) {
       expect(grants(role), role).toEqual([

@@ -272,5 +272,18 @@
   "Review us elsewhere (link)": "قيّمنا في مكان آخر (رابط)",
   "Reviewed": "تم التقييم",
   "Reviews": "التقييمات",
-  "Told about the review e-mail": "أُبلغ برسالة طلب التقييم"
+  "Told about the review e-mail": "أُبلغ برسالة طلب التقييم",
+  "How new reviews go out": "كيف تُنشر التقييمات الجديدة",
+  "Check each first": "مراجعة كل تقييم أولًا",
+  "Publish at once, hold flagged ones": "النشر فورًا مع حجز المُعلَّم منها",
+  "Publish at once, no filter": "النشر فورًا دون مرشح",
+  "Show reviews on our site": "عرض التقييمات على موقعنا",
+  "Read the warning about showing patients' reviews": "قُرئ التحذير الخاص بعرض تقييمات المرضى",
+  "Warning read": "وقت قراءة التحذير",
+  "Warning read by": "قرأ التحذير",
+  "Seen the note on how reviews go out": "شوهدت الملاحظة الخاصة بنشر التقييمات",
+  "Patient: you may show my review": "المريض: يمكنكم عرض تقييمي",
+  "Review shown as": "يظهر التقييم باسم",
+  "A patient": "مريض",
+  "Their first name and initial": "الاسم الأول والحرف الأول"
 }

@@ -272,5 +272,18 @@
   "Review us elsewhere (link)": "在其他网站评价我们（链接）",
   "Reviewed": "已评价",
   "Reviews": "评价",
-  "Told about the review e-mail": "已告知评价邮件"
+  "Told about the review e-mail": "已告知评价邮件",
+  "How new reviews go out": "新评价如何发布",
+  "Check each first": "每条先审核",
+  "Publish at once, hold flagged ones": "立即发布，标记的先暂缓",
+  "Publish at once, no filter": "立即发布，不过滤",
+  "Show reviews on our site": "在我们的网站上展示评价",
+  "Read the warning about showing patients' reviews": "已阅读关于展示患者评价的提醒",
+  "Warning read": "阅读提醒时间",
+  "Warning read by": "阅读提醒的人",
+  "Seen the note on how reviews go out": "已看过评价发布方式的提示",
+  "Patient: you may show my review": "患者：你们可以展示我的评价",
+  "Review shown as": "评价展示名称",
+  "A patient": "一位患者",
+  "Their first name and initial": "名字和姓氏首字母"
 }

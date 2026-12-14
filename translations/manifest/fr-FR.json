@@ -272,5 +272,18 @@
   "Review us elsewhere (link)": "Laissez-nous un avis ailleurs (lien)",
   "Reviewed": "Avis donné",
   "Reviews": "Avis",
-  "Told about the review e-mail": "Informé de l’e-mail de demande d’avis"
+  "Told about the review e-mail": "Informé de l’e-mail de demande d’avis",
+  "How new reviews go out": "Comment les nouveaux avis sont publiés",
+  "Check each first": "Vérifier chacun d'abord",
+  "Publish at once, hold flagged ones": "Publier tout de suite, retenir ceux qui sont signalés",
+  "Publish at once, no filter": "Publier tout de suite, sans filtre",
+  "Show reviews on our site": "Afficher les avis sur notre site",
+  "Read the warning about showing patients' reviews": "Avertissement sur l'affichage des avis de patients lu",
+  "Warning read": "Avertissement lu le",
+  "Warning read by": "Avertissement lu par",
+  "Seen the note on how reviews go out": "Note sur la publication des avis vue",
+  "Patient: you may show my review": "Patient : vous pouvez afficher mon avis",
+  "Review shown as": "Avis affiché sous le nom",
+  "A patient": "Un patient",
+  "Their first name and initial": "Prénom et initiale"
 }

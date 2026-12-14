@@ -33,6 +33,7 @@ export const WEEKDAYS: readonly Weekday[] = ["mon", "tue", "wed", "thu", "fri", 
 
 export interface Settings {
   id: Id;
+  /** The practice's own name, letters, address and phone: "" on a new install until the owner types them (`rows.ts`). */
   practice_name: string;
   mark: string;
   address: string;
@@ -86,7 +87,20 @@ export interface Settings {
   reviews_on?: boolean;
   /** The practice's own page on a review site, offered after a review is sent; empty for none. */
   review_link?: string | null;
+  /** How a new review goes out: each checked first, published at once with flagged ones held, or published at once. */
+  reviews_publish?: ReviewsPublish;
+  /** Whether the practice's pages show its published reviews (only after a manager read the warning). */
+  reviews_public?: boolean;
+  /** The manager ticked the warning about showing patients' reviews; who and when, Adminium's. Staff only. */
+  reviews_warning_ok?: boolean;
+  reviews_warned_at?: Instant | null;
+  reviews_warned_by?: string | null;
+  /** The Reviews screen's one-time note on how reviews go out was answered (a new install never shows it). Staff only. */
+  reviews_mode_noted?: boolean;
 }
+
+/** How a new review goes out (Adminium's three modes). */
+export type ReviewsPublish = "check" | "hold" | "open";
 
 export interface OpeningHours {
   id: Id;
@@ -291,6 +305,9 @@ export interface Appointment {
   review_ask?: number | null;
   /** When the visit's review was taken. */
   reviewed_at?: Instant | null;
+  /** The patient's own "You may show my review", and the name it shows ("A patient" unless they chose theirs). */
+  may_show_review?: boolean;
+  review_name?: "patient" | "name";
 }
 
 /**

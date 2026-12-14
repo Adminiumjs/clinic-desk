@@ -287,6 +287,7 @@
               "zh-CN": "诊所名称",
               "zh-TW": "診所名稱"
             },
+            "nullable": true,
             "semantic": "name"
           },
           {
@@ -302,7 +303,8 @@
               "ar-EG": "الأحرف على الأيقونة",
               "zh-CN": "图标字母",
               "zh-TW": "圖示字母"
-            }
+            },
+            "nullable": true
           },
           {
             "ref": "address",
@@ -318,6 +320,7 @@
               "zh-CN": "地址",
               "zh-TW": "地址"
             },
+            "nullable": true,
             "rules": {
               "personal": false
             }
@@ -336,6 +339,7 @@
               "zh-CN": "前台电话",
               "zh-TW": "櫃台電話"
             },
+            "nullable": true,
             "rules": {
               "personal": false,
               "validation": {
@@ -1083,6 +1087,170 @@
               "validation": {
                 "format": "url"
               }
+            }
+          },
+          {
+            "ref": "reviews_publish",
+            "type": "enum",
+            "enum": [
+              "check",
+              "hold",
+              "open"
+            ],
+            "label": {
+              "en-US": "How new reviews go out",
+              "de-DE": "Wie neue Bewertungen erscheinen",
+              "fr-FR": "Comment les nouveaux avis sont publiés",
+              "da-DK": "Sådan kommer nye anmeldelser ud",
+              "cs-CZ": "Jak se zveřejňují nové recenze",
+              "ar-EG": "كيف تُنشر التقييمات الجديدة",
+              "zh-CN": "新评价如何发布",
+              "zh-TW": "新評價如何發布"
+            },
+            "default": "check",
+            "rules": {
+              "enumLabels": {
+                "labels": {
+                  "check": {
+                    "en-US": "Check each first",
+                    "de-DE": "Jede zuerst prüfen",
+                    "fr-FR": "Vérifier chacun d'abord",
+                    "da-DK": "Tjek hver først",
+                    "cs-CZ": "Nejdřív zkontrolovat každou",
+                    "ar-EG": "مراجعة كل تقييم أولًا",
+                    "zh-CN": "每条先审核",
+                    "zh-TW": "每則先審核"
+                  },
+                  "hold": {
+                    "en-US": "Publish at once, hold flagged ones",
+                    "de-DE": "Sofort veröffentlichen, markierte zurückhalten",
+                    "fr-FR": "Publier tout de suite, retenir ceux qui sont signalés",
+                    "da-DK": "Offentliggør med det samme, hold markerede tilbage",
+                    "cs-CZ": "Zveřejnit hned, označené zadržet",
+                    "ar-EG": "النشر فورًا مع حجز المُعلَّم منها",
+                    "zh-CN": "立即发布，标记的先暂缓",
+                    "zh-TW": "立即發布，標記的先暫緩"
+                  },
+                  "open": {
+                    "en-US": "Publish at once, no filter",
+                    "de-DE": "Sofort veröffentlichen, ohne Filter",
+                    "fr-FR": "Publier tout de suite, sans filtre",
+                    "da-DK": "Offentliggør med det samme, uden filter",
+                    "cs-CZ": "Zveřejnit hned, bez filtru",
+                    "ar-EG": "النشر فورًا دون مرشح",
+                    "zh-CN": "立即发布，不过滤",
+                    "zh-TW": "立即發布，不過濾"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "ref": "reviews_public",
+            "type": "bool",
+            "default": false,
+            "label": {
+              "en-US": "Show reviews on our site",
+              "de-DE": "Bewertungen auf unserer Website zeigen",
+              "fr-FR": "Afficher les avis sur notre site",
+              "da-DK": "Vis anmeldelser på vores side",
+              "cs-CZ": "Ukazovat recenze na našem webu",
+              "ar-EG": "عرض التقييمات على موقعنا",
+              "zh-CN": "在我们的网站上展示评价",
+              "zh-TW": "在我們的網站上展示評價"
+            }
+          },
+          {
+            "ref": "reviews_warning_ok",
+            "type": "bool",
+            "default": false,
+            "label": {
+              "en-US": "Read the warning about showing patients' reviews",
+              "de-DE": "Hinweis zum Zeigen von Patientenbewertungen gelesen",
+              "fr-FR": "Avertissement sur l'affichage des avis de patients lu",
+              "da-DK": "Har læst advarslen om at vise patienters anmeldelser",
+              "cs-CZ": "Přečteno upozornění k zobrazování recenzí pacientů",
+              "ar-EG": "قُرئ التحذير الخاص بعرض تقييمات المرضى",
+              "zh-CN": "已阅读关于展示患者评价的提醒",
+              "zh-TW": "已閱讀關於展示病人評價的提醒"
+            }
+          },
+          {
+            "ref": "reviews_warned_at",
+            "type": "timestamptz",
+            "label": {
+              "en-US": "Warning read",
+              "de-DE": "Hinweis gelesen am",
+              "fr-FR": "Avertissement lu le",
+              "da-DK": "Advarsel læst",
+              "cs-CZ": "Upozornění přečteno",
+              "ar-EG": "وقت قراءة التحذير",
+              "zh-CN": "阅读提醒时间",
+              "zh-TW": "閱讀提醒時間"
+            },
+            "nullable": true,
+            "rules": {
+              "personal": false,
+              "stamp": {
+                "set": "now",
+                "on": {
+                  "column": "reviews_warning_ok",
+                  "values": [
+                    true
+                  ]
+                },
+                "strict": true
+              },
+              "requiredWhen": {
+                "column": "reviews_public",
+                "in": [
+                  true
+                ]
+              }
+            }
+          },
+          {
+            "ref": "reviews_warned_by",
+            "type": "text",
+            "maxLength": 120,
+            "label": {
+              "en-US": "Warning read by",
+              "de-DE": "Hinweis gelesen von",
+              "fr-FR": "Avertissement lu par",
+              "da-DK": "Advarsel læst af",
+              "cs-CZ": "Upozornění přečetl/a",
+              "ar-EG": "قرأ التحذير",
+              "zh-CN": "阅读提醒的人",
+              "zh-TW": "閱讀提醒的人"
+            },
+            "nullable": true,
+            "rules": {
+              "personal": false,
+              "stamp": {
+                "set": "user-name",
+                "on": {
+                  "column": "reviews_warning_ok",
+                  "values": [
+                    true
+                  ]
+                },
+                "strict": true
+              }
+            }
+          },
+          {
+            "ref": "reviews_mode_noted",
+            "type": "bool",
+            "default": false,
+            "label": {
+              "en-US": "Seen the note on how reviews go out",
+              "de-DE": "Hinweis zum Erscheinen von Bewertungen gesehen",
+              "fr-FR": "Note sur la publication des avis vue",
+              "da-DK": "Har set noten om, hvordan anmeldelser kommer ud",
+              "cs-CZ": "Poznámka o zveřejňování recenzí zobrazena",
+              "ar-EG": "شوهدت الملاحظة الخاصة بنشر التقييمات",
+              "zh-CN": "已看过评价发布方式的提示",
+              "zh-TW": "已看過評價發布方式的提示"
             }
           }
         ]
@@ -3216,7 +3384,28 @@
           "shownName": {
             "full": "name"
           },
-          "stamp": "reviewed_at"
+          "stamp": "reviewed_at",
+          "publish": {
+            "mode": {
+              "table": "settings",
+              "column": "reviews_publish"
+            },
+            "site": {
+              "table": "settings",
+              "column": "reviews_public"
+            },
+            "mayPublish": [
+              "may_show_review"
+            ],
+            "showAs": {
+              "path": [
+                "review_name"
+              ],
+              "name": [
+                "name"
+              ]
+            }
+          }
         },
         "columns": [
           {
@@ -4403,6 +4592,66 @@
             "nullable": true,
             "rules": {
               "personal": false
+            }
+          },
+          {
+            "ref": "may_show_review",
+            "type": "bool",
+            "default": false,
+            "label": {
+              "en-US": "Patient: you may show my review",
+              "de-DE": "Person: Sie dürfen meine Bewertung zeigen",
+              "fr-FR": "Patient : vous pouvez afficher mon avis",
+              "da-DK": "Patient: I må vise min anmeldelse",
+              "cs-CZ": "Pacient: moji recenzi smíte zobrazit",
+              "ar-EG": "المريض: يمكنكم عرض تقييمي",
+              "zh-CN": "患者：你们可以展示我的评价",
+              "zh-TW": "病人：你們可以展示我的評價"
+            }
+          },
+          {
+            "ref": "review_name",
+            "type": "enum",
+            "enum": [
+              "patient",
+              "name"
+            ],
+            "label": {
+              "en-US": "Review shown as",
+              "de-DE": "Bewertung gezeigt als",
+              "fr-FR": "Avis affiché sous le nom",
+              "da-DK": "Anmeldelse vist som",
+              "cs-CZ": "Recenze zobrazena jako",
+              "ar-EG": "يظهر التقييم باسم",
+              "zh-CN": "评价展示名称",
+              "zh-TW": "評價展示名稱"
+            },
+            "default": "patient",
+            "rules": {
+              "enumLabels": {
+                "labels": {
+                  "patient": {
+                    "en-US": "A patient",
+                    "de-DE": "Patientin oder Patient",
+                    "fr-FR": "Un patient",
+                    "da-DK": "En patient",
+                    "cs-CZ": "Pacient",
+                    "ar-EG": "مريض",
+                    "zh-CN": "一位患者",
+                    "zh-TW": "一位病患"
+                  },
+                  "name": {
+                    "en-US": "Their first name and initial",
+                    "de-DE": "Vorname und Initiale",
+                    "fr-FR": "Prénom et initiale",
+                    "da-DK": "Fornavn og forbogstav",
+                    "cs-CZ": "Křestní jméno a iniciála",
+                    "ar-EG": "الاسم الأول والحرف الأول",
+                    "zh-CN": "名字和姓氏首字母",
+                    "zh-TW": "名字和姓氏首字母"
+                  }
+                }
+              }
             }
           }
         ]
@@ -10080,7 +10329,9 @@
         "auto_refund",
         "texts_on",
         "reviews_on",
-        "review_link"
+        "review_link",
+        "reviews_public",
+        "reviews_publish"
       ]
     },
     {
@@ -17504,6 +17755,18 @@
       "phone": "phone"
     }
   },
+  "seeds": [
+    {
+      "table": "settings",
+      "rows": [
+        {
+          "reviews_on": true,
+          "reviews_publish": "hold",
+          "reviews_mode_noted": true
+        }
+      ]
+    }
+  ],
   "sampleData": {
     "file": "seeds/clinic.sample.json",
     "addOns": {

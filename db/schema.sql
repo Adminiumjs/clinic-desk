@@ -27,10 +27,10 @@ DROP TABLE IF EXISTS clinic_settings CASCADE;
 
 CREATE TABLE clinic_settings (
   id SERIAL PRIMARY KEY,
-  practice_name VARCHAR(80) NOT NULL,
-  mark VARCHAR(2) NOT NULL,
-  address VARCHAR(200) NOT NULL,
-  phone VARCHAR(32) NOT NULL,
+  practice_name VARCHAR(80),
+  mark VARCHAR(2),
+  address VARCHAR(200),
+  phone VARCHAR(32),
   email VARCHAR(254),
   intro VARCHAR(300),
   directions VARCHAR(500),
@@ -65,7 +65,13 @@ CREATE TABLE clinic_settings (
   texts_on BOOLEAN NOT NULL DEFAULT FALSE,
   text_name VARCHAR(40),
   reviews_on BOOLEAN NOT NULL DEFAULT FALSE,
-  review_link VARCHAR(400)
+  review_link VARCHAR(400),
+  reviews_publish TEXT NOT NULL DEFAULT 'check' CHECK (reviews_publish IN ('check', 'hold', 'open')),
+  reviews_public BOOLEAN NOT NULL DEFAULT FALSE,
+  reviews_warning_ok BOOLEAN NOT NULL DEFAULT FALSE,
+  reviews_warned_at TIMESTAMPTZ,
+  reviews_warned_by VARCHAR(120),
+  reviews_mode_noted BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE TABLE clinic_opening_hours (
@@ -226,7 +232,9 @@ CREATE TABLE clinic_appointments (
   told_reviews BOOLEAN NOT NULL DEFAULT FALSE,
   no_review_request BOOLEAN NOT NULL DEFAULT FALSE,
   review_ask INTEGER,
-  reviewed_at TIMESTAMPTZ
+  reviewed_at TIMESTAMPTZ,
+  may_show_review BOOLEAN NOT NULL DEFAULT FALSE,
+  review_name TEXT NOT NULL DEFAULT 'patient' CHECK (review_name IN ('patient', 'name'))
 );
 
 CREATE TABLE clinic_appointment_supplies (
