@@ -455,6 +455,32 @@ const STATES: State[] = [
     at: "main fieldset",
     more: [DARK, PHONE_AR],
   },
+  // Hide pressed before a reason is chosen: nothing is picked for the desk, and it says to choose one.
+  {
+    id: "reviews-hide-unpicked",
+    persona: "clinic",
+    view: "reviews",
+    drive: async (page) => {
+      const card = page.locator('main [data-part="review"]').first();
+      await card.getByRole("button", { name: await say(page, "krv.hide"), exact: true }).click();
+      await card.locator("fieldset").getByRole("button", { name: await say(page, "krv.hide"), exact: true }).click();
+    },
+    proof: 'main fieldset [role="alert"]',
+    at: "main fieldset",
+    more: [PHONE_AR],
+  },
+  // Delete, for the server's Admin: Forms' reasons, "This can't be undone", and the button that does it.
+  {
+    id: "reviews-delete",
+    persona: "clinic",
+    view: "reviews",
+    drive: async (page) => {
+      await page.locator('main [data-part="review"]').first().getByRole("button", { name: await say(page, "krv.st.delete.open"), exact: true }).click();
+    },
+    proof: 'main [data-part="review"] [role="group"]',
+    at: 'main [data-part="review"]',
+    more: [DARK, PHONE_AR],
+  },
   // And the line and the box right above the booking button while the practice asks; the desk's read-out and its
   // tick on "Book a visit"; and the switch in Desk settings.
   { id: "details-reviews", view: "find", drive: (page) => asking(page).then(() => found(page)), proof: '[data-part="review-notice"]', at: '[data-part="review-notice"]', more: [DARK, PHONE, PHONE_AR] },
