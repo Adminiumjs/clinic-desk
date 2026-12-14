@@ -388,16 +388,17 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} practice to ${TO}${w
           expect(added.added).toBe(2);
           const visit = await book(patientOf.reminded);
           expect(await mailFor("confirmation", visit, stopped.reminded)).toEqual({ status: "sent", subject: expect.stringContaining("booked in") });
-        }, 300_000);
-
-        it.skipIf(!run.inventory)("installs Inventory beside the practice, with its own sample, and writes nothing into the practice's rows", async () => {
-          // Once nothing is moving: the outbox's minute pass sends the reminder of the visit booked just before (due
-          // already, 48 hours ahead of a visit tomorrow), up to a minute later.
+          // Its reminder is due already (48 hours ahead of a visit tomorrow): the outbox's minute pass handles it up to a
+          // minute later. Waited for here, so no later test reads the database while it moves.
           await until(
-            async () => ((await rows("messages")).some((m) => m["kind"] === "reminder" && m["to_address"] === stopped.reminded && m["status"] !== "queued") ? true : undefined),
+            async () => ((await rows("messages")).some((m) => Number(m["appointment_id"]) === Number(visit.id) && m["kind"] === "reminder" && m["status"] !== "queued") ? true : undefined),
             "the reminder of the visit booked just before",
             150_000,
           );
+        }, 300_000);
+
+        it.skipIf(!run.inventory)("installs Inventory beside the practice, with its own sample, and writes nothing into the practice's rows", async () => {
+          // Once nothing is moving (the reminder above is done with).
           const rawUnder = await until(
             async () => {
               const a = await raw();
