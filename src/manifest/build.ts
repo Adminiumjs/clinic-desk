@@ -35,8 +35,10 @@ import { TEXT_REPLIES, textTemplates } from "./texts.ts";
  * on a visit with a fee, and the booking form says where the privacy notice is.
  * 0.3.8 changes no table: the app's words are in `translations/`, where the
  * server lets people change them, and its screens offer the server's languages.
+ * 0.3.9 adds columns: a seen visit's patient asked for a review by e-mail, with
+ * one reminder, the reviews kept by Forms & surveys and private to the team.
  */
-export const VERSION = "0.3.8";
+export const VERSION = "0.3.9";
 
 /**
  * The Adminium release that first reads everything below: booking, the

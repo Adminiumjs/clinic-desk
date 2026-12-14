@@ -335,6 +335,42 @@ The scripts in `scripts/words/` are generic: `config.mjs` says where this
 app's words were kept before the folder and which source files are the
 patients' pages' and which the desk's.
 
+## Updating to 0.3.9
+
+0.3.9 needs **Adminium 0.3.99 or later**, as 0.3.8 did. It updates a 0.3.8
+practice in place: it adds columns and keeps every row. The update is checked
+against a released 0.3.8 practice with its data on SQLite, Postgres and MySQL.
+
+- **Review requests.** The practice can now ask a patient how their visit
+  went, by e-mail: at 10:00 the morning after a visit is marked seen, one
+  e-mail with stars to tap and a "Write a review" button, and one reminder
+  four days later if no review came. A visit taken back from seen is not
+  asked about; one booked at the desk is asked about only when the desk read
+  the line out and ticked "I read this out to them" as it booked. A patient
+  says no with the box above the booking button, the link in the e-mail, or by
+  writing to the practice.
+- **Asking starts off,** after an update and on a new install alike. A manager
+  turns it on in **Desk settings › Review requests**, once Forms & surveys is
+  connected and the practice has an e-mail address. A visit booked before the
+  update is never asked about.
+- **Forms & surveys keeps the reviews.** It is a suggested add-on (1.0.34 or
+  later), ticked when you install or update. The desk's new **Reviews** screen
+  reads them: hide one with its reason, or in one step when the patient asks
+  you to take it down, and keep a team note with it. A hidden review stays
+  hidden.
+- **Nothing is published.** Reviews stay with your team: no patient page shows
+  a review or a rating, and the review page and the e-mail tell the patient so.
+- **Allow the update in the dashboard.** It asks two things of someone who may
+  manage the app, and is refused until both are allowed: the Clinic reception
+  and Clinic manager roles read Forms & surveys' reviews (wider role tables), and
+  the patients' pages read whether the practice asks and its review-site link,
+  and send the booking's "no" box (wider public columns: `reviews_on`,
+  `review_link`, `no_review_request`).
+- **Your privacy notice.** The sample notice gains a "Review requests" part;
+  add the same to your own: patients may be e-mailed after a visit (your
+  legitimate interest), and only your team reads a review. This is product
+  guidance, not legal advice.
+
 ## Updating to 0.3.8
 
 0.3.8 needs **Adminium 0.3.99 or later** (0.3.7 needed 0.3.93): update Adminium
