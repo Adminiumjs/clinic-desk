@@ -16092,23 +16092,23 @@
               "data": {
                 "links": [
                   {
-                    "label": "★ 1/5",
+                    "label": "★ ١/٥",
                     "url": "{{reviewLink}}&star=1"
                   },
                   {
-                    "label": "★★ 2/5",
+                    "label": "★★ ٢/٥",
                     "url": "{{reviewLink}}&star=2"
                   },
                   {
-                    "label": "★★★ 3/5",
+                    "label": "★★★ ٣/٥",
                     "url": "{{reviewLink}}&star=3"
                   },
                   {
-                    "label": "★★★★ 4/5",
+                    "label": "★★★★ ٤/٥",
                     "url": "{{reviewLink}}&star=4"
                   },
                   {
-                    "label": "★★★★★ 5/5",
+                    "label": "★★★★★ ٥/٥",
                     "url": "{{reviewLink}}&star=5"
                   }
                 ]
@@ -16954,23 +16954,23 @@
               "data": {
                 "links": [
                   {
-                    "label": "★ 1/5",
+                    "label": "★ ١/٥",
                     "url": "{{reviewLink}}&star=1"
                   },
                   {
-                    "label": "★★ 2/5",
+                    "label": "★★ ٢/٥",
                     "url": "{{reviewLink}}&star=2"
                   },
                   {
-                    "label": "★★★ 3/5",
+                    "label": "★★★ ٣/٥",
                     "url": "{{reviewLink}}&star=3"
                   },
                   {
-                    "label": "★★★★ 4/5",
+                    "label": "★★★★ ٤/٥",
                     "url": "{{reviewLink}}&star=4"
                   },
                   {
-                    "label": "★★★★★ 5/5",
+                    "label": "★★★★★ ٥/٥",
                     "url": "{{reviewLink}}&star=5"
                   }
                 ]

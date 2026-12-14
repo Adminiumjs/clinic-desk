@@ -431,15 +431,17 @@ function receipt(w: ReceiptWords): Content {
  * sends it: mail scanners follow links), the button, who reads a review (only the practice), and the way to say no:
  * Adminium's stop link where it could make one, else the practice's address. Nothing about the care itself.
  */
-function review(w: ReviewWords, kind: "reviewRequest" | "reviewReminder"): Content {
+function review(w: ReviewWords, kind: "reviewRequest" | "reviewReminder", tag: Tag): Content {
   const request = kind === "reviewRequest";
+  // "★★ 2/5", counted in the language's own digits (Arabic-Indic in ar-EG): no word, so no plural to get wrong.
+  const digit = (n: number) => new Intl.NumberFormat(tag).format(n);
   return {
     subject: request ? w.subject : w.reminderSubject,
     preheader: request ? w.preheader : w.reminderPreheader,
     blocks: [
       heading(w.heading),
       para("body", request ? w.intro : w.again),
-      { block: "email.social", id: "stars", data: { links: [1, 2, 3, 4, 5].map((n) => ({ label: `${"★".repeat(n)} ${String(n)}/5`, url: `{{reviewLink}}&star=${String(n)}` })) } },
+      { block: "email.social", id: "stars", data: { links: [1, 2, 3, 4, 5].map((n) => ({ label: `${"★".repeat(n)} ${digit(n)}/${digit(5)}`, url: `{{reviewLink}}&star=${String(n)}` })) } },
       para("hint", w.starsHint),
       button("write", w.button, "{{reviewLink}}"),
       para("private", w.private),
@@ -463,8 +465,8 @@ const LAYOUTS: Record<Mail, (w: EmailWords, tag: Tag) => Content> = {
   receipt: (w) => receipt(w.receipt),
   paidAhead,
   balance: (w) => balance(w.balance),
-  reviewRequest: (w) => review(w.review, "reviewRequest"),
-  reviewReminder: (w) => review(w.review, "reviewReminder"),
+  reviewRequest: (w, tag) => review(w.review, "reviewRequest", tag),
+  reviewReminder: (w, tag) => review(w.review, "reviewReminder", tag),
 };
 /** The template key each email is kept under. */
 const KEYS: Record<Mail, string> = {
