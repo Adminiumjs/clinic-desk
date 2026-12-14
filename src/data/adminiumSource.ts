@@ -11,6 +11,7 @@
  * rule that judges the booking when it is saved, so a time the desk shows as
  * free is a time the save takes.
  */
+import { deleteReview, readHolds } from "../reviews-module/index.ts";
 import { mayOpenStudioSkins, patientsBase, readSkinPackage } from "./skinPackage.ts";
 import { SessionPortError, type SessionTransport } from "./sessionSource.ts";
 import type { ListCondition } from "./snapshotPort.ts";
@@ -72,7 +73,6 @@ export function sessionDeskReads(
 ): DeskReads {
   const port = transport.port;
   const reviewsRoute = async (rest: string) => `/api/v1/data/${encodeURIComponent(await transport.connection())}/${encodeURIComponent(reviewsTable)}${rest}`;
-
   /** Every row a condition matches, page by page, up to `limit`. */
   async function all<R extends TableRef>(ref: R, where?: ListCondition, order?: string, limit = MOST): Promise<Tables[R][]> {
     if (!readable(ref)) return [];
@@ -307,6 +307,23 @@ export function sessionDeskReads(
     async setReview(id, values) {
       const got = await transport.mutate<{ data: Record<string, unknown> }>(await reviewsRoute(`/${encodeURIComponent(String(id))}`), "PATCH", { values });
       return reviewOf(got.data);
+    },
+
+    // Adminium's own review routes beside the table: why each waits, and Delete.
+    reviewHolds: async (ids) => readHolds((path) => transport.get(path), await transport.connection(), reviewsTable, ids),
+
+    async deleteReview(id, reason) {
+      await deleteReview((path, body) => transport.mutate(path, "POST", body), await transport.connection(), reviewsTable, id, reason);
+    },
+
+    async mayDeleteReviews() {
+      try {
+        const boot = await transport.get<{ data?: { systemActions?: unknown } }>("/api/v1/bootstrap");
+        const actions = boot.data?.systemActions;
+        return Array.isArray(actions) && actions.includes("reviews.delete");
+      } catch {
+        return false;
+      }
     },
 
     async legalNeeds() {

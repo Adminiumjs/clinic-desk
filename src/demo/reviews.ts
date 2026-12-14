@@ -1,8 +1,9 @@
 /**
- * The demo practice's reviews, as Forms & surveys would keep them for its install (plan 91, step 1): a few patients'
- * words about their visits, written for the demo (each a sample's, never a real person's, and none about anyone's
- * care), waiting for the team but for one hidden. Step 1 keeps every review private: the desk's Reviews screen reads
- * them; no patients' page does.
+ * The demo practice's reviews, as Forms & surveys would keep them for its install: a few patients' words
+ * about their visits, written for the demo (each a sample's, never a real person's, and none about anyone's care),
+ * waiting for the team but for one hidden. Every review stays private (no patient can yet say theirs may be shown):
+ * the desk's Reviews screen reads them, with why each waits as Adminium's filter found it; no patients' page does.
+ * The demo's desk may delete one, as the install's Admin would.
  *
  * Only the demo's world carries them: the sample an install adds has no review (Adminium's sample is the practice's own
  * data, and a review is a patient's). The demo sends no review e-mail, so one link stands for the e-mail's:
@@ -13,7 +14,7 @@
  */
 import { PortError, type Review, type ReviewChange } from "../data/ports.ts";
 import type { Appointment } from "../data/types.ts";
-import type { RvOpen, RvPage, RvSent, RvSource, RvTotals } from "../reviews-module/index.ts";
+import type { RvHold, RvHoldCode, RvOpen, RvPage, RvSent, RvSource, RvTaken, RvTotals } from "../reviews-module/index.ts";
 import type { DemoDb } from "./db.ts";
 
 /** The demo's stand-in for a review e-mail's link: this, then a seen visit's reference (or `latest`). */
@@ -22,8 +23,9 @@ export const DEMO_REVIEW_LINK = "rowan-health-demo-review-link-for-visit-";
 const DAY = 24 * 60 * 60_000;
 
 /** The demo's reviews: stars, title, words, the name shown, days before the demo's morning, and how each stands. */
-const SAMPLE: { stars: number; title: string | null; body: string | null; name: string; days: number; state: Review["state"]; reply?: string; reason?: Review["hide_reason"] }[] = [
+const SAMPLE: { stars: number; title: string | null; body: string | null; name: string; days: number; state: Review["state"]; reply?: string; reason?: Review["hide_reason"]; found?: RvHoldCode[] }[] = [
   { stars: 5, title: "Seen on time", body: "Booked online the evening before and was called in a few minutes after I arrived. The desk was friendly.", name: "Maya L.", days: 1, state: "waiting" },
+  { stars: 4, title: null, body: "Quick and kind. Text me on 07700 900461 if a sooner time comes up next month.", name: "Nadia K.", days: 2, state: "waiting", found: ["phone"] },
   { stars: 4, title: "Easy to find", body: "The directions were spot on. The waiting room was busy, but nobody rushed me.", name: "Owen P.", days: 3, state: "waiting", reply: "Thank you, Owen. We're glad the directions helped." },
   { stars: 5, title: null, body: "Clear about the fee before I booked, and the receipt came the same day.", name: "Priya S.", days: 4, state: "waiting" },
   { stars: 3, title: "Hard to park", body: "It took a while to find a space on the street. Inside, everything ran smoothly.", name: "Leo M.", days: 6, state: "waiting" },
@@ -47,6 +49,8 @@ const answer = <T,>(run: () => T): Promise<T> => {
 export class DemoReviews {
   private readonly db: DemoDb;
   private readonly rows: Review[];
+  /** Why each waits, as Adminium keeps it: every one private, since no patient could say it may be shown. */
+  private readonly holds = new Map<string, RvHold>();
   private nextId: number;
   private source$: RvSource | null = null;
 
@@ -65,9 +69,24 @@ export class DemoReviews {
       hide_reason: r.reason ?? null,
       reply: r.reply ?? null,
       replied_at: r.reply === undefined ? null : new Date(now - r.days * DAY + 3 * 60 * 60_000).toISOString(),
-      submitted_at: new Date(now - r.days * DAY - 2 * 60 * 60_000).toISOString(),
+      // Each at its own time of day, as patients write them.
+      submitted_at: new Date(now - r.days * DAY - (2 * 60 + ((i * 47) % 240)) * 60_000).toISOString(),
     }));
+    SAMPLE.forEach((r, i) => this.holds.set(String(i + 1), { id: String(i + 1), reasons: r.found ?? [], private: "not-allowed", mode: "hold", held: false }));
     this.nextId = this.rows.length + 1;
+  }
+
+  holdsOf(ids: readonly string[]): Map<string, RvHold> {
+    return new Map(ids.map(String).flatMap((id) => (this.holds.has(id) ? [[id, { ...this.holds.get(id)! }] as const] : [])));
+  }
+
+  /** Gone for good, with a reason from Forms' list (the demo keeps no audit of it). */
+  remove(id: string, reason: string): void {
+    const at = this.rows.findIndex((r) => r.id === String(id));
+    if (at < 0) throw new PortError("NOT_FOUND", "No such review.");
+    if (!["abusive", "names-someone", "not-about-us", "looks-fake", "author-asked"].includes(reason)) throw new PortError("VALIDATION_FAILED", "Choose why it goes.");
+    this.rows.splice(at, 1);
+    this.holds.delete(String(id));
   }
 
   /** Every review, newest first (the desk's screen). */
@@ -78,7 +97,7 @@ export class DemoReviews {
   change(id: string, values: ReviewChange): Review {
     const row = this.rows.find((r) => r.id === String(id));
     if (row === undefined) throw new PortError("NOT_FOUND", "No such review.");
-    // As the desk's grant holds it: never published in step 1, and hidden only with a reason.
+    // As the desk's grant holds it: never published (no patient can yet say theirs may be), and hidden only with a reason.
     if ((values.state as string | undefined) === "published") throw new PortError("COLUMN_FORBIDDEN", "Your role may not set state to \"published\" on this table.");
     // As Forms & surveys moves a review: a hidden one goes on only by being published.
     const to = values.state as string | undefined;
@@ -88,7 +107,7 @@ export class DemoReviews {
     return { ...row };
   }
 
-  /** None is published in step 1: the patients' pages read nothing. */
+  /** None is published: the patients' pages read nothing. */
   source(): RvSource {
     const none: RvPage = { list: [], count: { rows: 0, atLeast: false }, next: null };
     this.source$ ??= {
@@ -118,8 +137,8 @@ export class DemoReviews {
     });
   }
 
-  send(token: string, review: RvSent): Promise<void> {
-    return answer(() => {
+  send(token: string, review: RvSent): Promise<RvTaken> {
+    return answer((): RvTaken => {
       const visit = this.visitOf(token);
       if (visit.reviewed_at !== null && visit.reviewed_at !== undefined) throw new PortError("PUBLIC_UNIQUE", "Already reviewed.");
       const at = new Date(this.db.now()).toISOString();
@@ -138,9 +157,12 @@ export class DemoReviews {
         replied_at: null,
         submitted_at: at,
       });
+      // Kept private: its patient could not say it may be shown. Adminium answers "waiting", never why.
+      this.holds.set(String(this.nextId - 1), { id: String(this.nextId - 1), reasons: [], private: "not-allowed", mode: "hold", held: false });
       // Adminium stamps the visit as reviewed: a visit is reviewed once.
       const row = this.db.rows.appointments.find((a) => a.id === visit.id);
       if (row !== undefined) row.reviewed_at = at;
+      return { state: "waiting" };
     });
   }
 }

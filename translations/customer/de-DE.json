@@ -382,7 +382,7 @@
   "rv.form.titleLabel": "Titel (optional)",
   "rv.form.body": "Ihre Bewertung in Worten (optional)",
   "rv.form.errAddress": "Bitte nehmen Sie die Web- oder E-Mail-Adresse heraus. Bewertungen sind nur Worte.",
-  "rv.form.shownAs": "Gesendet als",
+  "rv.form.sentAs": "Gesendet als",
   "rv.form.promisePrivate": "Nur unser Team liest das. Es erscheint nicht auf unserer Website.",
   "rv.form.promiseChecked": "Wir lesen jede Bewertung zuerst. Erscheint sie auf unserer Website, steht sie dort als „{name}“.",
   "rv.form.send": "Bewertung senden",
@@ -398,5 +398,12 @@
   "rv.page.title": "Bewertungen unserer Patientinnen und Patienten",
   "reviews.line": "Nach Ihrem Besuch bitten wir Sie per E-Mail um eine Bewertung, mit einer Erinnerung. Sie können jederzeit ohne Kosten widersprechen: über den Link in dieser E-Mail oder mit einer Nachricht an {email}.",
   "reviews.lineNoEmail": "Nach Ihrem Besuch bitten wir Sie per E-Mail um eine Bewertung, mit einer Erinnerung. Sie können jederzeit ohne Kosten widersprechen: über den Link in dieser E-Mail oder mit einem Anruf an der Anmeldung unter {phone}.",
-  "reviews.box.label": "Senden Sie mir nach meinem Besuch keine Bewertungsanfrage"
+  "reviews.box.label": "Senden Sie mir nach meinem Besuch keine Bewertungsanfrage",
+  "rv.form.promiseNow": "Sie erscheint jetzt auf unserer Website, als „{name}“.",
+  "rv.form.mayShow": "Sie dürfen meine Bewertung auf der Website von {business} zeigen",
+  "rv.form.notTicked": "Nicht angekreuzt: Nur unser Team liest sie.",
+  "rv.form.nameLegend": "Zeigen mit",
+  "rv.thanks.published": "Sie steht jetzt auf unserer Website.",
+  "rv.thanks.waiting": "Wir sehen sie uns an, bevor sie erscheint.",
+  "reviews.lineLinkOnly": "Nach Ihrem Besuch bitten wir Sie per E-Mail um eine Bewertung, mit einer Erinnerung. Sie können jederzeit ohne Kosten widersprechen: über den Link in dieser E-Mail."
 }

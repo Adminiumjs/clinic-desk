@@ -17,7 +17,7 @@
  * doors only ask it. (The demo answers the same questions with the same rule,
  * written once for the browser in `demo/booking.ts`.)
  */
-import type { RvOpen, RvSent, RvSource } from "../reviews-module/index.ts";
+import type { RvHold, RvOpen, RvSent, RvSource, RvTaken } from "../reviews-module/index.ts";
 import type { SkinPackage } from "./skinPackage.ts";
 import type { LegalTexts } from "./legal.ts";
 import type {
@@ -145,8 +145,8 @@ export interface PatientSearch {
 export type HideReason = "abusive" | "names-someone" | "not-about-us" | "looks-fake" | "author-asked";
 
 /**
- * A review as Forms & surveys keeps it for the practice: its stars, words, the name it would show, how it stands, why it
- * is hidden, the practice's reply, and when it came. Only the desk reads one: step 1 publishes none.
+ * A review as Forms & surveys keeps it for the practice: its stars, words, the name it shows, how it stands, why it is
+ * hidden, the practice's reply, and when it came.
  */
 export interface Review {
   /** Its key as Forms & surveys gives it: the engine's own id, which may be text (never read as a number). */
@@ -164,10 +164,12 @@ export interface Review {
   submitted_at: Instant | null;
 }
 
-/** What the desk changes of a review in step 1: hidden with a reason, put back to waiting, or answered. Never published. */
+/**
+ * What the desk changes of a review: hidden with a reason, or answered; and published, once a patient can say their
+ * review may be shown (until then no role may, and the server refuses it). Forms never moves one back to waiting.
+ */
 export interface ReviewChange {
-  /** Hidden, and so for good: Forms & surveys moves a hidden review on only by publishing it, which step 1 never does. */
-  state?: "hidden";
+  state?: "published" | "hidden";
   hide_reason?: HideReason | null;
   reply?: string | null;
 }
@@ -236,8 +238,14 @@ export interface DeskReads {
    * person reads none: the Reviews screen then says so.
    */
   reviews(): Promise<Review[] | null>;
-  /** One review hidden with its reason, put back to waiting, or answered. */
+  /** One review published, hidden with its reason, or answered. */
   setReview(id: string, values: ReviewChange): Promise<Review>;
+  /** Why each of these reviews waits, as Adminium's filter and the practice's settings left it (codes only). */
+  reviewHolds(ids: readonly string[]): Promise<Map<string, RvHold>>;
+  /** Deletes one review for good, with a reason from Forms' list: the server's Super Admin's and Admin's alone. */
+  deleteReview(id: string, reason: HideReason): Promise<void>;
+  /** Whether this person may delete reviews (the server's Super Admin and Admin). Never throws. */
+  mayDeleteReviews(): Promise<boolean>;
 }
 
 // ── the patients' pages ─────────────────────────────────────────────────────
@@ -482,7 +490,7 @@ export interface PatientsPort {
   /** What a review e-mail's link says before its form shows (Adminium's review-link read); null for a link that is no more. */
   readReviewLink(token: string): Promise<RvOpen | null>;
   /** The review, sent through the link: Forms & surveys keeps it, for the practice's team to read. */
-  sendReviewLink(token: string, review: RvSent): Promise<void>;
+  sendReviewLink(token: string, review: RvSent): Promise<RvTaken>;
   /**
    * The practice's published reviews, through Forms & surveys' doors on this key. Step 1 publishes none and no page
    * reads them; kept for the block and the page built for later (plan 91 Q9).

@@ -382,7 +382,7 @@
   "rv.form.titleLabel": "Titre (facultatif)",
   "rv.form.body": "Votre avis (facultatif)",
   "rv.form.errAddress": "Retirez l'adresse web ou e-mail, s'il vous plaît. Un avis, ce sont des mots.",
-  "rv.form.shownAs": "Envoyé au nom de",
+  "rv.form.sentAs": "Envoyé au nom de",
   "rv.form.promisePrivate": "Seule notre équipe le lira. Il ne sera pas publié sur notre site.",
   "rv.form.promiseChecked": "Nous lisons chaque avis d'abord. S'il paraît sur notre site, ce sera sous le nom « {name} ».",
   "rv.form.send": "Envoyer l'avis",
@@ -398,5 +398,12 @@
   "rv.page.title": "Avis de nos patients",
   "reviews.line": "Après votre visite, nous vous demanderons un avis par e-mail, avec un rappel. Vous pouvez refuser à tout moment, sans frais : avec le lien de cet e-mail ou en écrivant à {email}.",
   "reviews.lineNoEmail": "Après votre visite, nous vous demanderons un avis par e-mail, avec un rappel. Vous pouvez refuser à tout moment, sans frais : avec le lien de cet e-mail ou en appelant l'accueil au {phone}.",
-  "reviews.box.label": "Ne m'envoyez pas de demande d'avis après ma visite"
+  "reviews.box.label": "Ne m'envoyez pas de demande d'avis après ma visite",
+  "rv.form.promiseNow": "Il paraît maintenant sur notre site, sous le nom « {name} ».",
+  "rv.form.mayShow": "Vous pouvez afficher mon avis sur le site de {business}",
+  "rv.form.notTicked": "Non coché : seule notre équipe le lit.",
+  "rv.form.nameLegend": "L'afficher avec",
+  "rv.thanks.published": "Il est maintenant sur notre site.",
+  "rv.thanks.waiting": "Nous le vérifierons avant qu'il paraisse.",
+  "reviews.lineLinkOnly": "Après votre visite, nous vous demanderons un avis par e-mail, avec un rappel. Vous pouvez refuser à tout moment, sans frais : avec le lien de cet e-mail."
 }

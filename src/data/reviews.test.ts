@@ -87,10 +87,11 @@ describe("a review e-mail's link, on the patients' key", () => {
 
   it("reads what the link reviews, and sends the review once, with the page's key", async () => {
     const open = { open: true, reviewedAt: null, shownName: "Maya L.", about: "Routine check", detail: null };
-    const { calls, door: d } = door((url) => (url.endsWith("/take") ? json(200, { data: { ok: true } }) : json(200, { data: open })));
+    const { calls, door: d } = door((url) => (url.endsWith("/take") ? json(200, { data: { reviewedAt: "2026-07-28T10:00:00.000Z", state: "waiting" } }) : json(200, { data: open })));
     const port = await publicPatientsPort(client(true, []), TABLE_OF_REF, d);
     expect(await port.readReviewLink(token)).toEqual(open);
-    await port.sendReviewLink(token, { stars: 4, title: null, body: "On time." });
+    // What Adminium did with it, for the thanks: published or waiting, never why.
+    expect(await port.sendReviewLink(token, { stars: 4, title: null, body: "On time." })).toEqual({ state: "waiting" });
     expect(calls.map((c) => c.url)).toEqual(["https://clinic.example/api/v1/public/review-link", "https://clinic.example/api/v1/public/review-link/take"]);
     expect((calls[0]!.init.headers as Record<string, string>)["authorization"]).toBe("Bearer pk_test_clinic");
     expect(JSON.parse(String(calls[0]!.init.body))).toEqual({ token });
@@ -159,12 +160,26 @@ describe("the demo's reviews", () => {
     const token = `${DEMO_REVIEW_LINK}${seen.ref}`;
     expect(token.length).toBeGreaterThanOrEqual(40);
     expect(await port.readReviewLink(token)).toMatchObject({ open: true, reviewedAt: null });
-    await port.sendReviewLink(token, { stars: 5, title: null, body: "Seen on time." });
+    expect(await port.sendReviewLink(token, { stars: 5, title: null, body: "Seen on time." })).toEqual({ state: "waiting" });
     expect(await port.readReviewLink(token)).toMatchObject({ open: false });
     await expect(port.sendReviewLink(token, { stars: 5, title: null, body: "Again." })).rejects.toBeInstanceOf(PortError);
     expect((await demoDeskReads(db).reviews())![0]).toMatchObject({ body: "Seen on time.", state: "waiting" });
     await expect(port.readReviewLink(`${DEMO_REVIEW_LINK}RH-NONE`)).rejects.toMatchObject({ code: "PUBLIC_REF_NOT_FOUND" });
     expect(demoReviews(db)).toBe(demoReviews(db));
+  });
+
+  it("says why each waits (private, as no patient could say theirs may be shown), and lets the desk delete one with a reason", async () => {
+    const db = world();
+    const desk = demoDeskReads(db);
+    const all = (await desk.reviews())!;
+    const holds = await desk.reviewHolds(all.map((r) => r.id));
+    expect([...holds.values()].every((h) => h.private === "not-allowed")).toBe(true);
+    expect([...holds.values()].some((h) => h.reasons.includes("phone"))).toBe(true);
+    expect(await desk.mayDeleteReviews()).toBe(true);
+    await expect(desk.deleteReview(all[0]!.id, "" as never)).rejects.toMatchObject({ code: "VALIDATION_FAILED" });
+    await desk.deleteReview(all[0]!.id, "looks-fake");
+    expect((await desk.reviews())!.map((r) => r.id)).not.toContain(all[0]!.id);
+    expect((await desk.reviewHolds([all[0]!.id])).size).toBe(0);
   });
 
   it("shows a name as its first word and the last one's initial", () => {

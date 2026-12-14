@@ -382,7 +382,7 @@
   "rv.form.titleLabel": "Nadpis (nepovinné)",
   "rv.form.body": "Vaše recenze (nepovinné)",
   "rv.form.errAddress": "Odstraňte prosím webovou nebo e-mailovou adresu. Recenze jsou jen slova.",
-  "rv.form.shownAs": "Odesláno jako",
+  "rv.form.sentAs": "Odesláno jako",
   "rv.form.promisePrivate": "Přečte si to jen náš tým. Na našem webu se to neobjeví.",
   "rv.form.promiseChecked": "Každou recenzi nejdřív čteme. Pokud se objeví na našem webu, bude pod jménem „{name}“.",
   "rv.form.send": "Odeslat recenzi",
@@ -398,5 +398,12 @@
   "rv.page.title": "Recenze našich pacientů",
   "reviews.line": "Po návštěvě vás e-mailem požádáme o recenzi a jednou to připomeneme. Kdykoli to můžete bez poplatku odmítnout: odkazem v tom e-mailu nebo napsáním na {email}.",
   "reviews.lineNoEmail": "Po návštěvě vás e-mailem požádáme o recenzi a jednou to připomeneme. Kdykoli to můžete bez poplatku odmítnout: odkazem v tom e-mailu nebo zavoláním na recepci na {phone}.",
-  "reviews.box.label": "Neposílejte mi po návštěvě žádost o recenzi"
+  "reviews.box.label": "Neposílejte mi po návštěvě žádost o recenzi",
+  "rv.form.promiseNow": "Hned se objeví na našem webu, pod jménem „{name}“.",
+  "rv.form.mayShow": "Moji recenzi smíte zobrazit na webu {business}",
+  "rv.form.notTicked": "Nezaškrtnuto: přečte si ji jen náš tým.",
+  "rv.form.nameLegend": "Zobrazit se jménem",
+  "rv.thanks.published": "Už je na našem webu.",
+  "rv.thanks.waiting": "Než se objeví, zkontrolujeme ji.",
+  "reviews.lineLinkOnly": "Po návštěvě vás e-mailem požádáme o recenzi a jednou to připomeneme. Kdykoli to můžete bez poplatku odmítnout: odkazem v tom e-mailu."
 }

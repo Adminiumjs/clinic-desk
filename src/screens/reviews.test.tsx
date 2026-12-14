@@ -1,13 +1,15 @@
 /**
- * Review requests on screen (plan 91, step 1), drawn as the page draws them: the line and the box above the booking
- * button, only while the practice asks; a review on the desk, with no Publish, the patient's own take-down in one
- * step and a hidden one's reason; and the switch in Desk settings, which needs Forms connected and the practice's
- * e-mail address first.
+ * Review requests on screen, drawn as the page draws them: the line and the box above the booking button,
+ * only while the practice asks; a review on the desk, with no Publish, the patient's own take-down in one step, a
+ * hidden one's reason, why one waits and Delete for the server's Admin; and the switch in Desk settings, which needs
+ * Forms connected and the practice's e-mail address first; and, once patients can say theirs may be shown, how new
+ * reviews go out and the site switch behind its warning.
  */
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import type { Review } from "../data/ports.ts";
+import type { RvHold } from "../reviews-module/index.ts";
 import type { Settings as Row } from "../data/types.ts";
 import { I18nProvider } from "../i18n/index.tsx";
 import { ToldReviews } from "../sheets/BookVisit.tsx";
@@ -53,6 +55,12 @@ describe("the line and the box above the booking button", () => {
   it("gives the desk's phone where the practice has no address", () => {
     expect(text(draw(<ReviewNotice settings={{ ...SETTINGS, email: null }} checked onChange={() => undefined} />))).toContain("ring the desk on 020 7946 0001.");
   });
+
+  it("points to the e-mail's own link where a new install's row has neither yet", () => {
+    expect(text(draw(<ReviewNotice settings={{ ...SETTINGS, email: null, phone: "" }} checked onChange={() => undefined} />))).toBe(
+      "After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost: use the link in that e-mail. Don't send me a review request after my visit",
+    );
+  });
 });
 
 describe("the line the desk reads out before it ticks", () => {
@@ -67,6 +75,10 @@ describe("the line the desk reads out before it ticks", () => {
 
   it("gives the practice's phone where it keeps no address", () => {
     expect(text(draw(<ToldReviews settings={{ ...SETTINGS, email: " " }} checked onChange={() => undefined} />))).toContain("or ring us on 020 7946 0001.”");
+  });
+
+  it("names only the e-mail's link where the practice keeps neither yet", () => {
+    expect(text(draw(<ToldReviews settings={{ email: null, phone: "" }} checked onChange={() => undefined} />))).toContain("at no cost: use the link in that e-mail.”");
   });
 });
 
@@ -94,8 +106,26 @@ describe("a review on the desk", () => {
     expect(words).not.toContain("take it down");
   });
 
+  it("says why one waits as Adminium found it, and that a review its patient didn't allow stays private", () => {
+    const hold = (over: Partial<RvHold>): RvHold => ({ id: "4", reasons: [], private: null, mode: "hold", held: false, ...over });
+    expect(text(draw(<ReviewCard review={review()} change={async () => true} hold={hold({ private: "not-allowed" })} />))).toContain("The patient didn't say it may be shown: it stays private.");
+    expect(text(draw(<ReviewCard review={review()} change={async () => true} hold={hold({ reasons: ["phone"], private: "not-allowed" })} />))).toContain("Adminium's filter found a phone number.");
+    // Private for good, so never a Publish, even with the pages showing reviews.
+    expect(text(draw(<ReviewCard review={review()} change={async () => true} hold={hold({ private: "not-allowed" })} publishable />))).not.toContain("Publish");
+    expect(text(draw(<ReviewCard review={review()} change={async () => true} hold={hold({ reasons: ["phone"], held: true })} publishable />))).toContain("Publish");
+    // A review Adminium keeps no note of says nothing.
+    expect(text(draw(<ReviewCard review={review()} change={async () => true} />))).not.toMatch(/private|filter found/);
+  });
+
+  it("offers Delete only where the server lets this person delete, and tells the reply's one rule", () => {
+    const remove = async () => true;
+    expect(text(draw(<ReviewCard review={review()} change={async () => true} remove={remove} />))).toContain("Delete");
+    expect(text(draw(<ReviewCard review={review()} change={async () => true} />))).not.toContain("Delete");
+  });
+
   it("files a published one with the ones to read, and offers Forms' five reasons, the patient's own first", () => {
     expect([tabOf(review({ state: "published" })), tabOf(review({ state: "hidden" }))]).toEqual(["waiting", "hidden"]);
+    expect(tabOf(review({ state: "published" }), true)).toBe("published");
     expect(Object.keys(HIDE_REASONS)).toEqual(["author-asked", "abusive", "names-someone", "not-about-us", "looks-fake"]);
   });
 });
@@ -127,5 +157,32 @@ describe("review requests in Desk settings", () => {
   it("can always be turned off, and only a manager changes it", () => {
     expect(switchOf(part({ reviews_on: true, email: null }, true, false))).not.toContain("disabled");
     expect(switchOf(part({ reviews_on: true }, false))).toContain("disabled");
+  });
+
+  it("offers no site switch while no patient can say their review may be shown", () => {
+    expect(text(part({}))).not.toMatch(/Show reviews on our site|How new reviews go out/);
+  });
+});
+
+describe("how reviews go out, once patients can say theirs may be shown", () => {
+  const part = (settings: Partial<Row>) =>
+    draw(<ReviewsPart settings={{ ...SETTINGS, reviews_publish: "check", reviews_public: false, ...settings } as Row} manager connected saving={null} save={async () => undefined} publishing />);
+  const switches = (html: string) => [...html.matchAll(/<button[^>]*role="switch"[^>]*>/g)].map((m) => m[0]);
+
+  it("offers the three ways, and the site switch only once the warning is ticked", () => {
+    const html = part({});
+    const words = text(html);
+    expect(words).toContain("How new reviews go out");
+    for (const way of ["Check each first", "Publish at once, hold flagged ones", "Publish at once, no filter"]) expect(words).toContain(way);
+    expect(words).toContain("In some countries (France, China, and the US under HIPAA) doctors may not ask for or show patient reviews.");
+    expect(words).toContain("I've read this warning");
+    expect(switches(html)[1]).toContain("disabled");
+  });
+
+  it("says who read the warning and when, once the reviews are shown, and can be turned off", () => {
+    const html = part({ reviews_public: true, reviews_warning_ok: true, reviews_warned_at: "2026-07-27T09:00:00.000Z", reviews_warned_by: "Sam Okafor" });
+    expect(text(html)).toContain("Warning read by Sam Okafor");
+    expect(text(html)).not.toContain("I've read this warning");
+    expect(switches(html)[1]).not.toContain("disabled");
   });
 });

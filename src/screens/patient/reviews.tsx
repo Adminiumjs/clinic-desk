@@ -1,19 +1,22 @@
 /**
- * The patients' side of the reviews module (plan 91, step 1): its words, the page a review e-mail's link opens
+ * The patients' side of the reviews module: its words, the page a review e-mail's link opens
  * (`/review#<code>&star=4`), and the line and the box beside the booking button.
  *
  * The module is the same in every app (`../../reviews-module/`); what is the practice's is here: the words (written out
- * key by key, so the word files know where each is shown) and the practice's rule for step 1: every review is private.
- * The review page promises it ("Only our team will read this"), and nothing on the patients' pages shows a review.
- * The block and the full reviews page are built for later (`PracticeReviews`, `ReviewsList`) and routed nowhere: no
- * patient reaches them (plan 91 §3).
+ * key by key, so the word files know where each is shown) and the practice's rule: a review goes on its pages only
+ * with its patient's own "You may show my review" (the module's box, `consent`), as "A patient" unless they chose their
+ * name, and never with the visit type or the clinician. Adminium does not yet take that yes with a review
+ * (`PATIENTS_MAY_SAY_SHOW`), so until it does every review is private: the review page promises it ("Only our team
+ * will read this") and offers no box, and nothing on the patients' pages shows a review. The block and the full
+ * reviews page (`PracticeReviews`, `ReviewsList`) are built for then and routed nowhere.
  */
 import { useCallback, useMemo, type CSSProperties } from "react";
 
 import type { Settings } from "../../data/types.ts";
 import { useI18n } from "../../i18n/index.tsx";
 import type { MessageKey } from "../../i18n/messages/index.ts";
-import { ReviewForm, reviewLinkFromHash, ReviewsBlock, ReviewsPage, type RvKey, type RvSent, type RvWords } from "../../reviews-module/index.ts";
+import { PATIENTS_MAY_SAY_SHOW } from "../../lib/features.ts";
+import { promiseOf, ReviewForm, reviewLinkFromHash, ReviewsBlock, ReviewsPage, type RvKey, type RvSent, type RvWords } from "../../reviews-module/index.ts";
 import "../../reviews-module/reviews.css";
 import { patientsPort, usePatients } from "../../state/patients.ts";
 import { go } from "../../state/ui.ts";
@@ -45,13 +48,19 @@ export const RV_WORDS: Record<RvKey, MessageKey> = {
   "form.titleLabel": "rv.form.titleLabel",
   "form.body": "rv.form.body",
   "form.errAddress": "rv.form.errAddress",
-  "form.shownAs": "rv.form.shownAs",
+  "form.sentAs": "rv.form.sentAs",
   "form.promisePrivate": "rv.form.promisePrivate",
   "form.promiseChecked": "rv.form.promiseChecked",
+  "form.promiseNow": "rv.form.promiseNow",
+  "form.mayShow": "rv.form.mayShow",
+  "form.notTicked": "rv.form.notTicked",
+  "form.nameLegend": "rv.form.nameLegend",
   "form.send": "rv.form.send",
   "form.failed": "rv.form.failed",
   "form.takeDown": "rv.form.takeDown",
   "thanks.title": "rv.thanks.title",
+  "thanks.published": "rv.thanks.published",
+  "thanks.waiting": "rv.thanks.waiting",
   "thanks.elsewhere": "rv.thanks.elsewhere",
   "thanks.back": "rv.thanks.back",
   "already.title": "rv.already.title",
@@ -71,6 +80,8 @@ function usePractice() {
     name: settings?.practice_name ?? "",
     email: settings?.email ?? null,
     elsewhere: settings?.review_link ?? null,
+    shown: settings?.reviews_public === true,
+    mode: settings?.reviews_publish,
   };
 }
 
@@ -80,10 +91,12 @@ const goHome = () => go("find");
 /**
  * `/review#<code>&star=4`: the review e-mail's link. Nothing is saved until the review is sent (mail scanners follow
  * links). The page's `<main>` is the module's own, `#main`, where the skip link goes: the shell draws none around it.
- * Step 1: the private promise, whatever the practice's settings say.
+ * The thanks say what Adminium did with it (published, or waiting), never why. Until a patient can say theirs may be
+ * shown, the private promise, whatever the practice's settings say; then the box and the name choice, and the
+ * settings' promise once ticked.
  */
-export function ReviewLinkScreen() {
-  const { t } = useI18n();
+export function ReviewLinkScreen({ publishing = PATIENTS_MAY_SAY_SHOW }: { publishing?: boolean } = {}) {
+  const { t, locale } = useI18n();
   const words = useRvWords();
   const practice = usePractice();
   const { token, star } = useMemo(() => reviewLinkFromHash(typeof window === "undefined" ? "" : window.location.hash), []);
@@ -91,7 +104,7 @@ export function ReviewLinkScreen() {
   const send = useCallback(
     async (review: RvSent) => {
       if (token === null) throw new Error("no link");
-      await patientsPort().sendReviewLink(token, review);
+      return patientsPort().sendReviewLink(token, review);
     },
     [token],
   );
@@ -100,7 +113,9 @@ export function ReviewLinkScreen() {
       load={load}
       send={send}
       words={words}
-      promise="private"
+      locale={locale}
+      promise={publishing ? promiseOf(practice.shown, practice.mode) : "private"}
+      {...(publishing ? { consent: { business: practice.name } } : {})}
       fallbackName={t("rv.aPatient")}
       contactEmail={practice.email}
       elsewhere={practice.elsewhere}
@@ -116,8 +131,9 @@ export function ReviewLinkScreen() {
 const useSource = () => useMemo(() => patientsPort().reviewSource(), []);
 
 /**
- * BUILT, NOT ROUTED (plan 91 §3, step 1): the practice's reviews as a block, for a page that may show them once the
- * practice may publish (step 2). No screen draws it today.
+ * BUILT, NOT ROUTED: the practice's reviews as a block, for a page that may show them once a patient can say theirs may
+ * be shown. Stars and words only: never the visit type, never the clinician (`about={null}`, no things). No screen
+ * draws it today.
  */
 export function PracticeReviews() {
   const { t, locale } = useI18n();
@@ -131,7 +147,7 @@ export function PracticeReviews() {
   );
 }
 
-/** BUILT, NOT ROUTED (plan 91 §3, step 1): every published review of the practice, for step 2. */
+/** BUILT, NOT ROUTED: every published review of the practice, with no visit-type filter (`things={[]}`), for then. */
 export function ReviewsList() {
   const { t, locale } = useI18n();
   const words = useRvWords();
@@ -152,8 +168,10 @@ export function ReviewsList() {
 export function ReviewNotice({ settings, checked, onChange, style }: { settings: Settings; checked: boolean; onChange: (next: boolean) => void; style?: CSSProperties }) {
   const { t } = useI18n();
   if (settings.reviews_on !== true) return null;
-  const email = settings.email ?? "";
-  const line = email === "" ? t("reviews.lineNoEmail", { phone: settings.phone }) : t("reviews.line", { email });
+  // The practice's address to say no to, else the desk's phone, else (a new install's row, not yet typed) the link.
+  const email = (settings.email ?? "").trim();
+  const phone = (settings.phone ?? "").trim();
+  const line = email !== "" ? t("reviews.line", { email }) : phone !== "" ? t("reviews.lineNoEmail", { phone }) : t("reviews.lineLinkOnly");
   return (
     <div data-part="review-notice" style={{ display: "flex", flexDirection: "column", gap: 8, marginBlockStart: 14, ...style }}>
       <p id="dt-reviews-line" style={{ margin: 0, fontSize: "var(--text-xs)", fontWeight: "var(--weight-semibold)", lineHeight: 1.55, color: "var(--fg-muted)", textWrap: "pretty" }}>

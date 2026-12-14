@@ -31,7 +31,7 @@ import {
   type TextStanding,
 } from "./ports.ts";
 import type { TableRef } from "./types.ts";
-import { reviewsSource, type RvOpen, type RvSent, type RvSource } from "../reviews-module/index.ts";
+import { reviewsSource, takenOf, type RvOpen, type RvSent, type RvSource } from "../reviews-module/index.ts";
 
 /**
  * Forms & surveys' own doors on the patients' key, while it keeps reviews for the app: the practice's published reviews
@@ -453,9 +453,10 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
     // A link that no longer works reads as a refusal: the module says so ("This review link no longer works").
     readReviewLink: async (token) => (await raw<{ data: RvOpen }>("/api/v1/public/review-link", { method: "POST", body: JSON.stringify({ token }) })).data,
 
-    sendReviewLink: async (token, review: RvSent) => {
-      await raw("/api/v1/public/review-link/take", { method: "POST", body: JSON.stringify({ token, stars: review.stars, ...(review.title === null ? {} : { title: review.title }), body: review.body }) });
-    },
+    // What Adminium did with it: published now, or waiting (never why). Only the stars and the words go: the take takes
+    // nothing else, so a patient's own "You may show my review" cannot ride with it yet, and every review stays private.
+    sendReviewLink: async (token, review: RvSent) =>
+      takenOf(await raw("/api/v1/public/review-link/take", { method: "POST", body: JSON.stringify({ token, stars: review.stars, ...(review.title === null ? {} : { title: review.title }), body: review.body }) })),
 
     reviewSource: () => (reviews ??= reviewsSource((path) => raw(path), REVIEW_REFS)),
   };

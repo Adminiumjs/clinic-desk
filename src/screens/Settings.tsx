@@ -20,7 +20,10 @@ import { saveSettings } from "../state/actions.ts";
 import { deskReads, useCan, useDesk } from "../state/desk.ts";
 import { useDeskPay } from "../state/deskPay.ts";
 import { SuppliesGone } from "../data/supplies.ts";
-import { REVIEWS, SUPPLIES } from "../lib/features.ts";
+import { PATIENTS_MAY_SAY_SHOW, REVIEWS, SUPPLIES } from "../lib/features.ts";
+import { dayOf, dayShort } from "../lib/format.ts";
+import { modeOf, RvModeChoice } from "../reviews-module/index.ts";
+import { RV_PARTS, useRvStaffWords } from "./Reviews.tsx";
 import { forgetAddOn, useFeature } from "../state/features.ts";
 import { suppliesPort } from "../state/supplies.ts";
 import { go, toast } from "../state/ui.ts";
@@ -286,10 +289,32 @@ function LegalNeedsPart() {
  * Review requests (plan 91): whether the practice e-mails a seen visit's patient to ask how it was, with one reminder,
  * and the practice's page elsewhere the e-mail may also point to. Forms & surveys keeps the reviews, so the switch
  * needs it connected; and the e-mail tells a patient to write to the practice's address to stop, so it needs one.
- * Reviews stay private: nothing is published.
+ *
+ * Reviews stay private until a patient can say theirs may be shown (`PATIENTS_MAY_SAY_SHOW`). From then: how a new
+ * review goes out, and "Show reviews on our site", which turns on only once the manager ticked the warning about
+ * showing patients' reviews (Adminium keeps who and when, and refuses the switch without it). Turned off, the tick
+ * goes too, so the warning is read again before it is next turned on.
  */
-export function ReviewsPart({ settings, manager, connected, saving, save }: { settings: Row; manager: boolean; connected: boolean; saving: string | null; save: (id: string, patch: Patch) => Promise<void> }) {
+export function ReviewsPart({
+  settings,
+  manager,
+  connected,
+  saving,
+  save,
+  publishing = PATIENTS_MAY_SAY_SHOW,
+}: {
+  settings: Row;
+  manager: boolean;
+  connected: boolean;
+  saving: string | null;
+  save: (id: string, patch: Patch) => Promise<void>;
+  publishing?: boolean;
+}) {
   const { t } = useI18n();
+  const say = useRvStaffWords();
+  const warnId = useId();
+  const shown = settings.reviews_public === true;
+  const [ticked, setTicked] = useState(false);
   const linkId = useId();
   const helpId = useId();
   const on = settings.reviews_on === true;
@@ -304,7 +329,7 @@ export function ReviewsPart({ settings, manager, connected, saving, save }: { se
     <div data-part="settings-reviews" style={{ display: "flex", flexDirection: "column", gap: 14, paddingBlockStart: 18, borderBlockStart: "1px solid var(--border)" }}>
       <Toggle
         label={t("settings.reviews.title")}
-        body={t("settings.reviews.body")}
+        body={t(publishing ? "settings.reviews.bodyShown" : "settings.reviews.body")}
         on={on}
         busy={saving === "rv"}
         // Forms keeps the reviews, and the e-mail names the practice's address for a no: both first.
@@ -320,6 +345,39 @@ export function ReviewsPart({ settings, manager, connected, saving, save }: { se
         <p role="note" data-part="settings-reviews-no-email" style={{ margin: 0, fontSize: 12, fontWeight: 700, lineHeight: 1.55, color: "var(--warn)", textWrap: "pretty" }}>
           {t("settings.reviews.noEmail")}
         </p>
+      )}
+      {publishing && (
+        <>
+          <RvModeChoice value={modeOf(settings.reviews_publish)} say={say} parts={RV_PARTS} name="st-reviews-mode" disabled={!manager || saving !== null} onChange={(mode) => void save("rvm", { reviews_publish: mode })} />
+          <div data-part="settings-reviews-show" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <Toggle
+              label={t("settings.reviews.show")}
+              body={t("settings.reviews.showBody")}
+              on={shown}
+              busy={saving === "rvs"}
+              // On only once the warning is ticked; off takes the tick with it.
+              disabled={!manager || saving !== null || (!shown && (!connected || !ticked))}
+              onChange={(next) => void save("rvs", next ? { reviews_warning_ok: true, reviews_public: true } : { reviews_public: false, reviews_warning_ok: false }).then(() => setTicked(false))}
+            />
+            {!shown && (
+              <div role="note" aria-labelledby={`${warnId}-t`} className="rh-rv-warn" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                <span id={`${warnId}-t`} style={{ fontWeight: 800 }}>
+                  {t("settings.reviews.warningTitle")}
+                </span>
+                <span>{t("settings.reviews.warning")}</span>
+                <label style={{ display: "flex", gap: 8, alignItems: "flex-start", color: "var(--fg)", cursor: manager ? "pointer" : "default" }}>
+                  <input type="checkbox" checked={ticked} disabled={!manager || saving !== null} onChange={(e) => setTicked(e.target.checked)} style={{ width: 16, height: 16, margin: "1px 0 0", flexShrink: 0, accentColor: "var(--accent)" }} />
+                  <span>{t("settings.reviews.warningTick")}</span>
+                </label>
+              </div>
+            )}
+            {shown && settings.reviews_warned_at !== null && settings.reviews_warned_at !== undefined && (
+              <p style={{ margin: 0, fontSize: 12, fontWeight: 600, lineHeight: 1.55, color: "var(--fg-muted)" }}>
+                {t("settings.reviews.warnedBy", { name: settings.reviews_warned_by ?? "—", date: dayShort(dayOf(settings.reviews_warned_at)) })}
+              </p>
+            )}
+          </div>
+        </>
       )}
       <div>
         <label htmlFor={linkId} style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: "-.022em" }}>

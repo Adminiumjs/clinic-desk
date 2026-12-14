@@ -21,6 +21,14 @@ export const SUPPLIES = "supplies";
 /** A patient's review of their visit, asked by e-mail and read by the practice's team: kept by Forms & surveys. */
 export const REVIEWS = "reviews";
 
+/**
+ * Whether a patient can say, as they send their review, that it may be shown on the practice's pages, and with which
+ * name. Not yet: Adminium takes a review with its stars and words only, so the patient's own "You may show my review"
+ * cannot reach the visit, and a review without it stays with the team for good. Until it can, the desk offers no
+ * switch to show reviews, no choice of how they go out and no Publish, and the review page promises the team only.
+ */
+export const PATIENTS_MAY_SAY_SHOW = false;
+
 /** Each feature and the add-on keys it needs, every one of them. */
 export const FEATURES = {
   [INSURER_RECEIPTS]: ["invoices"],

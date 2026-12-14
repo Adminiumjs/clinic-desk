@@ -474,18 +474,19 @@ function NewField({
 
 /**
  * The review-request line the desk reads out before it ticks (LEG-6), with the practice's own address to say no to
- * (its phone where it keeps none), and the tick. Ticked only once it is said; left unticked, the visit is never asked about.
+ * (its phone where it keeps none; the e-mail's link alone where it keeps neither yet), and the tick. Ticked only once it is said; left unticked, the visit is never asked about.
  */
 export function ToldReviews({ settings, checked, onChange }: { settings: { email: Settings["email"]; phone: Settings["phone"] } | null; checked: boolean; onChange: (next: boolean) => void }) {
   const { t } = useI18n();
   const email = (settings?.email ?? "").trim();
+  const phone = (settings?.phone ?? "").trim();
   return (
     <section aria-labelledby="bk-rv" data-part="book-told-reviews" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
       <SectionLabel as="h3" id="bk-rv">
         {t("book.told.title")}
       </SectionLabel>
       <blockquote id="bk-rv-line" style={{ margin: 0, padding: "10px 12px", borderRadius: 11, borderInlineStart: "3px solid var(--accent)", background: "var(--surface-2)", fontSize: 13, fontWeight: 600, lineHeight: 1.55, textWrap: "pretty" }}>
-        {email === "" ? t("book.told.lineNoEmail", { phone: settings?.phone ?? "" }) : t("book.told.line", { email })}
+        {email !== "" ? t("book.told.line", { email }) : phone !== "" ? t("book.told.lineNoEmail", { phone }) : t("book.told.lineLinkOnly")}
       </blockquote>
       <label style={{ display: "flex", gap: 9, alignItems: "flex-start", fontSize: 13, fontWeight: 700, lineHeight: 1.5, cursor: "pointer" }}>
         <input type="checkbox" checked={checked} aria-describedby="bk-rv-line bk-rv-help" onChange={(e) => onChange(e.target.checked)} style={{ marginBlockStart: 3, accentColor: "var(--accent)" }} />

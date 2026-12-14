@@ -382,7 +382,7 @@
   "rv.form.titleLabel": "標題（選填）",
   "rv.form.body": "您的評價（選填）",
   "rv.form.errAddress": "請刪除網址或電子郵件地址。評價只能是文字。",
-  "rv.form.shownAs": "提交名稱",
+  "rv.form.sentAs": "提交名稱",
   "rv.form.promisePrivate": "只有我們的團隊會閱讀，不會發布在我們的網站上。",
   "rv.form.promiseChecked": "每則評價我們都會先閱讀。如果發布在我們的網站上，將顯示為「{name}」。",
   "rv.form.send": "送出評價",
@@ -398,5 +398,12 @@
   "rv.page.title": "病患評價",
   "reviews.line": "看診後，我們會寄郵件請您評價，並提醒一次。您可隨時拒絕，不收取任何費用：使用該郵件中的連結，或寫信至 {email}。",
   "reviews.lineNoEmail": "看診後，我們會寄郵件請您評價，並提醒一次。您可隨時拒絕，不收取任何費用：使用該郵件中的連結，或致電櫃台 {phone}。",
-  "reviews.box.label": "到訪後請勿傳送評價邀請給我"
+  "reviews.box.label": "到訪後請勿傳送評價邀請給我",
+  "rv.form.promiseNow": "它現在就會發布在我們的網站上，顯示為「{name}」。",
+  "rv.form.mayShow": "你們可以在 {business} 的網站上展示我的評價",
+  "rv.form.notTicked": "不勾選：只有我們的團隊會閱讀。",
+  "rv.form.nameLegend": "展示名稱",
+  "rv.thanks.published": "它已發布在我們的網站上。",
+  "rv.thanks.waiting": "發布前我們會先查看。",
+  "reviews.lineLinkOnly": "看診後，我們會寄郵件請您評價，並提醒一次。您可隨時拒絕，不收取任何費用：使用該郵件中的連結。"
 }

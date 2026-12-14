@@ -382,7 +382,7 @@
   "rv.form.titleLabel": "Title (optional)",
   "rv.form.body": "Your review (optional)",
   "rv.form.errAddress": "Please take out the web or e-mail address. Reviews are plain words.",
-  "rv.form.shownAs": "Sent as",
+  "rv.form.sentAs": "Sent as",
   "rv.form.promisePrivate": "Only our team will read this. It won't go on our site.",
   "rv.form.promiseChecked": "We read every review first. If it goes on our site, it shows as “{name}”.",
   "rv.form.send": "Send review",
@@ -398,5 +398,12 @@
   "rv.page.title": "Patients' reviews",
   "reviews.line": "After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost: use the link in that e-mail or write to {email}.",
   "reviews.lineNoEmail": "After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost: use the link in that e-mail or ring the desk on {phone}.",
-  "reviews.box.label": "Don't send me a review request after my visit"
+  "reviews.box.label": "Don't send me a review request after my visit",
+  "rv.form.promiseNow": "It goes on our site now, as “{name}”.",
+  "rv.form.mayShow": "You may show my review on {business}'s website",
+  "rv.form.notTicked": "Not ticked: only our team reads it.",
+  "rv.form.nameLegend": "Show it with",
+  "rv.thanks.published": "It's on our site now.",
+  "rv.thanks.waiting": "We'll check it before it goes up.",
+  "reviews.lineLinkOnly": "After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost: use the link in that e-mail."
 }

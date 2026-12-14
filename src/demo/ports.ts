@@ -238,6 +238,10 @@ export function demoDeskReads(db: DemoDb): DeskReads {
     // ── review requests: the demo's own reviews (`reviews.ts`) ──
     reviews: async () => demoReviews(db).all(),
     setReview: async (id, values) => demoReviews(db).change(id, values),
+    reviewHolds: async (ids) => demoReviews(db).holdsOf(ids),
+    deleteReview: async (id, reason) => demoReviews(db).remove(id, reason),
+    // The demo's desk is the whole install's: it may delete a review, as the server's Admin would.
+    mayDeleteReviews: async () => true,
   };
 }
 
