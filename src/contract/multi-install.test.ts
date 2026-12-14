@@ -60,10 +60,16 @@ const ADMIN = { email: process.env["E2E_ADMIN_EMAIL"] ?? "e2e@adminium.local", p
 const RELEASED = "0.3.5";
 /** This build: the release after the last. */
 const NEXT: string = VERSION;
-/** The columns this build's patients' pages may read that the release behind serves none of: the practice's own look. */
-const NEW_SERVED: Record<string, string[]> = { settings: ["accent", "accent_dark", "eu_on", "logo", "look", "tagline"] };
-/** What this build may write that the release behind takes nowhere: the version of the legal texts shown at a booking. */
-const NEW_WRITTEN = ["legal_version"];
+/**
+ * The columns this build's patients' pages may read that the release behind serves none of: the practice's own look,
+ * and whether it asks for reviews and its page on a review site.
+ */
+const NEW_SERVED: Record<string, string[]> = { settings: ["accent", "accent_dark", "eu_on", "logo", "look", "review_link", "reviews_on", "tagline"] };
+/**
+ * What this build may write that the release behind takes nowhere: the version of the legal texts shown at a booking,
+ * and the patient's "Don't send me a review request after my visit".
+ */
+const NEW_WRITTEN = ["legal_version", "no_review_request"];
 
 type Which = "next" | "last";
 type Served = { publishableKey: string; publicKeys?: Record<string, string>; tables?: Record<string, string>; skin?: { key: string } };
@@ -144,7 +150,7 @@ describe.skipIf(why !== null)(`two practices on one server, one a release behind
         const plan = ok(await staff.post<{ plan: { checksum: string; installable: boolean } }>("/api/v1/apps/plan", { key: "clinic", version: NEXT, connectionId: db.next })).plan;
         expect(plan.installable, JSON.stringify(plan).slice(0, 2000)).toBe(true);
         const updated = ok(
-          await staff.post<{ from: string; to: string }>(`/api/v1/apps/clinic/update?connectionId=${encodeURIComponent(db.next)}`, { planChecksum: plan.checksum, roleGrants: true, publicWider: true }),
+          await staff.post<{ from: string; to: string }>(`/api/v1/apps/clinic/update?connectionId=${encodeURIComponent(db.next)}`, { planChecksum: plan.checksum, roleGrants: true, publicWider: true, roleTables: true }),
         );
         expect([updated.from, updated.to]).toEqual([RELEASED, NEXT]);
       }, 1_200_000);
@@ -163,7 +169,7 @@ describe.skipIf(why !== null)(`two practices on one server, one a release behind
         const page = async (which: Which, path: string) => (await fetch(`${server.base}${mount[which]}${path}`)).text();
         const own = await page("next", "");
         expect(await page("last", "")).toBe(own);
-        for (const which of ["next", "last"] as const) expect((JSON.parse(await page(which, "skin-contract.json")) as { contract: string }).contract, which).toBe("1.2");
+        for (const which of ["next", "last"] as const) expect((JSON.parse(await page(which, "skin-contract.json")) as { contract: string }).contract, which).toBe("1.3");
       });
 
       it("serves the practice's look only where the install takes it, and reads the one behind as its own look", async () => {

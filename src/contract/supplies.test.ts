@@ -161,7 +161,11 @@ describe.skipIf(why !== null)(`a visit's supplies on a built Adminium with Inven
           const grants = ok(await staff.get<{ grants: string[] }>(`/api/v1/roles/${role!.id}/permissions`)).grants;
           // `table:<connection>:<schema>.inventory_<ref>:<action>`, as Adminium keeps a grant.
           const held = grants.flatMap((grant) => /[.:]inventory_([a-z_]+):([a-z_]+)$/.exec(grant)?.slice(1, 3).join(":") ?? []).sort();
-          const wanted = ((declared as { tables?: { table: string; actions: string[] }[] }).tables ?? []).flatMap((grant) => grant.actions.map((action) => `${grant.table}:${action}`)).sort();
+          // Inventory's only: the roles' reads of Forms & surveys' reviews are their own (plan 91).
+          const wanted = ((declared as { tables?: { addOn: string; table: string; actions: string[] }[] }).tables ?? [])
+            .filter((grant) => grant.addOn === "inventory")
+            .flatMap((grant) => grant.actions.map((action) => `${grant.table}:${action}`))
+            .sort();
           expect([declared.name, held]).toEqual([declared.name, wanted]);
         }
       }, 120_000);

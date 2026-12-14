@@ -147,7 +147,7 @@ describe.skipIf(why !== null)(`a practice's own skin on a built Adminium${why ==
         expect((await read(`${fern!.base}manifest.json`)).status).toBe(404);
         // The patients' build carries the contract Adminium read it from.
         const contract = (await (await read(`${at("fern")}skin-contract.json`)).json()) as Json;
-        expect([contract["app"], contract["contract"], contract["container"]]).toEqual(["clinic", "1.2", "practice"]);
+        expect([contract["app"], contract["contract"], contract["container"]]).toEqual(["clinic", "1.3", "practice"]);
       });
 
       it("says in Studio which practice wears which skin", async () => {
@@ -156,11 +156,12 @@ describe.skipIf(why !== null)(`a practice's own skin on a built Adminium${why ==
       });
 
       it("never lets a hostile package reach a patient", async () => {
-        // A catalogue key under Adminium's name, from a file: refused, nothing kept.
+        // A catalogue key under Adminium's name, from a file: refused, nothing kept. (Not Forms & surveys': this server
+        // trusts a local Forms, the reviews' add-on packed from its checkout.)
         const squat = await upload(
           skinBundle("skins/fernlight", (f) =>
             edit(f, "manifest.json", (m) => {
-              m["key"] = "forms";
+              m["key"] = "pages";
               m["publisher"] = { id: "adminium", name: "Adminium" };
             }),
           ),

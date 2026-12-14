@@ -119,7 +119,16 @@ const PAYING_COLUMNS: Record<string, string[]> = {
 const BRAND_COLUMNS: Record<string, string[]> = { settings: ["accent", "accent_dark", "logo", "tagline"] };
 /** 0.3.6's legal texts: the EU switch and what it works out, and the version a booking was placed under. */
 const LEGAL_COLUMNS: Record<string, string[]> = { settings: ["eu_on", "look", "sells_eu"], appointments: ["legal_assumed", "legal_version", "terms_accepted_at"] };
-const NEW_COLUMNS = merged(BEFORE_PAYING ? PAYING_COLUMNS : {}, TEXT_COLUMNS, BRAND_COLUMNS, LEGAL_COLUMNS);
+/**
+ * The review requests: the practice's switch and its page on a review site; on a visit, from when it may be asked
+ * (empty on every visit made before the update, so none is ever asked), whether the desk told the patient, the
+ * patient's own no, whether it is asked (worked out), and when it was reviewed.
+ */
+const REVIEW_COLUMNS: Record<string, string[]> = {
+  settings: ["review_link", "reviews_on"],
+  appointments: ["no_review_request", "review_ask", "review_ask_from", "reviewed_at", "told_reviews"],
+};
+const NEW_COLUMNS = merged(BEFORE_PAYING ? PAYING_COLUMNS : {}, TEXT_COLUMNS, BRAND_COLUMNS, LEGAL_COLUMNS, REVIEW_COLUMNS);
 /** The enums this build widens, and only these: each keeps every value it had. */
 const WIDER_ENUMS: Record<string, string[]> = BEFORE_PAYING ? { appointments: ["status"], payments: ["method"], messages: ["kind"] } : { messages: ["kind"] };
 
@@ -170,6 +179,9 @@ const FILLED: Record<string, string[]> = merged(
   { settings: ["texts_on"], patients: ["remind_text", "texts_off"], registrations: ["texts_ok"], appointments: ["texts_ok"] },
   // The EU switch's answer, worked out by Adminium for the row that was there: 1 for a practice that has said nothing.
   { settings: ["eu_on"] },
+  // The review requests' boxes, unticked, and whether a visit is asked, worked out: 0 on every visit that was there,
+  // since none has a time it may be asked from (asserted below).
+  { settings: ["reviews_on"], appointments: ["no_review_request", "review_ask", "told_reviews"] },
 );
 
 /** The yes/no columns of a table, as the manifest being installed declares them. */
@@ -377,7 +389,17 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} practice to ${TO}${w
         }, 300_000);
 
         it.skipIf(!run.inventory)("installs Inventory beside the practice, with its own sample, and writes nothing into the practice's rows", async () => {
-          const rawUnder = await raw();
+          // Once nothing is moving: the outbox's minute pass may still be sending the reminder booked just before.
+          const rawUnder = await until(
+            async () => {
+              const a = await raw();
+              await new Promise((resolve) => setTimeout(resolve, 3_000));
+              const b = await raw();
+              return JSON.stringify(a) === JSON.stringify(b) ? b : undefined;
+            },
+            "the database to be still",
+            120_000,
+          );
           await upload("add-ons", addOnBundle("inventory"));
           const installed = await staff.post("/api/v1/add-ons", { key: "inventory", version: packedVersion("inventory").version, attachTo: [] });
           expect(installed.status, JSON.stringify(installed.body).slice(0, 1200)).toBeLessThan(300);
@@ -503,6 +525,8 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} practice to ${TO}${w
           // What a payment keeps is what it took: nothing went back yet, so every visit's money is what it was.
           const payments = await rows("payments");
           for (const p of payments) expect([p.id, Number(p["refunded"]), Number(p["kept"])]).toEqual([p.id, 0, Number(p["amount"])]);
+          // No visit that was there may ever be asked for a review: none has a time it may be asked from, so none is asked.
+          for (const v of await rows("appointments")) expect([v.id, v["review_ask_from"], Number(v["review_ask"]), v["reviewed_at"]]).toEqual([v.id, null, 0, null]);
           // No column at all.
           expect(Object.fromEntries(Object.entries(added).filter(([, list]) => list.length > 0))).toEqual(Object.fromEntries(Object.entries(NEW_COLUMNS).map(([ref, list]) => [`${PREFIX}${ref}`, list])));
           // And over HTTP: every row Adminium hands out is the one it handed out before.
@@ -628,7 +652,9 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} practice to ${TO}${w
           console.info(`[survives an erasure, ${engine}${run.title}] ${JSON.stringify({ registration: { born_on: after["born_on"], address: after["address"], emergency_contact: after["emergency_contact"] } })}`);
           // Their mail's address is gone from the outbox; the message's record of being sent stays.
           const mail = (await rows("messages")).filter((m) => Number(m["appointment_id"]) === Number(visit.id));
-          expect(mail.map((m) => [m["kind"], m["status"], m["to_address"] === address])).toEqual([["confirmation", "sent", false]]);
+          // A reminder may have gone too, if the outbox's minute pass came by first: its address is gone as well.
+          expect(mail.filter((m) => m["kind"] !== "reminder").map((m) => [m["kind"], m["status"], m["to_address"] === address])).toEqual([["confirmation", "sent", false]]);
+          expect(mail.filter((m) => m["to_address"] === address)).toEqual([]);
         }, 300_000);
 
         // ── the sample on update ──────────────────────────────────────────────
