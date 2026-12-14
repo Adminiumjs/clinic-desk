@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from "vitest";
 
-import { mailClassFloorIssues, mailClassOf } from "../testing/manifest/mail-class.ts";
+import { mailClassFloorIssues, mailClassOf } from "@adminiumjs/manifest";
 import { buildManifest, MIN_ADMINIUM } from "./build.ts";
 import { OUTBOX } from "./outbox.ts";
 

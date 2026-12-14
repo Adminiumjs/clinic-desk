@@ -23,8 +23,8 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import { LOCALE_TAGS } from "../i18n/locales.ts";
-import { sampleBundleIssues, sampleBundleSchema, sampleSectionIssues } from "../testing/manifest/sample.ts";
-import type { AddOnManifest, AppManifest, Manifest } from "../testing/manifest/schema.ts";
+import { sampleBundleIssues, sampleBundleSchema, sampleSectionIssues } from "@adminiumjs/manifest";
+import type { AddOnManifest, AppManifest, Manifest } from "@adminiumjs/manifest";
 import { buildSupplySample, FLU_KIT, FLU_LINES, KITS_VISIT_TYPE, OFFERED_KITS, SUPPLIES_VISIT } from "./sample-supplies.ts";
 import { SAMPLE_MOMENT, SAMPLE_ZONE, buildSample, type SampleRow } from "./sample.ts";
 import { schemaSql, seedSql, type ManifestTables } from "./sample-sql.ts";
