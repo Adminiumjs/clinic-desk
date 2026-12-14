@@ -127,6 +127,8 @@ const LEGAL_COLUMNS: Record<string, string[]> = { settings: ["eu_on", "look", "s
 const REVIEW_COLUMNS: Record<string, string[]> = {
   settings: ["review_link", "reviews_on"],
   appointments: ["no_review_request", "review_ask", "review_ask_from", "reviewed_at", "told_reviews"],
+  // What a review e-mail was sent for (the time its visit was seen): empty on every message that was there.
+  messages: ["repeat_key"],
 };
 const NEW_COLUMNS = merged(BEFORE_PAYING ? PAYING_COLUMNS : {}, TEXT_COLUMNS, BRAND_COLUMNS, LEGAL_COLUMNS, REVIEW_COLUMNS);
 /** The enums this build widens, and only these: each keeps every value it had. */
@@ -389,7 +391,13 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} practice to ${TO}${w
         }, 300_000);
 
         it.skipIf(!run.inventory)("installs Inventory beside the practice, with its own sample, and writes nothing into the practice's rows", async () => {
-          // Once nothing is moving: the outbox's minute pass may still be sending the reminder booked just before.
+          // Once nothing is moving: the outbox's minute pass sends the reminder of the visit booked just before (due
+          // already, 48 hours ahead of a visit tomorrow), up to a minute later.
+          await until(
+            async () => ((await rows("messages")).some((m) => m["kind"] === "reminder" && m["to_address"] === stopped.reminded && m["status"] !== "queued") ? true : undefined),
+            "the reminder of the visit booked just before",
+            150_000,
+          );
           const rawUnder = await until(
             async () => {
               const a = await raw();
