@@ -46,8 +46,8 @@ on:
   workflow_dispatch:
 
 env:
-  ADMINIUM_REF: v0.3.99
-  ADD_ONS_REF: v1.0.44
+  ADMINIUM_REF: v0.4.0-rc.8
+  ADD_ONS_REF: v1.0.45
   # What the update starts from: the released app, and the Adminium it was released for.
   FROM_VERSION: 0.3.1
   # The last release: one of two practices on one server stays on it (multi-install.test.ts).

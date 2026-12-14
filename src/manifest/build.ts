@@ -66,9 +66,12 @@ export const VERSION = "0.3.9";
  * config's `translations: { v, base }` and `_words/<part>/<tag>.json`), the
  * server's own languages offered on both sides (the config's `languages`), and
  * the legal kit's words written there in a language the kit does not ship
- * (`_words/legal`, read through the kit's resolver: `kitSetIn`, in the 0.4.0 kit).
+ * (`_words/legal`, read through the kit's resolver: `kitSetIn`, in the 0.4.0 kit);
+ * and (0.4.0-rc.8) how reviews go out: the review word's `publish` (the mode,
+ * the site switch, the patient's own yes and the name they chose), held
+ * reviews with their reasons, Delete, and an rc floor that holds between rcs.
  */
-export const MIN_ADMINIUM = "0.3.99";
+export const MIN_ADMINIUM = "0.4.0-rc.8";
 
 /**
  * The skin contract the patient side speaks (`public/skin-contract.json`,
