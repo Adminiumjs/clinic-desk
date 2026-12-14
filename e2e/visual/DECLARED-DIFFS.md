@@ -103,3 +103,15 @@ dark, 390, 390 Arabic), `review-link-sent` (1280, 390 Arabic), `review-link-gone
 `reviews` (1280 light and dark, 390 Arabic: the private note, "You aren't asking patients for reviews" with Desk
 settings, To read / Hidden; no way back for a hidden one, as Forms & surveys moves a hidden review only to published),
 `reviews-hide` (a review's hide reasons, and that a hidden review stays hidden). Axe green.
+
+## The review requests' screenshot review
+
+Every new screen of the review requests seen at a desktop and a phone, light and dark, and right to left. Two words
+changed: the review page says "Sent as" before the patient's shown name, not "Shown as" (nothing is published, and the
+page says so a line below), and the desk's read-out on "Book a visit" names the practice's own address to say no to,
+as the patients' line does (its phone where it keeps none). Moved (4): `review-link` (1280 light and dark, 390, 390
+Arabic): "Sent as". Added (14): `details-reviews` (the line and the box right above the booking button while the
+practice asks; 1280 light and dark, 390, 390 Arabic), `book-told` (the desk's read-out and its tick for a patient on
+file with an e-mail address; 1280 light and dark, 390 Arabic), `settings-reviews` (the switch in Desk settings; 1280
+light and dark, 390 Arabic), `review-link-sent` dark, `review-link-gone` 390 Arabic, `reviews-hide` dark and 390
+Arabic. A review's own words on the desk are drawn in their own direction (`dir="auto"`): no shot moved. Axe green.

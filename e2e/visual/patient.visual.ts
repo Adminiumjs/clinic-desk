@@ -221,6 +221,37 @@ async function code(page: Page, side: "visits" | "prefs", inside: boolean): Prom
   await expect(page.getByRole("group", { name: await say(page, "code.group") })).toHaveCount(0);
 }
 
+/**
+ * The practice asks for reviews, as a manager turns it on in Desk settings: the desk hears it through the demo's live
+ * path, and the patients' pages read it as their next read of the practice would.
+ */
+async function asking(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    interface Handles {
+      db: { rows: { settings: { id: number }[] }; update(table: string, id: number, values: Record<string, unknown>, by: { origin: string; name: string | null }): void };
+      patients: { setState(fn: (s: { catalogue: { settings: Record<string, unknown> } | null }) => object): void };
+    }
+    const c = (window as unknown as { __clinic: Handles }).__clinic;
+    const row = c.db.rows.settings[0]!;
+    c.db.update("settings", row.id, { reviews_on: true }, { origin: "desk", name: null });
+    c.patients.setState((s) => (s.catalogue === null ? {} : { catalogue: { ...s.catalogue, settings: { ...s.catalogue.settings, reviews_on: true } } }));
+  });
+}
+
+/** The desk's "Book a visit" for Leila, a patient on file with an e-mail address, while the practice asks for reviews. */
+async function bookTold(page: Page): Promise<void> {
+  await asking(page);
+  await page.evaluate(() => {
+    interface Handles {
+      db: { rows: { patients: { id: number; name: string }[] } };
+      ui: { setState(s: object): void };
+    }
+    const c = (window as unknown as { __clinic: Handles }).__clinic;
+    const leila = c.db.rows.patients.find((p) => p.name === "Leila Farsi")!;
+    c.ui.setState({ sheet: { kind: "book", prefill: { patientId: leila.id } } });
+  });
+}
+
 // ── the table ───────────────────────────────────────────────────────────────
 
 interface State {
@@ -409,9 +440,9 @@ const STATES: State[] = [
       await press(page, "rv.form.send");
     },
     proof: { h1: "rv.thanks.title" },
-    more: [PHONE_AR],
+    more: [DARK, PHONE_AR],
   },
-  { id: "review-link-gone", view: "review", hash: `#${"x".repeat(40)}`, proof: { h1: "rv.expired.title" } },
+  { id: "review-link-gone", view: "review", hash: `#${"x".repeat(40)}`, proof: { h1: "rv.expired.title" }, more: [PHONE_AR] },
   { id: "reviews", persona: "clinic", view: "reviews", proof: { h1: "krv.title" }, more: [DARK, PHONE_AR] },
   {
     id: "reviews-hide",
@@ -422,7 +453,13 @@ const STATES: State[] = [
     },
     proof: "main fieldset",
     at: "main fieldset",
+    more: [DARK, PHONE_AR],
   },
+  // And the line and the box right above the booking button while the practice asks; the desk's read-out and its
+  // tick on "Book a visit"; and the switch in Desk settings.
+  { id: "details-reviews", view: "find", drive: (page) => asking(page).then(() => found(page)), proof: '[data-part="review-notice"]', at: '[data-part="review-notice"]', more: [DARK, PHONE, PHONE_AR] },
+  { id: "book-told", persona: "clinic", view: "daysheet", drive: bookTold, proof: '[data-part="book-told-reviews"]', at: '[data-part="book-told-reviews"]', more: [DARK, PHONE_AR] },
+  { id: "settings-reviews", persona: "clinic", view: "settings", proof: '[data-part="settings-reviews"]', at: '[data-part="settings-reviews"]', more: [DARK, PHONE_AR] },
   ...(["editorial", "clear"] as const).flatMap((look): State[] => [
     { id: `${look}-find`, look, view: "find", proof: { h1: "find.title" }, more: [DARK, PHONE_AR] },
     { id: `${look}-details-found`, look, view: "find", drive: found, proof: { h1: "details.title" }, looks: [PHONE, PHONE_DARK] },
