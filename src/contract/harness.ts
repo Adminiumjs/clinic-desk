@@ -307,12 +307,25 @@ export interface BootOptions {
 }
 
 /**
+ * The ports the Fetch standard blocks, which Node's `fetch` refuses ("bad port")
+ * however the server listens: a contract given one would wait out its deadline
+ * on a server that was up all along.
+ */
+const FETCH_BAD_PORTS = new Set([
+  1, 7, 9, 11, 13, 15, 17, 19, 20, 21, 22, 23, 25, 37, 42, 43, 53, 69, 77, 79, 87, 95, 101, 102, 103, 104, 109, 110, 111, 113, 115, 117, 119, 123, 135, 137, 139, 143,
+  161, 179, 389, 427, 465, 512, 513, 514, 515, 526, 530, 531, 532, 540, 548, 554, 556, 563, 587, 601, 636, 989, 990, 993, 995, 1719, 1720, 1723, 2049, 3659, 4045,
+  4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080,
+]);
+
+/**
  * Boot the built Adminium on one engine, its clock starting at `now`; resolves
  * once it serves. It takes four ports from `port`: the server, the SMTP sink,
  * the sink's reader and the scripted model — so a run stays inside the ports it
  * was given.
  */
 export async function boot(engine: Engine, port: number, now: number, database: string, options: BootOptions = {}): Promise<Server> {
+  const refused = [port, port + 1, port + 2, port + 3].filter((p) => FETCH_BAD_PORTS.has(p));
+  if (refused.length > 0) throw new Error(`the ${engine} server cannot use ports ${String(port)}–${String(port + 3)}: fetch refuses ${refused.join(", ")} (a "bad port"), so it would never be seen to answer`);
   const checkout = options.adminium ?? ADMINIUM_REPO;
   // Where `setClock` writes the next "now" for the server's clock to read.
   const clockFile = join(tmpdir(), `clinic-contract-clock-${String(port)}-${String(process.pid)}`);

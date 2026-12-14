@@ -16,7 +16,8 @@
  *   - a visit booked after the update, with asking on, is asked once it is seen.
  *
  * It runs where a built Adminium, the add-ons checkout and the released package are, and says why it skipped
- * otherwise (`ADMINIUM_REQUIRE_CONTRACT=1` makes that a failure). It takes twelve ports from `CONTRACT_PORT_BASE` + 120.
+ * otherwise (`ADMINIUM_REQUIRE_CONTRACT=1` makes that a failure). It takes twelve ports from `CONTRACT_PORT_BASE` + 124
+ * (not + 120: that is 5061 by default, a port Node's fetch refuses).
  */
 import { existsSync } from "node:fs";
 
@@ -38,7 +39,7 @@ const FROM = process.env["CONTRACT_FROM_038"] ?? "";
 const base = missing() ?? missingAddOn("forms");
 const why = base ?? (FROM === "" ? "CONTRACT_FROM_038 is not set (the published 0.3.8 package)" : existsSync(FROM) ? null : `no package at ${FROM}`);
 if (why !== null && process.env["ADMINIUM_REQUIRE_CONTRACT"] === "1") throw new Error(`the review update contract must run here, and cannot: ${why}`);
-const PORT_BASE = Number(process.env["CONTRACT_REVIEW_UPDATE_PORT_BASE"] ?? Number(process.env["CONTRACT_PORT_BASE"] ?? 4941) + 120);
+const PORT_BASE = Number(process.env["CONTRACT_REVIEW_UPDATE_PORT_BASE"] ?? Number(process.env["CONTRACT_PORT_BASE"] ?? 4941) + 124);
 const SUFFIX = process.env["CONTRACT_DB_SUFFIX"] ?? "";
 const ADMIN = { email: process.env["E2E_ADMIN_EMAIL"] ?? "e2e@adminium.local", password: process.env["E2E_ADMIN_PASSWORD"] ?? "adminium-e2e-password" };
 const KINDS = ["review_request", "review_reminder"];
