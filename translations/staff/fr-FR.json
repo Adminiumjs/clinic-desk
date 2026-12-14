@@ -891,7 +891,8 @@
   "settings.reviews.linkBody": "Le remerciement après un avis y renvoie, pour un patient qui voudrait le dire là aussi.",
   "settings.reviews.linkBad": "Saisissez une adresse web complète commençant par https://.",
   "book.told.title": "Demandes d’avis",
-  "book.told.line": "« Après votre visite, nous vous demanderons un avis par e-mail, avec un rappel. Vous pouvez refuser à tout moment, sans frais : avec le lien de cet e-mail ou en nous écrivant. »",
+  "book.told.line": "« Après votre visite, nous vous demanderons un avis par e-mail, avec un rappel. Vous pouvez refuser à tout moment, sans frais : avec le lien de cet e-mail ou en écrivant à {email}. »",
+  "book.told.lineNoEmail": "« Après votre visite, nous vous demanderons un avis par e-mail, avec un rappel. Vous pouvez refuser à tout moment, sans frais : avec le lien de cet e-mail ou en nous appelant au {phone}. »",
   "book.told.tick": "Je le lui ai lu",
   "book.told.help": "Cochez seulement une fois que vous l’avez dit. Sans coche, aucun avis n’est demandé pour cette visite.",
   "settings.reviews.save": "Enregistrer le lien"

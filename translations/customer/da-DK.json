@@ -382,7 +382,7 @@
   "rv.form.titleLabel": "Titel (valgfri)",
   "rv.form.body": "Din anmeldelse (valgfri)",
   "rv.form.errAddress": "Fjern venligst web- eller e-mailadressen. Anmeldelser er kun ord.",
-  "rv.form.shownAs": "Vises som",
+  "rv.form.shownAs": "Sendes som",
   "rv.form.promisePrivate": "Kun vores team læser dette. Det kommer ikke på vores side.",
   "rv.form.promiseChecked": "Vi læser hver anmeldelse først. Kommer den på vores side, står den som ”{name}”.",
   "rv.form.send": "Send anmeldelse",

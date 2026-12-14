@@ -18,7 +18,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { CalendarCheck, CalendarClock, CalendarDays, CalendarPlus, CircleAlert, ClockAlert, Footprints, Info, Phone, Search, Store, UserPlus, type LucideIcon } from "lucide-react";
 
-import type { Channel, Id } from "../data/types.ts";
+import type { Channel, Id, Settings } from "../data/types.ts";
 import { useI18n } from "../i18n/index.tsx";
 import { actionKey, stepKey } from "../lib/keys.ts";
 import { ageOn, dayOf, dayShort, money, time } from "../lib/format.ts";
@@ -427,23 +427,7 @@ export default function BookVisit({ sheet, onClose }: { sheet: Extract<SheetKind
         </button>
       </section>
 
-      {mayTell && (
-        <section aria-labelledby="bk-rv" data-part="book-told-reviews" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <SectionLabel as="h3" id="bk-rv">
-            {t("book.told.title")}
-          </SectionLabel>
-          <blockquote id="bk-rv-line" style={{ margin: 0, padding: "10px 12px", borderRadius: 11, borderInlineStart: "3px solid var(--accent)", background: "var(--surface-2)", fontSize: 13, fontWeight: 600, lineHeight: 1.55, textWrap: "pretty" }}>
-            {t("book.told.line")}
-          </blockquote>
-          <label style={{ display: "flex", gap: 9, alignItems: "flex-start", fontSize: 13, fontWeight: 700, lineHeight: 1.5, cursor: "pointer" }}>
-            <input type="checkbox" checked={told} aria-describedby="bk-rv-line bk-rv-help" onChange={(e) => setTold(e.target.checked)} style={{ marginBlockStart: 3, accentColor: "var(--accent)" }} />
-            {t("book.told.tick")}
-          </label>
-          <span id="bk-rv-help" style={{ fontSize: 11.5, fontWeight: 600, lineHeight: 1.5, color: "var(--fg-subtle)", textWrap: "pretty" }}>
-            {t("book.told.help")}
-          </span>
-        </section>
-      )}
+      {mayTell && <ToldReviews settings={desk.settings} checked={told} onChange={setTold} />}
 
       <div style={{ display: "flex", flexDirection: "column", gap: 9, paddingBlockStart: 14, borderBlockStart: "1px solid var(--border)" }}>
         {summary !== null && <span style={{ fontSize: 13, fontWeight: 700, lineHeight: 1.55, color: "var(--fg)", textWrap: "pretty" }}>{summary}</span>}
@@ -485,5 +469,31 @@ function NewField({
       <span style={labelText}>{label}</span>
       <input className="rh-fld" type={type} inputMode={inputMode} autoComplete={autoComplete} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} style={fieldStyle(isMono)} />
     </label>
+  );
+}
+
+/**
+ * The review-request line the desk reads out before it ticks (LEG-6), with the practice's own address to say no to
+ * (its phone where it keeps none), and the tick. Ticked only once it is said; left unticked, the visit is never asked about.
+ */
+export function ToldReviews({ settings, checked, onChange }: { settings: { email: Settings["email"]; phone: Settings["phone"] } | null; checked: boolean; onChange: (next: boolean) => void }) {
+  const { t } = useI18n();
+  const email = (settings?.email ?? "").trim();
+  return (
+    <section aria-labelledby="bk-rv" data-part="book-told-reviews" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <SectionLabel as="h3" id="bk-rv">
+        {t("book.told.title")}
+      </SectionLabel>
+      <blockquote id="bk-rv-line" style={{ margin: 0, padding: "10px 12px", borderRadius: 11, borderInlineStart: "3px solid var(--accent)", background: "var(--surface-2)", fontSize: 13, fontWeight: 600, lineHeight: 1.55, textWrap: "pretty" }}>
+        {email === "" ? t("book.told.lineNoEmail", { phone: settings?.phone ?? "" }) : t("book.told.line", { email })}
+      </blockquote>
+      <label style={{ display: "flex", gap: 9, alignItems: "flex-start", fontSize: 13, fontWeight: 700, lineHeight: 1.5, cursor: "pointer" }}>
+        <input type="checkbox" checked={checked} aria-describedby="bk-rv-line bk-rv-help" onChange={(e) => onChange(e.target.checked)} style={{ marginBlockStart: 3, accentColor: "var(--accent)" }} />
+        {t("book.told.tick")}
+      </label>
+      <span id="bk-rv-help" style={{ fontSize: 11.5, fontWeight: 600, lineHeight: 1.5, color: "var(--fg-subtle)", textWrap: "pretty" }}>
+        {t("book.told.help")}
+      </span>
+    </section>
   );
 }

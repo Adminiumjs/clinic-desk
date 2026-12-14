@@ -382,7 +382,7 @@
   "rv.form.titleLabel": "Titel (optional)",
   "rv.form.body": "Ihre Bewertung in Worten (optional)",
   "rv.form.errAddress": "Bitte nehmen Sie die Web- oder E-Mail-Adresse heraus. Bewertungen sind nur Worte.",
-  "rv.form.shownAs": "Angezeigt als",
+  "rv.form.shownAs": "Gesendet als",
   "rv.form.promisePrivate": "Nur unser Team liest das. Es erscheint nicht auf unserer Website.",
   "rv.form.promiseChecked": "Wir lesen jede Bewertung zuerst. Erscheint sie auf unserer Website, steht sie dort als „{name}“.",
   "rv.form.send": "Bewertung senden",

@@ -891,7 +891,8 @@
   "settings.reviews.linkBody": "Der Dank nach einer Bewertung verlinkt dorthin, für alle, die es dort auch sagen möchten.",
   "settings.reviews.linkBad": "Geben Sie eine vollständige Webadresse ein, die mit https:// beginnt.",
   "book.told.title": "Bewertungsanfragen",
-  "book.told.line": "„Nach Ihrem Besuch bitten wir Sie per E-Mail um eine Bewertung, mit einer Erinnerung. Sie können jederzeit ohne Kosten widersprechen: über den Link in dieser E-Mail oder mit einer Nachricht an uns.“",
+  "book.told.line": "„Nach Ihrem Besuch bitten wir Sie per E-Mail um eine Bewertung, mit einer Erinnerung. Sie können jederzeit ohne Kosten widersprechen: über den Link in dieser E-Mail oder mit einer Nachricht an {email}.“",
+  "book.told.lineNoEmail": "„Nach Ihrem Besuch bitten wir Sie per E-Mail um eine Bewertung, mit einer Erinnerung. Sie können jederzeit ohne Kosten widersprechen: über den Link in dieser E-Mail oder mit einem Anruf bei uns unter {phone}.“",
   "book.told.tick": "Ich habe das vorgelesen",
   "book.told.help": "Nur ankreuzen, wenn Sie es gesagt haben. Ohne Häkchen wird zu diesem Besuch nie gefragt.",
   "settings.reviews.save": "Link speichern"

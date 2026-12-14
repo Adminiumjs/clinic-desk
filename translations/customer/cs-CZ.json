@@ -382,7 +382,7 @@
   "rv.form.titleLabel": "Nadpis (nepovinné)",
   "rv.form.body": "Vaše recenze (nepovinné)",
   "rv.form.errAddress": "Odstraňte prosím webovou nebo e-mailovou adresu. Recenze jsou jen slova.",
-  "rv.form.shownAs": "Zobrazí se jako",
+  "rv.form.shownAs": "Odesláno jako",
   "rv.form.promisePrivate": "Přečte si to jen náš tým. Na našem webu se to neobjeví.",
   "rv.form.promiseChecked": "Každou recenzi nejdřív čteme. Pokud se objeví na našem webu, bude pod jménem „{name}“.",
   "rv.form.send": "Odeslat recenzi",

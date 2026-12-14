@@ -382,7 +382,7 @@
   "rv.form.titleLabel": "標題（選填）",
   "rv.form.body": "您的評價（選填）",
   "rv.form.errAddress": "請刪除網址或電子郵件地址。評價只能是文字。",
-  "rv.form.shownAs": "顯示名稱",
+  "rv.form.shownAs": "提交名稱",
   "rv.form.promisePrivate": "只有我們的團隊會閱讀，不會發布在我們的網站上。",
   "rv.form.promiseChecked": "每則評價我們都會先閱讀。如果發布在我們的網站上，將顯示為「{name}」。",
   "rv.form.send": "送出評價",

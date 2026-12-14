@@ -382,7 +382,7 @@
   "rv.form.titleLabel": "Title (optional)",
   "rv.form.body": "Your review (optional)",
   "rv.form.errAddress": "Please take out the web or e-mail address. Reviews are plain words.",
-  "rv.form.shownAs": "Shown as",
+  "rv.form.shownAs": "Sent as",
   "rv.form.promisePrivate": "Only our team will read this. It won't go on our site.",
   "rv.form.promiseChecked": "We read every review first. If it goes on our site, it shows as “{name}”.",
   "rv.form.send": "Send review",

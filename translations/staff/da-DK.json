@@ -891,7 +891,8 @@
   "settings.reviews.linkBody": "Takken efter en anmeldelse linker dertil, til en patient, der også vil sige det der.",
   "settings.reviews.linkBad": "Skriv en fuld webadresse, der begynder med https://.",
   "book.told.title": "Anmodninger om anmeldelser",
-  "book.told.line": "»Efter dit besøg skriver vi og beder om en anmeldelse, med én påmindelse. Du kan til enhver tid sige nej, uden omkostninger: brug linket i den e-mail, eller skriv til os.«",
+  "book.told.line": "»Efter dit besøg skriver vi og beder om en anmeldelse, med én påmindelse. Du kan til enhver tid sige nej, uden omkostninger: brug linket i den e-mail, eller skriv til {email}.«",
+  "book.told.lineNoEmail": "»Efter dit besøg skriver vi og beder om en anmeldelse, med én påmindelse. Du kan til enhver tid sige nej, uden omkostninger: brug linket i den e-mail, eller ring til os på {phone}.«",
   "book.told.tick": "Jeg har læst det op for dem",
   "book.told.help": "Sæt kun hak, når du har sagt det. Uden hak bliver der aldrig spurgt om dette besøg.",
   "settings.reviews.save": "Gem linket"

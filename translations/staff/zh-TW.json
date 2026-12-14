@@ -891,7 +891,8 @@
   "settings.reviews.linkBody": "評價後的感謝頁會連結到這裡，方便想在那裡也說幾句的病人。",
   "settings.reviews.linkBad": "請輸入以 https:// 開頭的完整網址。",
   "book.told.title": "評價邀請",
-  "book.told.line": "「看診後我們會寄郵件請您評價，並提醒一次。您可以隨時拒絕，不收取任何費用：使用那封郵件中的連結，或寫信給我們。」",
+  "book.told.line": "「看診後我們會寄郵件請您評價，並提醒一次。您可以隨時拒絕，不收取任何費用：使用那封郵件中的連結，或寫信至 {email}。」",
+  "book.told.lineNoEmail": "「看診後我們會寄郵件請您評價，並提醒一次。您可以隨時拒絕，不收取任何費用：使用那封郵件中的連結，或致電 {phone} 聯絡我們。」",
   "book.told.tick": "我已向對方唸過這段話",
   "book.told.help": "只有在說過之後才勾選。不勾選，這次看診就不會被詢問評價。",
   "settings.reviews.save": "儲存連結"

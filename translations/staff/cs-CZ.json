@@ -891,7 +891,8 @@
   "settings.reviews.linkBody": "Poděkování po recenzi na ni odkáže, pro pacienta, který by to chtěl napsat i tam.",
   "settings.reviews.linkBad": "Zadejte celou webovou adresu začínající https://.",
   "book.told.title": "Žádosti o recenze",
-  "book.told.line": "„Po návštěvě vás e-mailem požádáme o recenzi a jednou to připomeneme. Kdykoli to můžete bez poplatku odmítnout: odkazem v tom e-mailu nebo napsáním nám.“",
+  "book.told.line": "„Po návštěvě vás e-mailem požádáme o recenzi a jednou to připomeneme. Kdykoli to můžete bez poplatku odmítnout: odkazem v tom e-mailu nebo napsáním na {email}.“",
+  "book.told.lineNoEmail": "„Po návštěvě vás e-mailem požádáme o recenzi a jednou to připomeneme. Kdykoli to můžete bez poplatku odmítnout: odkazem v tom e-mailu nebo zavoláním nám na {phone}.“",
   "book.told.tick": "Přečetl(a) jsem jim to",
   "book.told.help": "Zaškrtněte, až když jste to řekli. Bez zaškrtnutí se na tuto návštěvu nikdy neptáme.",
   "settings.reviews.save": "Uložit odkaz"

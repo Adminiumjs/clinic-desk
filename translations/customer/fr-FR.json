@@ -382,7 +382,7 @@
   "rv.form.titleLabel": "Titre (facultatif)",
   "rv.form.body": "Votre avis (facultatif)",
   "rv.form.errAddress": "Retirez l'adresse web ou e-mail, s'il vous plaît. Un avis, ce sont des mots.",
-  "rv.form.shownAs": "Affiché sous le nom",
+  "rv.form.shownAs": "Envoyé au nom de",
   "rv.form.promisePrivate": "Seule notre équipe le lira. Il ne sera pas publié sur notre site.",
   "rv.form.promiseChecked": "Nous lisons chaque avis d'abord. S'il paraît sur notre site, ce sera sous le nom « {name} ».",
   "rv.form.send": "Envoyer l'avis",

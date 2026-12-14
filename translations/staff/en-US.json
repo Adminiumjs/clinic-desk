@@ -891,7 +891,8 @@
   "settings.reviews.linkBody": "The thank-you after a review links to it, for a patient who'd like to say it there too.",
   "settings.reviews.linkBad": "Enter a full web address starting with https://.",
   "book.told.title": "Review requests",
-  "book.told.line": "“After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost: use the link in that e-mail or write to us.”",
+  "book.told.line": "“After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost: use the link in that e-mail or write to {email}.”",
+  "book.told.lineNoEmail": "“After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost: use the link in that e-mail or ring us on {phone}.”",
   "book.told.tick": "I read this out to them",
   "book.told.help": "Tick only once you have said it. Left unticked, this visit is never asked about.",
   "settings.reviews.save": "Save the link"

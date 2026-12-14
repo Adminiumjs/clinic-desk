@@ -10,6 +10,7 @@ import { describe, expect, it } from "vitest";
 import type { Review } from "../data/ports.ts";
 import type { Settings as Row } from "../data/types.ts";
 import { I18nProvider } from "../i18n/index.tsx";
+import { ToldReviews } from "../sheets/BookVisit.tsx";
 import { ReviewNotice } from "./patient/reviews.tsx";
 import { HIDE_REASONS, ReviewCard, tabOf } from "./Reviews.tsx";
 import { ReviewsPart } from "./Settings.tsx";
@@ -54,6 +55,21 @@ describe("the line and the box above the booking button", () => {
   });
 });
 
+describe("the line the desk reads out before it ticks", () => {
+  it("is the patients' own sentence, with the practice's address to say no to, and the tick starts unticked", () => {
+    const html = draw(<ToldReviews settings={SETTINGS} checked={false} onChange={() => undefined} />);
+    expect(text(html)).toBe(
+      "Review requests “After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost: use the link in that e-mail or write to desk@rowan.example.” I read this out to them Tick only once you have said it. Left unticked, this visit is never asked about.",
+    );
+    expect(html).not.toContain("checked");
+    expect(html).toContain('aria-describedby="bk-rv-line bk-rv-help"');
+  });
+
+  it("gives the practice's phone where it keeps no address", () => {
+    expect(text(draw(<ToldReviews settings={{ ...SETTINGS, email: " " }} checked onChange={() => undefined} />))).toContain("or ring us on 020 7946 0001.”");
+  });
+});
+
 describe("a review on the desk", () => {
   it("is read, taken down at the patient's word in one step, hidden with a reason, noted — and never published", () => {
     const html = draw(<ReviewCard review={review()} change={async () => true} />);
@@ -65,6 +81,9 @@ describe("a review on the desk", () => {
     expect(words).toContain("Add a note");
     expect(words).not.toMatch(/Publish|Show again/);
     expect(html).toContain('aria-label="4 stars out of 5"');
+    // The patient's own words, in their own direction: an Arabic review on an English desk, or the other way round.
+    expect(html).toContain('<div dir="auto"');
+    expect(html).toContain('<p dir="auto"');
   });
 
   it("says why a hidden one is hidden, and offers no way back (Forms moves a hidden review on only by publishing it)", () => {

@@ -4,8 +4,9 @@
  *
  * The Clinic's reviews are PRIVATE: nothing is published, anywhere, and this screen has no Publish (the role's grant on
  * Forms' table allows only waiting and hidden, so the server refuses it too). A review is read, hidden with one of
- * Forms' fixed reasons — "patient asked: take it down" in one step, the others with their reason picked — put back,
- * or given a note in reply that stays with the review. No reason is ever "their stars".
+ * Forms' fixed reasons — "patient asked: take it down" in one step, the others with their reason picked — or given a
+ * note in reply that stays with the review. A hidden review stays hidden: Forms moves one on only by publishing it. No
+ * reason is ever "their stars". A review's own words are drawn in their own direction (`dir="auto"`).
  *
  * While the practice asks nobody (`reviews_on` off, as every install starts) a card says where to turn it on; while
  * Forms keeps no reviews for this app, or the person reads none, a line says so.
@@ -179,8 +180,8 @@ export function ReviewCard({ review, change }: { review: Review; change: (review
           )}
         </span>
       </div>
-      {review.title !== null && <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: "-.02em" }}>{review.title}</div>}
-      {review.body !== null && <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, textWrap: "pretty" }}>{review.body}</p>}
+      {review.title !== null && <div dir="auto" style={{ fontSize: 14, fontWeight: 800, letterSpacing: "-.02em" }}>{review.title}</div>}
+      {review.body !== null && <p dir="auto" style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, textWrap: "pretty" }}>{review.body}</p>}
       {hidden && (
         <p style={{ margin: 0, display: "flex", gap: 8, alignItems: "center", fontSize: 12.5, fontWeight: 700, color: "var(--fg-muted)" }}>
           <CircleSlash size={14} aria-hidden="true" />
@@ -190,7 +191,7 @@ export function ReviewCard({ review, change }: { review: Review; change: (review
       {review.reply !== null && !replying && (
         <div style={{ paddingInlineStart: 12, borderInlineStart: "3px solid var(--border-strong)", display: "flex", flexDirection: "column", gap: 3 }}>
           <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--fg-subtle)" }}>{t("krv.yourNote")}</span>
-          <span style={{ fontSize: 13, lineHeight: 1.55 }}>{review.reply}</span>
+          <span dir="auto" style={{ fontSize: 13, lineHeight: 1.55 }}>{review.reply}</span>
         </div>
       )}
       {replying && (

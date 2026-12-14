@@ -382,7 +382,7 @@
   "rv.form.titleLabel": "标题（选填）",
   "rv.form.body": "您的评价（选填）",
   "rv.form.errAddress": "请删除网址或电子邮件地址。评价只能是文字。",
-  "rv.form.shownAs": "显示名称",
+  "rv.form.shownAs": "提交名称",
   "rv.form.promisePrivate": "只有我们的团队会阅读，不会发布在我们的网站上。",
   "rv.form.promiseChecked": "每条评价我们都会先阅读。如果发布在我们的网站上，将显示为“{name}”。",
   "rv.form.send": "提交评价",

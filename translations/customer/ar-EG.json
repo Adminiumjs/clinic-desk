@@ -382,7 +382,7 @@
   "rv.form.titleLabel": "العنوان (اختياري)",
   "rv.form.body": "رأيك (اختياري)",
   "rv.form.errAddress": "من فضلك احذف عنوان الويب أو البريد الإلكتروني. التقييمات كلمات فقط.",
-  "rv.form.shownAs": "يظهر باسم",
+  "rv.form.shownAs": "يُرسل باسم",
   "rv.form.promisePrivate": "لن يقرأ هذا إلا فريقنا. لن يُنشر على موقعنا.",
   "rv.form.promiseChecked": "نقرأ كل تقييم أولًا. إن نُشر على موقعنا، فسيظهر باسم “{name}”.",
   "rv.form.send": "إرسال التقييم",

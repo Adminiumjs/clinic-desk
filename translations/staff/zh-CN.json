@@ -891,7 +891,8 @@
   "settings.reviews.linkBody": "评价后的感谢页会链接到这里，方便想在那里也说几句的患者。",
   "settings.reviews.linkBad": "请输入以 https:// 开头的完整网址。",
   "book.told.title": "评价请求",
-  "book.told.line": "“就诊后我们会发邮件请您评价，并提醒一次。您可以随时拒绝，不收取任何费用：使用那封邮件中的链接，或写信给我们。”",
+  "book.told.line": "“就诊后我们会发邮件请您评价，并提醒一次。您可以随时拒绝，不收取任何费用：使用那封邮件中的链接，或写信至 {email}。”",
+  "book.told.lineNoEmail": "“就诊后我们会发邮件请您评价，并提醒一次。您可以随时拒绝，不收取任何费用：使用那封邮件中的链接，或致电 {phone} 联系我们。”",
   "book.told.tick": "我已向对方读过这段话",
   "book.told.help": "只有在说过之后才勾选。不勾选，这次就诊就不会被询问评价。",
   "settings.reviews.save": "保存链接"
