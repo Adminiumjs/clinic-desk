@@ -72,9 +72,11 @@ export const VERSION = "0.3.10";
  * (`_words/legal`, read through the kit's resolver: `kitSetIn`, in the 0.4.0 kit);
  * and (0.4.0-rc.8) how reviews go out: the review word's `publish` (the mode,
  * the site switch, the patient's own yes and the name they chose), held
- * reviews with their reasons, Delete, and an rc floor that holds between rcs.
+ * reviews with their reasons, Delete, and an rc floor that holds between rcs;
+ * and (0.4.0-rc.10) the patient's own say sent with their review, written on
+ * the visit as it is taken, and a Publish that reads their yes again.
  */
-export const MIN_ADMINIUM = "0.4.0-rc.8";
+export const MIN_ADMINIUM = "0.4.0-rc.10";
 
 /**
  * The skin contract the patient side speaks (`public/skin-contract.json`,

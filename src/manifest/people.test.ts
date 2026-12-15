@@ -49,8 +49,8 @@ describe("the practice's patients", () => {
         ],
       },
     ]);
-    // 0.3.38 first read who the patients are; the floor has since moved on (0.4.0-rc.8, how reviews go out).
-    expect([MIN_ADMINIUM, manifest.compatibility.minAdminiumVersion]).toEqual(["0.4.0-rc.8", "0.4.0-rc.8"]);
+    // 0.3.38 first read who the patients are; the floor has since moved on (0.4.0-rc.10, the patient's say sent with their review).
+    expect([MIN_ADMINIUM, manifest.compatibility.minAdminiumVersion]).toEqual(["0.4.0-rc.10", "0.4.0-rc.10"]);
   });
 
   it("have one address: the one the outbox writes to and the one their emailed code goes to", () => {
