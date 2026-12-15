@@ -37,8 +37,11 @@ import { TEXT_REPLIES, textTemplates } from "./texts.ts";
  * server lets people change them, and its screens offer the server's languages.
  * 0.3.9 adds columns: a seen visit's patient asked for a review by e-mail, with
  * one reminder, the reviews kept by Forms & surveys and private to the team.
+ * 0.3.10 adds settings and visit columns: how new reviews go out, the site
+ * switch behind its warning, and the patient's own yes and name; a new install
+ * starts with a settings row.
  */
-export const VERSION = "0.3.9";
+export const VERSION = "0.3.10";
 
 /**
  * The Adminium release that first reads everything below: booking, the

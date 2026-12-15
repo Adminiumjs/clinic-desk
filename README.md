@@ -55,7 +55,7 @@ neighbourhood practice, so the day reads like a real Tuesday morning.
 
 ## Install
 
-Clinic Desk needs **Adminium 0.3.99 or later** and a database Adminium is
+Clinic Desk needs **Adminium 0.4.0-rc.8 or later** and a database Adminium is
 connected to (Postgres, MySQL or SQLite).
 
 1. In Adminium, open **Studio → Hosted apps** and install **Clinic Desk**
@@ -334,6 +334,46 @@ the app's own words stand.
 `npm run words` is the shared app kit's `adminium-app words`
 (`@adminiumjs/app-kit`). `scripts/words/config.mjs` says which source files
 are the patients' pages' and which the desk's, and which sentences are locked.
+
+## Updating to 0.3.10
+
+0.3.10 needs **Adminium 0.4.0-rc.8 or later**. It updates a 0.3.9 practice in
+place: it adds columns, lets four settings be empty, and keeps every row and
+every review as it was. The update is checked against a released 0.3.9
+practice with its data and a review on SQLite, Postgres and MySQL.
+
+- **How new reviews go out.** A new setting: check each first, publish at
+  once and hold the ones Adminium's filter flags, or publish at once with no
+  filter. An updated practice checks each first, as before; a new install
+  publishes at once and holds flagged ones. A change applies to reviews sent
+  after it, and the update changes no review.
+- **Why a review waits.** The **Reviews** screen says what Adminium's filter
+  found in a review (a phone number, a web address, abuse), and when a review
+  stays private for good.
+- **Delete.** The server's Super Admin and Admin can delete a review for good,
+  with a reason from Forms & surveys' list. This can't be undone. The Clinic
+  roles can't delete one.
+- **The thank-you** after a review says whether it went up or is waiting,
+  as Adminium answers it.
+- **Reviews still stay with your team.** Clinic shows a review on its pages
+  only when the patient ticked "You may show my review", as "A patient" unless
+  they chose their name, and never with the visit type or the clinician. The
+  review page can't yet send that tick with a review, so no review is
+  published, the review page and the e-mail still say only your team reads
+  it, and the site switch and its warning stay hidden until an Adminium
+  release takes the tick.
+- **A new install starts with a settings row** asking for reviews, with how
+  new reviews go out set as above. The practice's name, letters on the tile,
+  address and desk phone start empty, for the owner to type; they may now be
+  empty on an updated practice too. While the practice has no e-mail address
+  or phone yet, the line above the booking button says a patient says no with
+  the link in the e-mail.
+- **Allow the update in the dashboard.** The patients' pages read two more
+  settings: whether the practice's pages show reviews, and how new reviews go
+  out (wider public columns: `reviews_public`, `reviews_publish`). The update
+  is refused until someone who may manage the app allows them.
+- **Forms & surveys.** If Forms & surveys was already on this server for
+  another app, press Connect on this app's page (Studio › Apps › Clinic Desk).
 
 ## Updating to 0.3.9
 

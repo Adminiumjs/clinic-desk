@@ -115,3 +115,14 @@ practice asks; 1280 light and dark, 390, 390 Arabic), `book-told` (the desk's re
 file with an e-mail address; 1280 light and dark, 390 Arabic), `settings-reviews` (the switch in Desk settings; 1280
 light and dark, 390 Arabic), `review-link-sent` dark, `review-link-gone` 390 Arabic, `reviews-hide` dark and 390
 Arabic. A review's own words on the desk are drawn in their own direction (`dir="auto"`): no shot moved. Axe green.
+
+## Review requests, step 2: why a review waits, and Delete
+
+The desk's Reviews say why each review waits (Adminium's filter's findings, and "stays private" for one taken while
+the site showed none or whose patient didn't say it may be shown), and offer Delete to the server's Super Admin and
+Admin (a reason from Forms & surveys' list, "This can't be undone"). The demo gains a fourth review (one the filter
+found a phone number in) and spreads the reviews' times. Hide starts with no reason picked, and says so when pressed
+with none. Moved (8): `reviews` (1280 light and dark, 390 Arabic: the held notes, Delete, the new review),
+`reviews-hide` (1280 light and dark, 390 Arabic: the same, and no reason picked), `review-link` (390, 390 Arabic: the
+shared module's newer form). Added (5): `reviews-delete` (1280 light and dark, 390 Arabic), `reviews-hide-unpicked`
+(1280, 390 Arabic). Made in the Playwright image on the PC. Axe green.
