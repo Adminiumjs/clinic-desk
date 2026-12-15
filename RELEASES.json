@@ -114,6 +114,12 @@
       "version": "0.3.9",
       "integrity": "sha512-AvfulTcPEt6zkf9DkrYAKVGuX4EBgyaPPVDfz9TsONGYMZ2iCV1Z0fdEPcLWxlZqkSJm5D8Zp7lS5vV1KkNcsg==",
       "publishedAt": "2026-12-14T12:24:06.000Z"
+    },
+    {
+      "name": "@adminiumjs/app-clinic",
+      "version": "0.3.10",
+      "integrity": "sha512-jPlvqU3+OmjcMr2ohZcsTHiSipsGsGrXIZKETcRUPYqW5vt8wK3iFd4l3p+tBA60BSgyEB+2TOD6H3/uNqfRRg==",
+      "publishedAt": "2026-12-15T02:53:52.000Z"
     }
   ]
 }
