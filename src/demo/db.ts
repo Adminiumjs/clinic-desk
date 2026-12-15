@@ -315,6 +315,12 @@ export function createDemoDb(start: Rows, now: () => number, zone: string, rando
         }
       }
       stampStatus(ref, row, next, before, writer);
+      // As Adminium stamps it: who ticked the warning about showing patients' reviews, and when; and the site switch
+      // turns on only once it is ticked.
+      if (ref === "settings") {
+        if (next["reviews_warning_ok"] === true && before["reviews_warning_ok"] !== true) Object.assign(next, { reviews_warned_at: isoNow(), reviews_warned_by: writer.name });
+        if (next["reviews_public"] === true && (next["reviews_warning_ok"] ?? before["reviews_warning_ok"]) !== true) throw new DemoRefusal(422, "VALIDATION_FAILED", "Tick the warning first.", { fields: { reviews_warned_at: { code: "required" } } });
+      }
       Object.assign(row, next);
       if (ref === "payments" && "appointment_id" in next) copyFromVisit(row);
       if (ref === "payments" && ("voided" in next || "refunded" in next)) settle(row["appointment_id"] as Id);

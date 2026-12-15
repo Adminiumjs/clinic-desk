@@ -238,6 +238,31 @@ async function asking(page: Page): Promise<void> {
   });
 }
 
+/**
+ * The practice shows reviews on its pages, as a manager turns it on in Desk settings after ticking the warning: the
+ * desk hears it through the demo's live path, and the patients' pages read it as their next read of the practice
+ * would. `published`: the demo's reviews (by id) its patients allowed, published first.
+ */
+async function showing(page: Page, published: string[] = []): Promise<void> {
+  await page.evaluate((published) => {
+    interface Handles {
+      db: { rows: { settings: Record<string, unknown>[] }; update(table: string, id: number, values: Record<string, unknown>, by: { origin: string; name: string | null }): void };
+      patients: { setState(fn: (s: { catalogue: { settings: Record<string, unknown> } | null }) => object): void };
+      reviews: { change(id: string, values: { state: "published" }): unknown };
+    }
+    const c = (window as unknown as { __clinic: Handles }).__clinic;
+    const row = c.db.rows.settings[0]!;
+    c.db.update("settings", row["id"] as number, { reviews_on: true, reviews_warning_ok: true }, { origin: "desk", name: "Sam Okafor" });
+    c.db.update("settings", row["id"] as number, { reviews_public: true }, { origin: "desk", name: "Sam Okafor" });
+    for (const id of published) c.reviews.change(id, { state: "published" });
+    const now = c.db.rows.settings[0]!;
+    c.patients.setState((s) => (s.catalogue === null ? {} : { catalogue: { ...s.catalogue, settings: { ...s.catalogue.settings, reviews_on: true, reviews_public: true, reviews_warning_ok: true, reviews_warned_at: now["reviews_warned_at"], reviews_warned_by: now["reviews_warned_by"] } } }));
+  }, published);
+}
+
+/** Owen's review (4 stars, with the team's reply, shown by name) and one shown as "A patient" (5 stars): published. */
+const TWO_PUBLISHED = ["3", "4"];
+
 /** The desk's "Book a visit" for Leila, a patient on file with an e-mail address, while the practice asks for reviews. */
 async function bookTold(page: Page): Promise<void> {
   await asking(page);
@@ -486,6 +511,50 @@ const STATES: State[] = [
   { id: "details-reviews", view: "find", drive: (page) => asking(page).then(() => found(page)), proof: '[data-part="review-notice"]', at: '[data-part="review-notice"]', more: [DARK, PHONE, PHONE_AR] },
   { id: "book-told", persona: "clinic", view: "daysheet", drive: bookTold, proof: '[data-part="book-told-reviews"]', at: '[data-part="book-told-reviews"]', more: [DARK, PHONE_AR] },
   { id: "settings-reviews", persona: "clinic", view: "settings", proof: '[data-part="settings-reviews"]', at: '[data-part="settings-reviews"]', more: [DARK, PHONE_AR] },
+  // A patient may say their review is shown (Adminium 0.4.0-rc.10): the site switch on after the warning, the desk's
+  // Publish and the published tab, the review page's box and name choice, the block at the foot of Find a time, and
+  // the full page. Never the visit type or the clinician on the patients' pages.
+  {
+    id: "settings-reviews-shown",
+    persona: "clinic",
+    view: "settings",
+    drive: async (page) => {
+      await page.getByRole("checkbox", { name: await say(page, "settings.reviews.warningTick"), exact: true }).check();
+      await page.getByRole("switch", { name: await say(page, "settings.reviews.show"), exact: true }).click();
+      await expect(page.getByRole("switch", { name: await say(page, "settings.reviews.show"), exact: true })).toHaveAttribute("aria-checked", "true");
+    },
+    proof: '[data-part="settings-reviews-show"]',
+    at: '[data-part="settings-reviews-show"]',
+    more: [DARK, PHONE_AR],
+  },
+  { id: "reviews-shown", persona: "clinic", view: "reviews", drive: (page) => showing(page), proof: 'main [data-part="review"]', more: [PHONE_AR] },
+  {
+    id: "reviews-published",
+    persona: "clinic",
+    view: "reviews",
+    drive: async (page) => {
+      await showing(page);
+      await page.locator('main [data-part="review"]').first().getByRole("button", { name: await say(page, "krv.publish"), exact: true }).click();
+      await expect(page.locator(TOAST)).toHaveCount(0, { timeout: 10_000 });
+      await page.getByRole("tab", { name: new RegExp(`^${escape(await say(page, "krv.published"))}`) }).click();
+    },
+    proof: 'main [role="tabpanel"] [data-part="review"]',
+    more: [DARK, PHONE_AR],
+  },
+  {
+    id: "review-link-consent",
+    view: "review",
+    hash: `#${REVIEW_LINK}&star=4`,
+    drive: async (page) => {
+      await showing(page);
+      await page.getByRole("checkbox").check();
+    },
+    proof: ".rv-names",
+    at: ".rv-names",
+    more: [DARK, PHONE, PHONE_AR],
+  },
+  { id: "find-reviews", view: "find", drive: (page) => showing(page, TWO_PUBLISHED), proof: '[data-part="practice-reviews"] section', at: '[data-part="practice-reviews"] .rv-list', more: [DARK, PHONE, PHONE_AR] },
+  { id: "practice-reviews", view: "practicereviews", drive: (page) => showing(page, TWO_PUBLISHED), proof: { h1: "rv.page.title" }, more: [DARK, PHONE_AR] },
   ...(["editorial", "clear"] as const).flatMap((look): State[] => [
     { id: `${look}-find`, look, view: "find", proof: { h1: "find.title" }, more: [DARK, PHONE_AR] },
     { id: `${look}-details-found`, look, view: "find", drive: found, proof: { h1: "details.title" }, looks: [PHONE, PHONE_DARK] },

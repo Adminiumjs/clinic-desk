@@ -126,3 +126,18 @@ with none. Moved (8): `reviews` (1280 light and dark, 390 Arabic: the held notes
 `reviews-hide` (1280 light and dark, 390 Arabic: the same, and no reason picked), `review-link` (390, 390 Arabic: the
 shared module's newer form). Added (5): `reviews-delete` (1280 light and dark, 390 Arabic), `reviews-hide-unpicked`
 (1280, 390 Arabic). Made in the Playwright image on the PC. Axe green.
+
+## A patient may say their review is shown
+
+Adminium 0.4.0-rc.10 takes the patient's own "You may show my review" and name choice with their review, so Desk
+settings shows the site switch behind its warning, the desk's Reviews offer Publish for a review whose patient said
+yes, and the patients' pages show published reviews. The demo's reviews gain each patient's say (three yes, three no:
+"The patient didn't say it may be shown: it stays private"), and its sample privacy notice says a review goes up only
+with the tick. Moved (16): `settings-reviews` (1280 light and dark, 390 Arabic: the switch and its warning),
+`reviews`, `reviews-hide`, `reviews-delete` (1280 light and dark, 390 Arabic), `reviews-hide-unpicked` (1280, 390
+Arabic: Publish on the yes ones, the "stays private" notes), `legal-privacy` (1280: the sample notice's review
+sentence). Added (19): `settings-reviews-shown` (the warning ticked and the switch on; 1280 light and dark, 390
+Arabic), `reviews-shown` (1280, 390 Arabic), `reviews-published` (the Published tab after Publish; 1280 light and
+dark, 390 Arabic), `review-link-consent` (the box ticked and the name choice; 1280 light and dark, 390, 390 Arabic),
+`find-reviews` (the block at the foot of Find a time; 1280 light and dark, 390, 390 Arabic), `practice-reviews` (the
+full page; 1280 light and dark, 390 Arabic). Made in the Playwright image on the PC. Axe green.
