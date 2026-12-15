@@ -53,8 +53,8 @@ env:
   # The last release: one of two practices on one server stays on it (multi-install.test.ts).
   LAST_VERSION: 0.3.5
   FROM_REF: v0.3.20
-  # The last release: updated in place to how reviews go out (review-update.test.ts).
-  REVIEW_FROM_VERSION: 0.3.9
+  # The last release: updated in place to a patient's own say (review-update.test.ts).
+  REVIEW_FROM_VERSION: 0.3.10
 
 jobs:
   contract:
@@ -145,8 +145,8 @@ jobs:
       - name: Fetch the last release
         run: curl -fsSL "https://downloads.adminium.dev/apps/clinic/clinic-${LAST_VERSION}.tgz" -o "$RUNNER_TEMP/clinic-${LAST_VERSION}.tgz"
 
-      # The release before the review requests, as it shipped.
-      - name: Fetch the release before the review requests
+      # The last release, as it shipped: updated to a patient's own say with their review.
+      - name: Fetch the release before the patient's say
         run: curl -fsSL "https://downloads.adminium.dev/apps/clinic/clinic-${REVIEW_FROM_VERSION}.tgz" -o "$RUNNER_TEMP/clinic-${REVIEW_FROM_VERSION}.tgz"
 
       # The Holiday calendars a practice had with the released version: the add-on's own published package.

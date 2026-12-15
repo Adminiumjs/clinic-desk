@@ -1,6 +1,6 @@
 /**
- * THE REVIEW E-MAIL, ON EVERY ENGINE (the Clinic's reviews stay private until a patient can say theirs may be
- * shown).
+ * THE REVIEW E-MAIL, ON EVERY ENGINE (while the practice's pages show no reviews, as every install starts; what a
+ * patient says of showing theirs is `review-publish.test.ts`).
  *
  * This build installed on a BUILT Adminium with Forms & surveys ticked, its sample added at the demo's moment (09:20 on
  * Tuesday 28 July 2026 in London). Visits booked on the patients' own pages by patients on file, and at the desk by
@@ -18,8 +18,8 @@
  *     request carries one or is not sent: the server has a public https address here, as a live practice's has); its
  *     link names the visit type, refuses a review with an address in it, takes one review into Forms & surveys,
  *     answering "waiting", stamps the visit, and refuses a second;
- *   - the front desk reads it through the desk's own reads, with why it waits (private: its patient did not say it
- *     may be shown), takes it down at the patient's word, and cannot publish it; a clinician reads none;
+ *   - the front desk reads it through the desk's own reads, with why it waits (private: it came while the pages showed
+ *     no reviews), takes it down at the patient's word, and cannot publish it; a clinician reads none;
  *   - once the visit is reviewed, the reminder is never sent;
  *   - and the server's Admin deletes it for good with a reason, which the app's roles cannot.
  *
@@ -396,7 +396,7 @@ describe.skipIf(why !== null)(`the review e-mail on a built Adminium${why === nu
         const port = await patientPort();
         expect((await refusal(() => port.sendReviewLink(token, { stars: 5, title: null, body: "See https://rowan.example for more." }))).code).toBe("PUBLIC_WRITE_REJECTED");
         expect(await rows("forms_reviews")).toEqual([]);
-        // Waiting, as Adminium answers it: its patient could not say it may be shown.
+        // Waiting, as Adminium answers it: the practice's pages show no reviews.
         expect(await port.sendReviewLink(token, { stars: 4, title: "Seen on time", body: "Called in a few minutes after I arrived." })).toEqual({ state: "waiting" });
         const review = await until(async () => (await rows("forms_reviews")).find((r) => String(r["subject_key"]) === String(asked.id)), "the review in Forms", 30_000);
         expect([review["state"], Number(review["stars"]), review["title"]]).toEqual(["waiting", 4, "Seen on time"]);
@@ -421,7 +421,8 @@ describe.skipIf(why !== null)(`the review e-mail on a built Adminium${why === nu
         await expect(desk.setReview(id, { state: "published" } as never)).rejects.toBeInstanceOf(SessionPortError);
         expect((await desk.setReview(id, { state: "hidden", hide_reason: "author-asked" })).hide_reason).toBe("author-asked");
         expect((await desk.setReview(id, { reply: "Thank you, rang to say so." })).reply).toBe("Thank you, rang to say so.");
-        // Hidden for good: Forms & surveys moves a hidden review on only by publishing it, which this desk never does.
+        // Hidden for good: Forms & surveys moves a hidden review on only by publishing it, which this desk never does
+        // (and Adminium refuses: it came while the pages showed none).
         await expect(desk.setReview(id, { state: "waiting", hide_reason: null } as never)).rejects.toMatchObject({ status: expect.any(Number) });
         const stored = (await rows("forms_reviews"))[0]!;
         expect([stored["state"], stored["hide_reason"], stored["reply"]]).toEqual(["hidden", "author-asked", "Thank you, rang to say so."]);

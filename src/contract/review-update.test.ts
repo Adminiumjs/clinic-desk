@@ -1,20 +1,18 @@
 /**
- * THE LAST RELEASE (0.3.9) UPDATED IN PLACE TO HOW REVIEWS GO OUT.
+ * THE LAST RELEASE (0.3.10) UPDATED IN PLACE TO A PATIENT'S OWN SAY.
  *
  * On SQLite, Postgres and MySQL, the released package (`CONTRACT_REVIEW_FROM`: the bytes from downloads.adminium.dev,
  * checked against RELEASES.json) installed with Forms & surveys and its sample at the demo's moment, asking for
- * reviews. Before the update, two visits booked online by patients on file and seen, their review e-mails sent at
- * their hour, and one of them reviewed. Then THIS build, as an operator updates it:
+ * reviews. Before the update, three visits booked online by patients on file and seen, their review e-mails sent at
+ * their hour, and one of them reviewed through 0.3.10's page (which could not ask the patient anything). Then THIS
+ * build, as an operator updates it:
  *
- *   - Adminium asks the operator to allow the patients' pages' wider reads (the site switch and the mode, for the
- *     review page's promise), and moves nothing until they are allowed;
- *   - the practice's own settings row stays as it was, its name, letters, address and phone now allowed empty; it
- *     checks each new review first, and its Reviews screen offers the change once; nothing is seeded into it;
- *   - the review from before stays exactly as it was, with no note of why it waits, and no role of the app publishes
- *     it;
- *   - a review sent after the update, through a link sent before it, is taken as waiting, private for good: its patient
- *     could not say it may be shown;
- *   - and the site switch turns on only once the warning is ticked, keeping who ticked it and when.
+ *   - the practice's settings row stays as it was: its pages still show no review, and the warning is not ticked;
+ *   - while the switch is off, a review sent through a link from before the update is taken private for good;
+ *   - the switch turns on only once the warning is ticked, keeping who ticked it and when;
+ *   - the review from before the update never goes up: Adminium refuses Publish to the manager and to the server's
+ *     Admin, as its patient gave no yes;
+ *   - and a review sent once the switch is on, with its patient's yes and name, goes up as the practice's settings say.
  *
  * It runs where a built Adminium, the add-ons checkout and the released package are, and says why it skipped
  * otherwise (`ADMINIUM_REQUIRE_CONTRACT=1` makes that a failure). It takes twelve ports from `CONTRACT_PORT_BASE` + 124
@@ -42,12 +40,11 @@ type Row = Record<string, unknown> & { id: number };
 
 const FROM = process.env["CONTRACT_REVIEW_FROM"] ?? "";
 const base = missing() ?? missingAddOn("forms");
-const why = base ?? (FROM === "" ? "CONTRACT_REVIEW_FROM is not set (the published 0.3.9 package)" : existsSync(FROM) ? null : `no package at ${FROM}`);
+const why = base ?? (FROM === "" ? "CONTRACT_REVIEW_FROM is not set (the published 0.3.10 package)" : existsSync(FROM) ? null : `no package at ${FROM}`);
 if (why !== null && process.env["ADMINIUM_REQUIRE_CONTRACT"] === "1") throw new Error(`the review update contract must run here, and cannot: ${why}`);
 const PORT_BASE = Number(process.env["CONTRACT_REVIEW_UPDATE_PORT_BASE"] ?? Number(process.env["CONTRACT_PORT_BASE"] ?? 4941) + 124);
 const SUFFIX = process.env["CONTRACT_DB_SUFFIX"] ?? "";
 const ADMIN = { email: process.env["E2E_ADMIN_EMAIL"] ?? "e2e@adminium.local", password: process.env["E2E_ADMIN_PASSWORD"] ?? "adminium-e2e-password" };
-const KINDS = ["review_request", "review_reminder"];
 const PRACTICE_EMAIL = "desk@rowan-reviews.dev";
 // A review request carries a stop link or is not sent, and Adminium makes one only on a public https address.
 const PUBLIC_ORIGIN = "https://clinic.rowan-reviews.dev";
@@ -67,7 +64,7 @@ const realNow = () => performance.timeOrigin + performance.now();
 /** 10:00 at the practice, `days` after the day of a moment. */
 const tenAfter = (moment: unknown, days: number) => Date.parse(instantOf(addDays(venueDay(Date.parse(String(moment)), DEMO_ZONE), days), "10:00", DEMO_ZONE));
 
-describe.skipIf(why !== null)(`0.3.9 updated to how reviews go out${why === null ? "" : ` — skipped: ${why}`}`, () => {
+describe.skipIf(why !== null)(`0.3.10 updated to a patient's own say${why === null ? "" : ` — skipped: ${why}`}`, () => {
   ENGINES.forEach(([engine, available], index) => {
     describe.skipIf(!available)(`on ${engine}`, () => {
       let server: Server;
@@ -96,7 +93,6 @@ describe.skipIf(why !== null)(`0.3.9 updated to how reviews go out${why === null
       };
       const visit = async (id: unknown): Promise<Row> => (await rows("clinic_appointments")).find((v) => String(v.id) === String(id))!;
       const settingsRows = () => rows("clinic_settings");
-      const reviewMails = async (id: unknown): Promise<Row[]> => (await rows("clinic_messages")).filter((m) => KINDS.includes(String(m["kind"])) && String(m["appointment_id"]) === String(id));
       const sink = async (): Promise<{ to: string[]; subject: string; text: string; html: string }[]> => (await (await fetch(`${server.sink}/messages`)).json()) as never;
       const upload = async (kind: "add-ons" | "apps", bundle: { buffer: Buffer; integrity: string }) => {
         const reply = await staff.post(`/api/v1/${kind}/upload?expectedSha512=${encodeURIComponent(bundle.integrity)}`, bundle.buffer);
@@ -140,7 +136,7 @@ describe.skipIf(why !== null)(`0.3.9 updated to how reviews go out${why === null
         ok(await staff.patch(`${data("clinic_patients")}/${String(patient.id)}`, { values: { email: address(who), language: "en-US" } }));
         return { ...patient, email: address(who) };
       };
-      /** A visit booked on 0.3.9's patients' pages by a patient on file, and seen at the desk. */
+      /** A visit booked on 0.3.10's patients' pages by a patient on file, and seen at the desk. */
       const bookedAndSeen = async (who: string): Promise<Row> => {
         const patient = await takePatient(who);
         const port = await patientPort();
@@ -190,6 +186,8 @@ describe.skipIf(why !== null)(`0.3.9 updated to how reviews go out${why === null
       let reviewedBefore: Row;
       let laterToken = "";
       let laterVisit: Row;
+      let lastToken = "";
+      let lastVisit: Row;
       let reviewBefore: Row;
 
       beforeAll(async () => {
@@ -205,7 +203,7 @@ describe.skipIf(why !== null)(`0.3.9 updated to how reviews go out${why === null
         connectionId = connections.connections.find((c) => c.name === "northwind")!.id;
         ok(await staff.patch(`/api/v1/connections/${connectionId}`, { timezone: DEMO_ZONE, currency: "GBP" }));
         ok(await staff.put("/api/v1/settings/email", { publicOrigin: PUBLIC_ORIGIN }));
-        // 0.3.9, released, with Forms & surveys ticked and its sample.
+        // 0.3.10, released, with Forms & surveys ticked and its sample.
         const forms = addOnBundle("forms");
         await upload("add-ons", forms);
         await upload("apps", earlier);
@@ -217,11 +215,12 @@ describe.skipIf(why !== null)(`0.3.9 updated to how reviews go out${why === null
         ok(await staff.post("/api/v1/apps/clinic/sample-data"));
         await until(async () => (ok(await staff.get<{ loaded: boolean }>("/api/v1/apps/clinic/sample-data")).loaded ? true : undefined), "the sample to be added", 600_000);
         ok(await staff.put("/api/v1/public-api", { enabled: true }));
-        // On 0.3.9, asking: two visits booked online and seen, their requests sent at their hour, one reviewed.
+        // On 0.3.10, asking: three visits booked online and seen, their requests sent at their hour, one reviewed.
         settingsId = (await settingsRows())[0]!.id;
         ok(await settingsPatch({ reviews_on: true, email: PRACTICE_EMAIL }));
         reviewedBefore = await bookedAndSeen("ada");
         laterVisit = await bookedAndSeen("bo");
+        lastVisit = await bookedAndSeen("cy");
         const sentBefore = (await sink()).length;
         await setClock(tenAfter(reviewedBefore["seen_at"], 1) + 60_000);
         const subject = EMAIL_EN.review.subject.replace("{{appName}}", String((await settingsRows())[0]!["practice_name"]));
@@ -231,7 +230,9 @@ describe.skipIf(why !== null)(`0.3.9 updated to how reviews go out${why === null
         };
         const firstToken = await tokenOf("ada");
         laterToken = await tokenOf("bo");
-        expect([firstToken, laterToken].every((t) => t !== "")).toBe(true);
+        lastToken = await tokenOf("cy");
+        expect([firstToken, laterToken, lastToken].every((t) => t !== "")).toBe(true);
+        // As 0.3.10's page sent it: the stars and the words, nothing the patient said of showing it.
         await (await patientPort()).sendReviewLink(firstToken, { stars: 5, title: "Seen on time", body: "Called in a few minutes after I arrived." });
         reviewBefore = await until(async () => (await rows("forms_reviews")).find((r) => String(r["subject_key"]) === String(reviewedBefore.id)), "the review from before in Forms", 30_000);
         before = (await settingsRows())[0]!;
@@ -242,75 +243,79 @@ describe.skipIf(why !== null)(`0.3.9 updated to how reviews go out${why === null
         await server?.stop();
       });
 
-      it("asks the operator to allow the pages' wider reads, and moves nothing until they are", async () => {
-        expect(from).toBe("0.3.9");
+      it("asks the operator to allow the roles' new right to publish, and updates in place once allowed", async () => {
+        expect(from).toBe("0.3.10");
         const app = appBundle(undefined, { version: NEXT });
         await upload("apps", app);
         const plan = ok(await staff.post<{ plan: { checksum: string; installable: boolean } }>("/api/v1/apps/plan", { key: app.key, version: app.version, connectionId })).plan;
         expect(plan.installable, JSON.stringify(plan).slice(0, 1500)).toBe(true);
-        const choice = { planChecksum: plan.checksum };
-        const asked = await staff.post("/api/v1/apps/clinic/update", { ...choice, roleGrants: true, roleTables: true, publicAccess: true });
-        expect([asked.status, asked.code, asked.details["reason"]], JSON.stringify(asked.body).slice(0, 1500)).toEqual([422, "VALIDATION_FAILED", "PUBLIC_WIDER"]);
-        const wider = JSON.stringify(asked.details["publicWider"]);
-        for (const column of ["reviews_public", "reviews_publish"]) expect(wider).toContain(column);
-        expect(wider).not.toContain("reviews_warned_by");
-        expect(ok(await staff.get<{ apps: { key: string; version: string }[] }>("/api/v1/apps")).apps.find((a) => a.key === "clinic")?.version).toBe("0.3.9");
-        const reply = await staff.post<{ from: string; to: string; app: { rules?: { skipped: unknown[] } } }>("/api/v1/apps/clinic/update", { ...choice, publicAccess: true, publicWider: true, roleGrants: true, roleTables: true });
+        // Publishing a review is more than the roles held on Forms & surveys' table: asked, and nothing moves until allowed.
+        const asked = await staff.post("/api/v1/apps/clinic/update", { planChecksum: plan.checksum, publicAccess: true, roleGrants: true });
+        expect([asked.status, asked.code, asked.details["reason"]], JSON.stringify(asked.body).slice(0, 1500)).toEqual([422, "VALIDATION_FAILED", "ROLE_TABLES_WIDER"]);
+        const wider = asked.details["roleTables"] as { role: string; addOn: string; table: string }[];
+        expect(wider.map((w) => [w.role, w.addOn, w.table]).sort()).toEqual([["manager", "forms", "reviews"], ["reception", "forms", "reviews"]]);
+        expect(ok(await staff.get<{ apps: { key: string; version: string }[] }>("/api/v1/apps")).apps.find((a) => a.key === "clinic")?.version).toBe("0.3.10");
+        const reply = await staff.post<{ from: string; to: string; app: { rules?: { skipped: unknown[] } } }>("/api/v1/apps/clinic/update", { planChecksum: plan.checksum, publicAccess: true, roleGrants: true, roleTables: true });
         expect(reply.status, JSON.stringify(reply.body).slice(0, 1500)).toBe(200);
         expect(JSON.stringify(reply.body.app.rules?.skipped ?? [])).toBe("[]");
         expect([reply.body.from, reply.body.to]).toEqual([from, NEXT]);
         await learnTables();
       }, 600_000);
 
-      it("keeps the practice's row, checks each new review first, offers the change once, and seeds nothing", async () => {
+      it("keeps the practice's row: its pages still show no review, and the warning is not ticked", async () => {
         const now = await settingsRows();
         expect(now.map((r) => r.id)).toEqual([settingsId]);
         const row = now[0]!;
-        for (const kept of ["practice_name", "mark", "address", "phone", "email", "reviews_on", "review_link"]) expect(row[kept], kept).toEqual(before[kept]);
-        expect([row["reviews_publish"], row["reviews_mode_noted"], row["reviews_public"], row["reviews_warning_ok"], row["reviews_warned_at"] ?? null]).toEqual(["check", false, false, false, null]);
-        // The practice's name, letters, address and phone may now be empty, as a new install's are.
-        ok(await settingsPatch({ address: null, phone: null }));
-        const emptied = (await settingsRows())[0]!;
-        expect([emptied["address"], emptied["phone"]]).toEqual(["", ""]);
-        ok(await settingsPatch({ address: before["address"], phone: before["phone"] }));
-      }, 120_000);
-
-      it("leaves the review from before as it was, checked first and not private, and no app role publishes it", async () => {
+        for (const kept of ["practice_name", "address", "phone", "email", "reviews_on", "review_link", "reviews_publish", "reviews_mode_noted"]) expect(row[kept], kept).toEqual(before[kept]);
+        expect([row["reviews_public"], row["reviews_warning_ok"], row["reviews_warned_at"] ?? null]).toEqual([false, false, null]);
+        // The review from before, as it was.
         const stored = (await rows("forms_reviews")).find((r) => r.id === reviewBefore.id)!;
-        for (const kept of ["state", "stars", "title", "body", "subject_key", "hide_reason", "reply"]) expect(stored[kept], kept).toEqual(reviewBefore[kept]);
-        expect(stored["state"]).toBe("waiting");
-        const reception = deskOf(await person("Clinic reception", "jo"));
-        const id = String(stored.id);
-        // Taken by an app with no publish word: what was kept beside it says checked first, nothing found, not private.
-        expect((await reception.reviewHolds([id])).get(id)).toMatchObject({ id, reasons: [], private: null });
-        await expect(reception.setReview(id, { state: "published" })).rejects.toBeInstanceOf(SessionPortError);
-        expect((await rows("forms_reviews")).find((r) => r.id === reviewBefore.id)!["state"]).toBe("waiting");
+        for (const kept of ["state", "stars", "title", "body", "subject_key", "shown_name", "hide_reason", "reply"]) expect(stored[kept], kept).toEqual(reviewBefore[kept]);
+        expect((await visit(reviewedBefore.id))["may_show_review"]).toBe(false);
       }, 120_000);
 
-      it("takes a review sent after the update as waiting, private for good: the site showed none", async () => {
-        expect(await (await patientPort()).sendReviewLink(laterToken, { stars: 4, title: null, body: "Kind and quick." })).toEqual({ state: "waiting" });
+      it("takes a review sent through an earlier link while the switch is off as private for good, whatever it says", async () => {
+        // The page offers no box while the pages show no review; a say sent all the same changes nothing.
+        expect(await (await patientPort()).sendReviewLink(laterToken, { stars: 4, title: null, body: "Kind and quick.", mayShow: true, showName: true })).toEqual({ state: "waiting" });
         const review = await until(async () => (await rows("forms_reviews")).find((r) => String(r["subject_key"]) === String(laterVisit.id)), "the later review in Forms", 30_000);
-        expect(review["state"]).toBe("waiting");
         const id = String(review.id);
         expect((await deskOf(staff).reviewHolds([id])).get(id)).toMatchObject({ id, private: "site-off" });
-        expect((await reviewMails(laterVisit.id)).map((m) => m["kind"]).sort()).toEqual([...KINDS].sort());
       }, 120_000);
 
-      it("turns the site on only once the warning is ticked, keeping who ticked it and when, and off takes the tick", async () => {
+      it("turns the site on only once the warning is ticked, keeping who ticked it and when", async () => {
         expect((await settingsPatch({ reviews_public: true })).status).toBeGreaterThanOrEqual(400);
-        // Who read it is Adminium's to say: what a writer sends for it goes.
-        ok(await settingsPatch({ reviews_warned_by: "Somebody else", reviews_warned_at: new Date(serverNow()).toISOString() }));
-        const untouched = (await settingsRows())[0]!;
-        expect([untouched["reviews_public"], untouched["reviews_warned_by"] ?? null, untouched["reviews_warned_at"] ?? null]).toEqual([false, null, null]);
         ok(await settingsPatch({ reviews_warning_ok: true }));
         const ticked = (await settingsRows())[0]!;
         expect(Number.isFinite(Date.parse(String(ticked["reviews_warned_at"])))).toBe(true);
         expect(String(ticked["reviews_warned_by"] ?? "")).not.toBe("");
         ok(await settingsPatch({ reviews_public: true }));
         expect((await settingsRows())[0]!["reviews_public"]).toBe(true);
-        ok(await settingsPatch({ reviews_public: false, reviews_warning_ok: false }));
-        const off = (await settingsRows())[0]!;
-        expect([off["reviews_public"], off["reviews_warning_ok"]]).toEqual([false, false]);
+      }, 120_000);
+
+      it("never publishes the review from before the update: its patient gave no yes", async () => {
+        const id = String(reviewBefore.id);
+        const manager = deskOf(await person("Clinic manager", "jo"));
+        await expect(manager.setReview(id, { state: "published" })).rejects.toBeInstanceOf(SessionPortError);
+        await expect(deskOf(staff).setReview(id, { state: "published" })).rejects.toBeInstanceOf(SessionPortError);
+        expect((await rows("forms_reviews")).find((r) => r.id === reviewBefore.id)!["state"]).toBe("waiting");
+        // …nor the one taken while the switch was off.
+        const later = (await rows("forms_reviews")).find((r) => String(r["subject_key"]) === String(laterVisit.id))!;
+        await expect(manager.setReview(String(later.id), { state: "published" })).rejects.toBeInstanceOf(SessionPortError);
+        expect(await (await patientPort()).reviewSource().totals(null)).toBeNull();
+      }, 120_000);
+
+      it("puts up a review sent once the switch is on, with its patient's yes and name, as the practice's settings say", async () => {
+        const mode = String((await settingsRows())[0]!["reviews_publish"]);
+        const taken = await (await patientPort()).sendReviewLink(lastToken, { stars: 5, title: null, body: "Kind and quick.", mayShow: true, showName: true });
+        const review = await until(async () => (await rows("forms_reviews")).find((r) => String(r["subject_key"]) === String(lastVisit.id)), "the last review in Forms", 30_000);
+        expect([(await visit(lastVisit.id))["may_show_review"], (await visit(lastVisit.id))["review_name"]]).toEqual([true, "name"]);
+        if (mode === "check") {
+          expect(taken).toEqual({ state: "waiting" });
+          const manager = deskOf(await person("Clinic manager", "kai"));
+          expect((await manager.setReview(String(review.id), { state: "published" })).state).toBe("published");
+        } else expect(taken).toEqual({ state: "published" });
+        const totals = await until(async () => (await (await patientPort()).reviewSource().totals(null)) ?? undefined, "the published totals", 30_000);
+        expect(totals.count).toBe(1);
       }, 120_000);
     });
   });
