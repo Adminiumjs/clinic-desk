@@ -484,7 +484,7 @@ Adminium refuses the update and names what it cannot read. It changes no table
 and keeps every row.
 
 - **Any licence for a skin.** A skin that uses only the published skin contract
-  may be under any licence: the AGPL's section 7 permission in `LICENSE` says
+  may be under any licence: the AGPL's section 7 permission in `LICENSE-EXCEPTION` says
   so. The built-in looks' token and face files are MIT.
 - **The patients' pages say who chose the look.** When a skin package is worn,
   or the server's admin chose it, the Look screen says so and links Studio's
@@ -711,7 +711,7 @@ demo:reset` move the seeded rows in and out afterwards
 ## License
 
 [AGPL-3.0](LICENSE) © 2026 Clinic Desk. An example app for Adminium.
-Skins that use only the published skin contract may be under any licence (an additional permission under AGPL section 7, in [LICENSE](LICENSE)); each built-in skin's token, face-list and word files are MIT.
+Skins that use only the published skin contract may be under any licence (an additional permission under AGPL section 7, in [LICENSE-EXCEPTION](LICENSE-EXCEPTION)); each built-in skin's token, face-list and word files are MIT.
 
 ## Building on this app with a coding agent
 
