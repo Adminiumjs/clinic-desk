@@ -55,7 +55,7 @@ neighbourhood practice, so the day reads like a real Tuesday morning.
 
 ## Install
 
-Clinic Desk needs **Adminium 0.4.0-rc.8 or later** and a database Adminium is
+Clinic Desk needs **Adminium 0.4.0-rc.10 or later** and a database Adminium is
 connected to (Postgres, MySQL or SQLite).
 
 1. In Adminium, open **Studio → Hosted apps** and install **Clinic Desk**
@@ -334,6 +334,47 @@ the app's own words stand.
 `npm run words` is the shared app kit's `adminium-app words`
 (`@adminiumjs/app-kit`). `scripts/words/config.mjs` says which source files
 are the patients' pages' and which the desk's, and which sentences are locked.
+
+## Updating to 0.3.11
+
+0.3.11 needs **Adminium 0.4.0-rc.10 or later**: update Adminium first, then
+the app. It updates a 0.3.10 practice in place. It changes no table and keeps
+every row, every setting and every review as it was. The update is checked
+against a released 0.3.10 practice with its data and a review on SQLite,
+Postgres and MySQL.
+
+- **Showing reviews on your pages is now possible.** Adminium 0.4.0-rc.10
+  takes the patient's own "You may show my review" and their name choice with
+  their review, and reads their yes again when someone presses Publish. It
+  stays off until a manager reads the warning in **Desk settings › Review
+  requests**, ticks it, and turns on "Show reviews on our site". Adminium keeps
+  who ticked it and when. Turned off, the tick goes too.
+- **Only reviews whose patient said yes go up.** With the switch on, the
+  review page offers an unticked box, "You may show my review", and once it is
+  ticked, the name to show: "A patient" (the default) or their first name and
+  initial. Without the tick, the review stays with your team for good. The
+  **Reviews** screen offers Publish only for a review whose patient said yes,
+  and has a Published tab. A hidden review stays hidden.
+- **Reviews from before stay private.** A review sent before 0.3.11, or while
+  the switch was off, carries no yes from its patient: Adminium refuses to
+  publish it, for every role and for the server's Admin.
+- **What patients see.** Once a review is published, a short block at the foot
+  of **Find a time** and a full page (`/reviews`) show the stars, the words and
+  the name the patient chose, never the visit type or the clinician. Nothing
+  shows while the switch is off.
+- **The review e-mail** now says only your team reads a review unless the
+  patient ticks the box that says it may be shown.
+- **Allow the update in the dashboard.** The Clinic reception and Clinic
+  manager roles may now publish a review on Forms & surveys' table (wider role
+  grants). The update is refused until someone who may manage the app allows
+  them.
+- **Skins.** The patients' pages speak skin contract 1.4: it adds the reviews
+  page as a rules screen and a route. A skin written for 1.0 to 1.3 fits
+  unchanged.
+- **Your privacy notice.** The sample notice now says a review goes on your
+  pages only if the patient ticks the box, as "A patient" or with their first
+  name and initial. Say the same in your own if you turn the switch on. This is
+  product guidance, not legal advice.
 
 ## Updating to 0.3.10
 

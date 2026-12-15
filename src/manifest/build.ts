@@ -40,8 +40,11 @@ import { TEXT_REPLIES, textTemplates } from "./texts.ts";
  * 0.3.10 adds settings and visit columns: how new reviews go out, the site
  * switch behind its warning, and the patient's own yes and name; a new install
  * starts with a settings row.
+ * 0.3.11 changes no table: the patient's own say goes with their review, the
+ * roles may publish one whose patient said yes, and the patients' pages show
+ * the published ones.
  */
-export const VERSION = "0.3.10";
+export const VERSION = "0.3.11";
 
 /**
  * The Adminium release that first reads everything below: booking, the
