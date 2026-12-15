@@ -27,6 +27,7 @@ import { useFlow } from "./flow.ts";
 import { atInstant, clockLabel, rangeLabel } from "./when.ts";
 import { useTodayDay } from "./useToday.ts";
 import { nearestFor } from "./nearest.ts";
+import { PracticeReviews } from "./reviews.tsx";
 
 /**
  * The visit types a patient may pick now: new-patient ones only while a first
@@ -338,6 +339,9 @@ export default function Find() {
           )}
         </div>
       )}
+
+      {/* What patients said, once the practice shows reviews and one is published: never while a visit is being moved. */}
+      {moving === null && <PracticeReviews />}
     </div>
   );
 }

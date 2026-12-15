@@ -52,6 +52,8 @@ describe("the patient side's routes (N3: from the router)", () => {
     expect(ROUTES.slice(0, customer.length)).toEqual(customer.map((e) => e.id));
     expect(ROUTES).not.toContain("review");
     expect(hrefOf("sooner")).toBe("earlier-times");
+    // The practice's published reviews: a route a look may link to, at `reviews`, drawn by its own view.
+    expect([hrefOf("practice-reviews"), viewOf("practice-reviews")]).toEqual(["reviews", "practicereviews"]);
     expect(viewOf("sooner")).toBe("sooner");
     expect([...ROUTES].slice(-3)).toEqual(["legal-notice", "privacy", "terms"]);
   });

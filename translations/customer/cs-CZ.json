@@ -395,7 +395,6 @@
   "rv.expired.title": "Tento odkaz na recenzi už nefunguje",
   "rv.loading": "Načítání",
   "rv.note": "Od pacientů po návštěvě, každá odeslaná z e-mailu k jejich vlastní návštěvě.",
-  "rv.page.title": "Recenze našich pacientů",
   "reviews.line": "Po návštěvě vás e-mailem požádáme o recenzi a jednou to připomeneme. Kdykoli to můžete bez poplatku odmítnout: odkazem v tom e-mailu nebo napsáním na {email}.",
   "reviews.lineNoEmail": "Po návštěvě vás e-mailem požádáme o recenzi a jednou to připomeneme. Kdykoli to můžete bez poplatku odmítnout: odkazem v tom e-mailu nebo zavoláním na recepci na {phone}.",
   "reviews.box.label": "Neposílejte mi po návštěvě žádost o recenzi",

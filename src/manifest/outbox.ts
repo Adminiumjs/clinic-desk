@@ -63,7 +63,8 @@
  *                    booked, with a patient on file), while "Ask patients
  *                    for a review" is on and Forms & surveys keeps reviews.
  *                    A seen taken back drops both; seen again, it asks again.
- *                    Step 1 keeps every review private: the mail promises it.
+ *                    The mail promises only the team reads a review, unless
+ *                    its patient ticks that it may be shown.
  *
  * The log is the dedupe: a kind already queued or sent for a visit is not
  * queued again, so the desk's early "Send now" is never followed by the

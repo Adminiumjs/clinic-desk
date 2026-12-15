@@ -64,6 +64,7 @@ import LegalPage from "../screens/patient/LegalPage.tsx";
 import Look from "../screens/Look.tsx";
 import Gated from "../screens/patient/Gated.tsx";
 import Review from "../screens/patient/Review.tsx";
+import PracticeReviews from "../screens/patient/PracticeReviews.tsx";
 import type { PatientView } from "../data/types.ts";
 import { shownView, useGate } from "./gate.ts";
 import BookingClosed from "../screens/patient/BookingClosed.tsx";
@@ -103,6 +104,7 @@ const PATIENT_SCREENS = {
   legal: LegalPage,
   gated: Gated,
   review: Review,
+  practicereviews: PracticeReviews,
 } satisfies Record<CustomerView, ComponentType>;
 
 /**

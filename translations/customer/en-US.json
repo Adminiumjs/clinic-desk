@@ -395,7 +395,6 @@
   "rv.expired.title": "This review link no longer works",
   "rv.loading": "Loading",
   "rv.note": "From patients after a visit, each sent from their own visit's e-mail.",
-  "rv.page.title": "Patients' reviews",
   "reviews.line": "After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost: use the link in that e-mail or write to {email}.",
   "reviews.lineNoEmail": "After your visit we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no cost: use the link in that e-mail or ring the desk on {phone}.",
   "reviews.box.label": "Don't send me a review request after my visit",

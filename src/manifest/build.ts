@@ -84,8 +84,11 @@ export const MIN_ADMINIUM = "0.4.0-rc.10";
  * it draws the announcement, the header and the footer (tier B). 1.3 adds
  * the page a review e-mail's link opens (`review`, plan 91), a rules screen
  * with no slot of its own: a skin written for 1.0 to 1.2 fits 1.3 unchanged.
+ * 1.4 adds the practice's published reviews (`practice-reviews`, at
+ * `reviews`), a rules screen and a route with no slot of its own: a skin
+ * written for 1.0 to 1.3 fits 1.4 unchanged.
  */
-export const SKIN_CONTRACT = "1.3";
+export const SKIN_CONTRACT = "1.4";
 
 /**
  * The legal texts the patients' pages show, kept by Adminium per install (0.3.86+), written in Studio › Legal texts:
@@ -175,8 +178,11 @@ export function buildManifest(): Record<string, unknown> {
           register: "/register",
           faq: "/questions",
           // "How was your visit?": the page a review e-mail's link opens (`/review#<code>`, the outbox's
-          // `reviewLinks.page`). Step 1 keeps every review private, so no page shows them to patients.
+          // `reviewLinks.page`).
           review: "/review",
+          // The practice's published reviews, linked from the block at the foot of Find a time: empty while the
+          // practice's pages show no reviews.
+          practicereviews: "/reviews",
         },
       },
     ],

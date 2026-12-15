@@ -106,4 +106,4 @@ export const RULES_SLOTS: readonly SlotId[] = ["header", "footer"];
 export const FREE_PATIENT_VIEWS = [] as const;
 
 /** A view's name as the contract writes it. */
-export const screenName = (view: string): string => (view === "notfound" ? "not-found" : view);
+export const screenName = (view: string): string => (view === "notfound" ? "not-found" : view === "practicereviews" ? "practice-reviews" : view);

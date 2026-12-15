@@ -395,7 +395,6 @@
   "rv.expired.title": "Dette anmeldelseslink virker ikke længere",
   "rv.loading": "Indlæser",
   "rv.note": "Fra patienter efter et besøg, hver sendt fra mailen om deres eget besøg.",
-  "rv.page.title": "Patienternes anmeldelser",
   "reviews.line": "Efter dit besøg skriver vi og beder om en anmeldelse, med én påmindelse. Du kan til enhver tid sige nej, uden omkostninger: brug linket i den e-mail, eller skriv til {email}.",
   "reviews.lineNoEmail": "Efter dit besøg skriver vi og beder om en anmeldelse, med én påmindelse. Du kan til enhver tid sige nej, uden omkostninger: brug linket i den e-mail, eller ring til skranken på {phone}.",
   "reviews.box.label": "Send mig ikke en anmodning om anmeldelse efter mit besøg",

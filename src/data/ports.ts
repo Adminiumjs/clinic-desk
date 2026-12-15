@@ -165,8 +165,9 @@ export interface Review {
 }
 
 /**
- * What the desk changes of a review: hidden with a reason, or answered; and published, once a patient can say their
- * review may be shown (until then no role may, and the server refuses it). Forms never moves one back to waiting.
+ * What the desk changes of a review: hidden with a reason, or answered; and published, while the practice's pages show
+ * reviews and only if its patient said it may be shown (the server refuses it otherwise). Forms never moves one back
+ * to waiting.
  */
 export interface ReviewChange {
   state?: "published" | "hidden";
@@ -489,11 +490,11 @@ export interface PatientsPort {
   // ── review requests (plan 91) ──
   /** What a review e-mail's link says before its form shows (Adminium's review-link read); null for a link that is no more. */
   readReviewLink(token: string): Promise<RvOpen | null>;
-  /** The review, sent through the link: Forms & surveys keeps it, for the practice's team to read. */
+  /** The review, sent through the link with the patient's own say: Forms & surveys keeps it, for the practice's team. */
   sendReviewLink(token: string, review: RvSent): Promise<RvTaken>;
   /**
-   * The practice's published reviews, through Forms & surveys' doors on this key. Step 1 publishes none and no page
-   * reads them; kept for the block and the page built for later (plan 91 Q9).
+   * The practice's published reviews, through Forms & surveys' doors on this key: none while its pages show no reviews
+   * (Adminium answers nothing then). Stars, words, the name and the reply: never the visit type.
    */
   reviewSource(): RvSource;
 }

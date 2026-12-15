@@ -395,7 +395,6 @@
   "rv.expired.title": "Ce lien d'avis ne fonctionne plus",
   "rv.loading": "Chargement",
   "rv.note": "De patients après leur visite, chacun envoyé depuis l'e-mail de sa propre visite.",
-  "rv.page.title": "Avis de nos patients",
   "reviews.line": "Après votre visite, nous vous demanderons un avis par e-mail, avec un rappel. Vous pouvez refuser à tout moment, sans frais : avec le lien de cet e-mail ou en écrivant à {email}.",
   "reviews.lineNoEmail": "Après votre visite, nous vous demanderons un avis par e-mail, avec un rappel. Vous pouvez refuser à tout moment, sans frais : avec le lien de cet e-mail ou en appelant l'accueil au {phone}.",
   "reviews.box.label": "Ne m'envoyez pas de demande d'avis après ma visite",

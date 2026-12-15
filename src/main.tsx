@@ -441,7 +441,8 @@ async function bootDemo(): Promise<void> {
       import("./state/patients.ts"),
       import("./screens/patient/flow.ts"),
     ]);
-    (window as unknown as { __clinic: unknown }).__clinic = { card: demoHandles({ db, clock, relabel }), t, ui: useUi, patients: usePatients, flow: useFlow, db };
+    const { demoReviews } = await import("./demo/reviews.ts");
+    (window as unknown as { __clinic: unknown }).__clinic = { card: demoHandles({ db, clock, relabel }), t, ui: useUi, patients: usePatients, flow: useFlow, db, reviews: demoReviews(db) };
   }
   // The words people changed in Adminium for the language the page opens in, before the first frame (none asked
   // when the config names no folder).

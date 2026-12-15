@@ -395,7 +395,6 @@
   "rv.expired.title": "Dieser Bewertungslink funktioniert nicht mehr",
   "rv.loading": "Wird geladen",
   "rv.note": "Von Patientinnen und Patienten nach ihrem Besuch, jede aus der E-Mail zu ihrem eigenen Termin gesendet.",
-  "rv.page.title": "Bewertungen unserer Patientinnen und Patienten",
   "reviews.line": "Nach Ihrem Besuch bitten wir Sie per E-Mail um eine Bewertung, mit einer Erinnerung. Sie können jederzeit ohne Kosten widersprechen: über den Link in dieser E-Mail oder mit einer Nachricht an {email}.",
   "reviews.lineNoEmail": "Nach Ihrem Besuch bitten wir Sie per E-Mail um eine Bewertung, mit einer Erinnerung. Sie können jederzeit ohne Kosten widersprechen: über den Link in dieser E-Mail oder mit einem Anruf an der Anmeldung unter {phone}.",
   "reviews.box.label": "Senden Sie mir nach meinem Besuch keine Bewertungsanfrage",

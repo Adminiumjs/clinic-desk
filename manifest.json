@@ -82,7 +82,7 @@
       },
       "instances": true,
       "skin": {
-        "contract": "1.3"
+        "contract": "1.4"
       },
       "routes": {
         "find": "/",
@@ -93,7 +93,8 @@
         "prefs": "/reminders",
         "register": "/register",
         "faq": "/questions",
-        "review": "/review"
+        "review": "/review",
+        "practicereviews": "/reviews"
       }
     }
   ],
@@ -9670,6 +9671,7 @@
             ],
             "writableValues": {
               "state": [
+                "published",
                 "hidden"
               ]
             }
@@ -10256,6 +10258,7 @@
             ],
             "writableValues": {
               "state": [
+                "published",
                 "hidden"
               ]
             }
@@ -15862,7 +15865,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "Only our team reads your review. We don’t put patients’ reviews on our website."
+                  "Only our team reads your review, unless you tick the box that says we may show it on our website."
                 ]
               }
             },
@@ -15967,7 +15970,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "Ihre Bewertung liest nur unser Team. Bewertungen von Patientinnen und Patienten stellen wir nicht auf unsere Website."
+                  "Ihre Bewertung liest nur unser Team, außer Sie kreuzen an, dass wir sie auf unserer Website zeigen dürfen."
                 ]
               }
             },
@@ -16072,7 +16075,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "Seule notre équipe lit votre avis. Nous ne publions pas les avis des patients sur notre site."
+                  "Seule notre équipe lit votre avis, sauf si vous cochez la case qui nous permet de l’afficher sur notre site."
                 ]
               }
             },
@@ -16177,7 +16180,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "Kun vores team læser din anmeldelse. Vi lægger ikke patienters anmeldelser på vores hjemmeside."
+                  "Kun vores team læser din anmeldelse, medmindre du krydser af, at vi må vise den på vores hjemmeside."
                 ]
               }
             },
@@ -16282,7 +16285,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "Vaši recenzi čte jen náš tým. Recenze pacientů na náš web nedáváme."
+                  "Vaši recenzi čte jen náš tým, pokud nezaškrtnete, že ji smíme zobrazit na našem webu."
                 ]
               }
             },
@@ -16387,7 +16390,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "لا يقرأ تقييمك إلا فريقنا. لا ننشر تقييمات المرضى على موقعنا."
+                  "لا يقرأ تقييمك إلا فريقنا، ما لم تضع علامة على أنه يمكننا عرضه على موقعنا."
                 ]
               }
             },
@@ -16492,7 +16495,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "只有我们的团队会阅读您的评价。我们不会把患者的评价放到网站上。"
+                  "只有我们的团队会阅读您的评价，除非您勾选允许我们在网站上展示它。"
                 ]
               }
             },
@@ -16597,7 +16600,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "只有我們的團隊會閱讀您的評價。我們不會把病患的評價放到網站上。"
+                  "只有我們的團隊會閱讀您的評價，除非您勾選允許我們在網站上展示它。"
                 ]
               }
             },
@@ -16724,7 +16727,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "Only our team reads your review. We don’t put patients’ reviews on our website."
+                  "Only our team reads your review, unless you tick the box that says we may show it on our website."
                 ]
               }
             },
@@ -16829,7 +16832,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "Ihre Bewertung liest nur unser Team. Bewertungen von Patientinnen und Patienten stellen wir nicht auf unsere Website."
+                  "Ihre Bewertung liest nur unser Team, außer Sie kreuzen an, dass wir sie auf unserer Website zeigen dürfen."
                 ]
               }
             },
@@ -16934,7 +16937,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "Seule notre équipe lit votre avis. Nous ne publions pas les avis des patients sur notre site."
+                  "Seule notre équipe lit votre avis, sauf si vous cochez la case qui nous permet de l’afficher sur notre site."
                 ]
               }
             },
@@ -17039,7 +17042,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "Kun vores team læser din anmeldelse. Vi lægger ikke patienters anmeldelser på vores hjemmeside."
+                  "Kun vores team læser din anmeldelse, medmindre du krydser af, at vi må vise den på vores hjemmeside."
                 ]
               }
             },
@@ -17144,7 +17147,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "Vaši recenzi čte jen náš tým. Recenze pacientů na náš web nedáváme."
+                  "Vaši recenzi čte jen náš tým, pokud nezaškrtnete, že ji smíme zobrazit na našem webu."
                 ]
               }
             },
@@ -17249,7 +17252,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "لا يقرأ تقييمك إلا فريقنا. لا ننشر تقييمات المرضى على موقعنا."
+                  "لا يقرأ تقييمك إلا فريقنا، ما لم تضع علامة على أنه يمكننا عرضه على موقعنا."
                 ]
               }
             },
@@ -17354,7 +17357,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "只有我们的团队会阅读您的评价。我们不会把患者的评价放到网站上。"
+                  "只有我们的团队会阅读您的评价，除非您勾选允许我们在网站上展示它。"
                 ]
               }
             },
@@ -17459,7 +17462,7 @@
               "id": "private",
               "data": {
                 "paras": [
-                  "只有我們的團隊會閱讀您的評價。我們不會把病患的評價放到網站上。"
+                  "只有我們的團隊會閱讀您的評價，除非您勾選允許我們在網站上展示它。"
                 ]
               }
             },

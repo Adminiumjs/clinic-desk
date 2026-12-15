@@ -32,7 +32,7 @@ export const DEMO_LEGAL: LegalTexts = {
       "To book and prepare your visits, to remind you of them, and to keep the records a practice must keep.",
       "",
       "## Review requests",
-      "After a visit we may e-mail you to ask how it was, with one reminder (our legitimate interest). You can say no as you book, with the link in that e-mail, or by writing to us. Only our team reads a review you send: we don't publish it.",
+      "After a visit we may e-mail you to ask how it was, with one reminder (our legitimate interest). You can say no as you book, with the link in that e-mail, or by writing to us. Only our team reads a review you send, unless you tick “You may show my review”: then it may go on our pages, as “A patient” or with your first name and initial if you choose, never with what the visit was for or who saw you.",
       "",
       "## How long",
       "Your health records are kept for as long as the law asks a practice to keep them; the rest until you ask us to delete it.",

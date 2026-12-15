@@ -290,10 +290,11 @@ function LegalNeedsPart() {
  * and the practice's page elsewhere the e-mail may also point to. Forms & surveys keeps the reviews, so the switch
  * needs it connected; and the e-mail tells a patient to write to the practice's address to stop, so it needs one.
  *
- * Reviews stay private until a patient can say theirs may be shown (`PATIENTS_MAY_SAY_SHOW`). From then: how a new
- * review goes out, and "Show reviews on our site", which turns on only once the manager ticked the warning about
- * showing patients' reviews (Adminium keeps who and when, and refuses the switch without it). Turned off, the tick
- * goes too, so the warning is read again before it is next turned on.
+ * A patient says, as they send their review, whether it may be shown and with which name (`PATIENTS_MAY_SAY_SHOW`):
+ * so how a new review goes out, and "Show reviews on our site", which turns on only once the manager ticked the
+ * warning about showing patients' reviews (Adminium keeps who and when, and refuses the switch without it). Off, as
+ * every install starts and as an update leaves it: reviews stay with the team. Turned off, the tick goes too, so the
+ * warning is read again before it is next turned on.
  */
 export function ReviewsPart({
   settings,

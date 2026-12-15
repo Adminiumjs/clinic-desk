@@ -23,11 +23,12 @@ export const REVIEWS = "reviews";
 
 /**
  * Whether a patient can say, as they send their review, that it may be shown on the practice's pages, and with which
- * name. Not yet: Adminium takes a review with its stars and words only, so the patient's own "You may show my review"
- * cannot reach the visit, and a review without it stays with the team for good. Until it can, the desk offers no
- * switch to show reviews, no choice of how they go out and no Publish, and the review page promises the team only.
+ * name. Yes: Adminium takes the patient's own "You may show my review" and their name choice with the review, writes
+ * them on the visit as it is taken, and reads their yes again at Publish. A review sent without it (one from before
+ * this version among them) stays with the team for good. The desk offers the site switch (after the warning is
+ * ticked), how new reviews go out and Publish; the review page offers the box and the name choice.
  */
-export const PATIENTS_MAY_SAY_SHOW = false;
+export const PATIENTS_MAY_SAY_SHOW = true;
 
 /** Each feature and the add-on keys it needs, every one of them. */
 export const FEATURES = {

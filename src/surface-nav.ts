@@ -58,6 +58,9 @@ export const SURFACE_NAV = [
   // "How was your visit?": the page a review e-mail's link opens (`/review#<code>`, plan 91). Reached from that link
   // only: no nav row, no footer link and no skin route names it (`skin/routes.ts`).
   { id: "review", path: "review", view: "review", side: "customer", labelKey: "rv.form.title" },
+  // The practice's published reviews, in full: the block at the foot of Find a time links here ("See all"). Nothing
+  // shows while its pages show no reviews.
+  { id: "practice-reviews", path: "reviews", view: "practicereviews", side: "customer", labelKey: "rv.page.title" },
 ] as const satisfies readonly Entry[];
 
 /**

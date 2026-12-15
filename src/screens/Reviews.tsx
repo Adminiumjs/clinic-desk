@@ -2,19 +2,17 @@
  * Reviews: what patients said after a visit, as Forms & surveys keeps it for the practice, for the front desk and the
  * manager to read.
  *
- * A review may go on the practice's pages only with its patient's own "You may show my review", which Adminium does not
- * yet take with a review (`PATIENTS_MAY_SAY_SHOW`): until it does, every review stays PRIVATE, and this screen has no
- * Publish (the role's grant on Forms' table allows only hidden, so the server refuses it too). A review is read, hidden
- * with one of Forms' fixed reasons — "patient asked: take it down" in one step, the others with their reason picked —
- * or given a note in reply that stays with the review. A hidden review stays hidden: Forms never moves one back to
- * waiting. No reason is ever "their stars". A review's own words are drawn in their own direction (`dir="auto"`).
+ * A review may go on the practice's pages only with its patient's own "You may show my review", which Adminium takes
+ * with the review and reads again at Publish (`PATIENTS_MAY_SAY_SHOW`). A review is read, published (one its patient
+ * allowed, while the pages show reviews), hidden with one of Forms' fixed reasons — "patient asked: take it down" in
+ * one step, the others with their reason picked — or given a note in reply that stays with the review. A hidden review
+ * stays hidden: this desk never publishes one (a patient who asked for it to go is never put back). No reason is ever
+ * "their stars". A review's own words are drawn in their own direction (`dir="auto"`).
  *
- * Under each review, why it waits, as Adminium's filter found it (codes, shown as advice: nothing is held for them
- * while every review stays private), and that it stays private. The server's Super Admin and Admin may also Delete a
- * review for good, with a reason from the same list: "This can't be undone".
- *
- * Once patients can say yes: the published ones get their tab, a review its patient allowed gets Publish while the
- * pages show reviews, and an updated install shows the one-time note on how new reviews go out.
+ * Under each waiting review, why it waits, as Adminium's filter found it, and that it stays private (sent while the
+ * pages showed none, or without its patient's yes: one from before 0.3.11 among them). The published ones have their
+ * tab; an updated install shows the one-time note on how new reviews go out. The server's Super Admin and Admin may
+ * also Delete a review for good, with a reason from the same list: "This can't be undone".
  *
  * While the practice asks nobody (`reviews_on` off, as an updated install starts) a card says where to turn it on;
  * while Forms keeps no reviews for this app, or the person reads none, a line says so.
@@ -47,7 +45,7 @@ export const HIDE_REASONS: Record<HideReason, MessageKey> = {
 const PICKED: readonly HideReason[] = ["abusive", "names-someone", "not-about-us", "looks-fake"];
 
 type Tab = "waiting" | "published" | "hidden";
-/** A review as the tabs file it; while none may be published, one published elsewhere is filed with the waiting ones. */
+/** A review as the tabs file it; were publishing switched off in the build, one published elsewhere files with the waiting ones. */
 export const tabOf = (review: Review, publishing = PATIENTS_MAY_SAY_SHOW): Tab => (review.state === "hidden" ? "hidden" : publishing && review.state === "published" ? "published" : "waiting");
 
 /** The module's staff words, by the desk's key for each: Forms' reasons are the desk's own. */
@@ -305,8 +303,9 @@ export function ReviewCard({
     setDeleting(false);
     deleteButton.current?.focus();
   };
-  // Published only with its patient's yes (a note that keeps it private says otherwise), and only while the pages show reviews.
-  const mayPublish = publishable && review.state !== "published" && hold !== undefined && !keptPrivate(hold);
+  // Published only with its patient's yes (a note that keeps it private says otherwise), only while the pages show
+  // reviews, and never once hidden: a review taken down stays down.
+  const mayPublish = publishable && review.state === "waiting" && hold !== undefined && !keptPrivate(hold);
   const when = review.submitted_at === null ? null : `${dayShort(dayOf(review.submitted_at))} ${time(review.submitted_at)}`;
   return (
     <article data-part="review" aria-label={t("krv.cardAria", { name: review.shown_name ?? t("rv.aPatient") })} style={{ ...cardStyle, display: "flex", flexDirection: "column", gap: 9 }}>

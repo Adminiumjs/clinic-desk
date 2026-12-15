@@ -5,10 +5,11 @@
  * The module is the same in every app (`../../reviews-module/`); what is the practice's is here: the words (written out
  * key by key, so the word files know where each is shown) and the practice's rule: a review goes on its pages only
  * with its patient's own "You may show my review" (the module's box, `consent`), as "A patient" unless they chose their
- * name, and never with the visit type or the clinician. Adminium does not yet take that yes with a review
- * (`PATIENTS_MAY_SAY_SHOW`), so until it does every review is private: the review page promises it ("Only our team
- * will read this") and offers no box, and nothing on the patients' pages shows a review. The block and the full
- * reviews page (`PracticeReviews`, `ReviewsList`) are built for then and routed nowhere.
+ * name, and never with the visit type or the clinician. Adminium takes that yes and the name choice with the review
+ * (`PATIENTS_MAY_SAY_SHOW`, 0.4.0-rc.10). While the practice's pages show no reviews (its site switch, off until the
+ * manager ticks the warning), the review page promises the team only and offers no box, and nothing shows a review;
+ * once on, the box (unticked) and the name choice ("A patient" first), the block at the foot of Find a time
+ * (`PracticeReviews`) and the full page (`ReviewsList`, `reviews`).
  */
 import { useCallback, useMemo, type CSSProperties } from "react";
 
@@ -91,9 +92,9 @@ const goHome = () => go("find");
 /**
  * `/review#<code>&star=4`: the review e-mail's link. Nothing is saved until the review is sent (mail scanners follow
  * links). The page's `<main>` is the module's own, `#main`, where the skip link goes: the shell draws none around it.
- * The thanks say what Adminium did with it (published, or waiting), never why. Until a patient can say theirs may be
- * shown, the private promise, whatever the practice's settings say; then the box and the name choice, and the
- * settings' promise once ticked.
+ * The thanks say what Adminium did with it (published, or waiting), never why. While the practice's pages show no
+ * reviews, the private promise and no box; once they do, the box and the name choice, and the settings' promise once
+ * ticked. The patient's say rides with the review (`mayShow`, `showName`) only where the box was offered.
  */
 export function ReviewLinkScreen({ publishing = PATIENTS_MAY_SAY_SHOW }: { publishing?: boolean } = {}) {
   const { t, locale } = useI18n();
@@ -115,7 +116,7 @@ export function ReviewLinkScreen({ publishing = PATIENTS_MAY_SAY_SHOW }: { publi
       words={words}
       locale={locale}
       promise={publishing ? promiseOf(practice.shown, practice.mode) : "private"}
-      {...(publishing ? { consent: { business: practice.name } } : {})}
+      {...(publishing && practice.shown ? { consent: { business: practice.name } } : {})}
       fallbackName={t("rv.aPatient")}
       contactEmail={practice.email}
       elsewhere={practice.elsewhere}
@@ -127,35 +128,39 @@ export function ReviewLinkScreen({ publishing = PATIENTS_MAY_SAY_SHOW }: { publi
   );
 }
 
-/** The patients' door to the practice's published reviews: none in step 1. */
+/** The patients' door to the practice's published reviews: none while its pages show no reviews. */
 const useSource = () => useMemo(() => patientsPort().reviewSource(), []);
 
+/** The block's "See all" inside the patients' pages: their own navigation takes the click. */
+const goReviews = () => go("practicereviews");
+
 /**
- * BUILT, NOT ROUTED: the practice's reviews as a block, for a page that may show them once a patient can say theirs may
- * be shown. Stars and words only: never the visit type, never the clinician (`about={null}`, no things). No screen
- * draws it today.
+ * The practice's reviews as a block, at the foot of Find a time: nothing while its pages show no reviews, and nothing
+ * until one is published (the module draws no block without one). Stars and words only: never the visit type, never
+ * the clinician (`about={null}`, no things).
  */
 export function PracticeReviews() {
   const { t, locale } = useI18n();
   const words = useRvWords();
   const practice = usePractice();
   const source = useSource();
+  if (!practice.shown) return null;
   return (
-    <div className="rh-reviews">
-      <ReviewsBlock source={source} about={null} words={words} locale={locale} howChecked={t("rv.note")} fallbackName={t("rv.aPatient")} business={practice.name} allHref="reviews" go={() => undefined} />
+    <div className="rh-reviews" data-part="practice-reviews">
+      <ReviewsBlock source={source} about={null} words={words} locale={locale} howChecked={t("rv.note")} fallbackName={t("rv.aPatient")} business={practice.name} allHref="reviews" go={goReviews} />
     </div>
   );
 }
 
-/** BUILT, NOT ROUTED: every published review of the practice, with no visit-type filter (`things={[]}`), for then. */
+/** `/reviews`: every published review of the practice, with no visit-type filter (`things={[]}`); nothing while none is shown. */
 export function ReviewsList() {
   const { t, locale } = useI18n();
   const words = useRvWords();
   const practice = usePractice();
   const source = useSource();
   return (
-    <div className="rh-reviews">
-      <ReviewsPage source={source} words={words} locale={locale} things={[]} howChecked={t("rv.note")} fallbackName={t("rv.aPatient")} business={practice.name} />
+    <div className="rh-screen rh-reviews" data-screen="Reviews">
+      {practice.shown ? <ReviewsPage source={source} words={words} locale={locale} things={[]} howChecked={t("rv.note")} fallbackName={t("rv.aPatient")} business={practice.name} /> : null}
     </div>
   );
 }

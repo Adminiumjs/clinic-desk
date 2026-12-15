@@ -491,7 +491,7 @@ export type TableRef = keyof Tables;
  * error until a screen exists for it — that is what keeps every link, nav row
  * and card chip landing somewhere real.
  */
-export type PatientView = "find" | "details" | "confirm" | "visits" | "team" | "findus" | "prices" | "sooner" | "prefs" | "register" | "faq" | "notfound" | "legal" | "gated" | "review";
+export type PatientView = "find" | "details" | "confirm" | "visits" | "team" | "findus" | "prices" | "sooner" | "prefs" | "register" | "faq" | "notfound" | "legal" | "gated" | "review" | "practicereviews";
 export type DeskView =
   | "daysheet"
   | "waiting"

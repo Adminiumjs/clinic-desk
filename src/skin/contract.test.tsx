@@ -74,7 +74,7 @@ describe("the patient side's skin contract", () => {
   it("is a contract the kit reads", () => {
     expect(contractProblems(contract)).toEqual([]);
     const parsed = parseContract(contract);
-    expect([parsed.app, parsed.contract, parsed.kit, parsed.container]).toEqual(["clinic", "1.3", "1.2", "practice"]);
+    expect([parsed.app, parsed.contract, parsed.kit, parsed.container]).toEqual(["clinic", "1.4", "1.2", "practice"]);
   });
 
   it("names what the page's own code draws (the kit's conformance check)", () => {
@@ -219,10 +219,21 @@ describe("the patient side's skin contract", () => {
 
   it("adds only the review e-mail's page to 1.2, as a rules screen with no route (1.3, plan 91)", () => {
     const earlier = read("skin-contracts/1.2.json") as SkinContract;
-    expect(contract.screens.rules.filter((screen) => !earlier.screens.rules.includes(screen))).toEqual(["review"]);
-    expect(screenKindOf(contract, "review", FREE)).toBe("rules");
-    expect(contract.routes).not.toContain("review");
+    const then = read("skin-contracts/1.3.json") as SkinContract;
+    expect(then.screens.rules.filter((screen) => !earlier.screens.rules.includes(screen))).toEqual(["review"]);
+    expect(screenKindOf(then, "review", FREE)).toBe("rules");
+    expect(then.routes).not.toContain("review");
     const strip = (c: SkinContract) => ({ ...c, $comment: "", contract: "", screens: { ...c.screens, rules: c.screens.rules.filter((s) => s !== "review") } });
+    expect(strip(then)).toEqual(strip(earlier));
+  });
+
+  it("adds only the practice's published reviews to 1.3, as a rules screen and a route (1.4)", () => {
+    const earlier = read("skin-contracts/1.3.json") as SkinContract;
+    expect(contract.screens.rules.filter((screen) => !earlier.screens.rules.includes(screen))).toEqual(["practice-reviews"]);
+    expect(contract.routes.filter((route) => !earlier.routes.includes(route))).toEqual(["practice-reviews"]);
+    expect(screenKindOf(contract, "practice-reviews", FREE)).toBe("rules");
+    expect(contract.routes).not.toContain("review");
+    const strip = (c: SkinContract) => ({ ...c, $comment: "", contract: "", routes: c.routes.filter((r) => r !== "practice-reviews"), screens: { ...c.screens, rules: c.screens.rules.filter((s) => s !== "practice-reviews") } });
     expect(strip(contract)).toEqual(strip(earlier));
   });
 
@@ -239,7 +250,7 @@ describe("the patient side's skin contract", () => {
     expect(SKIN_CONTRACT).toBe(contract.contract);
     expect(manifest.frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: contract.contract });
     expect(manifest.frontends.find((f) => f.side === "staff")?.skin).toBeUndefined();
-    expect((read("manifest.json") as typeof manifest).frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: "1.3" });
+    expect((read("manifest.json") as typeof manifest).frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: "1.4" });
   });
 });
 

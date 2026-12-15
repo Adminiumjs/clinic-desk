@@ -23,8 +23,8 @@
  *                       stock of its own: every count is Inventory's.
  *   Forms & surveys     keeps the reviews patients send after a visit
  *                       (`reviews`, plan 91): offered ticked, and the review
- *                       e-mails go only while it is there. Step 1 keeps every
- *                       review private: only the practice's team reads them.
+ *                       e-mails go only while it is there. A review goes on
+ *                       the practice's pages only with its patient's yes.
  *
  * The ranges are the first release of each add-on that does what this app
  * asks of it: Holiday calendars from 1.0.8 (an add-on that names the apps it

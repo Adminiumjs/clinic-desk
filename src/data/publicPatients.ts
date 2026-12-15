@@ -35,7 +35,7 @@ import { reviewsSource, takenOf, type RvOpen, type RvSent, type RvSource } from 
 
 /**
  * Forms & surveys' own doors on the patients' key, while it keeps reviews for the app: the practice's published reviews
- * and their totals. The add-on names them, whatever the app's tables are called. Step 1 publishes none.
+ * and their totals. The add-on names them, whatever the app's tables are called. None while its pages show no reviews.
  */
 export const REVIEW_REFS = { reviews: "forms_reviews", totals: "forms_review_totals" } as const;
 
@@ -453,10 +453,23 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
     // A link that no longer works reads as a refusal: the module says so ("This review link no longer works").
     readReviewLink: async (token) => (await raw<{ data: RvOpen }>("/api/v1/public/review-link", { method: "POST", body: JSON.stringify({ token }) })).data,
 
-    // What Adminium did with it: published now, or waiting (never why). Only the stars and the words go: the take takes
-    // nothing else, so a patient's own "You may show my review" cannot ride with it yet, and every review stays private.
+    // What Adminium did with it: published now, or waiting (never why). With the stars and the words, the patient's own
+    // say where the page asked it: "You may show my review" (`mayShow`) and their name (`showName`). Adminium writes
+    // both on the visit as it takes the review; a review sent with neither stays with the team for good.
     sendReviewLink: async (token, review: RvSent) =>
-      takenOf(await raw("/api/v1/public/review-link/take", { method: "POST", body: JSON.stringify({ token, stars: review.stars, ...(review.title === null ? {} : { title: review.title }), body: review.body }) })),
+      takenOf(
+        await raw("/api/v1/public/review-link/take", {
+          method: "POST",
+          body: JSON.stringify({
+            token,
+            stars: review.stars,
+            ...(review.title === null ? {} : { title: review.title }),
+            body: review.body,
+            ...(review.mayShow === undefined ? {} : { mayShow: review.mayShow }),
+            ...(review.showName === undefined ? {} : { showName: review.showName }),
+          }),
+        }),
+      ),
 
     reviewSource: () => (reviews ??= reviewsSource((path) => raw(path), REVIEW_REFS)),
   };

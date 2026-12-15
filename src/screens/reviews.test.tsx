@@ -1,9 +1,10 @@
 /**
  * Review requests on screen, drawn as the page draws them: the line and the box above the booking button,
- * only while the practice asks; a review on the desk, with no Publish, the patient's own take-down in one step, a
- * hidden one's reason, why one waits and Delete for the server's Admin; and the switch in Desk settings, which needs
- * Forms connected and the practice's e-mail address first; and, once patients can say theirs may be shown, how new
- * reviews go out and the site switch behind its warning.
+ * only while the practice asks; a review on the desk, with Publish only for one its patient allowed while the pages
+ * show reviews and never for a hidden one, the patient's own take-down in one step, a hidden one's reason, why one
+ * waits and Delete for the server's Admin; and the switch in Desk settings, which needs Forms connected and the
+ * practice's e-mail address first; how new reviews go out and the site switch behind its warning (patients say
+ * theirs may be shown since 0.3.11); and none of it in a build with publishing off.
  */
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -113,6 +114,12 @@ describe("a review on the desk", () => {
     // Private for good, so never a Publish, even with the pages showing reviews.
     expect(text(draw(<ReviewCard review={review()} change={async () => true} hold={hold({ private: "not-allowed" })} publishable />))).not.toContain("Publish");
     expect(text(draw(<ReviewCard review={review()} change={async () => true} hold={hold({ reasons: ["phone"], held: true })} publishable />))).toContain("Publish");
+    // Hidden, it stays hidden: never a Publish, whatever its note said.
+    expect(text(draw(<ReviewCard review={review({ state: "hidden", hide_reason: "author-asked" })} change={async () => true} hold={hold({})} publishable />))).not.toContain("Publish");
+    // Published already: taken down or hidden, never published twice.
+    const published = text(draw(<ReviewCard review={review({ state: "published" })} change={async () => true} hold={hold({})} publishable />));
+    expect(published).not.toContain("Publish");
+    expect(published).toContain("Patient asked: take it down");
     // A review Adminium keeps no note of says nothing.
     expect(text(draw(<ReviewCard review={review()} change={async () => true} />))).not.toMatch(/private|filter found/);
   });
@@ -123,22 +130,22 @@ describe("a review on the desk", () => {
     expect(text(draw(<ReviewCard review={review()} change={async () => true} />))).not.toContain("Delete");
   });
 
-  it("files a published one with the ones to read, and offers Forms' five reasons, the patient's own first", () => {
-    expect([tabOf(review({ state: "published" })), tabOf(review({ state: "hidden" }))]).toEqual(["waiting", "hidden"]);
-    expect(tabOf(review({ state: "published" }), true)).toBe("published");
+  it("files a published one under Published (with the ones to read in a build with publishing off), and offers Forms' five reasons, the patient's own first", () => {
+    expect([tabOf(review({ state: "published" })), tabOf(review({ state: "hidden" })), tabOf(review())]).toEqual(["published", "hidden", "waiting"]);
+    expect(tabOf(review({ state: "published" }), false)).toBe("waiting");
     expect(Object.keys(HIDE_REASONS)).toEqual(["author-asked", "abusive", "names-someone", "not-about-us", "looks-fake"]);
   });
 });
 
 describe("review requests in Desk settings", () => {
-  const part = (settings: Partial<Row>, manager = true, connected = true) =>
-    draw(<ReviewsPart settings={{ ...SETTINGS, reviews_on: false, ...settings } as Row} manager={manager} connected={connected} saving={null} save={async () => undefined} />);
+  const part = (settings: Partial<Row>, manager = true, connected = true, publishing?: boolean) =>
+    draw(<ReviewsPart settings={{ ...SETTINGS, reviews_on: false, ...settings } as Row} manager={manager} connected={connected} saving={null} save={async () => undefined} {...(publishing === undefined ? {} : { publishing })} />);
   const switchOf = (html: string) => /<button[^>]*role="switch"[^>]*>/.exec(html)?.[0] ?? "";
 
   it("turns on once Forms is connected and the practice has an address", () => {
     const html = part({});
     expect(text(html)).toContain("Review requests");
-    expect(text(html)).toContain("none is published");
+    expect(text(html)).not.toContain("none is published");
     expect(switchOf(html)).not.toContain("disabled");
   });
 
@@ -159,8 +166,11 @@ describe("review requests in Desk settings", () => {
     expect(switchOf(part({ reviews_on: true }, false))).toContain("disabled");
   });
 
-  it("offers no site switch while no patient can say their review may be shown", () => {
-    expect(text(part({}))).not.toMatch(/Show reviews on our site|How new reviews go out/);
+  it("offers how new reviews go out and the site switch, now that patients say theirs may be shown; none in a build with publishing off", () => {
+    expect(text(part({}))).toMatch(/Show reviews on our site/);
+    expect(text(part({}))).toMatch(/How new reviews go out/);
+    expect(text(part({}, true, true, false))).not.toMatch(/Show reviews on our site|How new reviews go out/);
+    expect(text(part({}, true, true, false))).toContain("none is published");
   });
 });
 

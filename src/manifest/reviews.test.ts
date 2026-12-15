@@ -5,8 +5,9 @@
  * the team reads a review, the stop link with words for a mail that has none, the postal address in the footer, and
  * nothing about the care itself; no template asks for the two links the engine fills. The columns: Adminium's own, the
  * desk's "told them" said only as it books, the patient's own no. And how reviews go out: the practice's mode and its
- * site switch behind the ticked warning (who and when kept), the patient's own yes and name choice; and no app role
- * publishes one yet (no patient can yet give that yes with a review).
+ * site switch behind the ticked warning (who and when kept), the patient's own yes and name choice, which Adminium
+ * takes with the review (0.4.0-rc.10); the desk's roles publish, hide and answer, and Adminium publishes only a review
+ * its patient allowed while the pages show reviews.
  */
 import { describe, expect, it } from "vitest";
 
@@ -52,9 +53,8 @@ describe("the review e-mails' producers", () => {
     expect(manifest.outbox.columns.repeatKey).toBe("repeat_key");
     expect(column("messages", "repeat_key")).toMatchObject({ type: "text", maxLength: 64, nullable: true });
     expect(column("messages", "kind").enum).toEqual(expect.arrayContaining([...REVIEW_KINDS]));
-    // The page the link opens is the patients' own: routed, unlike every published review (none in step 1).
-    expect(routesOf("customer")).toMatchObject({ review: "/review" });
-    expect(routesOf("customer")).not.toHaveProperty("reviews");
+    // The page the link opens is the patients' own, and so is the full page of the published ones.
+    expect(routesOf("customer")).toMatchObject({ review: "/review", practicereviews: "/reviews" });
     // …and the desk's screen that reads them.
     expect(routesOf("staff")).toMatchObject({ reviews: "/reviews" });
   });
@@ -209,11 +209,11 @@ describe("how reviews go out", () => {
 });
 
 describe("the reviews, as the desk's roles may move them", () => {
-  it("are read and answered by the desk and hidden with a reason; no app role publishes one (no patient can yet say theirs may be shown)", () => {
+  it("are read, published, answered and hidden with a reason by the desk (Adminium publishes only one its patient allowed)", () => {
     const grants = (role: string) => (manifest.roles.find((r: { key: string }) => r.key === role).tables ?? []).filter((t: { addOn?: string }) => t.addOn === "forms");
     for (const role of ["reception", "manager"]) {
       expect(grants(role), role).toEqual([
-        { addOn: "forms", table: "reviews", actions: ["read", "update"], limit: { writable: ["state", "hide_reason", "reply"], writableValues: { state: ["hidden"] } } },
+        { addOn: "forms", table: "reviews", actions: ["read", "update"], limit: { writable: ["state", "hide_reason", "reply"], writableValues: { state: ["published", "hidden"] } } },
         { addOn: "forms", table: "review_totals", actions: ["read"] },
       ]);
     }

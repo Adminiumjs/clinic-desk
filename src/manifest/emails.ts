@@ -126,7 +126,7 @@ export interface BalanceWords {
 /**
  * The two review e-mails (plan 91): "How was your visit?" and its one reminder. Strict on what they say: the day of
  * the visit and nothing of the care (no visit type, no clinician, no reason), and the promise that only the practice
- * reads a review (step 1 keeps every review private).
+ * reads a review unless its patient ticks the box that says it may be shown.
  */
 export interface ReviewWords {
   requestName: string;
@@ -142,7 +142,7 @@ export interface ReviewWords {
   /** "Tap a star to open the review page." */
   starsHint: string;
   button: string;
-  /** Who reads a review: only the practice's team. */
+  /** Who reads a review: only the practice's team, unless the patient ticks that it may be shown. */
   private: string;
   /** Adminium's stop link, and the line under it. */
   stop: string;
@@ -270,7 +270,7 @@ export const EMAIL_EN: EmailWords = {
     again: "Just this once more, then we won’t ask about this visit again.",
     starsHint: "Tap a star to open the review page.",
     button: "Write a review",
-    private: "Only our team reads your review. We don’t put patients’ reviews on our website.",
+    private: "Only our team reads your review, unless you tick the box that says we may show it on our website.",
     stop: "Stop review requests",
     stopNote: "One click. You don’t need to sign in.",
     noStop: "Don’t want these? Write to {{practice.email}} and we won’t ask again.",

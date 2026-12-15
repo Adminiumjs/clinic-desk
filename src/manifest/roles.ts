@@ -124,14 +124,14 @@ const DESK_VISITS = {
 };
 
 /**
- * Forms & surveys' reviews of the practice's visits, for the desk's Reviews screen: read, hidden with a reason, and
- * answered. No role publishes one yet (`state` never `published`): a review may go on the practice's pages only with
- * its patient's own "You may show my review", which Adminium does not yet take with a review, and a review sent
- * before this version was promised to stay with the team. Deleting one is the server's Super Admin's and Admin's
+ * Forms & surveys' reviews of the practice's visits, for the desk's Reviews screen: read, published, hidden with a
+ * reason, and answered. Adminium publishes one only while the practice's pages show reviews and only if its patient
+ * said it may be shown (their yes is read again at Publish), so a review sent without it, one from before 0.3.11
+ * among them, stays with the team whatever a role sends. Deleting one is the server's Super Admin's and Admin's
  * alone, never a desk role's.
  */
 const REVIEWS = [
-  { addOn: "forms", table: "reviews", actions: ["read", "update"], limit: { writable: ["state", "hide_reason", "reply"], writableValues: { state: ["hidden"] } } },
+  { addOn: "forms", table: "reviews", actions: ["read", "update"], limit: { writable: ["state", "hide_reason", "reply"], writableValues: { state: ["published", "hidden"] } } },
   { addOn: "forms", table: "review_totals", actions: ["read"] },
 ];
 
