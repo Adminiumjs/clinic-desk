@@ -43,8 +43,10 @@ import { TEXT_REPLIES, textTemplates } from "./texts.ts";
  * 0.3.11 changes no table: the patient's own say goes with their review, the
  * roles may publish one whose patient said yes, and the patients' pages show
  * the published ones.
+ * 0.3.12 changes no table: it is the first version licensed under MIT, built
+ * on Adminium's MIT packages 0.4.4.
  */
-export const VERSION = "0.3.11";
+export const VERSION = "0.3.12";
 
 /**
  * The Adminium release that first reads everything below: booking, the

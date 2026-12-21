@@ -335,6 +335,14 @@ the app's own words stand.
 (`@adminiumjs/app-kit`). `scripts/words/config.mjs` says which source files
 are the patients' pages' and which the desk's, and which sentences are locked.
 
+## Updating to 0.3.12
+
+0.3.12 needs **Adminium 0.4.0-rc.10 or later**, as 0.3.11 did. It updates a
+0.3.11 practice in place, changes no table and keeps every row.
+
+- Licensed under MIT from this version (earlier versions stay AGPL-3.0);
+  built on Adminium's MIT packages 0.4.4.
+
 ## Updating to 0.3.11
 
 0.3.11 needs **Adminium 0.4.0-rc.10 or later**: update Adminium first, then
