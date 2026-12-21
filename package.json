@@ -4,7 +4,7 @@
   "version": "0.3.11",
   "type": "module",
   "description": "Clinic Desk — an open-source appointment-desk example app for Adminium.",
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "scripts": {
     "dev": "vite",
     "build": "npm run manifest && tsc -b && vite build",

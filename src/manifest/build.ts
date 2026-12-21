@@ -122,7 +122,7 @@ export function buildManifest(): Record<string, unknown> {
     name: "Clinic Desk",
     version: VERSION,
     publisher: { id: "adminium", name: "Adminium", url: "https://adminium.dev" },
-    license: "AGPL-3.0-only",
+    license: "MIT",
     description: {
       key: "mft.clinic.desc",
       fallback:

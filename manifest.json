@@ -9,7 +9,7 @@
     "name": "Adminium",
     "url": "https://adminium.dev"
   },
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "description": {
     "key": "mft.clinic.desc",
     "fallback": "An appointment desk for a small practice: patients book online, the desk checks them in and takes payment, reminders go by email and, for patients who ask, by text — backed by your own database."
