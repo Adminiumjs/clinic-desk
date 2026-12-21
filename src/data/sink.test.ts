@@ -27,6 +27,8 @@ function transport(mutate: SessionTransport["mutate"], found: Record<string, unk
     systemActions: async () => [],
     onSessionEnded: () => undefined,
     csrf: () => "csrf",
+    upload: async () => ({}) as never,
+    bytes: async () => ({}) as never,
   };
 }
 const fail = (status: number, code: string, details?: unknown) => Object.assign(new Error(code), { status, code, details });
