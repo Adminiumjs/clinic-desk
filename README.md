@@ -357,6 +357,10 @@ are the patients' pages' and which the desk's, and which sentences are locked.
   says so under Payments, Activity, and you can give it back there.
 - Until one is chosen, send no payment link from Adminium's own Payments pages:
   it asks in the currency of the app's settings.
+- **Does Bookings use the same database, with memberships that run?** Then
+  choose only the currency Adminium already has. The other choice changes
+  Adminium's too, and Bookings' next membership payments would be taken but not
+  written down. If your prices are not in Adminium's, choose neither for now.
 - **Were you affected?** Look at **Practice settings › Currency** and at the
   currency of the database in Adminium. If they differ and you took payments
   online, open Payments, then Activity: the currency column says what was really
