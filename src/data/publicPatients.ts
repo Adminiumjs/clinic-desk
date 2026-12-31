@@ -15,6 +15,7 @@
  */
 import { PublicApiError, fromTenantLocal, type PublicClient, type PublicConfig } from "@adminiumjs/public-client";
 
+import { differ } from "../state/currency.ts";
 import { readLegal, versionColumns, versionToSend } from "./legal.ts";
 import { normalise, normaliseAll } from "./rows.ts";
 import {
@@ -180,6 +181,9 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
   let reviews: RvSource | null = null;
   /** Whether a booking door takes the patient's "Don't send me a review request" (none on an install from before it). */
   const takesNoReview = (ref: string | null) => ref !== null && (config.refs[ref]?.writable ?? []).includes("no_review_request");
+
+  /** A payment is asked in the currency of the practice's settings, and its e-mails say Adminium's: while the two differ, nothing is paid. */
+  const oneCurrency = async (): Promise<boolean> => !differ(config.currency, (await client.list<{ currency?: string | null }>(refs.settings, { limit: 1 })).data[0]?.currency);
 
   const listAll = async <R extends TableRef>(table: R, ref: string) =>
     normaliseAll(table, (await client.list<Record<string, unknown>>(ref, { limit: 200 })).data);
@@ -379,8 +383,8 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
     payments: () =>
       guard(async () => {
         if (refs.payBook === null && refs.held === null) return { online: false, test: false };
-        const answer = await client.payments.available();
-        return { online: answer.online, test: answer.test === true };
+        const [answer, asked] = await Promise.all([client.payments.available(), oneCurrency()]);
+        return { online: answer.online && asked, test: answer.test === true };
       }),
 
     bookToPay: (visit) =>
@@ -401,7 +405,7 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
         );
         // The link to pay it, for the visit this page has just made and can read; none while the practice cannot take it.
         let payUrl: string | null = null;
-        if (refs.held !== null) {
+        if (refs.held !== null && (await oneCurrency().catch(() => false))) {
           try {
             payUrl = (await client.payments.start(refs.held, String(row.id))).payUrl;
           } catch (error) {
@@ -430,6 +434,7 @@ export async function publicPatientsPort(client: PublicClient, tables: Record<st
       guard(async () => {
         const ref = of === "held" ? refs.held : refs.visits;
         if (ref === null) throw new PortError("PUBLIC_SETUP", "this page's key has no booking to pay for");
+        if (!(await oneCurrency())) throw new PortError("PUBLIC_PAY_REFUSED", "the practice has two currencies set, and has not said which is right");
         return (await client.payments.start(ref, String(id))).payUrl;
       }),
 

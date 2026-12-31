@@ -766,6 +766,12 @@ describe.skipIf(why !== null)(`the contract with a built Adminium${why === null 
           expect(ok(await at.staff.put<{ data: { until: number | null } }>("/api/v1/payments/rehearsal", { on: true })).data.until).not.toBeNull();
           const payer = await rehearsingPort();
           expect(await payer.find(String(patient["mobile"]), String(patient["born_on"]))).not.toBeNull();
+          // Two currencies set, and nobody has said which is right: nothing is offered to be paid online.
+          const settings = (await rows(at, "settings"))[0]!;
+          const paidIn = async (currency: string) => ok(await at.staff.patch(`${data(at, "settings")}/${String(settings.id)}`, { values: { currency } }));
+          await paidIn("USD");
+          expect(await payer.payments()).toEqual({ online: false, test: true });
+          await paidIn("GBP");
           expect(await payer.payments()).toEqual({ online: true, test: true });
           const time = firstFree(await payer.times({ kind: 1, resource: 2, date: later }), "10:00");
           const made = await payer.bookToPay({ visit_type_id: 1, clinician_id: 2, starts_at: instantOf(later, time, DEMO_ZONE), reason: null, desk_note: null, language: "en-US" });

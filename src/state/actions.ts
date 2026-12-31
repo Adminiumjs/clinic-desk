@@ -47,6 +47,7 @@ import type {
 import { addDays, venueDay } from "../data/venueTime.ts";
 import { now, practiceZone } from "../lib/clock.ts";
 import { stepKey } from "../lib/keys.ts";
+import { paysInOne } from "./currency.ts";
 import { deskReads, drop, ensurePatients, upsert, useDesk } from "./desk.ts";
 import { useDeskPay } from "./deskPay.ts";
 import { forgetAddOn } from "./features.ts";
@@ -420,7 +421,7 @@ export function sendOff(input: SendOffInput): Promise<Outcome<{ visit: Appointme
  * never undoes the send-off: the desk can copy the link from the visit.
  */
 async function mailBalance(visit: Appointment, key: string): Promise<void> {
-  if (!useDeskPay.getState().online || visit.balance <= 0 || visit.patient_id === null) return;
+  if (!useDeskPay.getState().online || !paysInOne(useDesk.getState().settings?.currency) || visit.balance <= 0 || visit.patient_id === null) return;
   if (Object.values(useDesk.getState().messages).some((m) => m.kind === "balance" && m.appointment_id === visit.id)) return;
   try {
     await ensurePatients([visit.patient_id]);

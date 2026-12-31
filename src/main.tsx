@@ -11,7 +11,7 @@ import { appName, setTenantCurrency, setTimezoneClaim } from "./i18n/ambient.ts"
 import { DEMO, HOSTED, SURFACE_SIDE } from "./surface.ts";
 import { setClockSource, setZone } from "./lib/clock.ts";
 import { setServerZone } from "./data/venueTime.ts";
-import { useUi } from "./state/ui.ts";
+import { overlayOpen, useUi } from "./state/ui.ts";
 import { showStartupFailure as drawStartupFailure, type StartupDetail } from "./startupFailure.ts";
 
 const container = document.getElementById("root");
@@ -250,8 +250,25 @@ async function bootDesk(): Promise<void> {
     showStartupFailure(loadError === null ? { key: "startup.deskUnread" } : { text: loadError }, null);
     return;
   }
-  const settings = useDesk.getState().settings;
-  if (settings !== null) setTenantCurrency(settings.currency || staff.currency || "USD");
+  // One currency, or the desk asks which, and nothing is paid online until somebody has said.
+  const { settings, visitTypes } = useDesk.getState();
+  if (settings !== null) {
+    const [{ codeOf, isCode, settleCurrency }, { saveSettings }] = await Promise.all([import("./state/currency.ts"), import("./state/actions.ts")]);
+    const save = async (currency: string) => {
+      const saved = await saveSettings({ currency });
+      if (!saved.ok) throw new Error(saved.reason);
+    };
+    const one = await settleCurrency({ adminium: staff.currency, settings: settings.currency, prices: visitTypes.length, may: can("settings", "update"), save, transport });
+    // The settings take any three letters: what is no currency would stop every amount, and the question with it.
+    setTenantCurrency([one, codeOf(settings.currency), staff.currency].find((code) => code != null && isCode(code)) ?? "USD");
+    // Another one, chosen at another desk: this one starts again in it, once nothing is open that somebody is typing in.
+    const started = codeOf(settings.currency);
+    const again = () => {
+      if (codeOf(useDesk.getState().settings?.currency) !== started && !overlayOpen(useUi.getState())) window.location.reload();
+    };
+    useDesk.subscribe(again);
+    useUi.subscribe(again);
+  }
 
   /*
    * LIVE UPDATES: other desks, the clinicians' screens and patients booking

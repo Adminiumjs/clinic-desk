@@ -23,6 +23,7 @@ import type { RefundTold } from "../../data/ports.ts";
 import { useI18n } from "../../i18n/index.tsx";
 import { dayOf, dayShort, money } from "../../lib/format.ts";
 import { visitName } from "../../lib/desk.ts";
+import { paysInOne } from "../../state/currency.ts";
 import { deskReads, upsert, useDesk } from "../../state/desk.ts";
 import { useDeskPay } from "../../state/deskPay.ts";
 import { openSheet } from "../../state/ui.ts";
@@ -166,6 +167,7 @@ export function RefundsTold({ visit }: { visit: Pick<Appointment, "id" | "refund
 export function MoneyActions({ visit }: { visit: Appointment }) {
   const { t } = useI18n();
   const pay = useDeskPay();
+  const one = useDesk((s) => paysInOne(s.settings?.currency));
   const payments = useVisitPayments(visit.id);
   const refundable = payments.some((p) => p.method === "online" && !p.voided && p.payment_ref !== null && (p.kept ?? p.amount) > 0);
   const owed = owedBack(visit);
@@ -177,7 +179,7 @@ export function MoneyActions({ visit }: { visit: Appointment }) {
       </Btn>,
     );
   }
-  if (visit.status === "seen" && visit.balance > 0 && pay.online && pay.connectionId !== null && pay.visitsTable !== null) {
+  if (visit.status === "seen" && visit.balance > 0 && pay.online && one && pay.connectionId !== null && pay.visitsTable !== null) {
     out.push(
       <KitPart
         key="pay-link"

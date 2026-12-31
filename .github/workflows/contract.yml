@@ -149,6 +149,12 @@ jobs:
       - name: Fetch the release before the patient's say
         run: curl -fsSL "https://downloads.adminium.dev/apps/clinic/clinic-${REVIEW_FROM_VERSION}.tgz" -o "$RUNNER_TEMP/clinic-${REVIEW_FROM_VERSION}.tgz"
 
+      # The last release, whichever it is: a practice with two currencies is updated from it (currency.test.ts).
+      - name: Fetch the newest release
+        run: |
+          newest=$(node -p "require('./RELEASES.json').releases.filter((r) => r.version !== require('./package.json').version).at(-1).version")
+          curl -fsSL "https://downloads.adminium.dev/apps/clinic/clinic-${newest}.tgz" -o "$RUNNER_TEMP/clinic-newest.tgz"
+
       # The Holiday calendars a practice had with the released version: the add-on's own published package.
       - name: Fetch the add-on the practice had before the update
         run: |
@@ -185,6 +191,7 @@ jobs:
           CONTRACT_FROM_TARBALL: ${{ runner.temp }}/clinic-${{ env.FROM_VERSION }}.tgz
           CONTRACT_FROM_ADD_ONS: ${{ runner.temp }}/add-ons-from
           CONTRACT_LAST_TARBALL: ${{ runner.temp }}/clinic-${{ env.LAST_VERSION }}.tgz
+          CONTRACT_CURRENCY_FROM: ${{ runner.temp }}/clinic-newest.tgz
           CONTRACT_REVIEW_FROM: ${{ runner.temp }}/clinic-${{ env.REVIEW_FROM_VERSION }}.tgz
           TEST_POSTGRES_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
           TEST_MYSQL_URL: mysql://root@127.0.0.1:3306

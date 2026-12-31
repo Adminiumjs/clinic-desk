@@ -25,6 +25,7 @@ import { iconBtnStyle, mono, navStyle, Skeleton, tileStyle, useDark, useModal } 
 import { navCounts, visibleNav } from "./desk/nav.ts";
 import PatientSearch from "./desk/PatientSearch.tsx";
 import { useNarrow } from "./desk/useNarrow.ts";
+import { TwoCurrencies } from "./TwoCurrencies.tsx";
 
 /** The colour the design gives the signed-in person's tile. */
 const STAFF_TILE = "#6d5bd0";
@@ -193,7 +194,7 @@ export default function DeskShell({ children }: { children: ReactNode }) {
   const narrow = useNarrow();
   const menu = useUi((s) => s.menu);
   const loading = useDesk((s) => s.snapshotDay === "");
-  const page = loading ? <Loading /> : children;
+  const page = loading ? <Loading /> : <><TwoCurrencies />{children}</>;
   // The next two days are read too, so the sidebar's counts (reminders about to go) are whole from the start.
   const ahead = useDesk((s) => [1, 2].every((i) => s.daysRead[addDays(today(), i)] === true));
   useEffect(() => {

@@ -26,6 +26,7 @@ import { clinicianOf, visitName } from "../lib/desk.ts";
 import { useNow } from "../lib/useNow.ts";
 import { ltr, textReason, type TextReason } from "../lib/texts.ts";
 import { sendAgain, sendReminderNow } from "../state/actions.ts";
+import { paysInOne } from "../state/currency.ts";
 import { deskReads, ensureDays, ensurePatients, upsert, useCan, useDesk, type DeskState } from "../state/desk.ts";
 import { toast } from "../state/ui.ts";
 import { Btn, Tile, mono, monoPill, pill } from "../components/ui.tsx";
@@ -276,9 +277,9 @@ function Row({
         {t("outbox.failed")}
       </span>
     );
-    // A reminder for a visit no longer happening is not sent again. Nor is a text from here: one whose provider
+    // A reminder for a visit no longer happening is not sent again, nor a pay link while two currencies are set. Nor is a text from here: one whose provider
     // did not answer may have gone, and is checked and sent again in Adminium (Studio → Texts), never twice from the desk.
-    if (canResend && !text && (row.kind !== "reminder" || remindable(visit, now))) {
+    if (canResend && !text && (row.kind !== "reminder" || remindable(visit, now)) && (row.kind !== "balance" || paysInOne(desk.settings?.currency))) {
       action = (
         <Btn kind="ghostSm" icon={Send} busy={busy} onClick={onRetry} style={{ height: 36 }} label={t("outbox.sendAgainTo", { name })}>
           {t("outbox.sendAgain")}
