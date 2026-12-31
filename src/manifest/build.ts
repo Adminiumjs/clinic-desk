@@ -45,8 +45,10 @@ import { TEXT_REPLIES, textTemplates } from "./texts.ts";
  * the published ones.
  * 0.3.12 changes no table: it is the first version licensed under MIT, built
  * on Adminium's MIT packages 0.4.4.
+ * 0.3.13 changes no table: one currency for what a patient is shown, told and
+ * asked to pay.
  */
-export const VERSION = "0.3.12";
+export const VERSION = "0.3.13";
 
 /**
  * The Adminium release that first reads everything below: booking, the

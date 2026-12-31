@@ -335,6 +335,36 @@ the app's own words stand.
 (`@adminiumjs/app-kit`). `scripts/words/config.mjs` says which source files
 are the patients' pages' and which the desk's, and which sentences are locked.
 
+## Updating to 0.3.13
+
+0.3.13 needs **Adminium 0.4.0-rc.10 or later**, as 0.3.12 did. It updates a
+0.3.12 practice in place, changes no table and keeps every row.
+
+- **One currency.** The app's settings started with US dollars. A practice
+  whose Adminium is set to another currency, and that never changed the app's
+  own, asked its patients for dollars on the pages and online, while the
+  e-mails named the same number in Adminium's currency.
+- **Reload every desk that is open** after the update: until then it still runs
+  0.3.12. Do the same after you change the currency of the database in Adminium.
+- A new practice now takes the currency of your Adminium: until the first kind
+  of visit exists, each time a manager opens the desk while the settings still
+  say US dollars.
+- If the two differ in your practice, the desk says so on top. Until a manager
+  has chosen one, patients cannot pay online on your pages, and the desk sends
+  no payment link. Prices, visits, payments and receipts you already have stay
+  as they are. Choose when nobody is paying: a payment begun before the choice
+  and finished after it is taken, but not written to its visit. Adminium then
+  says so under Payments, Activity, and you can give it back there.
+- Until one is chosen, send no payment link from Adminium's own Payments pages:
+  it asks in the currency of the app's settings.
+- **Were you affected?** Look at **Practice settings › Currency** and at the
+  currency of the database in Adminium. If they differ and you took payments
+  online, open Payments, then Activity: the currency column says what was really
+  charged. Settle the difference with the patient, or refund the payment and ask
+  again. On newer versions of Adminium a receipt for money taken at the desk
+  names the currency of the app's settings too: if it names the wrong one, void
+  the payment, record it again, and send the new receipt.
+
 ## Updating to 0.3.12
 
 0.3.12 needs **Adminium 0.4.0-rc.10 or later**, as 0.3.11 did. It updates a
