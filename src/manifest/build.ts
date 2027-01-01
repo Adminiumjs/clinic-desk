@@ -49,7 +49,7 @@ import { TEXT_REPLIES, textTemplates } from "./texts.ts";
  * 0.3.13 changes no table: one currency for what a patient is shown, told and
  * asked to pay.
  */
-export const VERSION = "0.3.13";
+export const VERSION = "0.3.14";
 
 /**
  * The Adminium release that first reads everything below: booking, the

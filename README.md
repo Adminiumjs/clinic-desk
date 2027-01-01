@@ -346,7 +346,7 @@ adviser is the one to ask. Nothing is blocked. They are product research, not
 legal advice, and no lawyer or tax adviser has read them.
 The list itself is `src/legal/points-to-check.json`.
 
-## Updating to the next version
+## Updating to 0.3.14
 
 It needs **Adminium 0.4.34 or later**: update Adminium first. It updates a
 0.3.13 practice in place, changes no table and keeps every row. Add-ons you
