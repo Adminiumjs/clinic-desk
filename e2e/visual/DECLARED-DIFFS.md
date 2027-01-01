@@ -141,3 +141,14 @@ Arabic), `reviews-shown` (1280, 390 Arabic), `reviews-published` (the Published 
 dark, 390 Arabic), `review-link-consent` (the box ticked and the name choice; 1280 light and dark, 390, 390 Arabic),
 `find-reviews` (the block at the foot of Find a time; 1280 light and dark, 390, 390 Arabic), `practice-reviews` (the
 full page; 1280 light and dark, 390 Arabic). Made in the Playwright image on the PC. Axe green.
+
+## Truer words: the privacy page, the desk's note, the warning about reviews
+
+Nine shots, words only.
+
+- `legal-privacy` (two): the sentence on health data says "Where the GDPR applies" and names the article after it.
+- `settings-reviews` (three): the warning before reviews are shown is one line longer: France and China as examples, and
+  what the United States ask for. Everything below it moves down by that line (the page is scrolled to its middle).
+- `details-desk`, `details-found` (German, phone), `details-reviews` (English and Arabic, phone): the line under the
+  desk's note is longer, above the part in view. The card below it lands on another fraction of a pixel, so a few lines
+  of text sit one pixel higher or lower. Nothing else moved.
