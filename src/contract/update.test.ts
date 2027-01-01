@@ -146,7 +146,7 @@ const LOOSENED: Record<string, string[]> = { settings: ["address", "mark", "phon
 const NEW_UNIQUE: Record<string, string[]> = BEFORE_PAYING ? { payments: ["payment_ref"] } : {};
 
 /** A link Adminium now follows has an index of its own, which makes nothing unique. */
-const NEW_INDEX: Record<string, string[]> = { payments: ["appointment_id"] };
+const NEW_INDEX: Record<string, string[]> = { payments: ["appointment_id"], write_offs: ["appointment_id"] };
 
 /** A check as any engine spells it: SQLite writes the checks of a table it rebuilt in capitals. */
 const spelled = (constraint: string): string => constraint.replace(/^check \(/i, "CHECK (").replace(/" in \(/g, '" IN (');
