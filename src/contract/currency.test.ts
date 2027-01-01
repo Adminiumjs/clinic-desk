@@ -130,7 +130,11 @@ describe.skipIf(why !== null)(`one currency${why === null ? "" : ` — skipped: 
         const before = await all();
         const app = next(releasedBundle(FROM).version);
         await upload(app);
-        expect(ok(await staff.post<{ to: string }>("/api/v1/apps/clinic/update", {}))).toMatchObject({ to: app.version });
+        // One thing is asked of whoever updates, and nothing about the patients' pages: the roles that record supplies read
+        // whether a batch was stopped.
+        const asked = await staff.post("/api/v1/apps/clinic/update", {});
+        expect([asked.status, asked.details["reason"], (asked.details["roleTables"] as { addOn: string; table: string }[]).map((t) => `${t.addOn}.${t.table}`)]).toEqual([422, "ROLE_TABLES_WIDER", ["inventory.levels", "inventory.levels"]]);
+        expect(ok(await staff.post<{ to: string }>("/api/v1/apps/clinic/update", { roleTables: true }))).toMatchObject({ to: app.version });
         expect(await all()).toEqual(before);
         // Prices are typed: nobody but the practice knows in which currency.
         expect(await opensDesk()).toBeNull();

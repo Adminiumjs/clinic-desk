@@ -354,7 +354,9 @@ have go on working.
 
 - **A stopped batch is no longer offered.** With Inventory, the desk left out a
   batch that is past its date but not one the stock manager had stopped. It now
-  leaves out both. This needs Inventory 1.0.65 or later.
+  leaves out both. This needs Inventory 1.0.65 or later. Adminium asks you to
+  allow it as you update, also without Inventory: clinicians and managers may
+  then read whether a batch was stopped.
 - **Truer words for your patients.** The note for the desk said it was "not
   part of your record", though it is kept with the booking; the privacy page
   named the GDPR wherever you are; the price list promised that nothing is ever

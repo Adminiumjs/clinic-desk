@@ -253,7 +253,13 @@ describe.skipIf(why !== null)(`0.3.10 updated to a patient's own say${why === nu
         const asked = await staff.post("/api/v1/apps/clinic/update", { planChecksum: plan.checksum, publicAccess: true, roleGrants: true });
         expect([asked.status, asked.code, asked.details["reason"]], JSON.stringify(asked.body).slice(0, 1500)).toEqual([422, "VALIDATION_FAILED", "ROLE_TABLES_WIDER"]);
         const wider = asked.details["roleTables"] as { role: string; addOn: string; table: string }[];
-        expect(wider.map((w) => [w.role, w.addOn, w.table]).sort()).toEqual([["manager", "forms", "reviews"], ["reception", "forms", "reviews"]]);
+        expect(wider.map((w) => [w.role, w.addOn, w.table]).sort()).toEqual([
+          // Whether the stock manager stopped a batch, which the desk then no longer offers.
+          ["clinician", "inventory", "levels"],
+          ["manager", "forms", "reviews"],
+          ["manager", "inventory", "levels"],
+          ["reception", "forms", "reviews"],
+        ]);
         expect(ok(await staff.get<{ apps: { key: string; version: string }[] }>("/api/v1/apps")).apps.find((a) => a.key === "clinic")?.version).toBe("0.3.10");
         const reply = await staff.post<{ from: string; to: string; app: { rules?: { skipped: unknown[] } } }>("/api/v1/apps/clinic/update", { planChecksum: plan.checksum, publicAccess: true, publicWider: true, roleGrants: true, roleTables: true });
         expect(reply.status, JSON.stringify(reply.body).slice(0, 1500)).toBe(200);
