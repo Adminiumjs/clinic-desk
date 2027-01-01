@@ -184,7 +184,7 @@ describe("how reviews go out, once patients can say theirs may be shown", () => 
     const words = text(html);
     expect(words).toContain("How new reviews go out");
     for (const way of ["Check each first", "Publish at once, hold flagged ones", "Publish at once, no filter"]) expect(words).toContain(way);
-    expect(words).toContain("In some countries (France, China, and the US under HIPAA) doctors may not ask for or show patient reviews.");
+    expect(words).toContain("In some countries (France and China, for example) doctors may not ask for or show patient reviews.");
     expect(words).toContain("I've read this warning");
     expect(switches(html)[1]).toContain("disabled");
   });

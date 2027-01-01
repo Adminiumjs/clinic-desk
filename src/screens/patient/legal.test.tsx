@@ -64,7 +64,7 @@ describe("the practice's legal pages on the patients' side", () => {
     // No profession given: no block for it.
     expect(draw(<Business identity={{ name: "Rowan Health" }} />)).not.toContain("Professional details");
     const health = draw(<HealthData />);
-    expect(health).toContain("Art. 9(2)(h) GDPR");
+    expect(health).toContain("Where the GDPR applies, we do so on the basis of its Art. 9(2)(h)");
     expect(health).toContain('data-legal="health-basis"');
   });
 

@@ -620,9 +620,28 @@ describe.skipIf(why !== null)(`a visit's supplies on a built Adminium with Inven
           expect((await people[as]!.get(`${data("inventory_postings")}?limit=1`)).status, as).toBe(403);
           expect((await people[as]!.get(`${data(linesTable)}?limit=1`)).status, as).toBe(403);
           expect((await people[as]!.get(`${data(visitsTable)}?limit=1`)).status, as).toBe(403);
-          const movement = await people[as]!.get<{ data: Row[] }>(`${data("inventory_movements")}?limit=1&order=id.desc`);
+          const movement = await people[as]!.get<{ data: Row[] }>(`${data("inventory_movements")}?limit=200&order=id.desc`);
           expect(movement.status, as).toBe(200);
-          expect(Object.keys(movement.body.data[0]!).filter((column) => /appointment|source|patient|visit/.test(column)), as).toEqual([]);
+          // No column speaks of a visit. Two of Inventory's name the paper of a movement (from the version that has them on):
+          // its own delivery or use, or nothing. Of the practice's they name nothing, neither the table nor the row.
+          const PAPER = ["source_table", "source_row"];
+          // Nor do goods kept and stock used by hand speak of the practice's rows. A link does: of a kind of visit, which kits it uses.
+          for (const [table, known] of [["inventory_reservations", []], ["inventory_uses", []], ["inventory_links", ["clinic:visit_types"]]] as const) {
+            const page = await people[as]!.get<{ data: Row[] }>(`${data(table)}?limit=200&order=id.desc`);
+            expect([200, 403], `${as} ${table}`).toContain(page.status);
+            for (const found of page.status === 200 ? page.body.data : []) {
+              const names = Object.values(found).filter((value): value is string => typeof value === "string" && value.startsWith("clinic:"));
+              expect(names.filter((name) => !(known as readonly string[]).includes(name)), `${as} ${table}`).toEqual([]);
+            }
+          }
+          expect(movement.body.data.some((found) => found["kind"] === "used" && PAPER.every((column) => (found[column] ?? null) === null)), as).toBe(true);
+          for (const found of movement.body.data) {
+            expect(Object.keys(found).filter((column) => /appointment|source|patient|visit/.test(column) && !PAPER.includes(column)), as).toEqual([]);
+            if ((found["source_table"] ?? null) === null) expect(found["source_row"] ?? null, as).toBeNull();
+            else expect(String(found["source_table"]), as).toMatch(/^inventory:/);
+            // That it was the practice is said, and no more than that.
+            expect([null, "clinic"], as).toContain(found["by_app"] ?? null);
+          }
         }
       }, 300_000);
 

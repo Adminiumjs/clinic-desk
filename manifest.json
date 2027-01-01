@@ -9883,7 +9883,8 @@
               "stock_point_id",
               "batch_id",
               "qty",
-              "expires_on"
+              "expires_on",
+              "held_back"
             ]
           }
         }
@@ -10239,7 +10240,8 @@
               "stock_point_id",
               "batch_id",
               "qty",
-              "expires_on"
+              "expires_on",
+              "held_back"
             ]
           }
         },

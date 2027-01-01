@@ -93,7 +93,7 @@ const STOCK_RECORDING = [
   ...STOCK_NAMES,
   stock("kit_lines", ["id", "kit_id", "item_id", "qty", "per", "action"]),
   stock("links", ["id", "source_table", "source_row", "kind", "kit_id", "item_id"]),
-  stock("levels", ["id", "stock_point_id", "batch_id", "qty", "expires_on"]),
+  stock("levels", ["id", "stock_point_id", "batch_id", "qty", "expires_on", "held_back"]),
 ];
 
 /**

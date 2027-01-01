@@ -148,13 +148,15 @@ const CHUNK = 100;
 
 /**
  * The batches a line could be taken from, as Inventory takes them: at the
- * line's place, with something left, not past their date, the one that
- * expires first at the top (one with no date last), then the older batch.
+ * line's place, with something left, not past their date and not stopped
+ * there (waiting for a check, or taken off sale), the one that expires first
+ * at the top (one with no date last), then the older batch. An Inventory from
+ * before batches could be stopped says nothing of it, and then none is.
  */
 export function proposalsOf(levels: readonly Raw[], batches: ReadonlyMap<Id, Batch>, pointId: Id | null, today: Day): Batch[] {
   if (pointId === null) return [];
   return levels
-    .filter((level) => id(level["stock_point_id"]) === pointId && num(level["qty"]) > 0)
+    .filter((level) => id(level["stock_point_id"]) === pointId && num(level["qty"]) > 0 && !yes(level["held_back"]))
     .flatMap((level) => {
       const batch = batches.get(id(level["batch_id"]) ?? -1);
       return batch === undefined ? [] : [batch];

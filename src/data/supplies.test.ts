@@ -130,6 +130,8 @@ describe("the batches a line could come from", () => {
     const levels = [1, 2, 3].map((batch) => ({ stock_point_id: 9, batch_id: batch, qty: 1 }));
     expect(proposalsOf(levels, batches, 9 as Id, TODAY).map((batch) => batch.code)).toEqual(["LAST-DAY", "LATER", "NO-DATE"]);
     expect(proposalsOf(levels, batches, null, TODAY)).toEqual([]);
+    // Stopped in Inventory (as each database spells a yes): never offered, until it is let go again.
+    for (const stopped of [true, 1]) expect(proposalsOf(levels.map((level) => ({ ...level, held_back: level.batch_id === 1 ? stopped : false })), batches, 9 as Id, TODAY).map((batch) => batch.code)).toEqual(["LATER", "NO-DATE"]);
   });
 
   it("proposes nothing once a batch is confirmed, for an item not kept in batches, or on a line marked not used", async () => {
