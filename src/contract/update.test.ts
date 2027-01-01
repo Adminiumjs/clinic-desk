@@ -145,6 +145,9 @@ const LOOSENED: Record<string, string[]> = { settings: ["address", "mark", "phon
 /** The new columns that are unique, and only these: each engine's index (and Postgres's constraint) on it comes. */
 const NEW_UNIQUE: Record<string, string[]> = BEFORE_PAYING ? { payments: ["payment_ref"] } : {};
 
+/** A link Adminium now follows has an index of its own, which makes nothing unique. */
+const NEW_INDEX: Record<string, string[]> = { payments: ["appointment_id"] };
+
 /** A check as any engine spells it: SQLite writes the checks of a table it rebuilt in capitals. */
 const spelled = (constraint: string): string => constraint.replace(/^check \(/i, "CHECK (").replace(/" in \(/g, '" IN (');
 /** The values a check allows, on every engine (`'seen'`, `'seen'::character varying`, MySQL's `_utf8mb4\'seen\'`). */
@@ -174,7 +177,20 @@ function changedConstraints(ref: string, was: string[], now: string[]): [string[
   }
   // A new unique column's index, as SQLite (`index unique c (payment_ref)`), Postgres and MySQL list it.
   came = came.filter((c) => !(/unique/i.test(c) && (NEW_UNIQUE[ref] ?? []).some((column) => c.endsWith(`(${column})`))));
+  came = came.filter((c) => !(/^index/i.test(c) && !/unique/i.test(c) && (NEW_INDEX[ref] ?? []).some((column) => c.endsWith(`(${column})`))));
   return [gone, came];
+}
+
+/**
+ * Adminium's own list of the sample's rows: as it was, but for its marks. A row whose new columns the update filled has
+ * a mark for each of them beside the old ones, and its mark for the whole row is emptied. Without that the columns the
+ * update filled would read as the practice's own changes.
+ */
+function marksKept(was: Record<string, unknown>, found: Record<string, unknown>): Record<string, unknown> {
+  if (found["row_hash"] !== "") return found;
+  const marks = JSON.parse(String(found["col_hashes"])) as Record<string, string>;
+  const old = JSON.parse(String(was["col_hashes"])) as Record<string, string>;
+  return Object.entries(old).every(([column, mark]) => marks[column] === mark) ? { ...found, row_hash: was["row_hash"], col_hashes: was["col_hashes"] } : found;
 }
 
 /**
@@ -221,7 +237,7 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} practice to ${TO}${w
         let tableIds: Record<string, string> = {};
         let before: Record<string, RawTable> = {};
         let beforeHttp: Record<string, Row[]> = {};
-        let sampleBefore = { loaded: false, total: 0 };
+        let sampleBefore: { loaded: boolean; total: number; tables: { ref: string; count: number }[] } = { loaded: false, total: 0, tables: [] };
         /** What the desk did in 0.3.1: the rows the later steps come back to. */
         const made = { seen: 0, owing: 0, note: 0, payment: 0 };
         const startedAt = realNow();
@@ -254,7 +270,7 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} practice to ${TO}${w
         const appRefs = () => Object.keys(tableIds).filter((name) => name.startsWith(PREFIX) && name !== `${PREFIX}sample_data`).map((name) => name.slice(PREFIX.length));
         const all = async () => Object.fromEntries(await Promise.all(appRefs().map(async (ref) => [ref, await rows(ref)] as const)));
         const raw = () => rawTables(engine as Engine, port, database, PREFIX);
-        const sample = async () => ok(await staff.get<{ loaded: boolean; total: number }>("/api/v1/apps/clinic/sample-data"));
+        const sample = async () => ok(await staff.get<{ loaded: boolean; total: number; tables: { ref: string; count: number }[] }>("/api/v1/apps/clinic/sample-data"));
         const upload = async (kind: "add-ons" | "apps", bundle: { buffer: Buffer; integrity: string }) => {
           const reply = await staff.post(`/api/v1/${kind}/upload?expectedSha512=${encodeURIComponent(bundle.integrity)}`, bundle.buffer);
           expect([200, 201], JSON.stringify(reply.body).slice(0, 800)).toContain(reply.status);
@@ -533,7 +549,7 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} practice to ${TO}${w
             const before_ = new Set(was.rows.map((row) => JSON.stringify(row["id"] ?? null)));
             const arrived = now!.rows.filter((row) => !before_.has(JSON.stringify(row["id"] ?? null)));
             expect([name, now!.rows.length], `rows that came: ${JSON.stringify(arrived).slice(0, 1200)}`).toEqual([name, was.rows.length]);
-            const kept = now!.rows.map((found) => Object.fromEntries(Object.keys(was.columns).map((c) => [c, found[c]])));
+            const kept = now!.rows.map((found) => Object.fromEntries(Object.keys(was.columns).map((c) => [c, found[c]]))).map((found, i) => (name === `${PREFIX}sample_data` ? marksKept(was.rows[i]!, found) : found));
             expect(kept, `the rows of ${name}`).toEqual(was.rows);
             // A column the update adds holds nothing on a row that was there, unless the update fills it.
             const filled = FILLED[name.slice(PREFIX.length)] ?? [];
@@ -687,7 +703,10 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} practice to ${TO}${w
 
         it(`leaves the sample as ${FROM} added it: the update adds no sample rows`, async () => {
           const now = await sample();
-          expect([now.loaded, now.total]).toEqual([sampleBefore.loaded, sampleBefore.total]);
+          // A supply taken for one of the sample's visits goes on Adminium's list as the sample's too (so it goes with it): in Inventory's tables alone.
+          const own = (tables: { ref: string; count: number }[]) => tables.filter((t) => !t.ref.startsWith("inventory:")).sort((a, b) => a.ref.localeCompare(b.ref));
+          expect([now.loaded, own(now.tables)]).toEqual([sampleBefore.loaded, own(sampleBefore.tables)]);
+          if (!run.inventory) expect(now.total).toBe(sampleBefore.total);
         }, 60_000);
 
         it("removes the sample afterwards, keeping what the desk itself wrote", async () => {
