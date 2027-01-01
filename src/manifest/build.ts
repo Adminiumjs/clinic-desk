@@ -81,9 +81,10 @@ export const VERSION = "0.3.13";
  * the site switch, the patient's own yes and the name they chose), held
  * reviews with their reasons, Delete, and an rc floor that holds between rcs;
  * and (0.4.0-rc.10) the patient's own say sent with their review, written on
- * the visit as it is taken, and a Publish that reads their yes again.
+ * the visit as it is taken, and a Publish that reads their yes again; and
+ * (0.4.34) the release the app is tested on, with the points to check.
  */
-export const MIN_ADMINIUM = "0.4.0-rc.10";
+export const MIN_ADMINIUM = "0.4.34";
 
 /**
  * The skin contract the patient side speaks (`public/skin-contract.json`,

@@ -55,10 +55,10 @@ neighbourhood practice, so the day reads like a real Tuesday morning.
 
 ## Install
 
-Clinic Desk needs **Adminium 0.4.0-rc.10 or later** and a database Adminium is
+Clinic Desk needs **Adminium 0.4.34 or later** and a database Adminium is
 connected to (Postgres, MySQL or SQLite).
 
-1. In Adminium, open **Studio → Hosted apps** and install **Clinic Desk**
+1. In Adminium, open **Admin → Apps** and install **Clinic Desk**
    ([Installing apps](https://docs.adminium.dev/self-hosting/installing-apps/)).
    It creates its eighteen `clinic_*` tables, the Clinic section's pages, four
    roles and two browser keys. It offers three add-ons, none of them needed
@@ -142,7 +142,7 @@ postal address, date of birth and person to ring typed on it stay: Adminium
 
 ## Texts
 
-With a text provider set up in Adminium (**Studio → Texts**, from Adminium
+With a text provider set up in Adminium (**Admin → Texts**, from Adminium
 0.3.76), the practice can send two texts: a reminder before a visit, at the
 same lead as the email reminder, and a note after a missed one. Turn
 **Visit texts** on in the desk settings. Until then nothing is sent, and the
@@ -173,7 +173,7 @@ patients' pages show no box.
 ## Paying online
 
 Clinic Desk can take payments for visits through the payments Adminium
-takes (Studio → Payments, with a card or wallet service connected). It arrives
+takes (Admin → Payments, with a card or wallet service connected). It arrives
 **switched off**: installing or updating the app needs no payments right, and
 nothing changes until someone who manages payments switches **Clinic Desk** on
 in Payments. Until then every page — the patients' and the desk's — reads
@@ -456,7 +456,7 @@ practice with its data and a review on SQLite, Postgres and MySQL.
   out (wider public columns: `reviews_public`, `reviews_publish`). The update
   is refused until someone who may manage the app allows them.
 - **Forms & surveys.** If Forms & surveys was already on this server for
-  another app, press Connect on this app's page (Studio › Apps › Clinic Desk).
+  another app, press Connect on this app's page (Admin › Apps › Clinic Desk).
 
 ## Updating to 0.3.9
 
@@ -503,7 +503,7 @@ keeps every row, every setting and the practice's look.
 
 - **Change the app's words on your server.** Every word on the desk, on the
   patients' pages and in the dashboard's labels for the app can be changed in
-  Studio › Translations, for this install or for every install, and the change
+  Admin › Translations, for this install or for every install, and the change
   stays across updates.
 - **Your server's languages.** A language your server adds is offered on the
   desk and on the patients' pages. Until someone writes its words, they read in
@@ -529,7 +529,7 @@ and keeps every row.
   may be under any licence: the AGPL's section 7 permission in `LICENSE-EXCEPTION` says
   so. The built-in looks' token and face files are MIT.
 - **The patients' pages say who chose the look.** When a skin package is worn,
-  or the server's admin chose it, the Look screen says so and links Studio's
+  or the server's admin chose it, the Look screen says so and links Admin's
   Skins tab.
 - **Skin contract 1.2.** The contract minor adds the accent's tint per theme and
   pins the contract button's corner (12px), and lists the built-in looks (the
@@ -547,7 +547,7 @@ on SQLite, Postgres and MySQL, row by row, and two practices on one server, one
 left on 0.3.5, each read only what its own version serves.
 
 - **Your legal texts, kept by Adminium.** Write the legal notice, the privacy
-  notice and (while you treat consumers from the EU) your terms in **Studio →
+  notice and (while you treat consumers from the EU) your terms in **Admin →
   Legal texts**, and publish them as a version. The patients' pages link them in
   a band under the footer, and each online booking keeps the version the patient
   was shown; its confirmation e-mail carries those terms. Name your business
@@ -590,7 +590,7 @@ footer once texts are published. This is product guidance, not legal advice.
   data, so the form now says the practice team reads it to prepare the visit
   and keeps it with the booking, and links your privacy notice: the *Privacy
   notice link* in the desk's settings, or, if you have none, the privacy notice
-  set in Adminium (**Studio → Privacy & public pages**). With neither, the line
+  set in Adminium (**Admin → Privacy & public pages**). With neither, the line
   shows without a link. Only a full web address (`https://…`) is linked: a link
   saved without its `https://` is passed over for Adminium's. **After updating,
   set one of the two**, and make sure the notice covers health data. Registering
@@ -625,7 +625,7 @@ Adminium itself updated in place from 0.3.70 to 0.3.76 first.
   box for texts (unticked, so no row says yes); a message gets the outcome
   Adminium writes for a text, and two new kinds (`reminder_text`,
   `missed_text`). No text goes, and the patients' pages show no box, until a
-  provider is set up in Adminium (**Studio → Texts**), a name is saved, and
+  provider is set up in Adminium (**Admin → Texts**), a name is saved, and
   *Visit texts* is switched on in the desk settings. Replies start off. See
   [Texts](#texts).
 - **The patients' pages read a little more.** They may show what each visit was
