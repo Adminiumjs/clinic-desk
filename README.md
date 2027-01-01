@@ -335,6 +335,37 @@ the app's own words stand.
 (`@adminiumjs/app-kit`). `scripts/words/config.mjs` says which source files
 are the patients' pages' and which the desk's, and which sentences are locked.
 
+## Points to check
+
+The law or the tax office may ask things of a practice that no app can answer
+for it: who sees health data, how long a record is kept, who may agree for a
+child, whether doctors may ask for reviews. The app brings a list of them.
+Adminium shows it to you beside your legal texts, in your language: what the
+app does, why it can matter, what we chose, and whether a lawyer or a tax
+adviser is the one to ask. Nothing is blocked. They are product research, not
+legal advice, and no lawyer or tax adviser has read them.
+The list itself is `src/legal/points-to-check.json`.
+
+## Updating to the next version
+
+It needs **Adminium 0.4.34 or later**: update Adminium first. It updates a
+0.3.13 practice in place, changes no table and keeps every row. Add-ons you
+have go on working.
+
+- **A stopped batch is no longer offered.** With Inventory, the desk left out a
+  batch that is past its date but not one the stock manager had stopped. It now
+  leaves out both. This needs Inventory 1.0.65 or later.
+- **Truer words for your patients.** The note for the desk said it was "not
+  part of your record", though it is kept with the booking; the privacy page
+  named the GDPR wherever you are; the price list promised that nothing is ever
+  added to a fee. If you have changed one of these sentences in Adminium, yours
+  stays: look whether it is still true.
+- **Points to check** appear in Adminium beside your legal texts.
+- **If you come from 0.3.9 or older,** Adminium asks you to allow what the
+  patients' pages may read and write. Allow it in the same step: without it,
+  online booking can stop until you do.
+- Reload every desk that is open after the update.
+
 ## Updating to 0.3.13
 
 0.3.13 needs **Adminium 0.4.0-rc.10 or later**, as 0.3.12 did. It updates a
@@ -357,10 +388,9 @@ are the patients' pages' and which the desk's, and which sentences are locked.
   says so under Payments, Activity, and you can give it back there.
 - Until one is chosen, send no payment link from Adminium's own Payments pages:
   it asks in the currency of the app's settings.
-- **Does Bookings use the same database, with memberships that run?** Then
-  choose only the currency Adminium already has. The other choice changes
-  Adminium's too, and Bookings' next membership payments would be taken but not
-  written down. If your prices are not in Adminium's, choose neither for now.
+- **Does Bookings use the same database, with memberships that run?** Update
+  Adminium to 0.4.34 or later before you choose: earlier ones took Bookings'
+  next membership payments in the new currency and didn't write them down.
 - **Were you affected?** Look at **Practice settings › Currency** and at the
   currency of the database in Adminium. If they differ and you took payments
   online, open Payments, then Activity: the currency column says what was really

@@ -12,7 +12,7 @@ import type { SessionTransport } from "@adminiumjs/app-kit/staff";
 import { existsSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { publicPatientsPort } from "../data/publicPatients.ts";
+import { instantOf, publicPatientsPort } from "../data/publicPatients.ts";
 import { resolveSurfaceConfig } from "../publicConfig.ts";
 import { chooseCurrency, settleCurrency, useCurrencies } from "../state/currency.ts";
 import { appBundle, boot, Caller, ENGINES, missing, ok, releasedBundle, until, type Bundle, type Engine, type Server } from "../testing/contract-harness.ts";
@@ -148,6 +148,25 @@ describe.skipIf(why !== null)(`one currency${why === null ? "" : ` — skipped: 
         expect((await asked())[0]).toEqual({ amount: "45.00", currency: "GBP" });
         // Written down before the currency moves again: a payment under way then would wait in Activity for a person.
         await written(2);
+      }, 120_000);
+
+      it("and both booking doors still take a booking, though nobody was asked about them: someone not on file, and a found patient who pays", async () => {
+        const pages = await page();
+        let day = new Date(Date.now() + 7 * 86_400_000);
+        while ([0, 6].includes(day.getUTCDay())) day = new Date(day.getTime() + 86_400_000);
+        const date = day.toISOString().slice(0, 10);
+        const kind = Number(who.type["id"]);
+        const free = async () => (await pages.times({ kind, date })).find((s) => s.state === "free")!.time;
+        const visit = async () => ({ visit_type_id: kind, clinician_id: null, starts_at: instantOf(date, await free(), "Europe/London"), reason: null, desk_note: null, language: "en-US" as const });
+        const first = await pages.book({ ...(await visit()), newPatient: { name: "Noor Vale", born_on: "1988-05-06", mobile: "07700 900777", email: null } });
+        expect(first.status).toBe("booked");
+        expect(await pages.find(String(who.patient["mobile"]), "1990-02-03")).toEqual({ name: "Ava Reed" });
+        expect((await pages.book(await visit())).status).toBe("booked");
+        const held = await pages.bookToPay(await visit());
+        expect([held.status, Number(held.fee)]).toEqual(["paying", 45]);
+        await pages.settleHeld(held.id, "lapsed");
+        const told = (await rows("appointments")).filter((v) => v["channel"] === "online").map((v) => [v["status"], v["new_name"], v["patient_id"] === null ? null : Number(v["patient_id"])]);
+        expect(told.sort()).toEqual([["booked", "Noor Vale", null], ["booked", null, Number(who.patient["id"])], ["lapsed", null, Number(who.patient["id"])]].sort());
       }, 120_000);
 
       it("or the settings' own, which then holds for all of this Adminium; and what was paid stays in what it was paid in", async () => {

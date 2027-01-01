@@ -150,7 +150,7 @@ describe.skipIf(why !== null)(`two practices on one server, one a release behind
         const plan = ok(await staff.post<{ plan: { checksum: string; installable: boolean } }>("/api/v1/apps/plan", { key: "clinic", version: NEXT, connectionId: db.next })).plan;
         expect(plan.installable, JSON.stringify(plan).slice(0, 2000)).toBe(true);
         const updated = ok(
-          await staff.post<{ from: string; to: string }>(`/api/v1/apps/clinic/update?connectionId=${encodeURIComponent(db.next)}`, { planChecksum: plan.checksum, roleGrants: true, publicWider: true, roleTables: true }),
+          await staff.post<{ from: string; to: string }>(`/api/v1/apps/clinic/update?connectionId=${encodeURIComponent(db.next)}`, { planChecksum: plan.checksum, publicAccess: true, roleGrants: true, publicWider: true, roleTables: true }),
         );
         expect([updated.from, updated.to]).toEqual([RELEASED, NEXT]);
       }, 1_200_000);

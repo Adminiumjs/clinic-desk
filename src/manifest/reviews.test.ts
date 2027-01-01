@@ -9,6 +9,8 @@
  * takes with the review (0.4.0-rc.10); the desk's roles publish, hide and answer, and Adminium publishes only a review
  * its patient allowed while the pages show reviews.
  */
+import { createHash } from "node:crypto";
+
 import { describe, expect, it } from "vitest";
 
 import { buildManifest, SEEDS } from "./build.ts";
@@ -25,6 +27,9 @@ const visitsOf = (role: string) => manifest.roles.find((r: { key: string }) => r
 const table = (ref: string) => manifest.requiredSchema.tables.find((t: { ref: string }) => t.ref === ref);
 const routesOf = (side: string) => manifest.frontends.find((f: { side: string }) => f.side === side).routes;
 const column = (ref: string, name: string) => table(ref).columns.find((c: { ref: string }) => c.ref === name);
+
+/** The two booking doors of 0.3.13, as they are written in its manifest. */
+const RELEASED_DOORS = ["70b2ed3e4390aecc", "a6d09e3ad76bbbfb"];
 
 describe("the review e-mails' producers", () => {
   it.each([
@@ -150,6 +155,17 @@ describe("the review columns", () => {
     }
     // The clinician's limit is as it was: the status only.
     expect(visitsOf("clinician").writable).toEqual(["status"]);
+  });
+
+  /**
+   * Adminium matches an updated app's doors with the ones it has: the same words first, then what is left. Two doors on
+   * one table that both change in one release can't be told apart, and both would close until the owner allows them. So
+   * one of the two booking doors changes per release; these are 0.3.13's, and a release moves them on.
+   */
+  it("changes at most one of the two booking doors since the last release", () => {
+    const doors = manifest.publicAccess.filter((e: { table: string; methods: string[]; key?: string }) => e.table === "appointments" && e.methods.includes("POST") && e.key === undefined);
+    const now: string[] = doors.map((d: object) => createHash("sha256").update(JSON.stringify(d)).digest("hex").slice(0, 16));
+    expect(now.filter((d) => !RELEASED_DOORS.includes(d)).length).toBeLessThanOrEqual(1);
   });
 
   it("takes the patient's box on both booking doors, as their no to review requests, in Bookings' words", () => {
