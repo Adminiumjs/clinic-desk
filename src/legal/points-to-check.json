@@ -217,14 +217,14 @@
         "zh-TW": "如何識別病人"
       },
       "does": {
-        "en-US": "A patient is found by mobile number and date of birth, on your pages and on the tablet at the door. Then their first name shows, or that nobody was found. Visits and details open only after a code sent to the e-mail address on file.",
-        "de-DE": "Ein Patient wird über Handynummer und Geburtsdatum gefunden, auf Ihren Seiten und am Tablet am Eingang. Dann erscheint der Vorname oder dass niemand gefunden wurde. Termine und Angaben öffnen sich erst nach einem Code an die gespeicherte E-Mail-Adresse.",
-        "fr-FR": "Un patient est retrouvé par son numéro de portable et sa date de naissance, sur vos pages et sur la tablette à l'entrée. Son prénom s'affiche alors, ou le fait que personne n'a été trouvé. Les rendez-vous et les détails ne s'ouvrent qu'après un code envoyé à l'adresse e-mail enregistrée.",
-        "da-DK": "En patient findes med mobilnummer og fødselsdato, på jeres sider og på tabletten ved døren. Så vises fornavnet, eller at ingen blev fundet. Besøg og oplysninger åbner først efter en kode, der sendes til den gemte e-mailadresse.",
-        "cs-CZ": "Pacient se najde podle čísla mobilu a data narození, na vašich stránkách i na tabletu u dveří. Pak se ukáže křestní jméno, nebo že nikdo nebyl nalezen. Návštěvy a údaje se otevřou až po zadání kódu zaslaného na uložený e-mail.",
-        "ar-EG": "يُعثر على المريض برقم الجوال وتاريخ الميلاد، في صفحاتك وعلى الجهاز اللوحي عند الباب. عندها يظهر الاسم الأول، أو أنه لم يُعثر على أحد. ولا تُفتح الزيارات والبيانات إلا بعد رمز يُرسل إلى البريد المسجل.",
-        "zh-CN": "在您的页面和门口的平板上，通过手机号码和出生日期查找患者。随后会显示名字，或提示没有找到。只有输入发送到登记邮箱的验证码后，才能打开就诊和资料。",
-        "zh-TW": "在您的頁面和門口的平板上，透過手機號碼和出生日期查找病人。隨後會顯示名字，或提示沒有找到。只有輸入寄到登記信箱的驗證碼後，才能打開就診和資料。"
+        "en-US": "A patient is found by mobile number and date of birth, on your pages and on the tablet at the door. Then their name shows, or that nobody was found. Visits and details open only after a code sent to the e-mail address on file.",
+        "de-DE": "Ein Patient wird über Handynummer und Geburtsdatum gefunden, auf Ihren Seiten und am Tablet am Eingang. Dann erscheint der Name oder dass niemand gefunden wurde. Termine und Angaben öffnen sich erst nach einem Code an die gespeicherte E-Mail-Adresse.",
+        "fr-FR": "Un patient est retrouvé par son numéro de portable et sa date de naissance, sur vos pages et sur la tablette à l'entrée. Son nom s'affiche alors, ou le fait que personne n'a été trouvé. Les rendez-vous et les détails ne s'ouvrent qu'après un code envoyé à l'adresse e-mail enregistrée.",
+        "da-DK": "En patient findes med mobilnummer og fødselsdato, på jeres sider og på tabletten ved døren. Så vises navnet, eller at ingen blev fundet. Besøg og oplysninger åbner først efter en kode, der sendes til den gemte e-mailadresse.",
+        "cs-CZ": "Pacient se najde podle čísla mobilu a data narození, na vašich stránkách i na tabletu u dveří. Pak se ukáže jméno, nebo že nikdo nebyl nalezen. Návštěvy a údaje se otevřou až po zadání kódu zaslaného na uložený e-mail.",
+        "ar-EG": "يُعثر على المريض برقم الجوال وتاريخ الميلاد، في صفحاتك وعلى الجهاز اللوحي عند الباب. عندها يظهر الاسم، أو أنه لم يُعثر على أحد. ولا تُفتح الزيارات والبيانات إلا بعد رمز يُرسل إلى البريد المسجل.",
+        "zh-CN": "在您的页面和门口的平板上，通过手机号码和出生日期查找患者。随后会显示姓名，或提示没有找到。只有输入发送到登记邮箱的验证码后，才能打开就诊和资料。",
+        "zh-TW": "在您的頁面和門口的平板上，透過手機號碼和出生日期查找病人。隨後會顯示姓名，或提示沒有找到。只有輸入寄到登記信箱的驗證碼後，才能打開就診和資料。"
       },
       "why": {
         "en-US": "Even the fact that somebody is your patient can be health data. Somebody who knows both, a relative for example, could find it out.",
@@ -268,14 +268,14 @@
         "zh-TW": "電子郵件和簡訊透露了什麼"
       },
       "does": {
-        "en-US": "A confirmation names the clinician and the kind of visit. A reminder names the clinician, but not the kind of visit. A text says only the practice's name, the date and the time, and goes only to patients who agreed to it.",
-        "de-DE": "Eine Bestätigung nennt die behandelnde Person und die Art des Termins. Eine Erinnerung nennt die behandelnde Person, aber nicht die Art des Termins. Eine SMS sagt nur Praxisname, Datum und Uhrzeit und geht nur an Patienten, die zugestimmt haben.",
-        "fr-FR": "Une confirmation nomme le praticien et le type de visite. Un rappel nomme le praticien, mais pas le type de visite. Un SMS ne dit que le nom du cabinet, la date et l'heure, et ne part qu'aux patients qui ont accepté.",
-        "da-DK": "En bekræftelse nævner behandleren og typen af besøg. En påmindelse nævner behandleren, men ikke typen af besøg. En sms siger kun klinikkens navn, dato og tid og sendes kun til patienter, der har sagt ja.",
-        "cs-CZ": "Potvrzení uvádí lékaře a druh návštěvy. Připomínka uvádí lékaře, ale ne druh návštěvy. SMS obsahuje jen název ordinace, datum a čas a jde jen pacientům, kteří s ní souhlasili.",
-        "ar-EG": "يذكر التأكيد اسم المعالج ونوع الزيارة. ويذكر التذكير اسم المعالج دون نوع الزيارة. ولا تقول الرسالة النصية إلا اسم العيادة والتاريخ والوقت، ولا تصل إلا إلى من وافق عليها.",
-        "zh-CN": "确认邮件会写明医生和就诊类型。提醒邮件会写明医生，但不写就诊类型。短信只写诊所名称、日期和时间，并且只发给同意接收的患者。",
-        "zh-TW": "確認郵件會寫明醫師和就診類型。提醒郵件會寫明醫師，但不寫就診類型。簡訊只寫診所名稱、日期和時間，並且只傳給同意接收的病人。"
+        "en-US": "A confirmation names the clinician, the kind of visit and the reason the patient gave. A reminder names the clinician, but neither of the other two. A text says only the practice's name, the date and the time, and goes only to patients who agreed to it.",
+        "de-DE": "Eine Bestätigung nennt die behandelnde Person, die Art des Termins und den Grund, den der Patient genannt hat. Eine Erinnerung nennt nur die behandelnde Person, die beiden anderen nicht. Eine SMS sagt nur Praxisname, Datum und Uhrzeit und geht nur an Patienten, die zugestimmt haben.",
+        "fr-FR": "Une confirmation nomme le praticien, le type de visite et le motif donné par le patient. Un rappel nomme le praticien, mais ni l'un ni l'autre. Un SMS ne dit que le nom du cabinet, la date et l'heure, et ne part qu'aux patients qui ont accepté.",
+        "da-DK": "En bekræftelse nævner behandleren, typen af besøg og den grund, patienten har givet. En påmindelse nævner behandleren, men ingen af de to andre ting. En sms siger kun klinikkens navn, dato og tid og sendes kun til patienter, der har sagt ja.",
+        "cs-CZ": "Potvrzení uvádí lékaře, druh návštěvy a důvod, který pacient uvedl. Připomínka uvádí lékaře, ale ani druh, ani důvod. SMS obsahuje jen název ordinace, datum a čas a jde jen pacientům, kteří s ní souhlasili.",
+        "ar-EG": "يذكر التأكيد اسم المعالج ونوع الزيارة والسبب الذي ذكره المريض. ويذكر التذكير اسم المعالج دون نوع الزيارة ولا السبب. ولا تقول الرسالة النصية إلا اسم العيادة والتاريخ والوقت، ولا تصل إلا إلى من وافق عليها.",
+        "zh-CN": "确认邮件会写明医生、就诊类型和患者说明的原因。提醒邮件会写明医生，但不写就诊类型和原因。短信只写诊所名称、日期和时间，并且只发给同意接收的患者。",
+        "zh-TW": "確認郵件會寫明醫師、就診類型和病人說明的原因。提醒郵件會寫明醫師，但不寫就診類型和原因。簡訊只寫診所名稱、日期和時間，並且只傳給同意接收的病人。"
       },
       "why": {
         "en-US": "Others in the family or at work may read an e-mail, and a practice's name alone can say a lot. In the United States reminders count as part of the treatment, but a patient may ask you to reach them in another way.",
@@ -873,14 +873,14 @@
         "zh-TW": "您的隱私頁面"
       },
       "does": {
-        "en-US": "You write it. Above it the page puts one paragraph of its own, about health data and medical confidentiality. The app stores names, dates of birth, phones, e-mails, addresses, somebody to ring, insurers, visits with their reason, payments and reviews.",
-        "de-DE": "Sie schreiben sie. Darüber setzt die Seite einen eigenen Absatz über Gesundheitsdaten und Schweigepflicht. Die App speichert Namen, Geburtsdaten, Telefonnummern, E-Mails, Adressen, eine Kontaktperson, Versicherungen, Termine mit Anlass, Zahlungen und Bewertungen.",
-        "fr-FR": "Vous la rédigez. Au-dessus, la page place un paragraphe à elle, sur les données de santé et le secret médical. L'application enregistre noms, dates de naissance, téléphones, e-mails, adresses, une personne à prévenir, assurances, visites avec leur motif, paiements et avis.",
-        "da-DK": "I skriver den. Over den sætter siden et afsnit af sit eget om helbredsoplysninger og tavshedspligt. Appen gemmer navne, fødselsdatoer, telefonnumre, e-mails, adresser, en pårørende, forsikringer, besøg med årsag, betalinger og anmeldelser.",
-        "cs-CZ": "Píšete ji vy. Nad ni stránka dává vlastní odstavec o zdravotních údajích a lékařském tajemství. Aplikace ukládá jména, data narození, telefony, e-maily, adresy, kontaktní osobu, pojišťovny, návštěvy s důvodem, platby a recenze.",
-        "ar-EG": "أنت تكتبها. وتضع الصفحة فوقها فقرة خاصة بها عن البيانات الصحية والسر الطبي. يحفظ التطبيق الأسماء وتواريخ الميلاد والهواتف والبريد والعناوين وشخصًا للاتصال به وشركات التأمين والزيارات وأسبابها والمدفوعات والتقييمات.",
-        "zh-CN": "由您撰写。页面会在其上方加一段自己的文字，说明健康数据和医疗保密。应用保存姓名、出生日期、电话、邮箱、地址、紧急联系人、保险公司、就诊及原因、付款和评价。",
-        "zh-TW": "由您撰寫。頁面會在其上方加一段自己的文字，說明健康資料和醫療保密。應用程式保存姓名、出生日期、電話、電子郵件、地址、緊急聯絡人、保險公司、就診及原因、付款和評價。"
+        "en-US": "You write it. Above it the page puts one paragraph of its own, about health data and medical confidentiality. The app stores names, dates of birth, phones, e-mails, addresses, somebody to ring, insurers and policy numbers, an allergy note, visits with their reason, their note to the desk and the supplies used, payments and reviews.",
+        "de-DE": "Sie schreiben sie. Darüber setzt die Seite einen eigenen Absatz über Gesundheitsdaten und Schweigepflicht. Die App speichert Namen, Geburtsdaten, Telefonnummern, E-Mails, Adressen, eine Kontaktperson, Versicherungen mit Versicherungsnummer, einen Hinweis auf Allergien, Termine mit Anlass, Notiz an die Anmeldung und verwendetem Material, Zahlungen und Bewertungen.",
+        "fr-FR": "Vous la rédigez. Au-dessus, la page place un paragraphe à elle, sur les données de santé et le secret médical. L'application enregistre noms, dates de naissance, téléphones, e-mails, adresses, une personne à prévenir, assurances et numéros d'assuré, une note sur les allergies, visites avec leur motif, leur note à l'accueil et le matériel utilisé, paiements et avis.",
+        "da-DK": "I skriver den. Over den sætter siden et afsnit af sit eget om helbredsoplysninger og tavshedspligt. Appen gemmer navne, fødselsdatoer, telefonnumre, e-mails, adresser, en pårørende, forsikringer og policenumre, en note om allergier, besøg med årsag, deres note til receptionen og det brugte materiale, betalinger og anmeldelser.",
+        "cs-CZ": "Píšete ji vy. Nad ni stránka dává vlastní odstavec o zdravotních údajích a lékařském tajemství. Aplikace ukládá jména, data narození, telefony, e-maily, adresy, kontaktní osobu, pojišťovny a čísla pojištění, poznámku o alergiích, návštěvy s důvodem, poznámkou pro recepci a použitým materiálem, platby a recenze.",
+        "ar-EG": "أنت تكتبها. وتضع الصفحة فوقها فقرة خاصة بها عن البيانات الصحية والسر الطبي. يحفظ التطبيق الأسماء وتواريخ الميلاد والهواتف والبريد والعناوين وشخصًا للاتصال به وشركات التأمين وأرقام الوثائق وملاحظة عن الحساسية والزيارات وأسبابها وملاحظتهم للاستقبال والمواد المستعملة والمدفوعات والتقييمات.",
+        "zh-CN": "由您撰写。页面会在其上方加一段自己的文字，说明健康数据和医疗保密。应用保存姓名、出生日期、电话、邮箱、地址、紧急联系人、保险公司和保单号、过敏备注、就诊及原因、给前台的备注和所用耗材、付款和评价。",
+        "zh-TW": "由您撰寫。頁面會在其上方加一段自己的文字，說明健康資料和醫療保密。應用程式保存姓名、出生日期、電話、電子郵件、地址、緊急聯絡人、保險公司和保單號碼、過敏備註、就診及原因、給櫃台的備註和所用耗材、付款和評價。"
       },
       "why": {
         "en-US": "Only you know which hosting, e-mail and payment services you use, where they are, and what else you collect.",
