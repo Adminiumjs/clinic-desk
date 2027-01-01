@@ -963,14 +963,16 @@ describe.skipIf(why !== null)(`the contract with a built Adminium${why === null 
           // itself, and whether the practice sends visit texts (the box shows only then); and its look on the patients'
           // pages (its logo, line and accent pair, the built-in look it picked) and whether the EU's parts show.
           expect(wider.map((entry) => [entry.ref, [...entry.methods].sort(), [...entry.columns].sort(), entry.rows]).sort((a, b) => String(a[0]).localeCompare(String(b[0])))).toEqual([
-            // Two that show nothing new: what a patient may write or set there is (below).
+            // Two that show nothing new: what a patient may fill in there is (below).
             ["clinic_appointments_claimed", [], [], false],
             ["clinic_appointments_verified", [], ["paid", "refunded"], false],
             ["clinic_patients_verified", [], [], false],
             [expect.stringMatching(/^clinic_settings/), [], ["accent", "accent_dark", "auto_refund", "eu_on", "logo", "look", "pay_ahead", "review_link", "reviews_on", "reviews_public", "reviews_publish", "tagline", "texts_on"], false],
           ]);
-          for (const entry of wider.filter((one) => one.columns.length === 0)) expect((entry.writes ?? []).length + (entry.changes ?? []).length, JSON.stringify(entry)).toBeGreaterThan(0);
-          console.info(`[wider without a new column, ${engine}] ${JSON.stringify(wider.filter((one) => one.columns.length === 0))}`);
+          expect(wider.filter((one) => one.columns.length === 0).map((one) => [one.ref, one.writes ?? [], one.changes ?? []]).sort((a, b) => String(a[0]).localeCompare(String(b[0]))), "what a patient may newly fill in").toEqual([
+            ["clinic_appointments_claimed", ["texts_ok", "legal_version", "no_review_request"], []],
+            ["clinic_patients_verified", ["remind_text", "texts_off"], []],
+          ]);
           expect((await rows(at, "payments")).length).toBe(before.length);
           const updated = await at.staff.post<{ from: string; to: string; app: { addOns?: { installed: { key: string }[] } } }>("/api/v1/apps/clinic/update", { ...choice, roleTables: true, roleGrants: true, publicWider: true });
           // On every engine, SQLite included: the tables with a unique column are rebuilt in place.
