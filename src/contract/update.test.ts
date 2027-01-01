@@ -177,7 +177,7 @@ function changedConstraints(ref: string, was: string[], now: string[]): [string[
   }
   // A new unique column's index, as SQLite (`index unique c (payment_ref)`), Postgres and MySQL list it.
   came = came.filter((c) => !(/unique/i.test(c) && (NEW_UNIQUE[ref] ?? []).some((column) => c.endsWith(`(${column})`))));
-  came = came.filter((c) => !(/^index/i.test(c) && !/unique/i.test(c) && (NEW_INDEX[ref] ?? []).some((column) => c.endsWith(`(${column})`))));
+  came = came.filter((c) => !(/\bindex\b/i.test(c) && !/unique/i.test(c) && (NEW_INDEX[ref] ?? []).some((column) => c.endsWith(`(${column})`))));
   return [gone, came];
 }
 
@@ -187,9 +187,11 @@ function changedConstraints(ref: string, was: string[], now: string[]): [string[
  * update filled would read as the practice's own changes.
  */
 function marksKept(was: Record<string, unknown>, found: Record<string, unknown>): Record<string, unknown> {
-  if (found["row_hash"] !== "") return found;
-  const marks = JSON.parse(String(found["col_hashes"])) as Record<string, string>;
-  const old = JSON.parse(String(was["col_hashes"])) as Record<string, string>;
+  // SQLite's own copy of a text stands in quotes.
+  const text = (value: unknown) => String(value).replace(/^'([\s\S]*)'$/, "$1").replaceAll("''", "'");
+  if (!["", "''"].includes(String(found["row_hash"]))) return found;
+  const marks = JSON.parse(text(found["col_hashes"])) as Record<string, string>;
+  const old = JSON.parse(text(was["col_hashes"])) as Record<string, string>;
   return Object.entries(old).every(([column, mark]) => marks[column] === mark) ? { ...found, row_hash: was["row_hash"], col_hashes: was["col_hashes"] } : found;
 }
 
