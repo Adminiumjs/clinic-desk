@@ -20,7 +20,7 @@ import { useNow } from "../../lib/useNow.ts";
 import { loadMyVisits, signOutPatient, usePatients } from "../../state/patients.ts";
 import { go, openSheet, toast } from "../../state/ui.ts";
 import { forgetSession, useFlow } from "./flow.ts";
-import { howFar, insideWindow, sessionEnded } from "./logic.ts";
+import { howFar, insideWindow, moneyToldBack, sessionEnded } from "./logic.ts";
 import { ClinicianTile, Fill, PageHead, Phone, clinicianNamed, quietBtn, sectionLabel, useCatalogue } from "./parts.tsx";
 import { useTodayDay } from "./useToday.ts";
 import { VerifyFlow, endSession, useVerified } from "./VerifyFlow.tsx";
@@ -193,11 +193,9 @@ function UpcomingCard({ v, nowMs, today }: { v: OwnVisit; nowMs: number; today: 
   const gone = v.status === "cancelled";
   const live = v.status === "booked";
   const inside = insideWindow(v.starts_at, nowMs, settings.cancel_hours);
-  // Paid ahead online: a booked visit with nothing left to pay; and, once cancelled, what it was paid in all.
+  // Paid ahead online: a booked visit with nothing left to pay.
   const paidAhead = live && v.paid > 0 && v.balance <= 0;
-  const paidInAll = (v.paid ?? 0) + (v.refunded ?? 0);
-  // On its way back only once Adminium has refunded it; until then, the clinic will refund it.
-  const goingBack = (v.refunded ?? 0) > 0;
+  const told = moneyToldBack(v);
 
   const reschedule = () => {
     usePatients.setState({
@@ -229,16 +227,16 @@ function UpcomingCard({ v, nowMs, today }: { v: OwnVisit; nowMs: number; today: 
         <span style={{ ...mono("calc(var(--text-xs) + 0.5px)", "var(--weight-semibold)", "var(--fg)"), whiteSpace: "normal" }}>{`${dayShort(dayOf(v.starts_at))} · ${timeRange(v.starts_at, v.minutes)} · ${v.ref}`}</span>
         <span style={{ fontSize: "var(--text-sm)", fontWeight: "var(--weight-semibold)", color: "var(--fg-muted)", textWrap: "pretty" }}>{v.reason !== null && v.reason !== "" ? v.reason : (type?.name ?? "")}</span>
       </div>
-      {gone && paidInAll > 0 && (
-        <div role="status" style={{ flexBasis: "100%", display: "flex", alignItems: "flex-start", gap: 8, padding: "11px 12px", borderRadius: "calc(var(--radius-control) - 1px)", background: goingBack ? "var(--pos-soft)" : "var(--warn-soft)", fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-bold)", lineHeight: 1.5, color: "var(--fg)", textWrap: "pretty" }}>
+      {told.map(({ goingBack, amount }) => (
+        <div key={String(goingBack)} role="status" style={{ flexBasis: "100%", display: "flex", alignItems: "flex-start", gap: 8, padding: "11px 12px", borderRadius: "calc(var(--radius-control) - 1px)", background: goingBack ? "var(--pos-soft)" : "var(--warn-soft)", fontSize: "calc(var(--text-xs) + 0.5px)", fontWeight: "var(--weight-bold)", lineHeight: 1.5, color: "var(--fg)", textWrap: "pretty" }}>
           {goingBack ? <Undo2 size={15} aria-hidden="true" style={{ flexShrink: 0, marginBlockStart: 1, color: "var(--pos)" }} /> : <Wallet size={15} aria-hidden="true" style={{ flexShrink: 0, marginBlockStart: 1, color: "var(--warn)" }} />}
           <span>
             <Fill text={goingBack ? t("pay.cancelledBack") : t("pay.cancelledOwed")} name="amount">
-              <span style={mono("calc(var(--text-xs) + 0.5px)", "var(--weight-semibold)", "var(--fg)")}>{money(paidInAll, settings.currency)}</span>
+              <span style={mono("calc(var(--text-xs) + 0.5px)", "var(--weight-semibold)", "var(--fg)")}>{money(amount, settings.currency)}</span>
             </Fill>
           </span>
         </div>
-      )}
+      ))}
       {live && (
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
           {!inside ? (

@@ -21,6 +21,7 @@ import {
   insideWindow,
   isBirthDay,
   lookupProblem,
+  moneyToldBack,
   morningEnds,
   nearestFree,
   personReady,
@@ -203,5 +204,17 @@ describe("a new person's details", () => {
     expect(personReady({ name: "Anouk Brenner", bornOn: "1994-06-12", mobile: "07700 900216" }, "2026-07-28")).toBe(true);
     expect(personReady({ name: "Al", bornOn: "1994-06-12", mobile: "07700 900216" }, "2026-07-28")).toBe(false);
     expect(personReady({ name: "Anouk Brenner", bornOn: "1994-06-12", mobile: "0770" }, "2026-07-28")).toBe(false);
+  });
+});
+
+describe("a cancelled visit's money", () => {
+  const visit = (status: string, paid: number | null, refunded: number | null) => moneyToldBack({ status, paid, refunded });
+  it("says what is on its way back and what the clinic still refunds, each with its own sum", () => {
+    expect(visit("cancelled", 0, 45)).toEqual([{ goingBack: true, amount: 45 }]);
+    expect(visit("cancelled", 45, 0)).toEqual([{ goingBack: false, amount: 45 }]);
+    expect(visit("cancelled", 30, 15)).toEqual([{ goingBack: true, amount: 15 }, { goingBack: false, amount: 30 }]);
+  });
+  it("says nothing of a visit nobody paid, or one that stands", () => {
+    expect([visit("cancelled", 0, null), visit("booked", 45, 0)]).toEqual([[], []]);
   });
 });

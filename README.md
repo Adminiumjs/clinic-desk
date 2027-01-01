@@ -352,6 +352,8 @@ It needs **Adminium 0.4.34 or later**: update Adminium first. It updates a
 0.3.13 practice in place, changes no table and keeps every row. Add-ons you
 have go on working.
 
+- **A cancelled visit names each sum.** Where only a part of what was paid ahead has gone back, My visits says what is on
+  its way and what the clinic still refunds. It said that the whole sum was on its way.
 - **A stopped batch is no longer offered.** With Inventory, the desk left out a
   batch that is past its date but not one the stock manager had stopped. It now
   leaves out both. This needs Inventory 1.0.65 or later. Adminium asks you to

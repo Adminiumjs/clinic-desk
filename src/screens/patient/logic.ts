@@ -107,6 +107,18 @@ export function nearestFree(times: readonly SlotTime[], gone: Hhmm, count = 3): 
     .sort((a, b) => minutesOf(a) - minutesOf(b));
 }
 
+/**
+ * What a cancelled visit says about its money: what was refunded is on its way back, and what the visit still holds
+ * the clinic will refund. Each with its own sum, and nothing where nothing was paid.
+ */
+export function moneyToldBack(visit: { status: string; paid: number | null; refunded: number | null }): { goingBack: boolean; amount: number }[] {
+  if (visit.status !== "cancelled") return [];
+  return [
+    { goingBack: true, amount: visit.refunded ?? 0 },
+    { goingBack: false, amount: visit.paid ?? 0 },
+  ].filter((one) => one.amount > 0);
+}
+
 /** Whether a visit starts within the cancellation window (moving is then for the desk, cancelling is late). */
 export function insideWindow(startsAt: Instant, nowMs: number, cancelHours: number): boolean {
   return Date.parse(startsAt) - nowMs < cancelHours * 3_600_000;
