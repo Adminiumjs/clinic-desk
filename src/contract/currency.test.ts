@@ -155,6 +155,8 @@ describe.skipIf(why !== null)(`one currency${why === null ? "" : ` — skipped: 
       }, 120_000);
 
       it("and both booking doors still take a booking, though nobody was asked about them: someone not on file, and a found patient who pays", async () => {
+        // Somebody on file with no visit yet: two to come is the most a patient may have.
+        const ben = await make("patients", { name: "Ben Hale", born_on: "1985-06-07", mobile: "+447700900456", email: "ben@rowan-surgery.dev" });
         const pages = await page();
         let day = new Date(Date.now() + 7 * 86_400_000);
         while ([0, 6].includes(day.getUTCDay())) day = new Date(day.getTime() + 86_400_000);
@@ -164,13 +166,13 @@ describe.skipIf(why !== null)(`one currency${why === null ? "" : ` — skipped: 
         const visit = async () => ({ visit_type_id: kind, clinician_id: null, starts_at: instantOf(date, await free(), "Europe/London"), reason: null, desk_note: null, language: "en-US" as const });
         const first = await pages.book({ ...(await visit()), newPatient: { name: "Noor Vale", born_on: "1988-05-06", mobile: "07700 900777", email: null } });
         expect(first.status).toBe("booked");
-        expect(await pages.find(String(who.patient["mobile"]), "1990-02-03")).toEqual({ name: "Ava Reed" });
+        expect(await pages.find(String(ben["mobile"]), "1985-06-07")).toEqual({ name: "Ben Hale" });
         expect((await pages.book(await visit())).status).toBe("booked");
         const held = await pages.bookToPay(await visit());
         expect([held.status, Number(held.fee)]).toEqual(["paying", 45]);
         await pages.settleHeld(held.id, "lapsed");
         const told = (await rows("appointments")).filter((v) => v["channel"] === "online").map((v) => [v["status"], v["new_name"], v["patient_id"] === null ? null : Number(v["patient_id"])]);
-        expect(told.sort()).toEqual([["booked", "Noor Vale", null], ["booked", null, Number(who.patient["id"])], ["lapsed", null, Number(who.patient["id"])]].sort());
+        expect(told.sort()).toEqual([["booked", "Noor Vale", null], ["booked", null, Number(ben["id"])], ["lapsed", null, Number(ben["id"])]].sort());
       }, 120_000);
 
       it("or the settings' own, which then holds for all of this Adminium; and what was paid stays in what it was paid in", async () => {
