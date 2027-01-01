@@ -231,7 +231,7 @@
   "findUs.photo": "Indgangen",
   "findUs.maps": "Åbn i kort",
   "prices.title": "Hvad et besøg koster",
-  "prices.lede": "Én pris pr. besøg, efter hvor lang tid det tager. Ingen overraskelser bagefter.",
+  "prices.lede": "Prisen for hver type besøg, før du booker.",
   "prices.window": "Betales i receptionen. Du kan ændre eller aflyse uden gebyr indtil {hours} timer før din tid.",
   "prices.atDesk": "I receptionen",
   "prices.atDeskBody": "Kort, kontant eller overførsel på dagen.",

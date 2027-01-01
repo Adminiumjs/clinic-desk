@@ -9,6 +9,7 @@
  * fails when it and the modules disagree (`npm run manifest` re-writes it).
  */
 import { ADD_ONS } from "./add-ons.ts";
+import { POINTS_TO_CHECK } from "../legal/points-to-check.ts";
 import { DOCUMENTS } from "./documents.ts";
 import { emailTemplates } from "./emails.ts";
 import { untranslated } from "./labels.ts";
@@ -211,6 +212,7 @@ export function buildManifest(): Record<string, unknown> {
     // The practice's legal texts, kept by Adminium per install: shown on the patients' band and pages, and the version
     // a patient was shown kept on their booking (`tables.ts`).
     legal: LEGAL,
+    points: POINTS_TO_CHECK,
     seeds: SEEDS,
     sampleData: { file: "seeds/clinic.sample.json", addOns: { inventory: { file: "seeds/clinic.inventory.sample.json" } } },
   };

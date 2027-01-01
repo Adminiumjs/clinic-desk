@@ -231,7 +231,7 @@
   "findUs.photo": "入口",
   "findUs.maps": "在地圖中開啟",
   "prices.title": "就診費用",
-  "prices.lede": "每次看診一個費用，依時長而定。事後不會另外加收。",
+  "prices.lede": "每類看診的費用，預約前即可查看。",
   "prices.window": "在櫃檯付款。看診前 {hours} 小時之前，都可以更改或取消，不收取任何費用。",
   "prices.atDesk": "在櫃檯",
   "prices.atDeskBody": "看診當天刷卡、付現或轉帳。",

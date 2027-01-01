@@ -231,7 +231,7 @@
   "findUs.photo": "Vchod",
   "findUs.maps": "Otevřít v mapách",
   "prices.title": "Kolik návštěva stojí",
-  "prices.lede": "Jedna cena za návštěvu, podle její délky. Žádná překvapení navíc.",
+  "prices.lede": "Cena za každý druh návštěvy, než si ji rezervujete.",
   "prices.window": "Platí se na recepci. Až do {hours} hodin před termínem můžete bez poplatku změnit nebo zrušit.",
   "prices.atDesk": "Na recepci",
   "prices.atDeskBody": "Kartou, hotově nebo převodem v den návštěvy.",

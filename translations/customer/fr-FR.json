@@ -231,7 +231,7 @@
   "findUs.photo": "L’entrée",
   "findUs.maps": "Ouvrir la carte",
   "prices.title": "Tarifs des consultations",
-  "prices.lede": "Un prix par rendez-vous, selon sa durée. Aucune surprise ajoutée après coup.",
+  "prices.lede": "Le prix de chaque type de rendez-vous, avant de réserver.",
   "prices.window": "À régler à l’accueil. Vous pouvez modifier ou annuler sans frais jusqu’à {hours} heures avant votre rendez-vous.",
   "prices.atDesk": "À l’accueil",
   "prices.atDeskBody": "Carte, espèces ou virement, le jour même.",

@@ -231,7 +231,7 @@
   "findUs.photo": "Der Eingang",
   "findUs.maps": "In Karten öffnen",
   "prices.title": "Was ein Termin kostet",
-  "prices.lede": "Eine Gebühr je Termin, abhängig von der Dauer. Keine Überraschungen hinterher.",
+  "prices.lede": "Die Gebühr für jede Art von Termin, bevor Sie buchen.",
   "prices.window": "Zahlbar am Empfang. Bis {hours} Stunden vor Ihrem Termin können Sie ohne Gebühr ändern oder absagen.",
   "prices.atDesk": "Am Empfang",
   "prices.atDeskBody": "Mit Karte, bar oder per Überweisung am Tag des Termins.",

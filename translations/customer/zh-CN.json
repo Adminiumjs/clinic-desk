@@ -231,7 +231,7 @@
   "findUs.photo": "入口",
   "findUs.maps": "在地图中打开",
   "prices.title": "就诊费用",
-  "prices.lede": "每次就诊一个费用，按时长而定。事后不会另加任何费用。",
+  "prices.lede": "每类就诊的费用，预约前即可查看。",
   "prices.window": "在前台支付。就诊前 {hours} 小时之前，可以更改或取消，不收取任何费用。",
   "prices.atDesk": "前台支付",
   "prices.atDeskBody": "就诊当天刷卡、付现金或转账。",

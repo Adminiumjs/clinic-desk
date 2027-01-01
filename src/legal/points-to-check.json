@@ -1,0 +1,1106 @@
+{
+  "repository": "https://github.com/Adminiumjs/clinic-desk",
+  "list": [
+    {
+      "key": "health-data",
+      "rev": 1,
+      "ask": "lawyer",
+      "where": [
+        "legal:privacy",
+        "setting:appointments.reason",
+        "setting:patients.allergies_note",
+        "words:customer:legal.healthBody"
+      ],
+      "title": {
+        "en-US": "Health data, and who sees it",
+        "de-DE": "Gesundheitsdaten und wer sie sieht",
+        "fr-FR": "Les données de santé et qui les voit",
+        "da-DK": "Helbredsoplysninger, og hvem der ser dem",
+        "cs-CZ": "Zdravotní údaje a kdo je vidí",
+        "ar-EG": "البيانات الصحية ومن يراها",
+        "zh-CN": "健康数据，以及谁能看到",
+        "zh-TW": "健康資料，以及誰能看到"
+      },
+      "does": {
+        "en-US": "The app keeps why somebody comes, a short note on allergies, a note for the desk and, with Inventory, which supplies a visit used. Reception, clinicians and managers all see the patients, their visits and the allergy note.",
+        "de-DE": "Die App speichert, warum jemand kommt, eine kurze Notiz zu Allergien, eine Notiz für den Empfang und mit Inventory, was bei einem Termin verbraucht wurde. Empfang, Behandelnde und Leitung sehen alle die Patienten, ihre Termine und die Allergienotiz.",
+        "fr-FR": "L'application garde le motif de la visite, une courte note sur les allergies, une note pour l'accueil et, avec Inventory, le matériel utilisé. L'accueil, les praticiens et les responsables voient tous les patients, leurs rendez-vous et la note sur les allergies.",
+        "da-DK": "Appen gemmer, hvorfor nogen kommer, en kort note om allergier, en note til receptionen og med Inventory, hvad der blev brugt ved et besøg. Receptionen, behandlerne og lederne ser alle patienterne, deres besøg og allerginoten.",
+        "cs-CZ": "Aplikace uchovává důvod návštěvy, krátkou poznámku o alergiích, poznámku pro recepci a s doplňkem Inventory i to, co se při návštěvě spotřebovalo. Recepce, lékaři i vedoucí vidí pacienty, jejich návštěvy a poznámku o alergiích.",
+        "ar-EG": "يحفظ التطبيق سبب الزيارة، وملاحظة قصيرة عن الحساسية، وملاحظة للاستقبال، ومع Inventory المستلزمات التي استُخدمت في الزيارة. ويرى الاستقبال والمعالجون والمديرون جميعًا المرضى وزياراتهم وملاحظة الحساسية.",
+        "zh-CN": "应用保存就诊原因、简短的过敏备注、给前台的备注，以及启用 Inventory 时每次就诊用了哪些耗材。前台、医生和经理都能看到患者、他们的就诊和过敏备注。",
+        "zh-TW": "應用程式保存就診原因、簡短的過敏備註、給櫃檯的備註，以及啟用 Inventory 時每次就診用了哪些耗材。櫃檯、醫師和經理都能看到病人、他們的就診和過敏備註。"
+      },
+      "why": {
+        "en-US": "In the EU and the United Kingdom health data is specially protected: you need a legal basis, a written list of what you do with it, and often a look at the risks. Medical secrecy comes on top. In the United States HIPAA may apply to you.",
+        "de-DE": "In der EU und im Vereinigten Königreich sind Gesundheitsdaten besonders geschützt: Sie brauchen eine Rechtsgrundlage, ein Verzeichnis Ihrer Verarbeitungen und oft eine Abschätzung der Risiken. Dazu kommt die Schweigepflicht. In den USA kann HIPAA für Sie gelten.",
+        "fr-FR": "Dans l'UE et au Royaume-Uni, les données de santé sont particulièrement protégées : il faut une base légale, un registre écrit de ce que vous en faites et souvent une analyse des risques. Le secret médical s'y ajoute. Aux États-Unis, la loi HIPAA peut s'appliquer à vous.",
+        "da-DK": "I EU og Storbritannien er helbredsoplysninger særligt beskyttet: I skal have et retsgrundlag, en skriftlig fortegnelse over, hvad I gør med dem, og ofte en vurdering af risikoen. Dertil kommer tavshedspligten. I USA kan HIPAA gælde for jer.",
+        "cs-CZ": "V EU a ve Spojeném království jsou zdravotní údaje zvlášť chráněné: potřebujete právní základ, písemný přehled o tom, co s nimi děláte, a často i posouzení rizik. K tomu patří lékařské tajemství. V USA se na vás může vztahovat HIPAA.",
+        "ar-EG": "في الاتحاد الأوروبي والمملكة المتحدة تحظى البيانات الصحية بحماية خاصة: تحتاج إلى أساس قانوني وسجل مكتوب بما تفعله بها، وكثيرًا إلى تقدير للمخاطر. ويضاف إلى ذلك السر الطبي. وفي الولايات المتحدة قد تسري عليك HIPAA.",
+        "zh-CN": "在欧盟和英国，健康数据受到特别保护：您需要法律依据、一份书面的处理记录，往往还要评估风险。此外还有医疗保密义务。在美国，HIPAA 可能适用于您。",
+        "zh-TW": "在歐盟和英國，健康資料受到特別保護：您需要法律依據、一份書面的處理紀錄，往往還要評估風險。此外還有醫療保密義務。在美國，HIPAA 可能適用於您。"
+      },
+      "choice": {
+        "en-US": "One short line for the reason and one for allergies, nothing more. Tell your team to write no diagnosis into them, and give a role only to people who need it for their work.",
+        "de-DE": "Eine kurze Zeile für den Anlass und eine für Allergien, mehr nicht. Sagen Sie Ihrem Team, dass keine Diagnose hineingehört, und geben Sie eine Rolle nur denen, die sie für ihre Arbeit brauchen.",
+        "fr-FR": "Une courte ligne pour le motif et une pour les allergies, rien de plus. Dites à votre équipe de n'y écrire aucun diagnostic, et ne donnez un rôle qu'aux personnes qui en ont besoin pour leur travail.",
+        "da-DK": "En kort linje til årsagen og en til allergier, ikke mere. Sig til jeres team, at der ikke skal stå en diagnose, og giv kun en rolle til dem, der har brug for den i arbejdet.",
+        "cs-CZ": "Jeden krátký řádek pro důvod a jeden pro alergie, nic víc. Řekněte týmu, ať tam nepíše diagnózy, a roli dejte jen lidem, kteří ji k práci potřebují.",
+        "ar-EG": "سطر قصير للسبب وآخر للحساسية، لا أكثر. قل لفريقك ألا يكتب فيهما أي تشخيص، ولا تعطِ دورًا إلا لمن يحتاجه في عمله.",
+        "zh-CN": "就诊原因一行，过敏一行，仅此而已。请告诉团队不要在其中写诊断，并只把角色分配给工作需要的人。",
+        "zh-TW": "就診原因一行，過敏一行，僅此而已。請告訴團隊不要在其中寫診斷，並只把角色分配給工作需要的人。"
+      }
+    },
+    {
+      "key": "where-kept",
+      "rev": 1,
+      "ask": "lawyer",
+      "where": [
+        "legal:privacy"
+      ],
+      "title": {
+        "en-US": "Where your patients' data is stored",
+        "de-DE": "Wo die Daten Ihrer Patienten liegen",
+        "fr-FR": "Où sont stockées les données de vos patients",
+        "da-DK": "Hvor jeres patienters data ligger",
+        "cs-CZ": "Kde jsou uložena data vašich pacientů",
+        "ar-EG": "أين تُحفظ بيانات مرضاك",
+        "zh-CN": "患者数据存放在哪里",
+        "zh-TW": "病人資料存放在哪裡"
+      },
+      "does": {
+        "en-US": "The app stores everything in the database your Adminium is connected to. E-mails go through the mail service you chose, texts through your text provider, and backups are yours to make.",
+        "de-DE": "Die App speichert alles in der Datenbank, mit der Ihr Adminium verbunden ist. E-Mails gehen über den Maildienst, den Sie gewählt haben, SMS über Ihren SMS-Anbieter, und Sicherungen machen Sie selbst.",
+        "fr-FR": "L'application enregistre tout dans la base à laquelle votre Adminium est relié. Les e-mails passent par le service que vous avez choisi, les SMS par votre fournisseur, et les sauvegardes sont à votre charge.",
+        "da-DK": "Appen gemmer alt i den database, jeres Adminium er forbundet med. E-mails går gennem den mailtjeneste, I har valgt, sms'er gennem jeres udbyder, og sikkerhedskopier tager I selv.",
+        "cs-CZ": "Aplikace ukládá vše do databáze, ke které je připojeno vaše Adminium. E-maily jdou přes poštovní službu, kterou jste vybrali, SMS přes vašeho poskytovatele a zálohy si děláte sami.",
+        "ar-EG": "يحفظ التطبيق كل شيء في قاعدة البيانات المتصلة بـ Adminium لديك. تمر الرسائل الإلكترونية عبر خدمة البريد التي اخترتها، والرسائل النصية عبر مزودك، والنسخ الاحتياطية عليك أنت.",
+        "zh-CN": "应用把所有内容存放在您的 Adminium 所连接的数据库中。电子邮件经由您选择的邮件服务发送，短信经由您的短信服务商，备份由您自己做。",
+        "zh-TW": "應用程式把所有內容存放在您的 Adminium 所連接的資料庫中。電子郵件經由您選擇的郵件服務寄出，簡訊經由您的簡訊服務商，備份由您自己做。"
+      },
+      "why": {
+        "en-US": "Whoever stores health data for you needs a contract with you; in the United States it is called a business associate agreement. France asks for a host certified for health data. Germany asks for an attested cloud when a practice treats patients of the statutory health insurers.",
+        "de-DE": "Wer Gesundheitsdaten für Sie speichert, braucht einen Vertrag mit Ihnen; in den USA heißt er Business Associate Agreement. Frankreich verlangt einen für Gesundheitsdaten zertifizierten Hoster. Deutschland verlangt bei Praxen mit gesetzlich Versicherten eine Cloud mit Testat.",
+        "fr-FR": "Qui stocke des données de santé pour vous doit avoir un contrat avec vous ; aux États-Unis, il s'appelle business associate agreement. La France demande un hébergeur certifié pour les données de santé. L'Allemagne demande un cloud attesté quand un cabinet soigne des assurés des caisses publiques.",
+        "da-DK": "Den, der opbevarer helbredsoplysninger for jer, skal have en aftale med jer; i USA hedder den business associate agreement. Frankrig kræver en hostingudbyder, der er certificeret til sundhedsdata. Tyskland kræver en attesteret sky, når en klinik behandler patienter fra de offentlige sygekasser.",
+        "cs-CZ": "Kdo pro vás ukládá zdravotní údaje, musí s vámi mít smlouvu; v USA se jí říká business associate agreement. Francie chce hostitele certifikovaného pro zdravotní data. Německo chce atestovaný cloud, pokud ordinace léčí pacienty zákonných pojišťoven.",
+        "ar-EG": "من يحفظ بيانات صحية لأجلك يحتاج إلى عقد معك، ويسمى في الولايات المتحدة business associate agreement. تطلب فرنسا مستضيفًا معتمدًا للبيانات الصحية، وتطلب ألمانيا سحابة موثّقة عندما تعالج العيادة مرضى التأمين الصحي العام.",
+        "zh-CN": "为您存放健康数据的一方需要与您签订合同，在美国称为 business associate agreement。法国要求托管商具备健康数据认证。在德国，诊治法定医保患者的诊所要使用经过鉴证的云服务。",
+        "zh-TW": "為您存放健康資料的一方需要與您簽訂合約，在美國稱為 business associate agreement。法國要求託管商具備健康資料認證。在德國，診治法定醫保病人的診所要使用經過鑑證的雲端服務。"
+      },
+      "choice": {
+        "en-US": "The app can't see where your server stands and doesn't ask. Write down who hosts it, who carries your mail and your texts, and have the right contracts before the first patient books.",
+        "de-DE": "Die App sieht nicht, wo Ihr Server steht, und fragt auch nicht. Schreiben Sie auf, wer ihn betreibt und wer Ihre E-Mails und SMS befördert, und schließen Sie die passenden Verträge, bevor der erste Patient bucht.",
+        "fr-FR": "L'application ne voit pas où se trouve votre serveur et ne le demande pas. Notez qui l'héberge, qui achemine vos e-mails et vos SMS, et signez les bons contrats avant la première réservation.",
+        "da-DK": "Appen kan ikke se, hvor jeres server står, og spørger ikke. Skriv ned, hvem der hoster den, og hvem der sender jeres mails og sms'er, og få de rette aftaler på plads, før den første patient booker.",
+        "cs-CZ": "Aplikace nevidí, kde váš server stojí, a neptá se. Zapište si, kdo ho provozuje a kdo doručuje vaše e-maily a SMS, a správné smlouvy mějte dřív, než si první pacient rezervuje termín.",
+        "ar-EG": "لا يرى التطبيق أين يوجد خادمك ولا يسأل عن ذلك. اكتب من يستضيفه ومن ينقل بريدك ورسائلك النصية، ووقّع العقود المناسبة قبل أن يحجز أول مريض.",
+        "zh-CN": "应用看不到您的服务器在哪里，也不会询问。请记下由谁托管、由谁发送您的邮件和短信，并在第一位患者预约之前签好相应合同。",
+        "zh-TW": "應用程式看不到您的伺服器在哪裡，也不會詢問。請記下由誰託管、由誰寄送您的郵件和簡訊，並在第一位病人預約之前簽好相應合約。"
+      }
+    },
+    {
+      "key": "records",
+      "rev": 1,
+      "ask": "lawyer",
+      "where": [
+        "legal:privacy"
+      ],
+      "title": {
+        "en-US": "How long patients' records are kept",
+        "de-DE": "Wie lange Patientendaten bleiben",
+        "fr-FR": "Combien de temps les dossiers sont gardés",
+        "da-DK": "Hvor længe patienternes oplysninger gemmes",
+        "cs-CZ": "Jak dlouho se údaje pacientů uchovávají",
+        "ar-EG": "كم تُحفظ سجلات المرضى",
+        "zh-CN": "患者记录保存多久",
+        "zh-TW": "病人紀錄保存多久"
+      },
+      "does": {
+        "en-US": "The app deletes no patient, visit or payment by itself. When a patient asks to be forgotten, these stay, and your privacy tools say so. Registrations you declined stay too, until somebody deletes them.",
+        "de-DE": "Die App löscht von selbst keinen Patienten, keinen Termin und keine Zahlung. Bittet jemand um Löschung, bleiben sie, und Ihre Datenschutz-Werkzeuge sagen das. Auch abgelehnte Anmeldungen bleiben, bis jemand sie löscht.",
+        "fr-FR": "L'application ne supprime d'elle-même aucun patient, aucune visite ni aucun paiement. Quand un patient demande l'effacement, ils restent, et vos outils de confidentialité le disent. Les inscriptions refusées restent aussi, jusqu'à ce que quelqu'un les supprime.",
+        "da-DK": "Appen sletter ikke selv nogen patient, noget besøg eller nogen betaling. Når en patient beder om at blive slettet, bliver de, og jeres privatlivsværktøjer siger det. Afviste tilmeldinger bliver også, indtil nogen sletter dem.",
+        "cs-CZ": "Aplikace sama nemaže žádného pacienta, návštěvu ani platbu. Když pacient požádá o výmaz, zůstanou a vaše nástroje pro soukromí to řeknou. Zůstávají i odmítnuté registrace, dokud je někdo nesmaže.",
+        "ar-EG": "لا يحذف التطبيق من تلقاء نفسه أي مريض أو زيارة أو دفعة. وعندما يطلب مريض محو بياناته تبقى هذه، وتقول أدوات الخصوصية ذلك. وتبقى أيضًا طلبات التسجيل المرفوضة حتى يحذفها أحد.",
+        "zh-CN": "应用不会自行删除任何患者、就诊或付款。患者要求删除时，这些内容会保留，您的隐私工具会说明。被拒绝的登记也会保留，直到有人删除。",
+        "zh-TW": "應用程式不會自行刪除任何病人、就診或付款。病人要求刪除時，這些內容會保留，您的隱私工具會說明。被拒絕的登記也會保留，直到有人刪除。"
+      },
+      "why": {
+        "en-US": "A patient's record has to be kept for years. Germany asks for ten after the treatment ends, in France twenty from the last visit are usual, in the United Kingdom eight for adults and longer for children. After that, privacy law asks you to delete.",
+        "de-DE": "Eine Patientenakte muss man jahrelang aufbewahren. Deutschland verlangt zehn Jahre nach Ende der Behandlung, in Frankreich sind zwanzig ab dem letzten Besuch üblich, im Vereinigten Königreich acht für Erwachsene und länger für Kinder. Danach verlangt der Datenschutz, dass Sie löschen.",
+        "fr-FR": "Un dossier de patient se garde des années. L'Allemagne demande dix ans après la fin du traitement ; en France, vingt ans à compter de la dernière visite sont l'usage ; au Royaume-Uni, huit pour les adultes et plus pour les enfants. Ensuite, la protection des données vous demande d'effacer.",
+        "da-DK": "En patientjournal skal gemmes i årevis. Tyskland kræver ti år efter endt behandling, i Frankrig er tyve år fra det sidste besøg almindeligt, i Storbritannien otte for voksne og længere for børn. Derefter kræver databeskyttelsen, at I sletter.",
+        "cs-CZ": "Záznam o pacientovi se musí uchovávat roky. Německo chce deset let po skončení léčby, ve Francii je obvyklých dvacet od poslední návštěvy, ve Spojeném království osm u dospělých a déle u dětí. Potom ochrana údajů žádá výmaz.",
+        "ar-EG": "يجب حفظ سجل المريض سنوات. تطلب ألمانيا عشر سنوات بعد انتهاء العلاج، والمعتاد في فرنسا عشرون من آخر زيارة، وفي المملكة المتحدة ثمانٍ للبالغين وأكثر للأطفال. وبعدها يطلب قانون الخصوصية الحذف.",
+        "zh-CN": "患者档案必须保存多年。德国要求治疗结束后保存十年，法国通常从最后一次就诊起保存二十年，英国成人为八年，儿童更久。之后，隐私法要求您删除。",
+        "zh-TW": "病人檔案必須保存多年。德國要求治療結束後保存十年，法國通常從最後一次就診起保存二十年，英國成人為八年，兒童更久。之後，隱私法要求您刪除。"
+      },
+      "choice": {
+        "en-US": "Everything stays until you decide. This is a desk and not the medical record: keep that one elsewhere, go through old patients once a year, and name your country's time on your privacy page.",
+        "de-DE": "Alles bleibt, bis Sie entscheiden. Das hier ist ein Empfang und nicht die Patientenakte: Führen Sie diese anderswo, sehen Sie alte Patienten einmal im Jahr durch und nennen Sie die Frist Ihres Landes auf Ihrer Datenschutzseite.",
+        "fr-FR": "Tout reste jusqu'à ce que vous décidiez. Ceci est un accueil et non le dossier médical : tenez-le ailleurs, passez en revue les anciens patients une fois par an et indiquez la durée de votre pays sur votre page de confidentialité.",
+        "da-DK": "Alt bliver, indtil I bestemmer. Dette er en reception og ikke journalen: Før den et andet sted, gå gamle patienter igennem en gang om året, og skriv jeres lands frist på jeres privatlivsside.",
+        "cs-CZ": "Vše zůstává, dokud nerozhodnete vy. Tohle je recepce, ne zdravotnická dokumentace: tu veďte jinde, jednou ročně projděte staré pacienty a lhůtu své země uveďte na stránce o soukromí.",
+        "ar-EG": "يبقى كل شيء حتى تقرر أنت. هذا مكتب استقبال وليس السجل الطبي: احفظ السجل في مكان آخر، وراجع المرضى القدامى مرة في السنة، واذكر مدة بلدك في صفحة الخصوصية.",
+        "zh-CN": "在您决定之前，一切都会保留。这里是前台，不是病历：请在别处保存病历，每年清理一次旧患者，并在隐私页面写明您所在国家的期限。",
+        "zh-TW": "在您決定之前，一切都會保留。這裡是櫃檯，不是病歷：請在別處保存病歷，每年清理一次舊病人，並在隱私頁面寫明您所在國家的期限。"
+      }
+    },
+    {
+      "key": "minors",
+      "rev": 1,
+      "ask": "lawyer",
+      "where": [
+        "setting:patients.born_on",
+        "words:customer:details.hintPerson"
+      ],
+      "title": {
+        "en-US": "Children, and who books for them",
+        "de-DE": "Kinder und wer für sie bucht",
+        "fr-FR": "Les enfants, et qui réserve pour eux",
+        "da-DK": "Børn, og hvem der booker for dem",
+        "cs-CZ": "Děti a kdo za ně rezervuje",
+        "ar-EG": "الأطفال ومن يحجز لهم",
+        "zh-CN": "儿童，以及谁为他们预约",
+        "zh-TW": "兒童，以及誰為他們預約"
+      },
+      "does": {
+        "en-US": "To book a first visit the page asks for a name, a date of birth and a mobile number. There is no lowest age. It doesn't ask whether a parent is booking, and a young person can book alone.",
+        "de-DE": "Für einen ersten Termin fragt die Seite nach Name, Geburtsdatum und Handynummer. Es gibt kein Mindestalter. Sie fragt nicht, ob ein Elternteil bucht, und Jugendliche können allein buchen.",
+        "fr-FR": "Pour une première visite, la page demande un nom, une date de naissance et un numéro de portable. Il n'y a pas d'âge minimum. Elle ne demande pas si c'est un parent qui réserve, et un jeune peut réserver seul.",
+        "da-DK": "Til et første besøg beder siden om navn, fødselsdato og mobilnummer. Der er ingen nedre aldersgrænse. Den spørger ikke, om det er en forælder, der booker, og en ung kan booke alene.",
+        "cs-CZ": "Pro první návštěvu stránka chce jméno, datum narození a číslo mobilu. Nejnižší věk není stanoven. Neptá se, zda rezervuje rodič, a mladý člověk si může rezervovat sám.",
+        "ar-EG": "لحجز زيارة أولى تطلب الصفحة الاسم وتاريخ الميلاد ورقم الجوال. لا يوجد حد أدنى للعمر. ولا تسأل إن كان أحد الوالدين هو من يحجز، ويمكن لليافع أن يحجز وحده.",
+        "zh-CN": "首次预约时，页面要求填写姓名、出生日期和手机号码。没有最低年龄。页面不会询问是否由父母预约，未成年人也可以自己预约。",
+        "zh-TW": "首次預約時，頁面要求填寫姓名、出生日期和手機號碼。沒有最低年齡。頁面不會詢問是否由父母預約，未成年人也可以自己預約。"
+      },
+      "why": {
+        "en-US": "Who may agree to a treatment depends on the age, on how well a young person understands it, and on the country. A parent isn't always allowed to know everything, and it is often the parents who owe the fee.",
+        "de-DE": "Wer in eine Behandlung einwilligen darf, hängt vom Alter ab, davon, wie gut ein junger Mensch sie versteht, und vom Land. Eltern dürfen nicht immer alles wissen, und die Gebühr schulden oft sie.",
+        "fr-FR": "Qui peut consentir à un soin dépend de l'âge, de ce qu'un jeune en comprend et du pays. Un parent n'a pas toujours le droit de tout savoir, et ce sont souvent les parents qui doivent le prix.",
+        "da-DK": "Hvem der må sige ja til en behandling, afhænger af alderen, af hvor godt den unge forstår den, og af landet. En forælder må ikke altid få alt at vide, og det er ofte forældrene, der skal betale.",
+        "cs-CZ": "Kdo smí souhlasit s ošetřením, závisí na věku, na tom, jak mu mladý člověk rozumí, a na zemi. Rodič nesmí vždy vědět všechno a cenu často dluží právě rodiče.",
+        "ar-EG": "من يحق له الموافقة على علاج يعتمد على العمر، وعلى مدى فهم اليافع له، وعلى البلد. ولا يحق للوالدين دائمًا معرفة كل شيء، وكثيرًا ما يكونان هما المدينان بالرسوم.",
+        "zh-CN": "谁可以同意治疗，取决于年龄、未成年人的理解能力以及所在国家。父母并不总是有权知道一切，而费用往往由父母承担。",
+        "zh-TW": "誰可以同意治療，取決於年齡、未成年人的理解能力以及所在國家。父母並不總是有權知道一切，而費用往往由父母承擔。"
+      },
+      "choice": {
+        "en-US": "We set no age, because a wrong refusal can keep somebody from care. Ask at the desk who agrees and who pays, and look whose e-mail is on file before anything goes out to a teenager.",
+        "de-DE": "Wir setzen kein Alter, denn eine falsche Ablehnung kann jemanden von einer Behandlung abhalten. Fragen Sie am Empfang, wer einwilligt und wer zahlt, und sehen Sie nach, wessen E-Mail-Adresse gespeichert ist, bevor etwas an Jugendliche geht.",
+        "fr-FR": "Nous ne fixons pas d'âge, car un refus à tort peut priver quelqu'un de soins. Demandez à l'accueil qui consent et qui paie, et vérifiez à qui est l'adresse e-mail enregistrée avant d'écrire à un adolescent.",
+        "da-DK": "Vi sætter ingen alder, for et forkert afslag kan holde nogen fra behandling. Spørg i receptionen, hvem der siger ja, og hvem der betaler, og se, hvis e-mail der er gemt, før der sendes noget til en teenager.",
+        "cs-CZ": "Žádný věk nestanovujeme, protože mylné odmítnutí může někoho připravit o péči. Na recepci se zeptejte, kdo souhlasí a kdo platí, a než něco odejde dospívajícímu, podívejte se, čí e-mail je uložen.",
+        "ar-EG": "لم نحدد عمرًا، لأن الرفض الخاطئ قد يحرم شخصًا من الرعاية. اسأل في الاستقبال من يوافق ومن يدفع، وتحقق من صاحب البريد المسجل قبل إرسال أي شيء إلى مراهق.",
+        "zh-CN": "我们没有设年龄限制，因为错误的拒绝可能让人得不到诊治。请在前台询问由谁同意、由谁付款，并在给青少年发送任何内容之前，查看登记的邮箱属于谁。",
+        "zh-TW": "我們沒有設年齡限制，因為錯誤的拒絕可能讓人得不到診治。請在櫃檯詢問由誰同意、由誰付款，並在寄送任何內容給青少年之前，查看登記的信箱屬於誰。"
+      }
+    },
+    {
+      "key": "finding-patients",
+      "rev": 1,
+      "ask": "lawyer",
+      "where": [
+        "setting:patients.mobile",
+        "setting:settings.kiosk_on",
+        "words:customer:code.bornOn"
+      ],
+      "title": {
+        "en-US": "How a patient is recognised",
+        "de-DE": "Woran ein Patient erkannt wird",
+        "fr-FR": "Comment un patient est reconnu",
+        "da-DK": "Hvordan en patient genkendes",
+        "cs-CZ": "Podle čeho se pacient pozná",
+        "ar-EG": "كيف يُعرف المريض",
+        "zh-CN": "如何识别患者",
+        "zh-TW": "如何識別病人"
+      },
+      "does": {
+        "en-US": "A patient is found by mobile number and date of birth, on your pages and on the tablet at the door. Then their first name shows, or that nobody was found. Visits and details open only after a code sent to the e-mail address on file.",
+        "de-DE": "Ein Patient wird über Handynummer und Geburtsdatum gefunden, auf Ihren Seiten und am Tablet am Eingang. Dann erscheint der Vorname oder dass niemand gefunden wurde. Termine und Angaben öffnen sich erst nach einem Code an die gespeicherte E-Mail-Adresse.",
+        "fr-FR": "Un patient est retrouvé par son numéro de portable et sa date de naissance, sur vos pages et sur la tablette à l'entrée. Son prénom s'affiche alors, ou le fait que personne n'a été trouvé. Les rendez-vous et les détails ne s'ouvrent qu'après un code envoyé à l'adresse e-mail enregistrée.",
+        "da-DK": "En patient findes med mobilnummer og fødselsdato, på jeres sider og på tabletten ved døren. Så vises fornavnet, eller at ingen blev fundet. Besøg og oplysninger åbner først efter en kode, der sendes til den gemte e-mailadresse.",
+        "cs-CZ": "Pacient se najde podle čísla mobilu a data narození, na vašich stránkách i na tabletu u dveří. Pak se ukáže křestní jméno, nebo že nikdo nebyl nalezen. Návštěvy a údaje se otevřou až po zadání kódu zaslaného na uložený e-mail.",
+        "ar-EG": "يُعثر على المريض برقم الجوال وتاريخ الميلاد، في صفحاتك وعلى الجهاز اللوحي عند الباب. عندها يظهر الاسم الأول، أو أنه لم يُعثر على أحد. ولا تُفتح الزيارات والبيانات إلا بعد رمز يُرسل إلى البريد المسجل.",
+        "zh-CN": "在您的页面和门口的平板上，通过手机号码和出生日期查找患者。随后会显示名字，或提示没有找到。只有输入发送到登记邮箱的验证码后，才能打开就诊和资料。",
+        "zh-TW": "在您的頁面和門口的平板上，透過手機號碼和出生日期查找病人。隨後會顯示名字，或提示沒有找到。只有輸入寄到登記信箱的驗證碼後，才能打開就診和資料。"
+      },
+      "why": {
+        "en-US": "Even the fact that somebody is your patient can be health data. Somebody who knows both, a relative for example, could find it out.",
+        "de-DE": "Schon dass jemand bei Ihnen Patient ist, kann ein Gesundheitsdatum sein. Wer beides kennt, zum Beispiel ein Angehöriger, könnte es herausfinden.",
+        "fr-FR": "Le seul fait d'être votre patient peut être une donnée de santé. Quelqu'un qui connaît les deux, un proche par exemple, pourrait l'apprendre.",
+        "da-DK": "Alene det, at nogen er jeres patient, kan være en helbredsoplysning. En, der kender begge dele, for eksempel en pårørende, kan finde ud af det.",
+        "cs-CZ": "Už to, že je někdo vaším pacientem, může být zdravotní údaj. Kdo zná obojí, třeba příbuzný, by to mohl zjistit.",
+        "ar-EG": "مجرد كون الشخص مريضًا لديك قد يكون من البيانات الصحية. ومن يعرف الأمرين، كأحد الأقارب، قد يكتشف ذلك.",
+        "zh-CN": "某人是您的患者这一事实本身就可能是健康数据。同时知道这两项信息的人，例如亲属，可能会得知这一点。",
+        "zh-TW": "某人是您的病人這一事實本身就可能是健康資料。同時知道這兩項資訊的人，例如親屬，可能會得知這一點。"
+      },
+      "choice": {
+        "en-US": "We took two things most patients know by heart, and the page is guarded against programs that guess. The tablet is off from the start. If even your practice's name is sensitive, leave it off and think about booking by phone only.",
+        "de-DE": "Wir haben zwei Dinge genommen, die die meisten auswendig wissen, und die Seite ist gegen Programme geschützt, die raten. Das Tablet ist von Anfang an aus. Wenn schon der Name Ihrer Praxis heikel ist, lassen Sie es aus und denken Sie an Termine nur per Telefon.",
+        "fr-FR": "Nous avons pris deux choses que la plupart des patients savent par cœur, et la page est protégée contre les programmes qui devinent. La tablette est désactivée au départ. Si le nom même de votre cabinet est sensible, laissez-la désactivée et pensez à ne réserver que par téléphone.",
+        "da-DK": "Vi valgte to ting, de fleste patienter kan udenad, og siden er beskyttet mod programmer, der gætter. Tabletten er slået fra fra starten. Er selv klinikkens navn følsomt, så lad den være slået fra, og overvej kun at tage imod bookinger på telefon.",
+        "cs-CZ": "Vzali jsme dvě věci, které většina pacientů zná zpaměti, a stránka je chráněná proti programům, které hádají. Tablet je od začátku vypnutý. Je-li citlivý už název vaší ordinace, nechte ho vypnutý a zvažte objednávání jen po telefonu.",
+        "ar-EG": "اخترنا أمرين يحفظهما معظم المرضى، والصفحة محمية من البرامج التي تخمّن. والجهاز اللوحي مطفأ من البداية. إذا كان اسم عيادتك نفسه حساسًا فاتركه مطفأ وفكّر في الحجز بالهاتف فقط.",
+        "zh-CN": "我们选用了大多数患者都记得的两项信息，页面也能防范靠猜测的程序。平板一开始是关闭的。如果连诊所名称都很敏感，请保持关闭，并考虑只接受电话预约。",
+        "zh-TW": "我們選用了大多數病人都記得的兩項資訊，頁面也能防範靠猜測的程式。平板一開始是關閉的。如果連診所名稱都很敏感，請保持關閉，並考慮只接受電話預約。"
+      }
+    },
+    {
+      "key": "mails-say",
+      "rev": 1,
+      "ask": "lawyer",
+      "where": [
+        "email:clinic-confirmation",
+        "email:clinic-reminder",
+        "setting:settings.text_name",
+        "words:staff:texts.settings.body"
+      ],
+      "title": {
+        "en-US": "What e-mails and texts give away",
+        "de-DE": "Was E-Mails und SMS verraten",
+        "fr-FR": "Ce que disent les e-mails et les SMS",
+        "da-DK": "Hvad e-mails og sms'er afslører",
+        "cs-CZ": "Co prozradí e-maily a SMS",
+        "ar-EG": "ما تكشفه الرسائل الإلكترونية والنصية",
+        "zh-CN": "电子邮件和短信透露了什么",
+        "zh-TW": "電子郵件和簡訊透露了什麼"
+      },
+      "does": {
+        "en-US": "A confirmation names the clinician and the kind of visit. A reminder names the clinician, but not the kind of visit. A text says only the practice's name, the date and the time, and goes only to patients who agreed to it.",
+        "de-DE": "Eine Bestätigung nennt die behandelnde Person und die Art des Termins. Eine Erinnerung nennt die behandelnde Person, aber nicht die Art des Termins. Eine SMS sagt nur Praxisname, Datum und Uhrzeit und geht nur an Patienten, die zugestimmt haben.",
+        "fr-FR": "Une confirmation nomme le praticien et le type de visite. Un rappel nomme le praticien, mais pas le type de visite. Un SMS ne dit que le nom du cabinet, la date et l'heure, et ne part qu'aux patients qui ont accepté.",
+        "da-DK": "En bekræftelse nævner behandleren og typen af besøg. En påmindelse nævner behandleren, men ikke typen af besøg. En sms siger kun klinikkens navn, dato og tid og sendes kun til patienter, der har sagt ja.",
+        "cs-CZ": "Potvrzení uvádí lékaře a druh návštěvy. Připomínka uvádí lékaře, ale ne druh návštěvy. SMS obsahuje jen název ordinace, datum a čas a jde jen pacientům, kteří s ní souhlasili.",
+        "ar-EG": "يذكر التأكيد اسم المعالج ونوع الزيارة. ويذكر التذكير اسم المعالج دون نوع الزيارة. ولا تقول الرسالة النصية إلا اسم العيادة والتاريخ والوقت، ولا تصل إلا إلى من وافق عليها.",
+        "zh-CN": "确认邮件会写明医生和就诊类型。提醒邮件会写明医生，但不写就诊类型。短信只写诊所名称、日期和时间，并且只发给同意接收的患者。",
+        "zh-TW": "確認郵件會寫明醫師和就診類型。提醒郵件會寫明醫師，但不寫就診類型。簡訊只寫診所名稱、日期和時間，並且只傳給同意接收的病人。"
+      },
+      "why": {
+        "en-US": "Others in the family or at work may read an e-mail, and a practice's name alone can say a lot. In the United States reminders count as part of the treatment, but a patient may ask you to reach them in another way.",
+        "de-DE": "Eine E-Mail können auch andere in der Familie oder bei der Arbeit lesen, und schon der Name einer Praxis kann viel sagen. In den USA zählen Erinnerungen zur Behandlung, aber ein Patient darf um einen anderen Weg bitten.",
+        "fr-FR": "D'autres personnes, en famille ou au travail, peuvent lire un e-mail, et le nom d'un cabinet en dit parfois long. Aux États-Unis, les rappels font partie du soin, mais un patient peut demander à être joint autrement.",
+        "da-DK": "Andre i familien eller på arbejdet kan læse en e-mail, og alene en kliniks navn kan sige meget. I USA regnes påmindelser som en del af behandlingen, men en patient må bede om at blive kontaktet på en anden måde.",
+        "cs-CZ": "E-mail si mohou přečíst i jiní v rodině nebo v práci a už název ordinace může hodně prozradit. V USA se připomínky počítají k léčbě, ale pacient smí požádat o jiný způsob kontaktu.",
+        "ar-EG": "قد يقرأ آخرون في العائلة أو العمل الرسالة الإلكترونية، وقد يقول اسم العيادة وحده الكثير. في الولايات المتحدة تُعد التذكيرات جزءًا من العلاج، لكن يحق للمريض أن يطلب التواصل معه بطريقة أخرى.",
+        "zh-CN": "家人或同事可能会看到电子邮件，而诊所名称本身就能说明很多。在美国，提醒属于诊疗的一部分，但患者可以要求您用其他方式联系。",
+        "zh-TW": "家人或同事可能會看到電子郵件，而診所名稱本身就能說明很多。在美國，提醒屬於診療的一部分，但病人可以要求您用其他方式聯絡。"
+      },
+      "choice": {
+        "en-US": "E-mail reminders are on from the start, 24 hours ahead, and each patient can switch them off. You can change the words of each e-mail in Adminium, and give your texts a plain name in the desk settings.",
+        "de-DE": "Erinnerungen per E-Mail sind von Anfang an an, 24 Stunden vorher, und jeder Patient kann sie abschalten. Den Wortlaut jeder E-Mail können Sie in Adminium ändern und Ihren SMS in den Einstellungen einen neutralen Namen geben.",
+        "fr-FR": "Les rappels par e-mail sont activés au départ, 24 heures avant, et chaque patient peut les couper. Vous pouvez changer les mots de chaque e-mail dans Adminium et donner un nom neutre à vos SMS dans les réglages.",
+        "da-DK": "Påmindelser på e-mail er slået til fra starten, 24 timer før, og hver patient kan slå dem fra. I kan ændre ordene i hver e-mail i Adminium og give jeres sms'er et neutralt navn i indstillingerne.",
+        "cs-CZ": "E-mailové připomínky jsou od začátku zapnuté, 24 hodin předem, a každý pacient je může vypnout. Slova každého e-mailu můžete změnit v Adminiu a SMS dát v nastavení neutrální název.",
+        "ar-EG": "تذكيرات البريد مفعّلة من البداية، قبل 24 ساعة، ويمكن لكل مريض إيقافها. يمكنك تغيير كلمات كل رسالة في Adminium، وإعطاء رسائلك النصية اسمًا محايدًا في الإعدادات.",
+        "zh-CN": "邮件提醒一开始就是开启的，提前24小时发送，每位患者都可以关闭。您可以在 Adminium 中修改每封邮件的文字，并在设置中为短信取一个中性的名称。",
+        "zh-TW": "郵件提醒一開始就是開啟的，提前24小時寄出，每位病人都可以關閉。您可以在 Adminium 中修改每封郵件的文字，並在設定中為簡訊取一個中性的名稱。"
+      }
+    },
+    {
+      "key": "recalls",
+      "rev": 1,
+      "ask": "lawyer",
+      "countries": [
+        "EU",
+        "GB"
+      ],
+      "where": [
+        "email:clinic-recall",
+        "words:staff:recalls.note"
+      ],
+      "title": {
+        "en-US": "Calling patients back for a check-up",
+        "de-DE": "Patienten zur Kontrolle einladen",
+        "fr-FR": "Rappeler les patients pour un contrôle",
+        "da-DK": "At indkalde patienter til kontrol",
+        "cs-CZ": "Zvaní pacientů na kontrolu",
+        "ar-EG": "دعوة المرضى إلى المراجعة",
+        "zh-CN": "请患者回来复诊",
+        "zh-TW": "請病人回來複診"
+      },
+      "does": {
+        "en-US": "When a visit ends, your team can note when to see the patient again. The app lists who is due. An e-mail that says it's time for a check-up goes only when somebody at the desk presses for it.",
+        "de-DE": "Am Ende eines Termins kann Ihr Team notieren, wann der Patient wiederkommen soll. Die App zeigt, wer fällig ist. Eine E-Mail, dass es Zeit für einen Kontrolltermin ist, geht nur, wenn jemand am Empfang sie auslöst.",
+        "fr-FR": "À la fin d'une visite, votre équipe peut noter quand revoir le patient. L'application liste ceux dont c'est le moment. Un e-mail disant qu'il est temps de faire un contrôle ne part que si quelqu'un à l'accueil le demande.",
+        "da-DK": "Når et besøg slutter, kan jeres team notere, hvornår patienten skal ses igen. Appen viser, hvem der er ved at være tid til. En e-mail om, at det er tid til kontrol, sendes kun, når nogen i receptionen trykker på den.",
+        "cs-CZ": "Na konci návštěvy může tým zapsat, kdy má pacient znovu přijít. Aplikace ukáže, na koho je řada. E-mail, že je čas na kontrolu, odejde jen tehdy, když ho někdo na recepci odešle.",
+        "ar-EG": "عند انتهاء الزيارة يمكن لفريقك أن يسجل متى يجب رؤية المريض مجددًا. ويعرض التطبيق من حان موعده. ولا تُرسل رسالة تقول إن وقت المراجعة قد حان إلا إذا ضغط أحد في الاستقبال لإرسالها.",
+        "zh-CN": "就诊结束时，团队可以记下何时再次见这位患者。应用会列出到期的人。只有前台有人点击时，才会发出“该复诊了”的邮件。",
+        "zh-TW": "就診結束時，團隊可以記下何時再次見這位病人。應用程式會列出到期的人。只有櫃檯有人按下時，才會寄出「該複診了」的郵件。"
+      },
+      "why": {
+        "en-US": "An e-mail nobody asked for can count as advertising, above all when there is no medical reason for the visit. Some practices take a yes in writing first.",
+        "de-DE": "Eine E-Mail, um die niemand gebeten hat, kann als Werbung gelten, vor allem wenn es keinen medizinischen Grund für den Termin gibt. Manche Praxen holen vorher ein schriftliches Ja ein.",
+        "fr-FR": "Un e-mail que personne n'a demandé peut passer pour de la publicité, surtout sans raison médicale. Certains cabinets recueillent d'abord un accord écrit.",
+        "da-DK": "En e-mail, ingen har bedt om, kan regnes som reklame, især når der ikke er en medicinsk grund til besøget. Nogle klinikker får først et skriftligt ja.",
+        "cs-CZ": "E-mail, o který nikdo nežádal, se může brát jako reklama, hlavně když pro návštěvu není lékařský důvod. Některé ordinace si předem vezmou písemný souhlas.",
+        "ar-EG": "قد تُعد الرسالة التي لم يطلبها أحد إعلانًا، خصوصًا إن لم يكن للزيارة سبب طبي. وتأخذ بعض العيادات موافقة مكتوبة أولًا.",
+        "zh-CN": "没有人要求的邮件可能被视为广告，尤其是在没有医疗理由的情况下。有些诊所会先取得书面同意。",
+        "zh-TW": "沒有人要求的郵件可能被視為廣告，尤其是在沒有醫療理由的情況下。有些診所會先取得書面同意。"
+      },
+      "choice": {
+        "en-US": "We treat it as part of the care, so the app asks for no yes beforehand. Ask patients whether they want to be called back, and press for the e-mail only where the clinician wants to see them.",
+        "de-DE": "Wir sehen es als Teil der Behandlung, darum fragt die App vorher nach keiner Zustimmung. Fragen Sie Ihre Patienten, ob sie eingeladen werden möchten, und schicken Sie die E-Mail nur, wenn die behandelnde Person sie sehen will.",
+        "fr-FR": "Nous y voyons une partie du soin, l'application ne demande donc pas d'accord préalable. Demandez aux patients s'ils veulent être rappelés, et n'envoyez l'e-mail que si le praticien souhaite les revoir.",
+        "da-DK": "Vi ser det som en del af behandlingen, så appen spørger ikke om et ja på forhånd. Spørg patienterne, om de vil indkaldes, og send kun e-mailen, når behandleren ønsker at se dem.",
+        "cs-CZ": "Bereme to jako součást péče, proto aplikace předem souhlas nechce. Zeptejte se pacientů, zda chtějí být zváni, a e-mail odešlete jen tehdy, když je chce lékař vidět.",
+        "ar-EG": "نعدّها جزءًا من الرعاية، لذلك لا يطلب التطبيق موافقة مسبقة. اسأل المرضى إن كانوا يريدون دعوتهم، ولا ترسل الرسالة إلا عندما يريد المعالج رؤيتهم.",
+        "zh-CN": "我们把它看作诊疗的一部分，因此应用不会事先征求同意。请询问患者是否愿意被提醒，并且只在医生希望见到他们时发送邮件。",
+        "zh-TW": "我們把它看作診療的一部分，因此應用程式不會事先徵求同意。請詢問病人是否願意被提醒，並且只在醫師希望見到他們時寄送郵件。"
+      }
+    },
+    {
+      "key": "not-a-device",
+      "rev": 1,
+      "ask": "lawyer",
+      "where": [
+        "setting:patients.allergies_note",
+        "legal:terms"
+      ],
+      "title": {
+        "en-US": "Not a medical device, and no medical record",
+        "de-DE": "Kein Medizinprodukt und keine Patientenakte",
+        "fr-FR": "Ni dispositif médical, ni dossier médical",
+        "da-DK": "Ikke medicinsk udstyr og ikke en journal",
+        "cs-CZ": "Není to zdravotnický prostředek ani dokumentace",
+        "ar-EG": "ليس جهازًا طبيًا ولا سجلًا طبيًا",
+        "zh-CN": "不是医疗器械，也不是病历",
+        "zh-TW": "不是醫療器材，也不是病歷"
+      },
+      "does": {
+        "en-US": "The app plans visits. It gives no medical advice, judges no symptom, puts nobody first because of it, and checks no allergy against a medicine. What a patient writes as a reason is only shown.",
+        "de-DE": "Die App plant Termine. Sie gibt keinen medizinischen Rat, bewertet kein Symptom, zieht niemanden deswegen vor und prüft keine Allergie gegen ein Medikament. Was Patienten als Anlass schreiben, wird nur angezeigt.",
+        "fr-FR": "L'application planifie des visites. Elle ne donne aucun conseil médical, n'évalue aucun symptôme, ne fait passer personne devant pour cela et ne compare aucune allergie à un médicament. Le motif écrit par un patient est seulement affiché.",
+        "da-DK": "Appen planlægger besøg. Den giver ingen lægelige råd, vurderer ingen symptomer, sætter ingen forrest på grund af dem og holder ingen allergi op mod en medicin. Det, en patient skriver som årsag, bliver kun vist.",
+        "cs-CZ": "Aplikace plánuje návštěvy. Nedává lékařské rady, neposuzuje příznaky, nikoho kvůli nim nepředřazuje a neporovnává alergie s léky. Co pacient napíše jako důvod, se jen zobrazí.",
+        "ar-EG": "ينظم التطبيق الزيارات. لا يقدم نصيحة طبية، ولا يقيّم عرضًا، ولا يقدّم أحدًا بسببه، ولا يقارن حساسية بدواء. وما يكتبه المريض سببًا للزيارة يُعرض فقط.",
+        "zh-CN": "应用只安排就诊。它不提供医疗建议，不判断症状，不会因此让谁优先，也不会核对过敏与药物。患者填写的原因只是显示出来。",
+        "zh-TW": "應用程式只安排就診。它不提供醫療建議，不判斷症狀，不會因此讓誰優先，也不會核對過敏與藥物。病人填寫的原因只是顯示出來。"
+      },
+      "why": {
+        "en-US": "Software that helps to decide about a diagnosis or a treatment can be a medical device, with rules of its own. Planning and billing usually are not.",
+        "de-DE": "Software, die bei der Entscheidung über Diagnose oder Behandlung hilft, kann ein Medizinprodukt sein und hat eigene Regeln. Planung und Abrechnung sind das in der Regel nicht.",
+        "fr-FR": "Un logiciel qui aide à décider d'un diagnostic ou d'un traitement peut être un dispositif médical, avec ses propres règles. La planification et la facturation ne le sont en général pas.",
+        "da-DK": "Software, der hjælper med at afgøre en diagnose eller en behandling, kan være medicinsk udstyr med egne regler. Planlægning og fakturering er det som regel ikke.",
+        "cs-CZ": "Software, který pomáhá rozhodovat o diagnóze nebo léčbě, může být zdravotnický prostředek s vlastními pravidly. Plánování a účtování jím obvykle není.",
+        "ar-EG": "البرنامج الذي يساعد في اتخاذ قرار بشأن تشخيص أو علاج قد يكون جهازًا طبيًا له قواعده الخاصة. أما التخطيط والفوترة فليسا كذلك عادةً.",
+        "zh-CN": "帮助决定诊断或治疗的软件可能属于医疗器械，有专门的规定。排班和收费通常不属于。",
+        "zh-TW": "幫助決定診斷或治療的軟體可能屬於醫療器材，有專門的規定。排班和收費通常不屬於。"
+      },
+      "choice": {
+        "en-US": "We kept it to the desk's work on purpose. Don't decide on a treatment from its notes, and say on your pages and on your answering machine what to do in an emergency, because the app says nothing about that.",
+        "de-DE": "Wir haben sie bewusst auf die Arbeit am Empfang beschränkt. Entscheiden Sie nicht anhand ihrer Notizen über eine Behandlung, und sagen Sie auf Ihren Seiten und am Anrufbeantworter, was im Notfall zu tun ist, denn die App sagt dazu nichts.",
+        "fr-FR": "Nous l'avons volontairement limitée au travail de l'accueil. Ne décidez pas d'un traitement d'après ses notes, et dites sur vos pages et sur votre répondeur que faire en cas d'urgence, car l'application n'en dit rien.",
+        "da-DK": "Vi har bevidst holdt den til receptionens arbejde. Træf ikke beslutning om behandling ud fra dens noter, og sig på jeres sider og telefonsvarer, hvad man gør i en nødsituation, for det siger appen intet om.",
+        "cs-CZ": "Záměrně jsme ji omezili na práci recepce. Nerozhodujte o léčbě podle jejích poznámek a na svých stránkách i záznamníku řekněte, co dělat v naléhavém případě, protože o tom aplikace nic neříká.",
+        "ar-EG": "حصرناه عمدًا في عمل الاستقبال. لا تقرر علاجًا من ملاحظاته، وقل في صفحاتك وعلى المجيب الآلي ماذا يفعل المريض في الطوارئ، لأن التطبيق لا يقول شيئًا عن ذلك.",
+        "zh-CN": "我们有意只做前台的工作。请不要根据其中的备注决定治疗，并在您的页面和电话留言中说明紧急情况下该怎么办，因为应用对此没有任何说明。",
+        "zh-TW": "我們有意只做櫃檯的工作。請不要根據其中的備註決定治療，並在您的頁面和電話留言中說明緊急情況下該怎麼辦，因為應用程式對此沒有任何說明。"
+      }
+    },
+    {
+      "key": "patient-reviews",
+      "rev": 1,
+      "ask": "lawyer",
+      "where": [
+        "setting:settings.reviews_public",
+        "setting:settings.reviews_publish",
+        "words:staff:settings.reviews.warning"
+      ],
+      "title": {
+        "en-US": "Showing patients' reviews",
+        "de-DE": "Bewertungen von Patienten zeigen",
+        "fr-FR": "Montrer les avis de patients",
+        "da-DK": "At vise patienters anmeldelser",
+        "cs-CZ": "Zobrazování recenzí pacientů",
+        "ar-EG": "عرض تقييمات المرضى",
+        "zh-CN": "展示患者评价",
+        "zh-TW": "展示病人評價"
+      },
+      "does": {
+        "en-US": "Patients' reviews stay with your team. They show on your pages only after a manager has read a warning and switched it on, and only if the patient ticked a box for it. The name shown is the patient's choice.",
+        "de-DE": "Bewertungen bleiben bei Ihrem Team. Auf Ihren Seiten erscheinen sie erst, wenn die Leitung einen Warnhinweis gelesen und es eingeschaltet hat, und nur, wenn der Patient dafür ein Kästchen angekreuzt hat. Welcher Name erscheint, wählt der Patient.",
+        "fr-FR": "Les avis restent dans votre équipe. Ils n'apparaissent sur vos pages que si un responsable a lu un avertissement et l'a activé, et seulement si le patient a coché une case. Le nom affiché est le choix du patient.",
+        "da-DK": "Patienternes anmeldelser bliver hos jeres team. De vises først på jeres sider, når en leder har læst en advarsel og slået det til, og kun hvis patienten har krydset et felt af. Patienten vælger selv, hvilket navn der vises.",
+        "cs-CZ": "Recenze pacientů zůstávají ve vašem týmu. Na stránkách se ukážou, až když vedoucí přečte upozornění a zapne to, a jen pokud k tomu pacient zaškrtl políčko. Zobrazené jméno si volí pacient.",
+        "ar-EG": "تبقى تقييمات المرضى لدى فريقك. ولا تظهر في صفحاتك إلا بعد أن يقرأ مدير تحذيرًا ويفعّلها، وفقط إذا وضع المريض علامة في خانة لذلك. والاسم الظاهر يختاره المريض.",
+        "zh-CN": "患者评价只留在您的团队内部。只有经理读过警告并开启，且患者勾选了相应选项，评价才会显示在您的页面上。显示什么名字由患者选择。",
+        "zh-TW": "病人評價只留在您的團隊內部。只有經理讀過警告並開啟，且病人勾選了相應選項，評價才會顯示在您的頁面上。顯示什麼名字由病人選擇。"
+      },
+      "why": {
+        "en-US": "A review shows that somebody was your patient. In France doctors may not use what patients say about them, and China forbids it in medical advertising. In the United States you need the patient's written permission, and a reply must give nothing away.",
+        "de-DE": "Eine Bewertung zeigt, dass jemand bei Ihnen Patient war. In Frankreich dürfen Ärzte nicht mit Aussagen von Patienten auftreten, und China verbietet sie in medizinischer Werbung. In den USA brauchen Sie die schriftliche Erlaubnis des Patienten, und eine Antwort darf nichts verraten.",
+        "fr-FR": "Un avis montre que quelqu'un était votre patient. En France, un médecin ne peut pas faire appel à des témoignages, et la Chine les interdit dans la publicité médicale. Aux États-Unis, il faut l'autorisation écrite du patient, et une réponse ne doit rien révéler.",
+        "da-DK": "En anmeldelse viser, at nogen var jeres patient. I Frankrig må læger ikke bruge det, patienter siger om dem, og Kina forbyder det i medicinsk reklame. I USA skal I have patientens skriftlige tilladelse, og et svar må intet afsløre.",
+        "cs-CZ": "Recenze ukazuje, že byl někdo vaším pacientem. Ve Francii lékaři nesmějí používat výroky pacientů a Čína je zakazuje ve zdravotnické reklamě. V USA potřebujete písemné svolení pacienta a odpověď nesmí nic prozradit.",
+        "ar-EG": "يُظهر التقييم أن شخصًا كان مريضًا لديك. في فرنسا لا يجوز للأطباء استخدام ما يقوله المرضى عنهم، وتمنعه الصين في الإعلانات الطبية. وفي الولايات المتحدة تحتاج إلى إذن مكتوب من المريض، ويجب ألا يكشف الرد شيئًا.",
+        "zh-CN": "评价表明某人曾是您的患者。在法国，医生不得利用患者的评价，中国禁止在医疗广告中使用。在美国，您需要患者的书面许可，回复也不得透露任何信息。",
+        "zh-TW": "評價表明某人曾是您的病人。在法國，醫師不得利用病人的評價，中國禁止在醫療廣告中使用。在美國，您需要病人的書面許可，回覆也不得透露任何資訊。"
+      },
+      "choice": {
+        "en-US": "Off from the start, because no one answer fits every country. If you switch it on, never leave out a review only because it is bad, and never write about somebody's care in a reply.",
+        "de-DE": "Von Anfang an aus, weil keine Antwort für jedes Land passt. Wenn Sie es einschalten, lassen Sie nie eine Bewertung nur deshalb weg, weil sie schlecht ist, und schreiben Sie in einer Antwort nie etwas über die Behandlung.",
+        "fr-FR": "Désactivé au départ, car aucune réponse ne vaut pour tous les pays. Si vous l'activez, n'écartez jamais un avis seulement parce qu'il est mauvais, et ne parlez jamais des soins dans une réponse.",
+        "da-DK": "Slået fra fra starten, fordi intet svar passer til alle lande. Slår I det til, så udelad aldrig en anmeldelse, kun fordi den er dårlig, og skriv aldrig om nogens behandling i et svar.",
+        "cs-CZ": "Od začátku vypnuto, protože žádná odpověď neplatí pro všechny země. Pokud to zapnete, nikdy nevynechejte recenzi jen proto, že je špatná, a v odpovědi nikdy nepište o něčí péči.",
+        "ar-EG": "مطفأ من البداية، لأنه لا توجد إجابة واحدة تناسب كل بلد. إذا فعّلته فلا تستبعد تقييمًا لمجرد أنه سيئ، ولا تكتب أبدًا عن علاج أحد في رد.",
+        "zh-CN": "一开始是关闭的，因为没有一种做法适合所有国家。如果开启，请不要仅因为评价不好就略去，也绝不要在回复中写到某人的诊疗。",
+        "zh-TW": "一開始是關閉的，因為沒有一種做法適合所有國家。如果開啟，請不要僅因為評價不好就略去，也絕不要在回覆中寫到某人的診療。"
+      }
+    },
+    {
+      "key": "review-mails",
+      "rev": 1,
+      "ask": "lawyer",
+      "where": [
+        "setting:settings.reviews_on",
+        "words:customer:reviews.box.label",
+        "email:clinic-review-request"
+      ],
+      "title": {
+        "en-US": "E-mails that ask for a review",
+        "de-DE": "E-Mails, die um eine Bewertung bitten",
+        "fr-FR": "Les e-mails qui demandent un avis",
+        "da-DK": "Mails, der beder om en anmeldelse",
+        "cs-CZ": "E-maily s prosbou o recenzi",
+        "ar-EG": "رسائل تطلب تقييمًا",
+        "zh-CN": "请求评价的邮件",
+        "zh-TW": "請求評價的郵件"
+      },
+      "does": {
+        "en-US": "The day after a visit, a patient gets one e-mail that asks for a review, and one reminder four days later, unless they said no. For visits your desk books it goes only if you told the patient. In a new practice it is on from the start once Forms & surveys is connected.",
+        "de-DE": "Am Tag nach einem Termin bekommt ein Patient eine E-Mail mit der Bitte um eine Bewertung und vier Tage später eine Erinnerung, außer er hat Nein gesagt. Bei Terminen, die Ihr Empfang bucht, geht sie nur, wenn Sie es dem Patienten gesagt haben. In einer neuen Praxis ist das von Anfang an an, sobald Forms & surveys verbunden ist.",
+        "fr-FR": "Le lendemain d'une visite, un patient reçoit un e-mail qui demande un avis, puis un rappel quatre jours plus tard, sauf s'il a dit non. Pour les visites réservées par votre accueil, il ne part que si vous l'avez dit au patient. Dans un nouveau cabinet, c'est activé au départ dès que Forms & surveys est relié.",
+        "da-DK": "Dagen efter et besøg får en patient én e-mail, der beder om en anmeldelse, og én påmindelse fire dage senere, medmindre patienten har sagt nej. For besøg, som receptionen booker, sendes den kun, hvis I har sagt det til patienten. I en ny klinik er det slået til fra starten, når Forms & surveys er forbundet.",
+        "cs-CZ": "Den po návštěvě dostane pacient jeden e-mail s prosbou o recenzi a za čtyři dny jednu připomínku, pokud neřekl ne. U návštěv, které rezervuje recepce, odejde jen tehdy, když jste to pacientovi řekli. V nové ordinaci je to od začátku zapnuté, jakmile je připojený doplněk Forms & surveys.",
+        "ar-EG": "في اليوم التالي للزيارة يتلقى المريض رسالة واحدة تطلب تقييمًا، وتذكيرًا واحدًا بعد أربعة أيام، إلا إذا قال لا. وفي الزيارات التي يحجزها الاستقبال لا تُرسل إلا إذا أخبرت المريض. وفي عيادة جديدة يكون ذلك مفعّلًا من البداية متى رُبط Forms & surveys.",
+        "zh-CN": "就诊次日，患者会收到一封请求评价的邮件，四天后再收到一次提醒，除非已经拒绝。由前台预约的就诊，只有在您告知患者之后才会发送。在新诊所中，连接 Forms & surveys 后即从一开始启用。",
+        "zh-TW": "就診次日，病人會收到一封請求評價的郵件，四天後再收到一次提醒，除非已經拒絕。由櫃檯預約的就診，只有在您告知病人之後才會寄出。在新診所中，連接 Forms & surveys 後即從一開始啟用。"
+      },
+      "why": {
+        "en-US": "In some countries, Germany among them, such an e-mail counts as advertising. It needs a yes beforehand, or has to meet strict conditions for your own customers.",
+        "de-DE": "In manchen Ländern, auch in Deutschland, gilt so eine E-Mail als Werbung. Sie braucht vorher ein Ja oder muss strenge Bedingungen für Bestandskunden erfüllen.",
+        "fr-FR": "Dans certains pays, dont l’Allemagne, un tel e-mail est de la publicité. Il exige un accord préalable ou le respect de conditions strictes pour vos propres clients.",
+        "da-DK": "I nogle lande, blandt andet Tyskland, er sådan en mail reklame. Den kræver et ja på forhånd eller skal opfylde strenge betingelser for dine egne kunder.",
+        "cs-CZ": "V některých zemích, také v Německu, je takový e-mail reklama. Vyžaduje předchozí souhlas, nebo musí splnit přísné podmínky pro vlastní zákazníky.",
+        "ar-EG": "في بعض البلدان، ومنها ألمانيا، يُعد هذا البريد إعلانًا. ويحتاج إلى موافقة مسبقة أو إلى استيفاء شروط صارمة تخص عملاءك الحاليين.",
+        "zh-CN": "在包括德国在内的一些国家，这类邮件属于广告，需事先同意，或须满足针对现有顾客的严格条件。",
+        "zh-TW": "在包括德國在內的一些國家，這類郵件屬於廣告，需事先同意，或須滿足針對現有顧客的嚴格條件。"
+      },
+      "choice": {
+        "en-US": "We ask only about the patient's own visit, and every one of these e-mails has a link to stop. Where doctors may not ask at all, in France for example, or where your country wants a yes beforehand, switch it off in the desk settings.",
+        "de-DE": "Wir fragen nur nach dem eigenen Termin, und jede dieser E-Mails hat einen Link zum Abbestellen. Wo Ärzte gar nicht fragen dürfen, zum Beispiel in Frankreich, oder wo Ihr Land vorher ein Ja verlangt, schalten Sie es in den Einstellungen ab.",
+        "fr-FR": "Nous n'interrogeons que sur la visite du patient, et chacun de ces e-mails contient un lien pour arrêter. Là où les médecins ne peuvent pas demander d'avis, comme en France, ou si votre pays veut un accord préalable, désactivez-le dans les réglages.",
+        "da-DK": "Vi spørger kun om patientens eget besøg, og hver af disse e-mails har et link til at stoppe. Hvor læger slet ikke må spørge, for eksempel i Frankrig, eller hvor jeres land kræver et ja først, så slå det fra i indstillingerne.",
+        "cs-CZ": "Ptáme se jen na vlastní návštěvu pacienta a každý z těchto e-mailů má odkaz k odhlášení. Kde se lékaři ptát nesmějí, například ve Francii, nebo kde vaše země chce předchozí souhlas, to v nastavení vypněte.",
+        "ar-EG": "نسأل فقط عن زيارة المريض نفسه، وفي كل رسالة رابط للإيقاف. وحيث لا يجوز للأطباء السؤال أصلًا، كما في فرنسا، أو حيث يطلب بلدك موافقة مسبقة، أوقف ذلك في الإعدادات.",
+        "zh-CN": "我们只询问患者本人的就诊，每封邮件都有停止接收的链接。在医生根本不得询问的地方，例如法国，或您所在国家要求事先同意时，请在设置中关闭。",
+        "zh-TW": "我們只詢問病人本人的就診，每封郵件都有停止接收的連結。在醫師根本不得詢問的地方，例如法國，或您所在國家要求事先同意時，請在設定中關閉。"
+      }
+    },
+    {
+      "key": "cost-before",
+      "rev": 1,
+      "ask": "lawyer",
+      "countries": [
+        "DE",
+        "FR",
+        "US"
+      ],
+      "where": [
+        "setting:visit_types.fee",
+        "words:customer:details.costLine",
+        "words:customer:prices.lede"
+      ],
+      "title": {
+        "en-US": "Saying what a visit costs beforehand",
+        "de-DE": "Vorher sagen, was ein Termin kostet",
+        "fr-FR": "Dire avant ce que coûte une visite",
+        "da-DK": "At sige på forhånd, hvad et besøg koster",
+        "cs-CZ": "Říci předem, kolik návštěva stojí",
+        "ar-EG": "ذكر تكلفة الزيارة مسبقًا",
+        "zh-CN": "事先说明就诊费用",
+        "zh-TW": "事先說明就診費用"
+      },
+      "does": {
+        "en-US": "Before somebody books, the page shows the fee for the kind of visit. It says that the patient pays it and that the insurer may not pay it back. The app writes no estimate and no quote.",
+        "de-DE": "Vor dem Buchen zeigt die Seite die Gebühr für die Art des Termins. Sie sagt, dass der Patient sie selbst zahlt und die Versicherung sie vielleicht nicht erstattet. Einen Kostenvoranschlag schreibt die App nicht.",
+        "fr-FR": "Avant la réservation, la page montre le prix du type de visite. Elle dit que le patient le paie et que son assurance ne le remboursera peut-être pas. L'application n'établit ni estimation ni devis.",
+        "da-DK": "Før nogen booker, viser siden prisen for typen af besøg. Den siger, at patienten selv betaler, og at forsikringen måske ikke dækker. Appen skriver hverken overslag eller tilbud.",
+        "cs-CZ": "Než si někdo rezervuje termín, stránka ukáže cenu za daný druh návštěvy. Říká, že ji platí pacient a že ji pojišťovna nemusí proplatit. Odhad ceny ani nabídku aplikace nepíše.",
+        "ar-EG": "قبل الحجز تعرض الصفحة رسوم نوع الزيارة، وتقول إن المريض يدفعها وإن شركة التأمين قد لا تردها. ولا يكتب التطبيق تقديرًا ولا عرض سعر.",
+        "zh-CN": "预约之前，页面会显示该类就诊的费用，并说明由患者支付、保险可能不予报销。应用不会出具估价或报价单。",
+        "zh-TW": "預約之前，頁面會顯示該類就診的費用，並說明由病人支付、保險可能不予給付。應用程式不會出具估價或報價單。"
+      },
+      "why": {
+        "en-US": "Germany wants a patient told in text what it will cost when the insurer may not pay. France wants fees on display, and a quote once the extra fees reach 70 euros. In the United States people who pay themselves get a written estimate shortly after they book.",
+        "de-DE": "Deutschland verlangt, dass Patienten die Kosten in Textform erfahren, wenn die Versicherung vielleicht nicht zahlt. Frankreich verlangt einen Aushang der Honorare und ab 70 Euro Zuschlag einen Kostenvoranschlag. In den USA bekommen Selbstzahler kurz nach dem Buchen eine schriftliche Schätzung.",
+        "fr-FR": "L'Allemagne veut que le patient connaisse le coût par écrit quand l'assurance risque de ne pas payer. La France veut l'affichage des honoraires et un devis dès que les dépassements atteignent 70 euros. Aux États-Unis, qui paie lui-même reçoit une estimation écrite peu après la réservation.",
+        "da-DK": "Tyskland kræver, at patienten får prisen på skrift, når forsikringen måske ikke betaler. Frankrig kræver opslag med honorarer og et tilbud, når tillægget når 70 euro. I USA får selvbetalere et skriftligt overslag kort efter bookingen.",
+        "cs-CZ": "Německo chce, aby se pacient cenu dozvěděl v textové podobě, když ji pojišťovna nemusí zaplatit. Francie chce vyvěšené ceny a od příplatku 70 eur cenovou nabídku. V USA dostane samoplátce brzy po rezervaci písemný odhad.",
+        "ar-EG": "تريد ألمانيا أن يعرف المريض التكلفة كتابةً عندما قد لا تدفع شركة التأمين. وتريد فرنسا عرض الأتعاب، وعرض سعر متى بلغت الزيادة 70 يورو. وفي الولايات المتحدة يحصل من يدفع بنفسه على تقدير مكتوب بعد الحجز بقليل.",
+        "zh-CN": "在德国，如果保险可能不支付，要以文字形式告知患者费用。法国要求公示收费，超额费用达到70欧元时要出具报价单。在美国，自费患者在预约后不久会收到书面估价。",
+        "zh-TW": "在德國，如果保險可能不支付，要以文字形式告知病人費用。法國要求公示收費，超額費用達到70歐元時要出具報價單。在美國，自費病人在預約後不久會收到書面估價。"
+      },
+      "choice": {
+        "en-US": "One fee for each kind of visit, shown before the button. If a visit can cost more, or your country wants a paper of its own, hand it over yourself, and say on your pages that patients can ask for it.",
+        "de-DE": "Eine Gebühr für jede Art von Termin, zu sehen vor dem Knopf. Kann ein Termin mehr kosten oder will Ihr Land ein eigenes Papier, geben Sie es selbst heraus und sagen Sie auf Ihren Seiten, dass Patienten danach fragen können.",
+        "fr-FR": "Un prix par type de visite, montré avant le bouton. Si une visite peut coûter plus, ou si votre pays veut un document à part, remettez-le vous-même et dites sur vos pages que les patients peuvent le demander.",
+        "da-DK": "Én pris for hver type besøg, vist før knappen. Kan et besøg koste mere, eller vil jeres land have et særskilt papir, så udlever det selv, og skriv på jeres sider, at patienter kan bede om det.",
+        "cs-CZ": "Jedna cena za každý druh návštěvy, ukázaná před tlačítkem. Může-li návštěva stát víc nebo chce-li vaše země zvláštní dokument, vydejte ho sami a na stránkách napište, že si o něj pacienti mohou říct.",
+        "ar-EG": "رسوم واحدة لكل نوع زيارة، تظهر قبل الزر. إذا كان يمكن أن تكلف الزيارة أكثر، أو كان بلدك يريد ورقة خاصة، فسلّمها بنفسك، وقل في صفحاتك إن المرضى يمكنهم طلبها.",
+        "zh-CN": "每类就诊一个价格，在按钮之前显示。如果就诊可能更贵，或您所在国家要求专门的文件，请自行提供，并在页面上说明患者可以索取。",
+        "zh-TW": "每類就診一個價格，在按鈕之前顯示。如果就診可能更貴，或您所在國家要求專門的文件，請自行提供，並在頁面上說明病人可以索取。"
+      }
+    },
+    {
+      "key": "receipts",
+      "rev": 1,
+      "ask": "tax",
+      "where": [
+        "email:clinic-receipt",
+        "words:staff:receipt.insurer.lede"
+      ],
+      "title": {
+        "en-US": "A receipt, not a doctor's bill",
+        "de-DE": "Eine Quittung, keine Arztrechnung",
+        "fr-FR": "Un reçu, pas une note d'honoraires",
+        "da-DK": "En kvittering, ikke en lægeregning",
+        "cs-CZ": "Účtenka, ne lékařské vyúčtování",
+        "ar-EG": "إيصال وليس فاتورة طبيب",
+        "zh-CN": "收据，不是医疗账单",
+        "zh-TW": "收據，不是醫療帳單"
+      },
+      "does": {
+        "en-US": "The desk prints a receipt for what was paid. With Invoices & Receipts it also makes one for an insurer, with the patient's address and policy number, the kind of visit and the clinician. Neither names a diagnosis or a code from a fee schedule.",
+        "de-DE": "Der Empfang druckt eine Quittung über das Bezahlte. Mit Invoices & Receipts gibt es auch eine für die Versicherung, mit Adresse und Versicherungsnummer des Patienten, Art des Termins und behandelnder Person. Keine von beiden nennt eine Diagnose oder eine Ziffer der Gebührenordnung.",
+        "fr-FR": "L'accueil imprime un reçu de ce qui a été payé. Avec Invoices & Receipts, il en fait aussi un pour l'assurance, avec l'adresse et le numéro de contrat du patient, le type de visite et le praticien. Aucun ne mentionne un diagnostic ou un code de nomenclature.",
+        "da-DK": "Receptionen udskriver en kvittering for det betalte. Med Invoices & Receipts laver den også en til forsikringen med patientens adresse og policenummer, typen af besøg og behandleren. Ingen af dem nævner en diagnose eller en takstkode.",
+        "cs-CZ": "Recepce vytiskne účtenku za zaplacenou částku. S doplňkem Invoices & Receipts udělá i jednu pro pojišťovnu, s adresou a číslem pojistky pacienta, druhem návštěvy a lékařem. Žádná neuvádí diagnózu ani kód ze sazebníku.",
+        "ar-EG": "يطبع الاستقبال إيصالًا بما دُفع. ومع Invoices & Receipts يصنع أيضًا إيصالًا لشركة التأمين، فيه عنوان المريض ورقم وثيقته ونوع الزيارة والمعالج. ولا يذكر أي منهما تشخيصًا أو رمزًا من جدول الأتعاب.",
+        "zh-CN": "前台会打印已付款的收据。启用 Invoices & Receipts 后，还可以为保险公司开具收据，写明患者地址、保单号、就诊类型和医生。两者都不写诊断或收费标准代码。",
+        "zh-TW": "櫃檯會列印已付款的收據。啟用 Invoices & Receipts 後，還可以為保險公司開立收據，寫明病人地址、保單號、就診類型和醫師。兩者都不寫診斷或收費標準代碼。"
+      },
+      "why": {
+        "en-US": "In Germany a doctor's private bill names each service with its number in the fee schedule (GOÄ) and the rate used. Insurers in other countries often ask for codes for the diagnosis and the service.",
+        "de-DE": "In Deutschland nennt eine Privatrechnung jede Leistung mit ihrer Nummer in der Gebührenordnung (GOÄ) und dem Steigerungssatz. Versicherungen in anderen Ländern fragen oft nach Codes für Diagnose und Leistung.",
+        "fr-FR": "En Allemagne, la note d'un médecin nomme chaque acte avec son numéro dans le barème (GOÄ) et le coefficient appliqué. Ailleurs, les assureurs demandent souvent des codes pour le diagnostic et l'acte.",
+        "da-DK": "I Tyskland nævner en privat lægeregning hver ydelse med dens nummer i takstlisten (GOÄ) og den anvendte sats. Forsikringer i andre lande beder ofte om koder for diagnose og ydelse.",
+        "cs-CZ": "V Německu uvádí soukromý účet lékaře každý výkon s jeho číslem v sazebníku (GOÄ) a použitým násobkem. Pojišťovny v jiných zemích často chtějí kódy diagnózy a výkonu.",
+        "ar-EG": "في ألمانيا تذكر فاتورة الطبيب الخاصة كل خدمة برقمها في جدول الأتعاب (GOÄ) والمعامل المستخدم. وكثيرًا ما تطلب شركات التأمين في بلدان أخرى رموزًا للتشخيص والخدمة.",
+        "zh-CN": "在德国，医生的自费账单要列出每项服务在收费标准（GOÄ）中的编号和所用倍率。其他国家的保险公司常常要求提供诊断和服务代码。",
+        "zh-TW": "在德國，醫師的自費帳單要列出每項服務在收費標準（GOÄ）中的編號和所用倍率。其他國家的保險公司常常要求提供診斷和服務代碼。"
+      },
+      "choice": {
+        "en-US": "We know no fee schedule and choose no code. Write the bill with your practice software where one is needed, and use this only to show that somebody paid.",
+        "de-DE": "Wir kennen keine Gebührenordnung und wählen keine Ziffer. Schreiben Sie die Rechnung mit Ihrer Praxissoftware, wo eine nötig ist, und nutzen Sie diese Quittung nur als Nachweis der Zahlung.",
+        "fr-FR": "Nous ne connaissons aucun barème et ne choisissons aucun code. Établissez la note avec votre logiciel de cabinet quand il en faut une, et n'utilisez ceci que pour montrer que quelqu'un a payé.",
+        "da-DK": "Vi kender ingen takstliste og vælger ingen kode. Skriv regningen i jeres kliniksystem, når der skal være en, og brug kun denne til at vise, at der er betalt.",
+        "cs-CZ": "Žádný sazebník neznáme a kód nevybíráme. Kde je vyúčtování potřeba, napište ho ve svém ordinačním programu a tuto účtenku používejte jen jako doklad o zaplacení.",
+        "ar-EG": "لا نعرف أي جدول أتعاب ولا نختار أي رمز. اكتب الفاتورة ببرنامج عيادتك حيث تلزم، واستخدم هذا فقط لإثبات أن أحدًا دفع.",
+        "zh-CN": "我们不掌握任何收费标准，也不选择代码。需要账单时，请用您的诊所软件开具，这张收据只用来证明已付款。",
+        "zh-TW": "我們不掌握任何收費標準，也不選擇代碼。需要帳單時，請用您的診所軟體開立，這張收據只用來證明已付款。"
+      }
+    },
+    {
+      "key": "care-tax",
+      "rev": 1,
+      "ask": "tax",
+      "countries": [
+        "EU",
+        "GB"
+      ],
+      "where": [
+        "setting:visit_types.fee"
+      ],
+      "title": {
+        "en-US": "VAT on a visit",
+        "de-DE": "Umsatzsteuer auf einen Termin",
+        "fr-FR": "La TVA sur une visite",
+        "da-DK": "Moms på et besøg",
+        "cs-CZ": "DPH u návštěvy",
+        "ar-EG": "ضريبة القيمة المضافة على الزيارة",
+        "zh-CN": "就诊的增值税",
+        "zh-TW": "就診的增值稅"
+      },
+      "does": {
+        "en-US": "A visit has one fee. The app keeps no tax rate and works out no VAT, and the desk's receipt says nothing about it.",
+        "de-DE": "Ein Termin hat eine Gebühr. Die App kennt keinen Steuersatz und rechnet keine Umsatzsteuer aus, und die Quittung am Empfang sagt nichts dazu.",
+        "fr-FR": "Une visite a un seul prix. L'application ne connaît aucun taux et ne calcule pas de TVA, et le reçu de l'accueil n'en dit rien.",
+        "da-DK": "Et besøg har én pris. Appen kender ingen momssats og regner ingen moms ud, og receptionens kvittering siger intet om det.",
+        "cs-CZ": "Návštěva má jednu cenu. Aplikace nezná žádnou sazbu, DPH nepočítá a účtenka z recepce o ní nic neříká.",
+        "ar-EG": "للزيارة رسوم واحدة. لا يحفظ التطبيق نسبة ضريبة ولا يحسبها، ولا يقول إيصال الاستقبال شيئًا عنها.",
+        "zh-CN": "每次就诊只有一个费用。应用不保存税率，也不计算增值税，前台的收据对此没有说明。",
+        "zh-TW": "每次就診只有一個費用。應用程式不保存稅率，也不計算增值稅，櫃檯的收據對此沒有說明。"
+      },
+      "why": {
+        "en-US": "Care that treats or prevents an illness is usually free of VAT. A certificate for somebody else, an expert report or a treatment only for looks often is not, and then the VAT belongs in the price and on the bill.",
+        "de-DE": "Behandlungen, die eine Krankheit heilen oder verhindern, sind meist von der Umsatzsteuer befreit. Ein Attest für Dritte, ein Gutachten oder eine rein kosmetische Behandlung ist es oft nicht, und dann gehört die Steuer in den Preis und auf die Rechnung.",
+        "fr-FR": "Les soins qui traitent ou préviennent une maladie sont en général exonérés de TVA. Un certificat pour un tiers, une expertise ou un soin purement esthétique souvent ne l'est pas, et la TVA doit alors figurer dans le prix et sur la facture.",
+        "da-DK": "Behandling, der kurerer eller forebygger sygdom, er som regel fri for moms. En attest til andre, en erklæring eller en rent kosmetisk behandling er det ofte ikke, og så hører momsen med i prisen og på regningen.",
+        "cs-CZ": "Péče, která léčí nemoc nebo jí předchází, je obvykle od DPH osvobozená. Potvrzení pro někoho jiného, posudek nebo čistě kosmetický zákrok často není, a pak DPH patří do ceny i na účet.",
+        "ar-EG": "الرعاية التي تعالج مرضًا أو تمنعه معفاة عادةً من الضريبة. أما شهادة لطرف آخر أو تقرير خبير أو علاج تجميلي بحت فكثيرًا ما لا يُعفى، وعندها تدخل الضريبة في السعر وتُذكر في الفاتورة.",
+        "zh-CN": "治疗或预防疾病的诊疗通常免增值税。给他人的证明、鉴定报告或纯美容项目往往不免税，这时税款应包含在价格中并写在账单上。",
+        "zh-TW": "治療或預防疾病的診療通常免增值稅。給他人的證明、鑑定報告或純美容項目往往不免稅，這時稅款應包含在價格中並寫在帳單上。"
+      },
+      "choice": {
+        "en-US": "We left tax out, because most visits have none. If some of yours do, ask how to price them, and write that bill outside the app.",
+        "de-DE": "Wir haben die Steuer weggelassen, weil die meisten Termine keine haben. Wenn einige Ihrer Termine welche haben, fragen Sie, wie sie zu berechnen ist, und schreiben Sie diese Rechnung außerhalb der App.",
+        "fr-FR": "Nous avons laissé la taxe de côté, car la plupart des visites n'en ont pas. Si certaines des vôtres en ont, demandez comment fixer leur prix et établissez cette facture hors de l'application.",
+        "da-DK": "Vi har udeladt moms, fordi de fleste besøg ikke har nogen. Har nogle af jeres, så spørg, hvordan de skal prissættes, og skriv den regning uden for appen.",
+        "cs-CZ": "Daň jsme vynechali, protože většina návštěv žádnou nemá. Pokud některé vaše mají, zeptejte se, jak je ocenit, a takový účet napište mimo aplikaci.",
+        "ar-EG": "تركنا الضريبة لأن معظم الزيارات لا ضريبة عليها. إذا كان على بعض زياراتك ضريبة فاسأل كيف تسعّرها، واكتب تلك الفاتورة خارج التطبيق.",
+        "zh-CN": "我们没有处理税，因为大多数就诊不含税。如果您的部分就诊需要缴税，请询问如何定价，并在应用之外开具账单。",
+        "zh-TW": "我們沒有處理稅，因為大多數就診不含稅。如果您的部分就診需要繳稅，請詢問如何定價，並在應用程式之外開立帳單。"
+      }
+    },
+    {
+      "key": "till-rules",
+      "rev": 1,
+      "ask": "tax",
+      "where": [
+        "words:staff:deskPay.feeNote",
+        "setting:payments.method"
+      ],
+      "title": {
+        "en-US": "Your country's rules for tills",
+        "de-DE": "Die Kassenregeln Ihres Landes",
+        "fr-FR": "Les règles de votre pays sur les caisses",
+        "da-DK": "Dit lands regler for kasseapparater",
+        "cs-CZ": "Pravidla vaší země pro pokladny",
+        "ar-EG": "قواعد صناديق النقد في بلدك",
+        "zh-CN": "您所在国家的收银机规定",
+        "zh-TW": "您所在國家的收銀機規定"
+      },
+      "does": {
+        "en-US": "The desk notes what a patient paid, by card, cash or transfer, and adds up the drawer at the end of the day. It is not a certified till, it signs nothing, and it reports nothing to the tax office.",
+        "de-DE": "Der Empfang notiert, was ein Patient bezahlt hat, mit Karte, bar oder per Überweisung, und zählt am Ende des Tages die Kasse zusammen. Das ist keine zertifizierte Kasse, es wird nichts signiert und nichts ans Finanzamt gemeldet.",
+        "fr-FR": "L'accueil note ce qu'un patient a payé, par carte, en espèces ou par virement, et fait le total de la caisse en fin de journée. Ce n'est pas une caisse certifiée, rien n'est signé et rien n'est transmis au fisc.",
+        "da-DK": "Receptionen noterer, hvad en patient har betalt med kort, kontant eller ved overførsel, og tæller kassen sammen sidst på dagen. Det er ikke en certificeret kasse, den signerer intet og indberetter intet til skattevæsenet.",
+        "cs-CZ": "Recepce zapisuje, co pacient zaplatil kartou, hotově nebo převodem, a na konci dne sečte pokladnu. Není to certifikovaná pokladna, nic nepodepisuje a nic nehlásí finančnímu úřadu.",
+        "ar-EG": "يسجّل الاستقبال ما دفعه المريض بالبطاقة أو نقدًا أو بالتحويل، ويجمع ما في الدرج آخر اليوم. هذا ليس صندوق تسجيل معتمدًا، ولا يوقّع شيئًا، ولا يبلّغ مصلحة الضرائب بشيء.",
+        "zh-CN": "前台记录患者用银行卡、现金或转账支付的金额，并在一天结束时清点现金。这不是经过认证的收银机，不做签名，也不向税务机关上报。",
+        "zh-TW": "櫃檯記錄病人用信用卡、現金或轉帳支付的金額，並在一天結束時清點現金。這不是經過認證的收銀機，不做簽章，也不向稅務機關申報。"
+      },
+      "why": {
+        "en-US": "Germany and Austria ask for a security device that signs each sale. Italy wants a till that reports its sales and is linked to the card terminal. France wants proof from a certifier or the maker of the till, and Denmark a digital sales system in cafés and restaurants.",
+        "de-DE": "Deutschland und Österreich verlangen eine Sicherheitseinrichtung, die jeden Verkauf signiert. Italien will eine Kasse, die ihre Umsätze meldet und mit dem Kartengerät verknüpft ist. Frankreich will einen Nachweis von einer Prüfstelle oder vom Hersteller, Dänemark ein digitales Kassensystem in Cafés und Restaurants.",
+        "fr-FR": "L’Allemagne et l’Autriche exigent un dispositif de sécurité qui signe chaque vente. L’Italie veut une caisse qui transmet ses ventes et qui est reliée au terminal de carte. La France demande un certificat ou une attestation de l’éditeur, et le Danemark un système numérique dans les cafés et restaurants.",
+        "da-DK": "Tyskland og Østrig kræver en sikkerhedsenhed, der signerer hvert salg. Italien vil have en kasse, der indberetter salget og er forbundet med kortterminalen. Frankrig vil have bevis fra et certificeringsorgan eller producenten, og Danmark kræver digital salgsregistrering på caféer og restauranter.",
+        "cs-CZ": "Německo a Rakousko vyžadují bezpečnostní zařízení, které každý prodej podepíše. Itálie chce pokladnu, která tržby hlásí a je propojená s platebním terminálem. Francie chce doklad od certifikačního orgánu nebo výrobce a Dánsko digitální evidenci prodeje v kavárnách a restauracích.",
+        "ar-EG": "تشترط ألمانيا والنمسا جهاز أمان يوقّع كل عملية بيع. وتريد إيطاليا صندوقًا يبلّغ عن مبيعاته ومرتبطًا بجهاز البطاقات. وتطلب فرنسا إثباتًا من جهة اعتماد أو من صانع البرنامج، وتطلب الدنمارك نظامًا رقميًا لتسجيل المبيعات في المقاهي والمطاعم.",
+        "zh-CN": "德国和奥地利要求使用为每笔销售签名的安全装置。意大利要求收银机上报销售额，并与刷卡终端关联。法国要求认证机构或软件开发者出具证明，丹麦则要求咖啡馆和餐厅使用数字销售登记系统。",
+        "zh-TW": "德國和奧地利要求使用為每筆銷售簽章的安全裝置。義大利要求收銀機申報銷售額，並與刷卡終端機連結。法國要求認證機構或軟體開發者出具證明，丹麥則要求咖啡館和餐廳使用數位銷售登記系統。"
+      },
+      "choice": {
+        "en-US": "We built no till, so that nobody relies on one that isn't certified. If your country asks for a till, take cash and cards there, give its receipt, and only note the sum at the desk.",
+        "de-DE": "Wir haben keine Kasse gebaut, damit sich niemand auf eine ohne Zertifikat verlässt. Verlangt Ihr Land eine Kasse, dann nehmen Sie Bargeld und Karten dort an, geben Sie ihren Bon mit und notieren Sie am Empfang nur den Betrag.",
+        "fr-FR": "Nous n’avons pas construit de caisse, pour que personne ne se fie à une caisse sans certificat. Si votre pays en exige une, encaissez-y les espèces et les cartes, donnez son ticket et ne notez que le montant à la réception.",
+        "da-DK": "Vi har ikke bygget en kasse, så ingen stoler på en uden certifikat. Kræver jeres land en kasse, så tag imod kontanter og kort dér, giv dens bon, og notér kun beløbet i receptionen.",
+        "cs-CZ": "Pokladnu jsme nepostavili, aby se nikdo nespoléhal na necertifikovanou. Pokud ji vaše země vyžaduje, přijímejte hotovost a karty tam, vydejte její účtenku a na recepci zapište jen částku.",
+        "ar-EG": "لم نبنِ صندوق نقد حتى لا يعتمد أحد على صندوق غير معتمد. إذا كان بلدك يطلب صندوقًا، فاستلم النقد والبطاقات عليه وسلّم إيصاله، ودوّن المبلغ فقط في الاستقبال.",
+        "zh-CN": "我们没有做收银机，以免有人依赖未经认证的机器。如果你所在的国家要求使用收银机，请在那里收现金和刷卡并给出小票，前台只记下金额。",
+        "zh-TW": "我們沒有做收銀機，以免有人依賴未經認證的機器。如果你所在的國家要求使用收銀機，請在那裡收現金和刷卡並給出收據，櫃台只記下金額。"
+      }
+    },
+    {
+      "key": "late-cancel",
+      "rev": 1,
+      "ask": "lawyer",
+      "where": [
+        "setting:settings.cancel_hours",
+        "words:customer:pCancel.lateBody",
+        "legal:terms"
+      ],
+      "title": {
+        "en-US": "Late cancellations and missed visits",
+        "de-DE": "Späte Absagen und verpasste Termine",
+        "fr-FR": "Annulations tardives et visites manquées",
+        "da-DK": "Sene afbud og udeblivelser",
+        "cs-CZ": "Pozdní zrušení a zmeškané návštěvy",
+        "ar-EG": "الإلغاء المتأخر والزيارات الفائتة",
+        "zh-CN": "临时取消与爽约",
+        "zh-TW": "臨時取消與爽約"
+      },
+      "does": {
+        "en-US": "A cancellation less than 24 hours before the start is marked as late; you can change the hours. The app takes no money for it, nor for a missed visit, and the page tells the patient that there is no charge.",
+        "de-DE": "Eine Absage weniger als 24 Stunden vor Beginn wird als spät markiert; die Stunden können Sie ändern. Die App nimmt dafür kein Geld, auch nicht für einen verpassten Termin, und die Seite sagt dem Patienten, dass nichts berechnet wird.",
+        "fr-FR": "Une annulation moins de 24 heures avant est marquée comme tardive ; vous pouvez changer ce délai. L'application ne prend rien pour cela, ni pour une visite manquée, et la page dit au patient qu'il n'y a pas de frais.",
+        "da-DK": "Et afbud mindre end 24 timer før markeres som sent; I kan ændre timerne. Appen tager ingen penge for det og heller ikke for en udeblivelse, og siden siger til patienten, at det ikke koster noget.",
+        "cs-CZ": "Zrušení méně než 24 hodin před začátkem se označí jako pozdní; počet hodin můžete změnit. Aplikace za ně nic nebere, ani za zmeškanou návštěvu, a stránka pacientovi říká, že se nic neúčtuje.",
+        "ar-EG": "يُعلَّم الإلغاء قبل أقل من 24 ساعة من البداية بأنه متأخر، ويمكنك تغيير عدد الساعات. لا يأخذ التطبيق مالًا عنه ولا عن زيارة فائتة، وتقول الصفحة للمريض إنه لا توجد رسوم.",
+        "zh-CN": "开始前不足24小时的取消会标记为临时取消，小时数可以更改。应用不会为此收费，爽约也不收费，页面会告诉患者不收费用。",
+        "zh-TW": "開始前不足24小時的取消會標記為臨時取消，小時數可以更改。應用程式不會為此收費，爽約也不收費，頁面會告訴病人不收費用。"
+      },
+      "why": {
+        "en-US": "Some practices ask for a fee. In Germany courts look at whether the time was kept for one person only, whether the patient was told beforehand, and whether somebody else could be seen instead.",
+        "de-DE": "Manche Praxen verlangen eine Gebühr. In Deutschland achten Gerichte darauf, ob die Zeit nur für eine Person frei gehalten war, ob der Patient es vorher wusste und ob jemand anderes drankommen konnte.",
+        "fr-FR": "Certains cabinets demandent des frais. En Allemagne, les juges regardent si le temps était réservé à une seule personne, si le patient était prévenu et si quelqu'un d'autre a pu être reçu.",
+        "da-DK": "Nogle klinikker tager et gebyr. I Tyskland ser domstolene på, om tiden var holdt til én person, om patienten vidste det på forhånd, og om en anden kunne komme til i stedet.",
+        "cs-CZ": "Některé ordinace si účtují poplatek. V Německu soudy zkoumají, zda byl čas vyhrazen jen pro jednoho, zda to pacient předem věděl a zda mohl místo něj přijít někdo jiný.",
+        "ar-EG": "تطلب بعض العيادات رسومًا. وفي ألمانيا تنظر المحاكم إن كان الوقت محجوزًا لشخص واحد فقط، وإن كان المريض قد أُخبر مسبقًا، وإن كان ممكنًا استقبال غيره.",
+        "zh-CN": "有些诊所会收费。在德国，法院会看该时段是否只为一个人保留、患者事先是否知情，以及能否改为接诊其他人。",
+        "zh-TW": "有些診所會收費。在德國，法院會看該時段是否只為一個人保留、病人事先是否知情，以及能否改為接診其他人。"
+      },
+      "choice": {
+        "en-US": "We left a fee out. If you want one, write it into your terms and collect it yourself. Then change the page's words in Adminium too, because they promise that nothing is charged.",
+        "de-DE": "Wir haben eine Gebühr weggelassen. Wenn Sie eine wollen, schreiben Sie sie in Ihre Bedingungen und ziehen Sie sie selbst ein. Ändern Sie dann auch die Worte der Seite in Adminium, denn sie versprechen, dass nichts berechnet wird.",
+        "fr-FR": "Nous n'avons pas prévu de frais. Si vous en voulez, écrivez-le dans vos conditions et encaissez-les vous-même. Changez alors aussi les mots de la page dans Adminium, car ils promettent qu'il n'y a rien à payer.",
+        "da-DK": "Vi har udeladt et gebyr. Vil I have et, så skriv det i jeres betingelser, og opkræv det selv. Ret så også sidens ord i Adminium, for de lover, at det ikke koster noget.",
+        "cs-CZ": "Poplatek jsme vynechali. Pokud ho chcete, napište ho do podmínek a vybírejte ho sami. Pak změňte v Adminiu i slova stránky, protože slibují, že se nic neúčtuje.",
+        "ar-EG": "لم نضع رسومًا. إذا أردت رسومًا فاكتبها في شروطك وحصّلها بنفسك. وغيّر عندها كلمات الصفحة في Adminium أيضًا، لأنها تعد بعدم وجود رسوم.",
+        "zh-CN": "我们没有设置费用。如果您想收费，请写入您的条款并自行收取，同时在 Adminium 中修改页面文字，因为它们承诺不收费。",
+        "zh-TW": "我們沒有設定費用。如果您想收費，請寫入您的條款並自行收取，同時在 Adminium 中修改頁面文字，因為它們承諾不收費。"
+      }
+    },
+    {
+      "key": "paying-ahead",
+      "rev": 1,
+      "ask": "lawyer",
+      "where": [
+        "setting:settings.pay_ahead",
+        "setting:settings.auto_refund",
+        "words:customer:pay.cancelOwed"
+      ],
+      "title": {
+        "en-US": "Money paid before the visit",
+        "de-DE": "Geld, das vor dem Termin gezahlt wird",
+        "fr-FR": "L'argent payé avant la visite",
+        "da-DK": "Penge betalt før besøget",
+        "cs-CZ": "Peníze zaplacené před návštěvou",
+        "ar-EG": "المال المدفوع قبل الزيارة",
+        "zh-CN": "就诊前支付的款项",
+        "zh-TW": "就診前支付的款項"
+      },
+      "does": {
+        "en-US": "Once you take online payments, a patient on file may pay while booking. If they cancel in time, the money goes back by itself. After a late cancellation the page says that the clinic will refund it, and somebody at the practice has to do that.",
+        "de-DE": "Sobald Sie online Zahlungen annehmen, kann ein bekannter Patient beim Buchen bezahlen. Sagt er rechtzeitig ab, geht das Geld von selbst zurück. Nach einer späten Absage sagt die Seite, dass die Praxis es erstattet, und das muss dann jemand in der Praxis tun.",
+        "fr-FR": "Dès que vous acceptez les paiements en ligne, un patient connu peut payer en réservant. S'il annule à temps, l'argent revient tout seul. Après une annulation tardive, la page dit que le cabinet remboursera, et quelqu'un au cabinet doit le faire.",
+        "da-DK": "Når I tager imod onlinebetaling, kan en kendt patient betale ved bookingen. Melder patienten afbud i tide, går pengene automatisk tilbage. Efter et sent afbud siger siden, at klinikken betaler tilbage, og det skal nogen i klinikken så gøre.",
+        "cs-CZ": "Jakmile přijímáte platby online, může známý pacient zaplatit už při rezervaci. Zruší-li včas, peníze se vrátí samy. Po pozdním zrušení stránka říká, že je ordinace vrátí, a to pak musí někdo v ordinaci udělat.",
+        "ar-EG": "ما إن تقبل الدفع عبر الإنترنت حتى يمكن لمريض مسجل أن يدفع أثناء الحجز. إذا ألغى في الوقت المناسب يعود المال تلقائيًا. وبعد إلغاء متأخر تقول الصفحة إن العيادة سترده، وعلى أحد في العيادة أن يفعل ذلك.",
+        "zh-CN": "启用在线收款后，已登记的患者可以在预约时付款。如果及时取消，款项会自动退回。临时取消时，页面会说明由诊所退款，需要诊所的人来处理。",
+        "zh-TW": "啟用線上收款後，已登記的病人可以在預約時付款。如果及時取消，款項會自動退回。臨時取消時，頁面會說明由診所退款，需要診所的人來處理。"
+      },
+      "why": {
+        "en-US": "The EU leaves health care out of its 14 days to withdraw; other countries may not. And money for a visit that never took place is hard to keep without a good reason.",
+        "de-DE": "Die EU nimmt Gesundheitsleistungen von den 14 Tagen Widerruf aus, andere Länder vielleicht nicht. Und Geld für einen Termin, der nie stattfand, lässt sich ohne guten Grund schwer behalten.",
+        "fr-FR": "L'UE exclut les soins de santé de ses 14 jours de rétractation ; d'autres pays peut-être pas. Et il est difficile de garder sans bonne raison l'argent d'une visite qui n'a pas eu lieu.",
+        "da-DK": "EU undtager sundhedsydelser fra de 14 dages fortrydelse; andre lande gør måske ikke. Og det er svært at beholde penge for et besøg, der aldrig fandt sted, uden en god grund.",
+        "cs-CZ": "EU zdravotní péči ze 14 dnů na odstoupení vyjímá, jiné země možná ne. A peníze za návštěvu, která se nekonala, lze bez dobrého důvodu těžko ponechat.",
+        "ar-EG": "يستثني الاتحاد الأوروبي الرعاية الصحية من مهلة الانسحاب البالغة 14 يومًا، وقد لا تستثنيها بلدان أخرى. ومن الصعب الاحتفاظ بمال زيارة لم تحدث دون سبب وجيه.",
+        "zh-CN": "欧盟的14天撤回权不包括医疗服务，其他国家未必如此。而没有发生的就诊，没有充分理由很难保留款项。",
+        "zh-TW": "歐盟的14天撤回權不包括醫療服務，其他國家未必如此。而沒有發生的就診，沒有充分理由很難保留款項。"
+      },
+      "choice": {
+        "en-US": "Paying ahead is offered, never asked for. Look at Refunds owed in Accounts every day, because the page has promised the money. If you would rather keep some of it, change the page's words first and ask whether you may.",
+        "de-DE": "Vorauszahlen wird angeboten, nie verlangt. Sehen Sie jeden Tag in den Konten unter „Offene Erstattungen“ nach, denn die Seite hat das Geld versprochen. Wollen Sie lieber einen Teil behalten, ändern Sie zuerst die Worte der Seite und fragen Sie, ob Sie das dürfen.",
+        "fr-FR": "Payer d'avance est proposé, jamais exigé. Regardez chaque jour « Remboursements dus » dans les comptes, car la page a promis l'argent. Si vous préférez en garder une partie, changez d'abord les mots de la page et demandez si vous en avez le droit.",
+        "da-DK": "Forudbetaling tilbydes, den kræves aldrig. Se hver dag under ”Skyldige refusioner” i konti, for siden har lovet pengene. Vil I hellere beholde en del, så ret først sidens ord, og spørg, om I må.",
+        "cs-CZ": "Platba předem se nabízí, nikdy nevyžaduje. Každý den se v účtech podívejte na „Dlužné refundace“, protože stránka peníze slíbila. Chcete-li si raději část nechat, nejdřív změňte slova stránky a zeptejte se, zda smíte.",
+        "ar-EG": "الدفع المسبق معروض وليس مطلوبًا أبدًا. راجع كل يوم «مبالغ مستحقة الاسترداد» في الحسابات، لأن الصفحة وعدت بالمال. وإذا فضّلت الاحتفاظ بجزء منه فغيّر كلمات الصفحة أولًا واسأل إن كان ذلك مسموحًا.",
+        "zh-CN": "预付只是选项，从不强制。请每天查看账户中的“待退款”，因为页面已经承诺退款。如果您想保留一部分，请先修改页面文字，并询问是否可以这样做。",
+        "zh-TW": "預付只是選項，從不強制。請每天查看帳戶中的「待退款」，因為頁面已經承諾退款。如果您想保留一部分，請先修改頁面文字，並詢問是否可以這樣做。"
+      }
+    },
+    {
+      "key": "terms",
+      "rev": 1,
+      "ask": "lawyer",
+      "where": [
+        "legal:terms",
+        "setting:settings.sells_eu"
+      ],
+      "title": {
+        "en-US": "Your terms as a whole",
+        "de-DE": "Ihre AGB insgesamt",
+        "fr-FR": "Vos conditions générales dans leur ensemble",
+        "da-DK": "Dine vilkår som helhed",
+        "cs-CZ": "Vaše obchodní podmínky jako celek",
+        "ar-EG": "شروطك ككل",
+        "zh-CN": "您的整体条款",
+        "zh-TW": "您的整體條款"
+      },
+      "does": {
+        "en-US": "You write the terms. While you treat consumers from the EU, the patients' pages link to them, and each booking keeps the version it was made under.",
+        "de-DE": "Sie schreiben die AGB. Solange Sie Verbraucher aus der EU behandeln, verlinken die Patientenseiten darauf, und jede Buchung behält die Fassung, unter der sie gemacht wurde.",
+        "fr-FR": "Vous rédigez les conditions. Tant que vous soignez des consommateurs de l'UE, les pages des patients y renvoient, et chaque réservation garde la version en vigueur à ce moment.",
+        "da-DK": "I skriver betingelserne. Så længe I behandler forbrugere fra EU, linker patienternes sider til dem, og hver booking beholder den version, den blev lavet under.",
+        "cs-CZ": "Podmínky píšete vy. Dokud léčíte spotřebitele z EU, stránky pro pacienty na ně odkazují a každá rezervace si ponechá verzi, za níž vznikla.",
+        "ar-EG": "أنت تكتب الشروط. ما دمت تعالج مستهلكين من الاتحاد الأوروبي تشير إليها صفحات المرضى، ويحتفظ كل حجز بالنسخة التي تم بموجبها.",
+        "zh-CN": "条款由您撰写。只要您为来自欧盟的消费者提供诊疗，患者页面就会链接到条款，每次预约都会保留当时适用的版本。",
+        "zh-TW": "條款由您撰寫。只要您為來自歐盟的消費者提供診療，病人頁面就會連結到條款，每次預約都會保留當時適用的版本。"
+      },
+      "why": {
+        "en-US": "Courts judge standard terms clause by clause, and an invalid clause can fall away completely.",
+        "de-DE": "Gerichte prüfen AGB Klausel für Klausel, und eine unwirksame Klausel kann ganz wegfallen.",
+        "fr-FR": "Les tribunaux examinent les conditions clause par clause, et une clause invalide peut tomber entièrement.",
+        "da-DK": "Domstolene bedømmer standardvilkår punkt for punkt, og et ugyldigt punkt kan falde helt bort.",
+        "cs-CZ": "Soudy posuzují podmínky ustanovení po ustanovení a neplatné ustanovení může zcela odpadnout.",
+        "ar-EG": "تفحص المحاكم الشروط النموذجية بندًا بندًا، وقد يسقط البند الباطل كليًا.",
+        "zh-CN": "法院逐条审查格式条款，无效的条款可能完全失效。",
+        "zh-TW": "法院逐條審查定型化條款，無效的條款可能完全失效。"
+      },
+      "choice": {
+        "en-US": "The app writes none for you. Think of late cancellations, being late, paying ahead, and who pays for a child.",
+        "de-DE": "Die App schreibt keine für Sie. Denken Sie an späte Absagen, Zuspätkommen, Vorauszahlung und daran, wer für ein Kind zahlt.",
+        "fr-FR": "L'application n'en rédige pas pour vous. Pensez aux annulations tardives, aux retards, au paiement d'avance et à qui paie pour un enfant.",
+        "da-DK": "Appen skriver ingen for jer. Tænk på sene afbud, forsinkelser, forudbetaling og hvem der betaler for et barn.",
+        "cs-CZ": "Aplikace je za vás nepíše. Myslete na pozdní zrušení, zpoždění, platbu předem a na to, kdo platí za dítě.",
+        "ar-EG": "لا يكتب التطبيق شروطًا لك. فكّر في الإلغاء المتأخر والتأخر عن الموعد والدفع المسبق ومن يدفع عن الطفل.",
+        "zh-CN": "应用不会替您撰写。请考虑临时取消、迟到、预付款，以及由谁为儿童付费。",
+        "zh-TW": "應用程式不會替您撰寫。請考慮臨時取消、遲到、預付款，以及由誰為兒童付費。"
+      }
+    },
+    {
+      "key": "privacy-text",
+      "rev": 1,
+      "ask": "lawyer",
+      "where": [
+        "legal:privacy",
+        "words:customer:legal.healthBody"
+      ],
+      "title": {
+        "en-US": "Your privacy page",
+        "de-DE": "Ihre Datenschutzerklärung",
+        "fr-FR": "Votre page de confidentialité",
+        "da-DK": "Din side om privatliv",
+        "cs-CZ": "Vaše stránka o soukromí",
+        "ar-EG": "صفحة الخصوصية لديك",
+        "zh-CN": "您的隐私页面",
+        "zh-TW": "您的隱私頁面"
+      },
+      "does": {
+        "en-US": "You write it. Above it the page puts one paragraph of its own, about health data and medical confidentiality. The app stores names, dates of birth, phones, e-mails, addresses, somebody to ring, insurers, visits with their reason, payments and reviews.",
+        "de-DE": "Sie schreiben sie. Darüber setzt die Seite einen eigenen Absatz über Gesundheitsdaten und Schweigepflicht. Die App speichert Namen, Geburtsdaten, Telefonnummern, E-Mails, Adressen, eine Kontaktperson, Versicherungen, Termine mit Anlass, Zahlungen und Bewertungen.",
+        "fr-FR": "Vous la rédigez. Au-dessus, la page place un paragraphe à elle, sur les données de santé et le secret médical. L'application enregistre noms, dates de naissance, téléphones, e-mails, adresses, une personne à prévenir, assurances, visites avec leur motif, paiements et avis.",
+        "da-DK": "I skriver den. Over den sætter siden et afsnit af sit eget om helbredsoplysninger og tavshedspligt. Appen gemmer navne, fødselsdatoer, telefonnumre, e-mails, adresser, en pårørende, forsikringer, besøg med årsag, betalinger og anmeldelser.",
+        "cs-CZ": "Píšete ji vy. Nad ni stránka dává vlastní odstavec o zdravotních údajích a lékařském tajemství. Aplikace ukládá jména, data narození, telefony, e-maily, adresy, kontaktní osobu, pojišťovny, návštěvy s důvodem, platby a recenze.",
+        "ar-EG": "أنت تكتبها. وتضع الصفحة فوقها فقرة خاصة بها عن البيانات الصحية والسر الطبي. يحفظ التطبيق الأسماء وتواريخ الميلاد والهواتف والبريد والعناوين وشخصًا للاتصال به وشركات التأمين والزيارات وأسبابها والمدفوعات والتقييمات.",
+        "zh-CN": "由您撰写。页面会在其上方加一段自己的文字，说明健康数据和医疗保密。应用保存姓名、出生日期、电话、邮箱、地址、紧急联系人、保险公司、就诊及原因、付款和评价。",
+        "zh-TW": "由您撰寫。頁面會在其上方加一段自己的文字，說明健康資料和醫療保密。應用程式保存姓名、出生日期、電話、電子郵件、地址、緊急聯絡人、保險公司、就診及原因、付款和評價。"
+      },
+      "why": {
+        "en-US": "Only you know which hosting, e-mail and payment services you use, where they are, and what else you collect.",
+        "de-DE": "Nur Sie wissen, welche Dienste für Hosting, E-Mail und Zahlung Sie nutzen, wo diese sitzen und was Sie sonst noch erheben.",
+        "fr-FR": "Vous seul savez quels services d’hébergement, d’e-mail et de paiement vous utilisez, où ils se trouvent et ce que vous recueillez d’autre.",
+        "da-DK": "Kun du ved, hvilke tjenester til hosting, mail og betaling du bruger, hvor de er, og hvad du ellers indsamler.",
+        "cs-CZ": "Jen vy víte, jaký hosting, e-mail a platební službu používáte, kde sídlí a co dalšího sbíráte.",
+        "ar-EG": "أنت وحدك تعرف خدمات الاستضافة والبريد والدفع التي تستخدمها وأين تقع وماذا تجمع غير ذلك.",
+        "zh-CN": "只有您知道自己使用哪些托管、邮件和支付服务，它们位于何处，以及您还收集哪些信息。",
+        "zh-TW": "只有您知道自己使用哪些主機、郵件和支付服務，它們位於何處，以及您還收集哪些資料。"
+      },
+      "choice": {
+        "en-US": "The app brings no finished text for your practice. Name each service, what it gets and how long you keep things, and don't forget the text provider, the payment service and whoever hosts your server.",
+        "de-DE": "Die App bringt keinen fertigen Text für Ihre Praxis mit. Nennen Sie jeden Dienst, was er bekommt und wie lange Sie etwas aufbewahren, und vergessen Sie nicht den SMS-Anbieter, den Zahlungsdienst und wer Ihren Server betreibt.",
+        "fr-FR": "L'application n'apporte aucun texte tout fait pour votre cabinet. Nommez chaque service, ce qu'il reçoit et combien de temps vous gardez les données, sans oublier le fournisseur de SMS, le service de paiement et l'hébergeur de votre serveur.",
+        "da-DK": "Appen har ingen færdig tekst til jeres klinik. Nævn hver tjeneste, hvad den får, og hvor længe I gemmer ting, og glem ikke sms-udbyderen, betalingstjenesten og den, der hoster jeres server.",
+        "cs-CZ": "Aplikace nepřináší hotový text pro vaši ordinaci. Uveďte každou službu, co dostává a jak dlouho věci uchováváte, a nezapomeňte na poskytovatele SMS, platební službu a provozovatele serveru.",
+        "ar-EG": "لا يقدم التطبيق نصًا جاهزًا لعيادتك. اذكر كل خدمة وما تحصل عليه وكم تحتفظ بالأشياء، ولا تنسَ مزود الرسائل النصية وخدمة الدفع ومن يستضيف خادمك.",
+        "zh-CN": "应用不提供现成的诊所文本。请写明每项服务、它获得什么以及您保存多久，并不要忘记短信服务商、支付服务和服务器托管方。",
+        "zh-TW": "應用程式不提供現成的診所文本。請寫明每項服務、它獲得什麼以及您保存多久，並不要忘記簡訊服務商、支付服務和伺服器託管方。"
+      }
+    },
+    {
+      "key": "legal-notice",
+      "rev": 1,
+      "ask": "lawyer",
+      "countries": [
+        "DE"
+      ],
+      "where": [
+        "legal:legal_notice",
+        "setting:settings.practice_name"
+      ],
+      "title": {
+        "en-US": "Your legal notice (Impressum)",
+        "de-DE": "Ihr Impressum",
+        "fr-FR": "Vos mentions légales (Impressum)",
+        "da-DK": "Dine juridiske oplysninger (Impressum)",
+        "cs-CZ": "Vaše právní údaje (Impressum)",
+        "ar-EG": "البيانات القانونية لديك (Impressum)",
+        "zh-CN": "您的法律声明（Impressum）",
+        "zh-TW": "您的法律聲明（Impressum）"
+      },
+      "does": {
+        "en-US": "You write it, and every patients' page links to it. Your name, address, phone and e-mail come from the desk settings. Your profession, your chamber and its rules show once you enter them in Adminium.",
+        "de-DE": "Sie schreiben es, und jede Patientenseite verlinkt darauf. Name, Adresse, Telefon und E-Mail kommen aus den Einstellungen. Ihr Beruf, Ihre Kammer und deren Regeln erscheinen, sobald Sie sie in Adminium eintragen.",
+        "fr-FR": "Vous la rédigez, et chaque page des patients y renvoie. Nom, adresse, téléphone et e-mail viennent des réglages. Votre profession, votre ordre et ses règles apparaissent dès que vous les saisissez dans Adminium.",
+        "da-DK": "I skriver det, og hver patientside linker til det. Navn, adresse, telefon og e-mail kommer fra indstillingerne. Jeres profession, kammer og dets regler vises, når I skriver dem ind i Adminium.",
+        "cs-CZ": "Píšete je vy a každá stránka pro pacienty na ně odkazuje. Jméno, adresa, telefon a e-mail se berou z nastavení. Vaše povolání, komora a její pravidla se ukážou, jakmile je zadáte v Adminiu.",
+        "ar-EG": "أنت تكتبه، وتشير إليه كل صفحة من صفحات المرضى. يأتي الاسم والعنوان والهاتف والبريد من الإعدادات. وتظهر مهنتك ونقابتك وقواعدها متى أدخلتها في Adminium.",
+        "zh-CN": "由您撰写，患者的每个页面都会链接到它。名称、地址、电话和邮箱取自设置。您在 Adminium 中填写职业、所属医师协会及其规则后，它们才会显示。",
+        "zh-TW": "由您撰寫，病人的每個頁面都會連結到它。名稱、地址、電話和電子郵件取自設定。您在 Adminium 中填寫職業、所屬醫師公會及其規則後，它們才會顯示。"
+      },
+      "why": {
+        "en-US": "What belongs in it depends on your legal form: who represents the company, its register number, its VAT ID, and a fast way to reach you.",
+        "de-DE": "Was hineingehört, hängt von Ihrer Rechtsform ab: wer das Unternehmen vertritt, die Registernummer, die Umsatzsteuer-ID und ein schneller Weg, Sie zu erreichen.",
+        "fr-FR": "Leur contenu dépend de votre forme juridique : qui représente la société, son numéro de registre, son numéro de TVA et un moyen rapide de vous joindre.",
+        "da-DK": "Hvad der skal stå, afhænger af din virksomhedsform: hvem der tegner selskabet, registernummeret, momsnummeret og en hurtig måde at få fat i dig på.",
+        "cs-CZ": "Co do nich patří, závisí na právní formě: kdo firmu zastupuje, číslo v rejstříku, DIČ a rychlý způsob, jak vás zastihnout.",
+        "ar-EG": "يتوقف محتواها على شكلك القانوني: من يمثل الشركة ورقم السجل ورقم ضريبة القيمة المضافة وطريقة سريعة للتواصل معك.",
+        "zh-CN": "应包含的内容取决于您的法律形式：公司代表人、登记号、增值税号，以及能迅速联系到您的方式。",
+        "zh-TW": "應包含的內容取決於您的法律形式：公司代表人、登記號、增值稅號，以及能迅速聯絡到您的方式。"
+      },
+      "choice": {
+        "en-US": "We ask for the profession because doctors have to name their chamber, their title and the country that gave it. Fill these in, and never print your tax number (Steuernummer).",
+        "de-DE": "Wir fragen nach dem Beruf, weil Ärzte ihre Kammer, ihre Berufsbezeichnung und den Staat nennen müssen, der sie verliehen hat. Tragen Sie das ein, und veröffentlichen Sie nie Ihre Steuernummer.",
+        "fr-FR": "Nous demandons la profession, car les médecins doivent nommer leur ordre, leur titre et le pays qui l'a délivré. Remplissez ces champs et ne publiez jamais votre numéro fiscal (Steuernummer).",
+        "da-DK": "Vi spørger om professionen, fordi læger skal nævne deres kammer, deres titel og landet, der gav den. Udfyld det, og skriv aldrig jeres skattenummer (Steuernummer) på siden.",
+        "cs-CZ": "Na povolání se ptáme proto, že lékaři musí uvést svou komoru, titul a stát, který ho udělil. Vyplňte to a nikdy neuvádějte své daňové číslo (Steuernummer).",
+        "ar-EG": "نسأل عن المهنة لأن على الأطباء ذكر نقابتهم ولقبهم والبلد الذي منحه. املأ ذلك، ولا تنشر أبدًا رقمك الضريبي (Steuernummer).",
+        "zh-CN": "我们询问职业，是因为医生必须写明所属协会、职称以及授予职称的国家。请填写这些内容，并且绝不要公布您的税号（Steuernummer）。",
+        "zh-TW": "我們詢問職業，是因為醫師必須寫明所屬公會、職稱以及授予職稱的國家。請填寫這些內容，並且絕不要公布您的稅號（Steuernummer）。"
+      }
+    },
+    {
+      "key": "staff-data",
+      "rev": 1,
+      "ask": "lawyer",
+      "where": [
+        "setting:payments.taken_by",
+        "setting:write_offs.written_by",
+        "setting:day_closes.closed_by"
+      ],
+      "title": {
+        "en-US": "What the desk records about your team",
+        "de-DE": "Was die App über Ihr Team festhält",
+        "fr-FR": "Ce que l'accueil garde sur votre équipe",
+        "da-DK": "Hvad receptionen gemmer om jeres team",
+        "cs-CZ": "Co si recepce pamatuje o vašem týmu",
+        "ar-EG": "ما يسجله الاستقبال عن فريقك",
+        "zh-CN": "前台记录了团队的哪些信息",
+        "zh-TW": "櫃檯記錄了團隊的哪些資訊"
+      },
+      "does": {
+        "en-US": "Payments, voided payments, write-offs, notes, registrations, supplies and the end of the day carry the name of the person who did them, and the time. The overview counts visits for each clinician. Nobody is scored.",
+        "de-DE": "Zahlungen, stornierte Zahlungen, Ausbuchungen, Notizen, Anmeldungen, Material und der Tagesabschluss tragen den Namen der Person, die sie gemacht hat, und die Uhrzeit. Die Übersicht zählt die Termine je behandelnder Person. Niemand wird benotet.",
+        "fr-FR": "Les paiements, les paiements annulés, les abandons, les notes, les inscriptions, le matériel et la clôture du jour portent le nom de la personne et l'heure. La vue d'ensemble compte les visites par praticien. Personne n'est noté.",
+        "da-DK": "Betalinger, annullerede betalinger, afskrivninger, noter, tilmeldinger, materialer og dagens afslutning bærer navnet på den, der gjorde det, og tidspunktet. Overblikket tæller besøg for hver behandler. Ingen får karakterer.",
+        "cs-CZ": "Platby, stornované platby, odpisy, poznámky, registrace, materiál a uzávěrka dne nesou jméno toho, kdo je udělal, a čas. Přehled počítá návštěvy u každého lékaře. Nikdo není bodován.",
+        "ar-EG": "تحمل المدفوعات والمدفوعات الملغاة والإعفاءات والملاحظات والتسجيلات والمستلزمات وإغلاق اليوم اسم من قام بها والوقت. وتعدّ النظرة العامة زيارات كل معالج. ولا يُقيَّم أحد بدرجات.",
+        "zh-CN": "付款、作废付款、核销、备注、登记、耗材和日结都带有操作人姓名和时间。概览会统计每位医生的就诊数。没有人被打分。",
+        "zh-TW": "付款、作廢付款、核銷、備註、登記、耗材和日結都帶有操作人姓名和時間。概覽會統計每位醫師的就診數。沒有人被打分。"
+      },
+      "why": {
+        "en-US": "In the EU and the United Kingdom your team must know what is kept about them and why. In Germany a works council has a say when a device can watch what people do.",
+        "de-DE": "In der EU und im Vereinigten Königreich muss Ihr Team wissen, was über es gespeichert wird und wozu. In Deutschland hat ein Betriebsrat mitzubestimmen, wenn ein Gerät das Verhalten der Leute überwachen kann.",
+        "fr-FR": "Dans l’UE et au Royaume-Uni, votre équipe doit savoir ce qui est conservé sur elle et pourquoi. En Allemagne, le comité d’entreprise a son mot à dire quand un appareil peut surveiller ce que font les gens.",
+        "da-DK": "I EU og Storbritannien skal jeres personale vide, hvad der gemmes om dem og hvorfor. I Tyskland har et samarbejdsudvalg medbestemmelse, når et apparat kan overvåge, hvad folk gør.",
+        "cs-CZ": "V EU a ve Spojeném království musí vaši lidé vědět, co se o nich uchovává a proč. V Německu spolurozhoduje rada zaměstnanců, když zařízení může sledovat, co lidé dělají.",
+        "ar-EG": "في الاتحاد الأوروبي والمملكة المتحدة يجب أن يعرف فريقك ما يُحفظ عنه ولماذا. وفي ألمانيا لمجلس العمال رأي عندما يستطيع جهاز مراقبة ما يفعله الناس.",
+        "zh-CN": "在欧盟和英国，您的团队必须知道保存了哪些与他们有关的信息以及原因。在德国，如果设备能够监控员工的行为，企业职工委员会有共同决定权。",
+        "zh-TW": "在歐盟和英國，您的團隊必須知道保存了哪些與他們有關的資訊以及原因。在德國，如果設備能夠監控員工的行為，企業職工委員會有共同決定權。"
+      },
+      "choice": {
+        "en-US": "We keep names because money and supplies need somebody who answers for them. Tell your team in writing before they start, and use the counts to plan the day, not to compare people.",
+        "de-DE": "Wir speichern Namen, weil für Geld und Material jemand geradestehen muss. Sagen Sie es Ihrem Team schriftlich, bevor es anfängt, und nutzen Sie die Zahlen, um den Tag zu planen, nicht um Menschen zu vergleichen.",
+        "fr-FR": "Nous gardons les noms, car quelqu'un doit répondre de l'argent et du matériel. Dites-le par écrit à votre équipe avant ses débuts, et servez-vous des chiffres pour organiser la journée, pas pour comparer les gens.",
+        "da-DK": "Vi gemmer navne, fordi nogen skal stå til ansvar for penge og materialer. Sig det skriftligt til jeres team, før de begynder, og brug tallene til at planlægge dagen, ikke til at sammenligne folk.",
+        "cs-CZ": "Jména uchováváme, protože za peníze a materiál musí někdo odpovídat. Řekněte to týmu písemně, než začne, a čísla používejte k plánování dne, ne ke srovnávání lidí.",
+        "ar-EG": "نحتفظ بالأسماء لأن المال والمستلزمات يحتاجان إلى من يُسأل عنهما. أخبر فريقك بذلك كتابةً قبل أن يبدأ، واستخدم الأعداد لتنظيم اليوم لا لمقارنة الناس.",
+        "zh-CN": "我们保留姓名，因为款项和耗材需要有人负责。请在团队开始使用前书面告知，并用这些数字安排一天的工作，而不是比较员工。",
+        "zh-TW": "我們保留姓名，因為款項和耗材需要有人負責。請在團隊開始使用前書面告知，並用這些數字安排一天的工作，而不是比較員工。"
+      }
+    },
+    {
+      "key": "accessibility",
+      "rev": 1,
+      "ask": "lawyer",
+      "countries": [
+        "EU",
+        "US"
+      ],
+      "where": [
+        "legal:terms"
+      ],
+      "title": {
+        "en-US": "Whether everybody can use your booking page",
+        "de-DE": "Ob alle Ihre Buchungsseite nutzen können",
+        "fr-FR": "L’accès de tous à votre page de réservation",
+        "da-DK": "Om alle kan bruge din bookingside",
+        "cs-CZ": "Zda vaši rezervační stránku může používat každý",
+        "ar-EG": "هل يستطيع الجميع استخدام صفحة الحجز",
+        "zh-CN": "人人都能使用您的预约页面",
+        "zh-TW": "人人都能使用您的預約頁面"
+      },
+      "does": {
+        "en-US": "Our tests check the patients' pages for common barriers. There is no page of its own for an accessibility statement.",
+        "de-DE": "Unsere Tests prüfen die Patientenseiten auf häufige Hürden. Eine eigene Seite für eine Erklärung zur Barrierefreiheit gibt es nicht.",
+        "fr-FR": "Nos tests vérifient les obstacles courants sur les pages des patients. Il n'y a pas de page à part pour une déclaration d'accessibilité.",
+        "da-DK": "Vores tests tjekker patienternes sider for almindelige barrierer. Der er ingen særskilt side til en tilgængelighedserklæring.",
+        "cs-CZ": "Naše testy kontrolují stránky pro pacienty na běžné překážky. Zvláštní stránka pro prohlášení o přístupnosti neexistuje.",
+        "ar-EG": "تفحص اختباراتنا صفحات المرضى بحثًا عن العوائق الشائعة. ولا توجد صفحة خاصة لبيان سهولة الوصول.",
+        "zh-CN": "我们的测试会检查患者页面上的常见障碍。没有单独的无障碍声明页面。",
+        "zh-TW": "我們的測試會檢查病人頁面上的常見障礙。沒有單獨的無障礙聲明頁面。"
+      },
+      "why": {
+        "en-US": "The EU's rules hold for selling online, but not for services of the smallest businesses: fewer than ten people and at most two million euros a year. In the United States a practice that takes federal money, Medicare for example, has dates for its website: May 2027, or May 2028 with fewer than 15 people.",
+        "de-DE": "Die Regeln der EU gelten für den Verkauf im Internet, aber nicht für Dienstleistungen kleinster Betriebe: weniger als zehn Personen und höchstens zwei Millionen Euro im Jahr. In den USA gibt es für Praxen mit Bundesgeldern, zum Beispiel aus Medicare, Termine für ihre Website: Mai 2027, mit weniger als 15 Personen Mai 2028.",
+        "fr-FR": "Les règles de l'UE valent pour la vente en ligne, mais pas pour les services des plus petites entreprises : moins de dix personnes et deux millions d'euros par an au plus. Aux États-Unis, un cabinet qui reçoit de l'argent fédéral, de Medicare par exemple, a des dates pour son site : mai 2027, ou mai 2028 avec moins de 15 personnes.",
+        "da-DK": "EU's regler gælder salg på nettet, men ikke ydelser fra de mindste virksomheder: færre end ti personer og højst to millioner euro om året. I USA er der frister for hjemmesiden hos klinikker, der får føderale penge, for eksempel fra Medicare: maj 2027 eller maj 2028 med færre end 15 personer.",
+        "cs-CZ": "Pravidla EU platí pro prodej přes internet, ale ne pro služby nejmenších firem: méně než deset lidí a nejvýš dva miliony eur ročně. V USA mají ordinace, které berou federální peníze, třeba z Medicare, termíny pro svůj web: květen 2027, nebo květen 2028 při méně než 15 lidech.",
+        "ar-EG": "تسري قواعد الاتحاد الأوروبي على البيع عبر الإنترنت، لا على خدمات أصغر الأعمال: أقل من عشرة أشخاص ومليوني يورو في السنة على الأكثر. وفي الولايات المتحدة لدى العيادات التي تتلقى أموالًا اتحادية، من Medicare مثلًا، مواعيد لموقعها: مايو 2027، أو مايو 2028 إذا كان العاملون أقل من 15.",
+        "zh-CN": "欧盟的规定适用于网上销售，但不适用于最小企业的服务：少于十人且年营业额不超过两百万欧元。在美国，接受联邦资金（例如 Medicare）的诊所，网站有达标日期：2027年5月，少于15人的为2028年5月。",
+        "zh-TW": "歐盟的規定適用於網路銷售，但不適用於最小企業的服務：少於十人且年營業額不超過兩百萬歐元。在美國，接受聯邦資金（例如 Medicare）的診所，網站有達標日期：2027年5月，少於15人的為2028年5月。"
+      },
+      "choice": {
+        "en-US": "If the rules hold for you, put the statement into your terms. What you add counts too: pictures need a description and colours need contrast.",
+        "de-DE": "Gelten die Regeln für Sie, nehmen Sie die Erklärung in Ihre AGB auf. Auch Ihre Inhalte zählen: Bilder brauchen eine Beschreibung, Farben brauchen Kontrast.",
+        "fr-FR": "Si les règles valent pour vous, ajoutez la déclaration à vos conditions. Vos contenus comptent aussi : des images décrites et des couleurs contrastées.",
+        "da-DK": "Gælder reglerne for dig, så skriv erklæringen ind i dine betingelser. Det, du tilføjer, tæller også: Billeder skal have en beskrivelse, og farver skal have kontrast.",
+        "cs-CZ": "Pokud pro vás pravidla platí, přidejte prohlášení do obchodních podmínek. Počítá se i to, co přidáte: obrázky potřebují popis a barvy kontrast.",
+        "ar-EG": "إذا كانت القواعد تنطبق عليك، فأضف البيان إلى شروطك. وما تضيفه يُحسب أيضًا: تحتاج الصور إلى وصف والألوان إلى تباين.",
+        "zh-CN": "如果这些规则适用于您，请将声明写入您的条款。您添加的内容同样重要：图片需要说明，颜色需要对比度。",
+        "zh-TW": "如果這些規則適用於您，請將聲明寫入您的條款。您新增的內容同樣重要：圖片需要說明，顏色需要對比度。"
+      }
+    },
+    {
+      "key": "languages",
+      "rev": 1,
+      "ask": "lawyer",
+      "title": {
+        "en-US": "The words in other languages",
+        "de-DE": "Die Texte in anderen Sprachen",
+        "fr-FR": "Les textes dans d'autres langues",
+        "da-DK": "Teksterne på andre sprog",
+        "cs-CZ": "Texty v jiných jazycích",
+        "ar-EG": "النصوص باللغات الأخرى",
+        "zh-CN": "其他语言的文字",
+        "zh-TW": "其他語言的文字"
+      },
+      "does": {
+        "en-US": "The app speaks eight languages. We wrote English and German first; the others are our translations.",
+        "de-DE": "Die App spricht acht Sprachen. Englisch und Deutsch haben wir zuerst geschrieben, die anderen sind unsere Übersetzungen.",
+        "fr-FR": "L'application parle huit langues. Nous avons d'abord écrit l'anglais et l'allemand ; les autres sont nos traductions.",
+        "da-DK": "Appen taler otte sprog. Vi skrev engelsk og tysk først; de andre er vores oversættelser.",
+        "cs-CZ": "Aplikace mluví osmi jazyky. Nejdřív jsme psali anglicky a německy; ostatní jsou naše překlady.",
+        "ar-EG": "يتحدث التطبيق ثماني لغات. كتبنا الإنجليزية والألمانية أولًا، والبقية ترجماتنا.",
+        "zh-CN": "应用支持八种语言。我们先写了英语和德语，其余为我们的译文。",
+        "zh-TW": "應用程式支援八種語言。我們先寫了英語和德語，其餘為我們的譯文。"
+      },
+      "why": {
+        "en-US": "No native speaker has checked the other words, and a legal word can mean something else in another country.",
+        "de-DE": "Die anderen Texte hat niemand geprüft, dessen Muttersprache es ist, und ein Rechtsbegriff kann in einem anderen Land etwas anderes bedeuten.",
+        "fr-FR": "Aucune personne de langue maternelle n'a vérifié les autres textes, et un terme juridique peut avoir un autre sens dans un autre pays.",
+        "da-DK": "Ingen med sproget som modersmål har tjekket de andre tekster, og et juridisk ord kan betyde noget andet i et andet land.",
+        "cs-CZ": "Ostatní texty nezkontroloval rodilý mluvčí a právní pojem může v jiné zemi znamenat něco jiného.",
+        "ar-EG": "لم يراجع النصوص الأخرى متحدث أصلي، وقد يعني المصطلح القانوني شيئًا آخر في بلد آخر.",
+        "zh-CN": "其他语言的文字未经母语人士检查，法律用语在其他国家也可能含义不同。",
+        "zh-TW": "其他語言的文字未經母語人士檢查，法律用語在其他國家也可能含義不同。"
+      },
+      "choice": {
+        "en-US": "Your own legal texts are never translated by the app. If a word is wrong, please suggest a better one.",
+        "de-DE": "Ihre eigenen Rechtstexte übersetzt die App nie. Wenn ein Wort falsch ist, schlagen Sie bitte ein besseres vor.",
+        "fr-FR": "Vos propres textes juridiques ne sont jamais traduits par l'application. Si un mot est faux, proposez-en un meilleur.",
+        "da-DK": "Appen oversætter aldrig dine egne juridiske tekster. Hvis et ord er forkert, så foreslå gerne et bedre.",
+        "cs-CZ": "Vaše vlastní právní texty aplikace nikdy nepřekládá. Je-li některé slovo špatně, navrhněte prosím lepší.",
+        "ar-EG": "لا يترجم التطبيق نصوصك القانونية أبدًا. إن كانت كلمة خاطئة، فاقترح كلمة أفضل.",
+        "zh-CN": "应用从不翻译您自己的法律文本。如有用词不当，欢迎提出更好的建议。",
+        "zh-TW": "應用程式從不翻譯您自己的法律文本。如有用詞不當，歡迎提出更好的建議。"
+      }
+    }
+  ]
+}

@@ -229,6 +229,8 @@ export function appBundle(ref?: string, options: { surfaces?: boolean; version?:
       filesUnder(root, `${side}/`, files);
     }
   }
+  // …and the words, which a release packs too: Adminium refuses points to check that name words it can't find.
+  if (ref === undefined) filesUnder(join(REPO, "translations"), "translations/", files);
   return { ...bundle(files), key: manifest.key, version: manifest.version };
 }
 
